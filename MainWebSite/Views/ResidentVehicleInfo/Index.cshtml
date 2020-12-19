@@ -1,0 +1,157 @@
+﻿@if (ViewData["ResidentVehicleInfo"] != null)
+{
+    System.Data.DataSet dsResidentVehicleInfoLookUp = ViewData["ResidentVehicleInfo"] as System.Data.DataSet;
+    System.Data.DataTable dtVehicleType = dsResidentVehicleInfoLookUp.Tables[0];
+    <section class="page_breadcrumbs ds background_cover section_padding_top_65 section_padding_bottom_65">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-12 text-center">
+                    <h2>Resident Vehicle Form</h2>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ls section_padding_top_100 section_padding_bottom_100">
+        <div class="container">
+            <div class="shipping-calculator-form with_padding">
+                <form class="shop-register" method="post" id="typeform" enctype="multipart/form-data" action="SaveResidentVehicleInfo">
+
+                    <div class="form-group row">
+
+                        <div class="col-sm-10">
+                            <input type="hidden" class="form-control" id="hdId" name="hdId">
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">Vehicle Type</label>
+                        <div class="col-sm-10">
+                            <select @*class="form-control"*@ name="VehcileTypeId" id="VehcileTypeId">
+                                <option value="-1">Select Vehicle Type</option>
+                                @if (dtVehicleType.Rows.Count > 0)
+                                {
+                                    foreach (System.Data.DataRow dr in dtVehicleType.Rows)
+                                    {
+                                        <option value="@dr["Id"].ToString()">@dr["VechileTypeName"].ToString()</option>
+                                    }
+                                }
+                            </select>
+                            <input type="hidden" name="VehicleTypeName" id="VehicleTypeName" />
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">Maker</label>
+                        <div class="col-sm-10">
+                            <select name="Brand" id="Brand">
+                                <option value="-1" selected>Select Maker</option>
+                                <option value="Toyota">Toyota</option>
+                                <option value="Honda">Honda</option>
+                                <option value="Suzuki">Suzuki</option>
+                            </select>
+                               
+
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">Model</label>
+                        <div class="col-sm-10">
+                            <select name="Model" id="Model">
+                                <option value="-1" selected>Select Model</option>
+                                <option value="2020">2020</option>
+                                <option value="2019">2019</option>
+                                <option value="2018">2018</option>
+                            </select>
+                           
+
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">Color</label>
+                        <div class="col-sm-10">
+                            <select name="Color" id="Color">
+
+                                <option value="-1" selected="selected">Select Color</option>
+
+                                <option value="Black">Black</option>
+                                <option value="White">White</option>
+                                <option value="Silver">Silver</option>
+                                <option value="Red">Red</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">Manufacture Year</label>
+                        <div class="col-sm-10">
+                            <input type="date" class="form-control" id="ManufactureYear" name="ManufactureYear" placeholder="Manufacture Year">
+
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">Vehicle Number</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control" id="VehicleNumber" name="VehicleNumber" placeholder="Vehicle Number">
+
+                        </div>
+                    </div>
+                  
+                    <div class="form-group row">
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">No Of Drivers</label>
+                        <div class="col-sm-10">
+                            <select name="DriverNo" id="DriverNo">
+                                <option value="-1" selected="selected">Select No.</option>
+
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+                    <div class="form-group row">
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">Copy of Registeration Book</label>
+                        <div class="col-sm-10">
+                            <input type="file" class="form-control" id="flnPicture" name="flnPicture">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="col-sm-2">
+                        </div>
+                        <div class="col-sm-8">
+                            <button type="submit" id="btnSaveUpdate" class="theme_button color1 topmargin_30">Save</button> @*<button type="reset" class="theme_button">Clear Form</button>*@
+                        </div>
+                        <div class="col-sm-2">
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+}
+<script src="~/plugins/jquery/jquery.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $("#VehcileTypeId").change(function () {
+            $("#VehicleTypeName").val($("#VehcileTypeId option:selected").text());
+        }).change();
+        $body = $("body");
+
+    });
+</script>
+
+@{
+    Html.RenderPartial("footer");
+}

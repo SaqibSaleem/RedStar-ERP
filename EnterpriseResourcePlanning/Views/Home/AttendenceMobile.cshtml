@@ -1,0 +1,216 @@
+﻿<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-12 col-12 col-md-12 col-lg-12 text-center">
+                    <h1 class="m-0 text-dark text-center">Attendance Dashboard</h1>
+                </div>
+                <div class="col-sm-12 col-12 col-md-12 col-lg-12 text-right">
+                    <a style="color:white" href="Index" class="btn btn-danger">Back</a>
+                </div><!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 col-6 col-lg-6 col-sm-6">
+                <div class="form-group">
+                    <label class="text-center">Date</label>
+                    <input type="date" class="form-control" id="txtDate" name="txtDate">
+                </div>
+            </div>
+            <div class="col-md-6 col-6 col-lg-6 col-sm-6">
+                <div class="form-group">
+                    <label class="text-center">&nbsp;</label>
+                    <button id="btnadd" class="form-control btn btn-primary" name="btnadd">Load Data</button>
+                </div>
+            </div>
+            <!-- /.col -->
+            <!-- /.col -->
+        </div>
+        <div class="row">
+            <div class="col-6 col-sm-6 col-md-3">
+                <a href="#" id="linkPresent">
+                    <div class="info-box">
+                        <span class="info-box-icon bg-success elevation-1"><i class="fa fa-user"></i></span>
+                        <div class="info-box-content">
+
+                            <span class="info-box-text">
+                                <b>
+
+                                    Present
+                                </b>
+                            </span>
+                            <label id="lblPresent" class="info-box-number"></label>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                </a>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <div class="col-6 col-sm-6 col-md-3">
+                <a href="#" id="linkAbsent">
+                    <div class="info-box mb-3">
+                        <span class="info-box-icon bg-danger elevation-1"><i class="fas fa-times"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Absent</span>
+                            <label id="lblAbsent" class="info-box-number"></label>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                </a>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <!-- fix for small devices only -->
+            <div class="clearfix hidden-md-up"></div>
+
+            <div class="col-6 col-sm-6 col-md-3">
+                <a href="#" id="linkLate">
+                    <div class="info-box mb-3">
+                        <span class="info-box-icon bg-warning elevation-1"><i class="fa fa-exclamation"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Late</span>
+                            <label id="lblLate" class="info-box-number"></label>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                </a>
+                <!-- /.info-box -->
+            </div>
+
+            <!-- /.col -->
+            <div class="col-6 col-sm-6 col-md-3">
+                <a href="#" id="linkEarlyExit">
+                    <div class="info-box mb-3">
+                        <span class="info-box-icon bg-dark elevation-1"><i class="fas fa-home"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Early Exit</span>
+                            <label id="lblEarlyExit" class="info-box-number"></label>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                </a>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <div class="row">
+            <div class="col-6 col-sm-6 col-md-3">
+                <a href="#" id="linkOverTime">
+                    <div class="info-box">
+                        <span class="info-box-icon bg-primary elevation-1"><i class="fa fa-star"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text"><b>Late Sitting</b></span>
+                            <label id="lbllatesiting" class="info-box-number"></label>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                </a>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <!-- /.col -->
+        </div>
+
+    </div>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+@{ Html.RenderPartial("footer"); }
+<script>
+    $(document).ready(function () {
+        $body = $("body");
+
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        var today = new Date();
+        var dd = String(today.getDate()).padStart(2, '0');
+        var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var yyyy = today.getFullYear();
+
+        today = yyyy + '-' + mm + '-' + dd;
+        LoadData(today);
+        $body = $("body");
+
+        $("#btnadd").click(function () {
+            var getDate = $("#txtDate").val();
+            LoadData(getDate);
+        });
+        $("#linkPresent").click(function () {
+            var getDate = $("#txtDate").val();
+            if (getDate == "") {
+                getDate = today;
+            }
+            window.location = "http://95.216.241.20:1234/Home/AttendanceDetail/?id=6&sDate=" + getDate;
+        });
+        $("#linkAbsent").click(function () {
+            var getDate = $("#txtDate").val();
+            if (getDate == "") {
+                getDate = today;
+            }
+            window.location = "http://95.216.241.20:1234/Home/AttendanceDetail/?id=2&sDate=" + getDate;
+        });
+        $("#linkLate").click(function () {
+            var getDate = $("#txtDate").val();
+            if (getDate == "") {
+                getDate = today;
+            }
+            window.location = "http://95.216.241.20:1234/Home/AttendanceDetail/?id=3&sDate=" + getDate;
+        });
+        $("#linkEarlyExit").click(function () {
+            var getDate = $("#txtDate").val();
+            if (getDate == "") {
+                getDate = today;
+            }
+            window.location = "http://95.216.241.20:1234/Home/AttendanceDetail/?id=4&sDate=" + getDate;
+        });
+        $("#linkOverTime").click(function () {
+            var getDate = $("#txtDate").val();
+            if (getDate == "") {
+                getDate = today;
+            }
+            window.location = "http://95.216.241.20:1234/Home/AttendanceDetail/?id=5&sDate=" + getDate;
+        });
+
+
+
+
+    });
+
+    function LoadData(aDate) {
+
+        //aDate = "2020-11-25";
+        $.ajax({
+            type: "POST",
+            url: "http://95.216.241.20:1234/EmployeeAttendance/LoadAttendanceDailySummary",
+            data: { AttendanceDate: aDate },
+            success: function (response) {
+                var html = '';
+                var Counter = 1;
+                $.each(response, function (key, item) {
+                    var OT = item.OverTime;
+                    $("#lblPresent").text(item.TotalPresent);
+                    $("#lblAbsent").text(item.TotalAbsent);
+                    $("#lblLate").text(item.LateIn);
+                    $("#lblEarlyExit").text(item.EarlyOut);
+                    $("#lbllatesiting").text(item.OverTime);
+
+
+
+                });
+            }
+        });
+
+
+    }
+
+</script>

@@ -1,0 +1,320 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Data.SqlClient;
+using System.Data;
+using ResidentbBO;
+using DBConnect.Models.DL.DataAccess;
+
+namespace ResidentsBL
+{
+    public class ResidentVehicleInfoBL
+    {
+        public List<ResidentVehicleInfoBO> LoadResidentVehicleInfo()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_info_load";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResidentVehicleInfoBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Picture = dr["Picture"].ToString(),
+                        VehcileTypeId = Convert.ToInt32(dr["VehcileTypeId"].ToString()),
+                        VehicleTypeName = dr["VehicleTypeName"].ToString(),
+                        Brand = dr["Brand"].ToString(),
+                        Model = dr["Model"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        Color = dr["Color"].ToString(),
+                        ManufactureYear = Convert.ToDateTime(dr["ManufactureYear"].ToString()),
+                        VehicleNumber = dr["VehicleNumber"].ToString(),
+                        ValidTill = Convert.ToDateTime(dr["ValidTill"].ToString()),
+                        DriverNo = Convert.ToInt32(dr["DriverNo"].ToString()),
+                        ResidentId = Convert.ToInt32(dr["ResidentId"].ToString()),
+                        //ResidentNo = dr["ResidentNo"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<ResidentVehicleInfoBO> SaveResidentVehicleInfo(ResidentVehicleInfoBO objResidentVehicleInfoBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_info_insert";
+
+            sqlCmd.Parameters.AddWithValue("@VehcileTypeId", objResidentVehicleInfoBO.VehcileTypeId);
+            sqlCmd.Parameters.AddWithValue("@VehicleTypeName", objResidentVehicleInfoBO.VehicleTypeName);
+            sqlCmd.Parameters.AddWithValue("@Brand", objResidentVehicleInfoBO.Brand);
+            sqlCmd.Parameters.AddWithValue("@Picture", objResidentVehicleInfoBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@Model", objResidentVehicleInfoBO.Model);
+            sqlCmd.Parameters.AddWithValue("@Color", objResidentVehicleInfoBO.Color);
+            sqlCmd.Parameters.AddWithValue("@ManufactureYear", objResidentVehicleInfoBO.ManufactureYear);
+            sqlCmd.Parameters.AddWithValue("@VehicleNumber", objResidentVehicleInfoBO.VehicleNumber);
+            sqlCmd.Parameters.AddWithValue("@ValidTill", objResidentVehicleInfoBO.ValidTill);
+            sqlCmd.Parameters.AddWithValue("@DriverNo", objResidentVehicleInfoBO.DriverNo);
+            sqlCmd.Parameters.AddWithValue("@Status", objResidentVehicleInfoBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", objResidentVehicleInfoBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", objResidentVehicleInfoBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@ResidentId", objResidentVehicleInfoBO.ResidentId);
+            //sqlCmd.Parameters.AddWithValue("@ResidentNo", objResidentVehicleInfoBO.ResidentNo);
+
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResidentVehicleInfoBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Picture = dr["Picture"].ToString(),
+                        VehcileTypeId = Convert.ToInt32(dr["VehcileTypeId"].ToString()),
+                        VehicleTypeName = dr["VehicleTypeName"].ToString(),
+                        Brand = dr["Brand"].ToString(),
+                        Model = dr["Model"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        Color = dr["Color"].ToString(),
+                        ManufactureYear = Convert.ToDateTime(dr["ManufactureYear"].ToString()),
+                        VehicleNumber = dr["VehicleNumber"].ToString(),
+                        ValidTill = Convert.ToDateTime(dr["ValidTill"].ToString()),
+                        DriverNo = Convert.ToInt32(dr["DriverNo"].ToString()),
+                        //ResidentId = Convert.ToInt32(dr["ResidentId"].ToString()),
+                        //ResidentNo = dr["ResidentNo"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<ResidentVehicleInfoBO> UpdateResidentVehicleInfo(ResidentVehicleInfoBO objResidentVehicleInfoBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_info_Update";
+            sqlCmd.Parameters.AddWithValue("@Id", objResidentVehicleInfoBO.Id);
+            sqlCmd.Parameters.AddWithValue("@VehcileTypeId", objResidentVehicleInfoBO.VehcileTypeId);
+            sqlCmd.Parameters.AddWithValue("@VehicleTypeName", objResidentVehicleInfoBO.VehicleTypeName);
+            sqlCmd.Parameters.AddWithValue("@Brand", objResidentVehicleInfoBO.Brand);
+            sqlCmd.Parameters.AddWithValue("@Picture", objResidentVehicleInfoBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@Model", objResidentVehicleInfoBO.Model);
+            sqlCmd.Parameters.AddWithValue("@Color", objResidentVehicleInfoBO.Color);
+            sqlCmd.Parameters.AddWithValue("@ManufactureYear", objResidentVehicleInfoBO.ManufactureYear);
+            sqlCmd.Parameters.AddWithValue("@VehicleNumber", objResidentVehicleInfoBO.VehicleNumber);
+            sqlCmd.Parameters.AddWithValue("@ValidTill", objResidentVehicleInfoBO.ValidTill);
+            sqlCmd.Parameters.AddWithValue("@DriverNo", objResidentVehicleInfoBO.DriverNo);
+            sqlCmd.Parameters.AddWithValue("@Status", objResidentVehicleInfoBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", objResidentVehicleInfoBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", objResidentVehicleInfoBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@ResidentId", objResidentVehicleInfoBO.ResidentId);
+            //sqlCmd.Parameters.AddWithValue("@ResidentNo", objResidentVehicleInfoBO.ResidentNo);
+
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResidentVehicleInfoBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Picture = dr["Picture"].ToString(),
+                        VehcileTypeId = Convert.ToInt32(dr["VehcileTypeId"].ToString()),
+                        VehicleTypeName = dr["VehicleTypeName"].ToString(),
+                        Brand = dr["Brand"].ToString(),
+                        Model = dr["Model"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        Color = dr["Color"].ToString(),
+                        ManufactureYear = Convert.ToDateTime(dr["ManufactureYear"].ToString()),
+                        VehicleNumber = dr["VehicleNumber"].ToString(),
+                        ValidTill = Convert.ToDateTime(dr["ValidTill"].ToString()),
+                        DriverNo = Convert.ToInt32(dr["DriverNo"].ToString()),
+                        //ResidentId = Convert.ToInt32(dr["ResidentId"].ToString()),
+                        //ResidentNo = dr["ResidentNo"].ToString(),
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<ResidentVehicleInfoBO> DeleteResidentVehicleInfo(ResidentVehicleInfoBO objResidentVehicleInfoBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_info_delete";
+            sqlCmd.Parameters.AddWithValue("@Id", objResidentVehicleInfoBO.Id);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResidentVehicleInfoBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                        // Status = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<ResidentVehicleInfoBO> LoadResidentVehicleInfoById(ResidentVehicleInfoBO objResidentVehicleInfoBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_info_load_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", objResidentVehicleInfoBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResidentVehicleInfoBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Picture = dr["Picture"].ToString(),
+                        VehcileTypeId = Convert.ToInt32(dr["VehcileTypeId"].ToString()),
+                        VehicleTypeName = dr["VehicleTypeName"].ToString(),
+                        Brand = dr["Brand"].ToString(),
+                        Model = dr["Model"].ToString(),
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                        Color = dr["Color"].ToString(),
+                        ManufactureYear = Convert.ToDateTime(dr["ManufactureYear"].ToString()),
+                        VehicleNumber = dr["VehicleNumber"].ToString(),
+                        ValidTill = Convert.ToDateTime(dr["ValidTill"].ToString()),
+                        DriverNo = Convert.ToInt32(dr["DriverNo"].ToString()),
+                        ResidentId = Convert.ToInt32(dr["ResidentId"].ToString()),
+                        //ResidentNo = dr["ResidentNo"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataSet LoadResidentVehicleInfoLookup()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_register_lookup_load";
+
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+        public List<ResidentVehicleInfoBO> LoadResidentVehicleInfoByResident(ResidentVehicleInfoBO objResidentVehicleInfoBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_info_load_By_Resident";
+            sqlCmd.Parameters.AddWithValue("@ResidentId", objResidentVehicleInfoBO.ResidentId);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResidentVehicleInfoBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Picture = dr["Picture"].ToString(),
+                        VehcileTypeId = Convert.ToInt32(dr["VehcileTypeId"].ToString()),
+                        VehicleTypeName = dr["VehicleTypeName"].ToString(),
+                        Brand = dr["Brand"].ToString(),
+                        Model = dr["Model"].ToString(),
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                        Color = dr["Color"].ToString(),
+                        ManufactureYear = Convert.ToDateTime(dr["ManufactureYear"].ToString()),
+                        VehicleNumber = dr["VehicleNumber"].ToString(),
+                        ValidTill = Convert.ToDateTime(dr["ValidTill"].ToString()),
+                        DriverNo = Convert.ToInt32(dr["DriverNo"].ToString()),
+                        ResidentId = Convert.ToInt32(dr["ResidentId"].ToString()),
+                        //ResidentNo = dr["ResidentNo"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+
+        public List<ResidentVehicleInfoBO> CheckVehicleSticker(ResidentVehicleInfoBO objResidentVehicleInfoBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_register_vehicle_sec_no";
+            sqlCmd.Parameters.AddWithValue("@StickerNo", objResidentVehicleInfoBO.StickerNo);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResidentVehicleInfoBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                    });
+                }
+
+            }
+            else
+            {
+                lst.Add(new ResidentVehicleInfoBO
+                {
+                    Id = 0,
+
+                });
+            }
+            return lst;
+        }
+    }
+}

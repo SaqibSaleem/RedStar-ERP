@@ -1,0 +1,563 @@
+﻿<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Store Management</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                        <li class="breadcrumb-item active">Store</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["AddRight"] as String == "True")
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Add New Store</h3>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Edit Store</h3>
+                                </div>
+                            }
+                            <!-- /.card-header -->
+                            <!-- form start -->
+                            <form class="form-horizontal" method="post" id="typeform">
+                                <div class="card-body">
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Code</label>
+                                        <div class="col-sm-10">
+                                            <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                            <input type="text" class="form-control" id="Code" name="Code" placeholder="State Code">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Store Name</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="Name" name="Name" placeholder="Store Name">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Picture</label>
+                                        <div class="col-sm-8">
+                                            <input type="file" class="form-control" id="flnPicture" name="flnPicture">
+
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <img id="imgSrc" src="" width="75" height="75" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Address</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="Address" name="Address" placeholder="Address">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Country</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" name="cmbCountry" id="cmbCountry">
+                                                <option value="-1">Select Country</option>
+                                                @if (ViewData["CountryInfo"] != null)
+                                                {
+                                                    System.Data.DataTable dtCountryInfo = ViewData["CountryInfo"] as System.Data.DataTable;
+                                                    if (dtCountryInfo.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtCountryInfo.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+                                                    }
+                                                }
+                                            </select>
+                                            <input type="hidden" name="CountryName" id="CountryName" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">State</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" name="cmbState" id="cmbState">
+                                                <option value="-1">Select State</option>
+                                                @if (ViewData["StateInfo"] != null)
+                                                {
+                                                    System.Data.DataTable dtStateInfo = ViewData["StateInfo"] as System.Data.DataTable;
+                                                    if (dtStateInfo.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtStateInfo.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+                                                    }
+                                                }
+                                            </select>
+                                            <input type="hidden" name="StateName" id="StateName" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">City</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" name="cmbCity" id="cmbCity">
+                                                <option value="-1">Select City</option>
+                                                @if (ViewData["CityInfo"] != null)
+                                                {
+                                                    System.Data.DataTable dtCityInfo = ViewData["CityInfo"] as System.Data.DataTable;
+                                                    if (dtCityInfo.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtCityInfo.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+                                                    }
+                                                }
+                                            </select>
+                                            <input type="hidden" name="CityName" id="CityName" />
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                        <div class="col-sm-9">
+                                            <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!-- /.card-body -->
+                                <div class="card-footer">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    }
+                                    <button type="button" class="btn btn-default float-right">Cancel</button>
+                                </div>
+                                <!-- /.card-footer -->
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    @if (Session["ViewRight"] as String == "True")
+                    {
+                        <div class="card">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+
+                                <table id="example2" class="table table-bordered table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Sr #</th>
+                                            <th>Code</th>
+                                            <th>Store Name</th>
+                                            <th>Picture</th>
+                                            <th>Address</th>
+                                            <th>Country</th>
+                                            <th>State</th>
+                                            <th>City</th>
+                                            <th>Status</th>
+                                            <th>Manage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbCmsType"></tbody>
+                                </table>
+
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                        <!-- /.card -->
+                        <!-- /.card -->
+                    }
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+
+
+        $("#cmbCountry").change(function () {
+            $("#CountryName").val($("#cmbCountry option:selected").text());
+        }).change();
+        $("#cmbState").change(function () {
+            $("#StateName").val($("#cmbState option:selected").text());
+        }).change();
+        $("#cmbCity").change(function () {
+            $("#CityName").val($("#cmbCity option:selected").text());
+        }).change();
+
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        LoadData();
+
+        $("#typeform").validate({
+            rules: {
+                Name: {
+                    required: true
+                },
+                Code: {
+                    required: true
+                },
+            },
+            messages: {
+                Name: {
+                    required: "Please fill this field",
+                },
+                Code: {
+                    required: "Please fill this field",
+                },
+            },
+            errorElement: "span",
+            errorPlacement: function (error, element) {
+                error.addClass('Invalid-feedback');
+                element.closest('.form-group').append(error);
+            },
+            highlight: function (element, errorClass, validClass) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element, errorClass, validClass) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+    });
+
+    $.validator.setDefaults({
+        submitHandler: function (e) {
+
+            if ($("#btnSaveUpdate").text() == "Save") {
+
+                    var formData = new FormData();
+                    $('#example2').dataTable().fnClearTable();
+                    $('#example2').dataTable().fnDestroy();
+                    var valdata = $("#typeform").serialize();
+                    var files = $("#flnPicture").get(0).files;
+                    formData.append("file", files[0]);
+                    formData.append("Code", $('#Code').val());
+                    formData.append("Name", $('#Name').val());
+                formData.append("Address", $('#Address').val());
+                formData.append("CountryName", $('#CountryName').val());
+                formData.append("StateName", $('#StateName').val());
+                formData.append("CityName", $('#CityName').val());
+                formData.append("CountryId", $("#cmbCountry").val());
+                formData.append("StateId", $("#cmbState").val());
+                formData.append("CityId", $('#cmbCity').val());
+                    formData.append("Status", $("input[name='Status']:checked").val());
+                    $.ajax({
+                        type: "POST",
+                        url: '/Store/SaveStore',
+                        cache: false,
+                        contentType: false, // Not to set any content header
+                        processData: false, // Not to process data
+                        data: formData,
+
+                        success: function (response) {
+                            Clearfields();
+                            var html = '';
+                            var Counter = 1;
+                            $.each(response, function (key, item) {
+                                html += '<tr>';
+                                html += '<td>' + Counter + '</td>';
+                                html += '<td>' + item.Code + '</td>';
+                                html += '<td>' + item.Name + '</td>';
+                                html += '<td><img src=' + item.Picture + ' width="75" height="75"></td>';
+                                html += '<td>' + item.Address + '</td>';
+                                html += '<td>' + item.CountryName + '</td>';
+                                html += '<td>' + item.StateName + '</td>';
+                                html += '<td>' + item.CityName + '</td>';
+
+                                html += '<td>' + item.sStatus + '</td>';
+                                  html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                                    @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                                    html += '</td>';
+                                Counter++;
+                            });
+
+                            $('#tbCmsType').html(html);
+
+                            $('#example2').DataTable({
+                                dom: 'Bfrtip',
+                                buttons: [
+                                    'copyHtml5',
+                                    'excelHtml5',
+                                    'csvHtml5',
+                                    'pdfHtml5'
+                                ],
+                                "paging": true,
+                                "lengthChange": true,
+                                "searching": true,
+                                "ordering": true,
+                                "info": true,
+                                "autoWidth": false,
+                                "responsive": true,
+
+                            });
+                        }
+                    });
+                }
+            else if ($("#btnSaveUpdate").text() == "Update") {
+
+                     var formData = new FormData();
+                    $('#example2').dataTable().fnClearTable();
+                    $('#example2').dataTable().fnDestroy();
+                    var valdata = $("#typeform").serialize();
+                    var files = $("#flnPicture").get(0).files;
+                    //alert(files[0].name);
+                    formData.append("file", files[0]);
+                formData.append("hdId", $('#hdId').val());
+                    formData.append("Code", $('#Code').val());
+                    formData.append("Name", $('#Name').val());
+                formData.append("Address", $('#Address').val());
+                formData.append("CountryName", $('#CountryName').val());
+                formData.append("StateName", $('#StateName').val());
+                formData.append("CityName", $('#CityName').val());
+                formData.append("CountryId", $("#cmbCountry").val());
+                formData.append("StateId", $("#cmbState").val());
+                formData.append("CityId", $('#cmbCity').val());
+                    formData.append("Status", $("input[name='Status']:checked").val());
+                    $.ajax({
+                        type: "POST",
+                        url: '/Store/UpdateStore',
+                        cache: false,
+                        contentType: false, // Not to set any content header
+                        processData: false, // Not to process data
+                        data: formData,
+                        success: function (response) {
+                            Clearfields();
+                            var html = '';
+                            var Counter = 1;
+                            $.each(response, function (key, item) {
+                                html += '<tr>';
+                                html += '<td>' + Counter + '</td>';
+                                html += '<td>' + item.Code + '</td>';
+                                html += '<td>' + item.Name + '</td>';
+                                html += '<td><img src=' + item.Picture + ' width="75" height="75"></td>';
+                                html += '<td>' + item.Address + '</td>';
+                                html += '<td>' + item.CountryName + '</td>';
+                                html += '<td>' + item.StateName + '</td>';
+                                html += '<td>' + item.CityName + '</td>';
+                                html += '<td>' + item.sStatus + '</td>';
+                                  html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                                    @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                                    html += '</td>';
+                                Counter++;
+                            });
+
+                            $('#tbCmsType').html(html);
+
+                            $('#example2').DataTable({
+                                dom: 'Bfrtip',
+                                buttons: [
+                                    'copyHtml5',
+                                    'excelHtml5',
+                                    'csvHtml5',
+                                    'pdfHtml5'
+                                ],
+                                "paging": true,
+                                "lengthChange": true,
+                                "searching": true,
+                                "ordering": true,
+                                "info": true,
+                                "autoWidth": false,
+                                "responsive": true,
+
+                            });
+                        }
+                    });
+                }
+        }
+    });
+
+    function LoadData() {
+
+            $.ajax({
+                type: "GET",
+                url: '/Store/LoadStore',
+                data: $(this).serialize(),
+                success: function (response) {
+                    var html = '';
+                    var Counter = 1;
+                    $.each(response, function (key, item) {
+
+                        html += '<tr>';
+                       html += '<td>' + Counter + '</td>';
+                                html += '<td>' + item.Code + '</td>';
+                                html += '<td>' + item.Name + '</td>';
+                                html += '<td><img src=' + item.Picture + ' width="75" height="75"></td>';
+                                html += '<td>' + item.Address + '</td>';
+                                html += '<td>' + item.CountryName + '</td>';
+                                html += '<td>' + item.StateName + '</td>';
+                                html += '<td>' + item.CityName + '</td>';
+
+                                html += '<td>' + item.sStatus + '</td>';
+                        html += '<td>';
+                       @if (Session["EditRight"] as String == "True")
+                         {
+                              <text>
+                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                </text>
+                        }
+                        @if (Session["DeleteRight"] as String == "True")
+                         {
+                              <text>
+                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                </text>
+                        }
+                        html += '</td>';
+                            Counter++;
+                        });
+
+                    $('#tbCmsType').html(html);
+                    $('#example2').DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'copyHtml5',
+                            'excelHtml5',
+                            'csvHtml5',
+                            'pdfHtml5'
+                        ],
+                        "paging": true,
+                        "lengthChange": true,
+                        "searching": true,
+                        "ordering": true,
+                        "info": true,
+                        "autoWidth": false,
+                        "responsive": true,
+
+                    });
+                }
+            });
+    }
+
+    function EditRecord(Id) {
+            $("#btnSaveUpdate").text("Update");
+            $("#hdHeading").text("Edit Brand");
+
+            $.ajax({
+                type: "GET",
+                url: '/Store/LoadStoreById/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+                        $("#hdId").val(item.Id);
+                        $("#Code").val(item.Code);
+                        $("#Name").val(item.Name);
+                        $("#Address").val(item.Address);
+                        $("#CountryName").val(item.CountryName);
+                        $("#cmbCountry").val(item.CountryId);
+                        $("#StateName").val(item.StateName);
+                        $("#cmbState").val(item.StateId);
+                        $("#CityName").val(item.CityName);
+                        $("#cmbCity").val(item.CityId);
+                        $("#imgSrc").attr("src", item.Picture);
+                        if (item.Status == 1) {
+                            $("#chkStatus").prop("checked", true);
+                        }
+                        else {
+                            $("#chkStatus").prop("checked", false);
+                        }
+
+
+                    });
+;                }
+            });
+    }
+
+    function DeleteRecord(Id) {
+            var result = confirm("Are you sure want to delete?");
+            if (result) {
+                //Logic to delete the item
+
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "GET",
+                    url: '/Store/DeleteStore/' + Id,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        LoadData();
+                        Clearfields();
+                    }
+                });
+
+            }
+    }
+
+    function Clearfields() {
+        $('#Name').val(null);
+        $('#Code').val(null);
+        $('#Address').val(null);
+        $("#chkStatus").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+        $('#flnPicture').val("");
+        $("#imgSrc").attr("src", null);
+        $('#cmbCountry').val('-1');
+        $('#cmbState').val('-1');
+        $('#cmbCity').val('-1');
+    }
+
+
+</script>
+

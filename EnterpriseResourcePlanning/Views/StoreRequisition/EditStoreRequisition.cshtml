@@ -1,0 +1,467 @@
+﻿<div class="content-wrapper">
+    @if (ViewData["StoreRequisitionEdit"] != null)
+    {
+        System.Data.DataSet dsStoreRequisitionLookUp = ViewData["StoreRequisitionEdit"] as System.Data.DataSet;
+        System.Data.DataTable dtEmployee = dsStoreRequisitionLookUp.Tables[0];
+        System.Data.DataTable dtDiscount = dsStoreRequisitionLookUp.Tables[1];
+        System.Data.DataTable dtFinanicialYear = dsStoreRequisitionLookUp.Tables[2];
+        System.Data.DataTable dtItem = dsStoreRequisitionLookUp.Tables[3];
+        System.Data.DataTable dtStoreRequisition = dsStoreRequisitionLookUp.Tables[4];
+        System.Data.DataTable dtStoreRequisitionDetails = dsStoreRequisitionLookUp.Tables[5];
+        
+         @*< !-- Content Header (Page header) -->*@
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Store Requisition Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Store Requisition</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <form class="form-horizontal" method="post" id="typeform" action="UpdateStoreRequisition">
+                <div class="container-fluid">
+                   
+                    <div class="row">
+                        <div class="col-12">
+
+                            @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                            {
+                                <div class="card card-info">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <div class="card-header">
+                                            <h3 class="card-title" id="hdHeading">Add New Store Requisition</h3>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="card-header">
+                                            <h3 class="card-title" id="hdHeading">Edit Store Requisition</h3>
+                                        </div>
+                                    }
+                                    <!-- /.card-header -->
+                                    <!-- form start -->
+
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Requisition Date</label>
+                                                    <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtStoreRequisition.Rows[0]["Id"].ToString()">
+                                                    <input type="date" class="form-control" id="OrderDate" name="OrderDate" value="@dtStoreRequisition.Rows[0]["OrderDate"].ToString()">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Requisition No</label>
+                                                    <input type="text" class="form-control" id="BillNo" name="BillNo" value="@dtStoreRequisition.Rows[0]["BillNo"].ToString()" placeholder="Requisition No">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label>Employee</label>
+                                                <div class="col-sm-10">
+                                                    <input type="hidden" name="hdEmployeeId" />
+                                                    <select class="form-control" name="EmployeeId" id="EmployeeId">
+
+                                                        <option value="-1">Select Employee</option>
+
+
+                                                        @if (dtEmployee.Rows.Count > 0)
+                                                        {
+                                                            foreach (System.Data.DataRow dr in dtEmployee.Rows)
+                                                            {
+                                                                if (dr["Id"].ToString() == dtStoreRequisition.Rows[0]["EmployeeId"].ToString())
+                                                                {
+                                                                    <option selected value="@dr["Id"].ToString()">@dr["FullName"].ToString()</option>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <option value="@dr["Id"].ToString()">@dr["FullName"].ToString()</option>
+                                                                }
+
+                                                            }
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="FullName" id="FullName" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Status</label>
+                                                    <input type="checkbox" class="form-control" id="Status" name="Status" checked>
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+
+
+
+
+
+
+
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <!-- /.card-footer -->
+
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card card-info">
+
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Store Requisition Detail</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="purchaseorder" class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Item</th>
+                                                <th>Quantity</th>
+
+                                                <th></th>
+
+                                            </tr>
+
+                                        </thead>
+                                        <tbody id="tbpurchaseorder">
+                                            <tr>
+                                                <td>
+                                                    <select name="cmbItem" id="cmbItem" class="form-control">
+                                                        <option value="">Select Item</option>
+
+                                                        @if (dtItem.Rows.Count > 0)
+                                                        {
+                                                            foreach (System.Data.DataRow dr in dtItem.Rows)
+                                                            {
+                                                                <option value="@dr["Id"].ToString()">@dr["Code"].ToString()</option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="number" name="txtQty" id="txtQty" class="form-control" />
+                                                </td>
+                                                <td>
+                                                    <input type="hidden" name="txtDiscount" id="txtDiscount" class="form-control" />
+                                                </td>
+                                                <td>
+                                                    <button type="button" name="btnAdd" id="btnAdd" class="btn btn-primary">Add</button>
+                                                </td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                                <!-- /.card-body -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="purchaseorderdetail" class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                            <tr>
+                                                <th>Item</th>
+                                                <th>Name</th>
+                                                <th>Quantity</th>
+                                                <th></th>
+
+                                            </tr>
+
+                                        </thead>
+                                        <tbody id="tbpurchaseorderdetail">
+                                           @foreach (System.Data.DataRow dt in dtStoreRequisitionDetails.Rows)
+                                           {
+                                               <tr>
+                                                   <td>@dt["ItemId"].ToString()</td>
+                                                   <td>@dt["ItemName"].ToString()</td>
+                                                   <td>@dt["Quantity"].ToString()</td>
+                                               </tr>
+                                           }
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td></td>
+                                                <td><span class="font-weight-bold">Total Quantity</span></td>
+                                                <td><span class="font-weight-bold"> <input class="form-control" style="width:150px;" readonly type="number" name="txtTotalQty" id="txtTotalQty" /></span></td>
+                                            </tr>
+
+                                        </tfoot>
+                                    </table>
+                                    <input readonly type="hidden" name="txtGrandTotal" id="txtGrandTotal" />
+                                    <input readonly type="hidden" name="txtDiscountTotal" id="txtDiscountTotal" />
+                                    <input readonly type="hidden" name="txtTaxValue" id="txtTaxValue" />
+                                    <input readonly type="hidden" name="txtFurtherTax" id="txtFurtherTax" />
+                                    <select class="form-control" style="display:none" name="DiscountId" id="DiscountId">
+                                        <option value="-1">Select Discount</option>
+                                        @if (dtDiscount.Rows.Count > 0)
+                                        {
+                                            foreach (System.Data.DataRow dr in dtDiscount.Rows)
+                                            {
+                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                            }
+                                        }
+                                        }
+                                    </select>
+                                    <input type="hidden" name="DiscountValue" id="DiscountValue" value="0" />
+
+                                    <input type="hidden" name="DiscountType" id="DiscountType" />
+
+                                    <input readonly type="hidden" name="txtNetAmount" id="txtNetAmount" />
+
+                                    <!-- /.card-body -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            @if (Session["AddRight"] as String == "True")
+                            {
+                                <button type="submit" href="" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                            }
+
+                            <button type="button" class="btn btn-default float-right">Cancel</button>
+                        </div>
+
+
+
+
+
+
+                        <input type="hidden" class="form-control" id="hdId" name="hdId">
+                        <input type="hidden" class="form-control" id="Code" name="Code" placeholder="Code">
+
+
+
+                        <!-- /.col -->
+                        <input type="hidden" class="form-control" id="Name" name="Name" placeholder="Item Name">
+
+                        <input type="hidden" class="form-control" id="BarCode" name="BarCode" placeholder="BarCode">
+
+                        <input type="hidden" class="form-control" id="SalePrice" name="SalePrice" placeholder="Sale Price">
+
+
+                        <!-- /.col -->
+
+                        <input type="hidden" class="form-control" id="TaxValue" name="TaxValue" placeholder="Tax Value">
+
+                        <input type="hidden" class="form-control" id="PurchasePrice" name="PurchasePrice" placeholder="Purchase Price">
+                        <input type="hidden" class="form-control" id="NetPrice" name="NetPrice" placeholder="Net Price">
+                        <input type="hidden" class="form-control" id="TaxRate" name="TaxRate" placeholder="Tax Rate">
+                        <input type="hidden" class="form-control" id="MinStockValue" name="MinStockValue" placeholder="Min Stock Value">
+
+                        <!-- /.container-fluid -->
+                    </div>
+               
+                    </div> </form>
+        </section>
+        <!-- /.content -->
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    var GrandTotal = 0;
+    var DiscountTotal = 0;
+    var GrandTotalQty = 0;
+    function RemoveRow(RemoveRowId) {
+        var sRowId = "#tr" + RemoveRowId;
+        var sGrandTotalId = "#trTxtGrandTotal" + RemoveRowId;
+        var dGrandTotalAmount = $(sGrandTotalId).val();
+        GrandTotal = GrandTotal - dGrandTotalAmount;
+        var dDiscountTotal = "#trTxtdDiscount" + RemoveRowId;
+        var sDiscountTotal = $(dDiscountTotal).val();
+        DiscountTotal = DiscountTotal - sDiscountTotal;
+        $("#txtGrandTotal").val(GrandTotal);
+        $("txtdDiscountTotal").val(DiscountTotal);
+        $(sRowId).remove();
+    }
+    $(document).ready(function () {
+
+        $("#EmployeeId").change(function () {
+            $("#FullName").val($("#EmployeeId option:selected").text());
+        }).change();
+        $("#DiscountId").change(function () {
+            $("#DiscountType").val($("#DiscountId option:selected").text());
+        }).change();
+        //$("#FinancialYearId").change(function () {
+        //    $("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+        //}).change();
+
+        $("#cmbItem").change(function () {
+            var ItemId = $("#cmbItem").val();
+            alert(ItemId);
+            $.ajax({
+                type: "GET",
+                url: '/Item/LoadItemById/' + ItemId,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        $("#hdId").val(item.Id);
+                        $("#Code").val(item.Code);
+                        $("#Name").val(item.Name);
+                        $("#BarCode").val(item.BarCode);
+                        $("#SalePrice").val(item.SalePrice);
+                        $("#TaxValue").val(item.TaxValue);
+                        $("#PurchasePrice").val(item.PurchasePrice);
+                        $("#NetPrice").val(item.NetPrice);
+                        $("#TaxRate").val(item.TaxRate);
+                        $("#MinStockValue").val(item.MinStockValue);
+
+
+                    });
+                    ;
+                }
+            });
+
+            //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+        }).change();
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        var RowId = 1;
+
+        $("#btnAdd").click(function () {
+            var ItemId = $("#cmbItem").val();
+            var Qty = parseFloat($("#txtQty").val());
+            var Discount = $("#txtDiscount").val();
+            var ItemPrice = $("#SalePrice").val();
+            var Total = ItemPrice * Qty;
+            var TaxRate = $("#TaxRate").val();
+            var TaxValue = $("#TaxValue").val();
+
+            var GetDiscount = Total * Discount / 100;
+            var NetAmount = Total - GetDiscount;
+            var cCode = $("#Code").val();
+            var nName = $("#Name").val();
+
+            GrandTotal = GrandTotal + Total;
+            DiscountTotal = DiscountTotal + GetDiscount;
+            GrandTotalQty = GrandTotalQty + Qty;
+            var Html = '<tr id="tr' + RowId + '">';
+            Html += '<td>' + cCode + '<input type="hidden" name="txtdItemId[]" value=' + ItemId + '></td>';
+            Html += '<td>' + nName + '<input type="hidden" name="txtName[]" id="txtName" value=' + nName + '></td>';
+            Html += '<td>' + Qty + '<input type="hidden" name="txtdQty[]" value=' + Qty + '></td>';
+
+            Html += '<input type="hidden" value=' + ItemPrice + ' name="txtItemPrice[]" id="ItemPrice">';
+            Html += '<input type="hidden" id="trTxtGrandTotal' + RowId + '" name="txtTotal[]" value=' + Total + '>';
+            Html += '<input type="hidden" name="txtTaxRate[]" value=' + TaxRate + '>';
+            Html += '<input type="hidden" name="txtTaxValue[]" value=' + TaxValue + '>';
+            Html += '<input type="hidden" id="trTxtdDiscount' + RowId + '" name="TxtDiscount[]" value=' + Discount + '>';
+            Html += '<input type="hidden" name="txtNetAmount[]" value=' + NetAmount + '> ';
+            Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button>';
+            Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
+
+            Html += "</tr>";
+
+
+            $("#tbpurchaseorderdetail").append(Html);
+            $("#txtGrandTotal").val(GrandTotal);
+            $("#txtDiscountTotal").val(DiscountTotal);
+            $("#txtTaxValue").val(TaxValue);
+            $("#txtFurtherTax").val(TaxRate);
+            $("#txtNetAmount").val(NetAmount);
+            $("#txtTotalQty").val(GrandTotalQty);
+            RowId = RowId + 1;
+
+        });
+
+
+
+        $("#typeform").validate({
+            rules: {
+                BillNo: {
+                    required: true
+                },
+
+            },
+            messages: {
+                BillNo: {
+                    required: "Please fill this field",
+                },
+
+            },
+            errorElement: "span",
+            errorPlacement: function (error, element) {
+                error.addClass('Invalid-feedback');
+                element.closest('.form-group').append(error);
+            },
+            highlight: function (element, errorClass, validClass) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element, errorClass, validClass) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+    });
+
+
+    //function Clearfields() {
+    //    $('#JobTitle').val(null);
+    //    $('#JobDescription').val(null);
+    //    $('#LastName').val(null);
+    //    $("#chkStatus").prop("checked", false);
+    //    $('#btnSaveUpdate').text('Save');
+    //    $('#DegreeLevelId').val('-1');
+    //    $('#NationalityId').val('-1');
+    //    $('#JobCategoryId').val('-1');
+    //    $('#IndustryId').val('-1');
+    //    $('#Gender').val('-1');
+    //    $('#DegreeTile').val(null);
+    //    $('#ExpMonth').val(null);
+    //    $('#ExpYear').val(null);
+    //    $('#SalaryRangeFrom').val(null);
+    //    $('#SalaryRangeTo').val(null);
+    //    $('#SalaryType').val(null);
+    //    $('#SalaryCurrency').val(null);
+    //    $('#ApplyTill').val(null);
+    //    $('#JobCategoryId').val('-1');
+    //    $('#TravelRequired').val('-1');
+    //}
+
+
+
+
+</script>

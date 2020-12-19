@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js">
+<!--<![endif]-->
+<!-- Mirrored from webdesign-finder.com/html/diversify/ by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 22 Oct 2020 11:30:15 GMT -->
+<head>
+    <title>Askari-V</title>
+    <meta charset="utf-8">
+    <!--[if IE]>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <![endif]-->
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/animations.css">
+    <link rel="stylesheet" href="~/css/fonts.css">
+    <link rel="stylesheet" href="~/css/main.css" class="color-switcher-link">
+    <link rel="stylesheet" href="~/css/shop.css" class="color-switcher-link">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.22/css/jquery.dataTables.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <!-- Bootstrap 4 -->
+    <!-- Bootstrap 4 -->
+
+    <script src="~/js/vendor/modernizr-2.6.2.min.js"></script>
+    <!--[if lt IE 9]>
+        <script src="~/js/vendor/html5shiv.min.js"></script>
+        <script src="~/js/vendor/respond.min.js"></script>
+        <script src="~/js/vendor/jquery-1.12.4.min.js"></script>
+    <![endif]-->
+    <style>
+
+        #load {
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            z-index: 9999;
+            background: url("~/img/loading.gif") no-repeat center center rgba(0,0,0,0.25)
+        }
+        label.error {
+            color: red;
+            font-size: 1rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        input.error {
+            border: 1px dashed red;
+            font-weight: 300;
+            color: red;
+        }
+    </style>
+</head>
+<!--[if lt IE 9]>
+    <div class="bg-danger text-center">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/" class="highlight">upgrade your browser</a> to improve your experience.</div>
+<![endif]-->
+<body>
+    <div class="preloader">
+        <div class="preloader_image"></div>
+    </div>
+    <!-- search modal -->
+    <div class="modal" tabindex="-1" role="dialog" aria-labelledby="search_modal" id="search_modal">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">
+                <i class="rt-icon2-cross2"></i>
+            </span>
+        </button>
+        <div class="widget widget_search">
+            <form method="get" class="searchform search-form form-inline" action="#">
+                <div class="form-group bottommargin_0"> <input type="text" value="" name="search" class="form-control" placeholder="Search keyword" id="modal-search-input"> </div> <button type="submit" class="theme_button no_bg_button">Search</button>
+            </form>
+        </div>
+    </div>
+    <!-- Unyson messages modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="messages_modal">
+        <div class="fw-messages-wrap ls with_padding">
+            <!-- Uncomment this UL with LI to show messages in modal popup to your user: -->
+            <!--
+            <ul class="list-unstyled">
+                <li>Message To User</li>
+            </ul>
+            -->
+        </div>
+    </div>
+    <!-- eof .modal -->
+    <!-- wrappers for visual page editor and boxed version of template -->
+    <div id="canvas">
+        <div id="box_wrapper">
+            <!-- template sections -->
+            <section class="page_topline ds table_section table_section_lg section_padding_top_15 section_padding_bottom_15 columns_margin_0">
+                <div class="time-data tooltop-new">Office Hours Mon-Fri : 9:00-19:00; Sat : 10:00-17:00; Sun : Closed<span class="close-it"><i class="fa fa-times"></i></span></div>
+                <div class="map-data tooltop-new">Askari-V Gulberg III, Lahore<span class="close-it"><i class="fa fa-times"></i></span></div>
+                <div class="search-data tooltop-new">
+                    <form method="get" class="searchform inline-form" action="#">
+                        <div class="form-group-wrap">
+                            <div class="form-group">
+                                <label class="sr-only" for="topline-widget-search">Search for:</label> <input id="topline-widget-search" type="text" value="" name="search" class="form-control" placeholder="Enter Keyword..."> <a href="index.html" id="search-close">
+                                    <i class="fa fa-close"></i>
+                                </a>
+                            </div> <button type="submit" class="theme_button no_bg_button color1">ok</button>
+                        </div>
+                    </form>
+                    <span class="close-it"><i class="fa fa-times"></i></span>
+                </div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-7 col-md-7 col-xs-7 col-sm-7 text-left">
+                            <div class="inline-content big-spacing">
+                                <div class="page_social">
+                                    <a class="social-icon socicon-facebook" href="#" title="Facebook"></a> <a class="social-icon socicon-twitter" href="#" title="Twitter"></a>  <a class="social-icon socicon-youtube" href="#" title="Youtube"></a> <a href="#" class="show-on-mobile show-tooltip show-time"><i class="fa fa-clock-o rightpadding_5"></i><span>Askari-V Office Hours Mon-Fri : 9:00-19:00; Sat : 10:00-17:00; Sun : Closed</span></a> <a href="#" class="show-on-mobile show-tooltip show-map"><i class="fa fa-map-marker"></i><span>Askari-V Gulberg III, Lahore</span></a>
+                                </div>
+                                <span class="xs-hide">
+                                    <i class="fa fa-clock-o highlight3 rightpadding_5" aria-hidden="true"></i>
+                                    <p class="d-inline-block">Askari-V Office Hours Mon-Fri : 9:00-19:00; Sat : 10:00-17:00; Sun : Closed</p>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5 text-right">
+                            <div id="topline-animation-wrap">
+                                <div id="topline-hide" class="inline-content big-spacing">
+                                    <span class="xs-hide">
+                                        <i class="fa fa-map-marker highlight3 rightpadding_5" aria-hidden="true"></i>
+                                        <p class="d-inline-block">Askari-V Gulberg III, Lahore</p>
+                                    </span>
+                                    <div>
+                                        <ul class="inline-list menu greylinks">
+
+
+                                            <li class="dropdown">
+                                                <a id="search-show-data" href="index.html">
+                                                    <i class="fa fa-search"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div id="topline-show" class="widget widget_search">
+                                    <form method="get" class="searchform inline-form" action="#">
+                                        <div class="form-group-wrap">
+                                            <div class="form-group">
+                                                <label class="sr-only" for="topline-widget-search">Search for:</label> <input id="topline-widget-search" type="text" value="" name="search" class="form-control" placeholder="Enter Keyword..."> <a href="index.html" id="search-close">
+                                                    <i class="fa fa-close"></i>
+                                                </a>
+                                            </div> <button type="submit" class="theme_button no_bg_button color1">ok</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <header class="page_header header_white toggler_xs_right columns_margin_0">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-12 display_table">
+                            <div class="header_left_logo display_table_cell">
+                                <a href="~/" class="logo logo_with_text">
+                                    <img src="~/images/logo.png" alt="">
+                                    <span class="logo_text">
+                                        Askari-V
+                                        <small class="highlight4">Gulberg III, Lahore</small>
+                                    </span>
+                                </a>
+                            </div>
+                            <div class="header_mainmenu display_table_cell text-center">
+                                <!-- main nav start -->
+                                <nav class="mainmenu_wrapper">
+                                    <ul class="mainmenu nav sf-menu">
+                                        <li class="active">
+                                            <a href="~/">Home</a>
+                                        </li>
+
+                                        <!-- eof pages -->
+                                        <li>
+                                            <a href="service.html">Services</a>
+                                            <ul>
+                                                <li>
+                                                    <a href="service.html">Complaint Management</a>
+                                                    <ul>
+                                                        <li><a href="#">Incident Reporting</a></li>
+                                                        <li><a href="#">Complaints</a></li>
+                                                        <li><a href="#">Request for E-Service</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li> <a href="service.html">E-Billing</a> </li>
+                                                <li> <a href="service.html">Virtual Services</a> </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <a href="gallery-regular.html">Community 2 Community Services</a>
+
+                                        </li>
+                                        <li>
+                                            <a href="#">Rules & Regulations</a>
+
+                                            <!-- eof mega menu -->
+                                        </li>
+                                        <!-- eof features -->
+                                        <!-- gallery -->
+                                        <!-- eof Gallery -->
+                                        <!-- blog -->
+                                        <!-- eof blog -->
+                                        <!-- shop -->
+                                        <!-- eof shop -->
+                                        <!-- contacts -->
+                                        <!-- eof contacts -->
+                                    </ul>
+                                </nav>
+                                <!-- eof main nav -->
+                                <!-- header toggler --><span class="toggle_menu"><span></span></span>
+                            </div>
+                            @if (Session["ResidentId"] == null)
+                            {
+                                <div class="header_right_buttons display_table_cell text-right xs-hide">
+                                    <a href="~/Home/Register" class="theme_button color2">Signup</a>
+                                    <a href="~/Home/Login" class="theme_button color2">Login</a>
+                                </div>
+                                <div class="header-right-mobile inline-block">
+                                    <a href="~/Home/Login" class="tooltip-data" data-text="Sign in"><i class="fa fa-sign-in" aria-hidden="true"></i></a>
+                                    <a href="~/Home/Register" class="tooltip-data" data-text="Sign up"><i class="fa fa-user-plus" aria-hidden="true"></i></a>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="header_right_buttons display_table_cell text-right xs-hide mobile-page-menu">
+                                    <span href="#" class="">
+                                        @Session["ResidentName"] <i class="fa fa-caret-down" aria-hidden="true"></i>
+                                        <ul class="profile-list">
+                                            <li><a href="#">My Profile</a></li>
+                                            <li><a href="#">Help & Support</a></li>
+                                            <li><a href="#">Inbox</a></li>
+                                            <li><a href="~/Home/Logout">Logout</a></li>
+                                        </ul>
+                                    </span>
+                                </div>
+                                <div class="header-right-mobile2 inline-block mobile-page-menu">
+                                    <span href="#" class="">
+                                        @Session["ResidentName"] <i class="fa fa-caret-down" aria-hidden="true"></i>
+                                        <ul class="profile-list">
+                                            <li><a href="#">My Profile</a></li>
+                                            <li><a href="#">Help & Support</a></li>
+                                            <li><a href="#">Inbox</a></li>
+                                            <li><a href="~/Home/Logout">Logout</a></li>
+                                        </ul>
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </header>
+            @RenderBody()
+
+            <!-- eof #box_wrapper -->
+            <div class="sticky-btn reporting-btn">
+                <a href="#" class="">
+                    <i class="fa fa-file" aria-hidden="true"></i>
+                </a>
+                <span>Incident Reporting</span>
+            </div>
+        </div>
+        <!-- eof #canvas -->
+        <div class="modal"><!-- Place at bottom of page --></div>
+        <style>
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 1000;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                background: rgba( 255, 255, 255, .8 ) url('http://i.stack.imgur.com/FhHRx.gif') 50% 50% no-repeat;
+            }
+
+            /* When the body has the loading class, we turn
+            the scrollbar off with overflow:hidden */
+            body.loading .modal {
+                overflow: hidden;
+            }
+
+            /* Anytime the body has the loading class, our
+            modal element will be visible */
+            body.loading .modal {
+                display: block;
+            }
+        </style>
+
+        <script src="~/js/compressed.js"></script>
+        <script src="~/js/selectize.min.js"></script>
+        <script src="~/js/main.js"></script>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.0/jquery.validate.min.js"></script>
+        <script src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
+</body>
+</html>
+

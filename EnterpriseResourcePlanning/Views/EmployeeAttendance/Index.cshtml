@@ -1,0 +1,357 @@
+﻿@{
+    var blnStatus = true;
+
+}
+<div class="content-wrapper">
+    @if (ViewData["EmployeeAttendanceLookup"] != null)
+    {
+        System.Data.DataSet dsEmployeeAttendance = ViewData["EmployeeAttendanceLookup"] as System.Data.DataSet;
+        System.Data.DataTable dtHrFactory = dsEmployeeAttendance.Tables[0];
+        System.Data.DataTable dtHrLeaveType = dsEmployeeAttendance.Tables[1];
+
+
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Employee Attendance Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Employee Attendance</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="info-box">
+                            <span class="info-box-icon bg-info elevation-1"><i class="fas fa-users"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Signle Employee Attendance</span>
+                                <!--
+    <a href="EmployeeAttendance/AddNewAttendance">
+
+    </a>-->
+
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </div>
+                    <!-- /.col -->
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="info-box mb-3">
+                            <span class="info-box-icon bg-danger elevation-1"><i class="fas fa-users"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Department wise Attendance</span>
+                                <!--
+    <a href="EmployeeAttendance/AddNewDepartmentAttendance">
+
+    </a>-->
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </div>
+                    <!-- /.col -->
+                    <!-- fix for small devices only -->
+                    <div class="clearfix hidden-md-up"></div>
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="info-box mb-3">
+                            <span class="info-box-icon bg-success elevation-1"><i class="fas fa-users"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Missing Check In/Out</span>
+                                <!--
+    <a href="EmployeeAttendance/MissingCheckInOut">
+        <span class="info-box-text">Missing Check In/Out</span>
+    </a>
+        -->
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </div>
+                    <!-- /.col -->
+                   
+                    <!-- /.col -->
+                </div>
+                <div class="row">
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="info-box mb-3">
+                            <span class="info-box-icon bg-primary elevation-1"><i class="fas fa-users"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Daily Employee Attendance Report</span>
+
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="info-box mb-3">
+                            <span class="info-box-icon bg-warning  elevation-1"><i class="fas fa-users"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Attendance Register</span>
+
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="info-box mb-3">
+                            <span class="info-box-icon bg-success  elevation-1"><i class="fas fa-users"></i></span>
+                            <div class="info-box-content">
+                                <span class="info-box-text">Edit Employee Attendance</span>
+                                <!--                                <a href="EmployeeAttendance/EditEmployeeAttendance">
+
+    </a>-->
+
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="info-box mb-3">
+                            <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-users"></i></span>
+                            <div class="info-box-content">
+                                <a href="EmployeeAttendance/OverTimeApproval">
+                                    <span class="info-box-text">Overtime Approval</span>
+                                </a>
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-4">
+                        <div class="info-box mb-3">
+                            <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-users"></i></span>
+                            <div class="info-box-content">
+                                <a href="EmployeeAttendance/EditProcessAttendance">
+                                    <span class="info-box-text">Edit Process Attendance</span>
+                                </a>
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+                        <!-- /.info-box -->
+                    </div>
+                </div>
+            </div>
+            </section>
+                <!-- form start -->
+                <!-- /.content -->
+                <script>
+        function LoadData() {
+            //alert($(this).serialize());
+            var dDate = $("#txtAttendanceDate").val();
+            var iFacroryId = $("#cmbFactory").val();
+            var iGroupId = $("#cmbGroup").val();
+            var iDepartmentId = $("#cmbDepartment").val();
+            var sUrl = '/EmployeeAttendance/LoadAttendanceEmployee/' + dDate + "?GroupId=" + iGroupId + "&FactoryId=" + iFacroryId + "&DepartmentId=" + iDepartmentId;
+
+            $.ajax({
+                type: "GET",
+                url: sUrl,
+                data: $(this).serialize(),
+                success: function (response) {
+
+                     var html = '';
+                    var Counter = 1;
+                    $.each(response, function (key, item) {
+                        var sAttStatus = item.AttendanceStatus;
+                     //   alert($("#txtRelationTime").val());
+                        html += '<tr>';
+                        html += '<td>' + Counter + '</td>';
+                        html += '<td>';
+                        html += '<input type="hidden" name="txtEmpId[]" value='+item.EmployeeId+'>';
+                        html += '<input type="hidden" name="txtEmpControlNo[]" value=' + item.ControlNo + '>';
+
+                        html += item.ControlNo + '</td > ';
+
+                        html += '<td>';
+                        html += '<input type="text" name="txtEmpName[]" value=' + item.FullName + '>';
+                        html += '<input type="text" name="txtShiftId[]" value=' + item.ShiftId + '>';
+                        html += '<input type="text" name="txtShiftCode[]" value=' + item.ShiftCode + '>';
+                        html += '<input type="text" name="txtShiftName[]" value=' + item.ShiftName + '>';
+
+                        html += item.FullName;
+                        html += '</td>';
+                        html += '<td>';
+                        html += '<select id ="cmbAttendanceStatus" name="cmbAttendanceStatus[]" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">';
+                      //  alert(item.AttendanceStatus);
+                       @foreach (System.Data.DataRow drHrLeaveType in (dtHrLeaveType as System.Data.DataTable).Rows)
+                          {
+                           <text>
+                        var sLeaveCode = '@drHrLeaveType["Code"]';
+                        if (sAttStatus == sLeaveCode) {
+                            html += '<option selected="selected" value="';
+                            html += '@drHrLeaveType["Code"]';
+                            html += '">';
+                            html += '@drHrLeaveType["Code"]';
+                            html += '</option> ';
+                        }
+                        else {
+                              html += '<option value="';
+                            html += '@drHrLeaveType["Code"]';
+                            html += '">';
+                            html += '@drHrLeaveType["Code"]';
+                            html += '</option> ';
+
+                        }
+                                </text>
+
+                         }
+                        html += '</select>';
+                        html += '</td>';
+                        //alert(item.CheckInTime);
+                        var completedStartDate = new Date(parseInt(item.CheckInTime.replace("/Date(", "").replace(")/")));
+                        var comStartMin = "";
+                        var comStartHour = "";
+                        if (completedStartDate.getMinutes() < 10) {
+                            comStartMin = "0" + completedStartDate.getMinutes();
+                        }
+                        else {
+                            comStartMin = completedStartDate.getMinutes();
+                        }
+                        if (completedStartDate.getHours() < 10) {
+                            comStartHour = "0" + completedStartDate.getHours();
+                        }
+                        else {
+                            comStartHour = completedStartDate.getHours();
+                        }
+                        var sCheckIn = comStartHour + ":" + comStartMin + ":00";
+
+                        if (item.AttendanceStatus != "P") {
+                            var sCheckInTime = "00:00:00";
+
+                            html += '<td><input value=' + sCheckInTime+' class="form-control" style="width:100px" type="time" name="txtCheckIn[]" id ="txtCheckIn"></td>';
+                        }
+                        else {
+                        html += '<td><input value=' + sCheckIn + ' class="form-control" style="width:100px" type="time" name="txtCheckIn[]" id ="txtCheckIn"></td>';
+                        }var completedEndDate = new Date(parseInt(item.CheckOutTime.replace("/Date(", "").replace(")/")));
+                        var comEndMin = "";
+                        var comEndHour = "";
+                        if (completedEndDate.getMinutes() < 10) {
+                            comEndMin = "0" + completedEndDate.getMinutes();
+                        }
+                        else {
+                            comEndMin = completedEndDate.getMinutes();
+                        }
+                        if (completedEndDate.getHours() < 10) {
+                            comEndHour = "0" + completedEndDate.getHours();
+                        }
+                        else {
+                            comEndHour = completedEndDate.getHours();
+                        }
+                        var sCheckOut = comEndHour + ":" + comEndMin + ":00";
+                        if (item.AttendanceStatus != "P") {
+                            var sCheckOutTime = "00:00:00";
+                            html += '<td><input value=' + sCheckOutTime + ' class="form-control" style="width:100px" type="time" name="txtCheckOut[]" id="txtCheckOut"></td>';
+
+                        }
+                        else {
+                            html += '<td><input value=' + sCheckOut + ' class="form-control" style="width:100px" type="time" name="txtCheckOut[]" id="txtCheckOut"></td>';
+                        }
+                        html += '<td><input class="form-control" type="text" name="txtRemarks[]" id="txtRemarks"></td>';
+
+
+
+                              Counter++;
+                          });
+
+                    $('#tbCmsType').html(html);
+
+                }
+            });
+
+            }
+
+          //  function LoadDepartment() {
+
+
+           // }
+                </script>
+                }
+
+            </div>
+            @{
+                Html.RenderPartial("footer");
+            }
+            <script>
+
+                $(document).ready(function () {
+                    $("#cmbFactory").change(function () {
+
+                        $("#txtFactory").val($("#cmbFactory option:selected").text());
+                        $("#txtGroup").val('');
+                        $('#cmbGroup')
+                            .empty()
+                            .append('<option selected="selected" value="-1">Select Group</option>')
+                            ;
+                        var FactoryId = $("#cmbFactory").val();
+
+                        $.ajax({
+                            type: "POST",
+                            url: '/Group/LoadGroupByFactoryId',
+                            data: { cmbFactory: FactoryId },
+                            success: function (response) {
+
+                                $.each(response, function (key, item) {
+                                    var optionfactory = new Option(item.Name, item.Id);
+                                    $(optionfactory).html(item.Name);
+                                    $("#cmbGroup").append(optionfactory);
+                                });
+
+
+                            }
+                        });
+
+                    });
+                    $("#cmbGroup").change(function () {
+
+                        $("#txtGroup").val($("#cmbGroup option:selected").text());
+
+                        $('#cmbDepartment')
+                            .empty()
+                            .append('<option selected="selected" value="-1">Select Department</option>')
+                            ;
+                        var GroupId = $("#cmbGroup").val();
+
+                        $.ajax({
+                            type: "POST",
+                            url: '/Department/LoadDepartmentByGroupId',
+                            data: { GroupId: GroupId },
+                            success: function (response) {
+
+                                $.each(response, function (key, item) {
+                                    var optiondepartment = new Option(item.Name, item.Id);
+                                    $(optiondepartment).html(item.Name);
+                                    $("#cmbDepartment").append(optiondepartment);
+                                });
+
+
+                            }
+                        });
+
+                    });
+                    $("#cmbDepartment").change(function () {
+
+                        $("#txtDepartment").val($("#cmbDepartment option:selected").text());
+
+                    });
+
+                });
+
+            </script>

@@ -1,0 +1,191 @@
+﻿@{
+    var blnStatus = true;
+    var EmployeeCounter = 1;
+}
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Employee Shift Management</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                        <li class="breadcrumb-item active">Employee Shift</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["AddRight"] as String == "True")
+                            {
+                                <div class="card-header">
+                                    <a href="~/EmployeeShift/ApplyNewShift">  <h3 class="card-title" id="hdHeading">Apply New Shift</h3></a>
+                                </div>
+                            }
+
+                            <!-- /.card-header -->
+                            <!-- form start -->
+
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    @if (Session["ViewRight"] as String == "True")
+                    {
+                        <div class="card">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+
+                                <table id="example2" class="table table-bordered table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Sr #</th>
+                                            <th>Code</th>
+                                            <th>Name</th>
+                                            <th>Shift</th>
+                                            <th>StartTime</th>
+                                            <th>EndTime</th>
+                                            <th>Relax Time</th>
+                                            <th>Start Date</th>
+                                            <th>End Date</th>
+                                            <th>Status</th>
+                                            <th>Manage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbCmsType">
+                                        @if (ViewData["EmployeeShift"] != null)
+                                        {
+                                            System.Data.DataTable dtEmployeeShift = ViewData["EmployeeShift"] as System.Data.DataTable;
+                                            foreach (System.Data.DataRow drEmployeeShift in (dtEmployeeShift as System.Data.DataTable).Rows)
+                                            {
+                                        <tr>
+                                            <td>@EmployeeCounter</td>
+                                            <td>@drEmployeeShift["ControlNumber"]</td>
+                                            <td>@drEmployeeShift["FullName"]</td>
+                                            <td>@drEmployeeShift["ShiftName"]</td>
+                                            <td>@drEmployeeShift["StartTime"]</td>
+                                            <td>@drEmployeeShift["EndTime"]</td>
+                                            <td>@drEmployeeShift["RelaxationTime"]</td>
+                                            <td>@drEmployeeShift["ApplyFrom"]</td>
+                                            <td>@drEmployeeShift["ApplyTo"]</td>
+                                            <td>@drEmployeeShift["Status"]</td>
+                                            
+                                        </tr>
+                                                EmployeeCounter = EmployeeCounter + 1;
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                        <!-- /.card -->
+                        <!-- /.card -->
+                    }
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+
+        function DeleteRecord(Id) {
+            var result = confirm("Are you sure want to delete?");
+            if (result) {
+                //Logic to delete the item
+
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "GET",
+                    url: '/Group/DeleteGroup/' + Id,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        LoadData();
+                    }
+                });
+
+            }
+        }
+        function EditRecord(Id) {
+            $("#btnSaveUpdate").text("Update");
+            $("#hdHeading").text("Edit Type");
+
+            $.ajax({
+                type: "GET",
+                url: '/Group/EditGroup/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+                        $("#hdId").val(item.Id);
+                        $("#txtCode").val(item.Code);
+                        $("#txtTypeName").val(item.Name);
+                        $("#txtDescription").html(item.Description);
+
+                        if (item.Status == 1) {
+                            $("#chkStatus").prop("checked", true);
+                        }
+                        else {
+                            $("#chkStatus").prop("checked", false);
+                        }
+
+                      //  $("#chkStatus").ch
+                    });
+;                }
+            });
+        }
+    $(document).ready(function () {
+        $body = $("body");
+
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+            $('#example2').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copyHtml5',
+                    'excelHtml5',
+                    'csvHtml5',
+                    'pdfHtml5'
+                ],
+                "paging": true,
+                "lengthChange": true,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true,
+
+            });
+
+        });
+
+</script>

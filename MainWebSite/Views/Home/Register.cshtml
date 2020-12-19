@@ -1,0 +1,267 @@
+﻿<section class="page_breadcrumbs ds background_cover section_padding_top_65 section_padding_bottom_65">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 text-center">
+                <h2>Member Register</h2>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ls section_padding_top_100 section_padding_bottom_100">
+    <div class="container">
+        <div class="shipping-calculator-form with_padding">
+            <form id="typeform"  class="shop-register" role="form" action="~/Resident/RegisterProcess" method="post">
+                <div class="row">
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="form-group validate-required" id="billing_first_name_field">
+                            <label for="txtMobileNumber" class="control-label">
+                                <span class="grey">Mobile Number:</span>
+                                <span class="required">*</span>
+                            </label> <input type="text" class="form-control " name="txtMobileNumber" id="txtMobileNumber" placeholder="Mobile Number">
+                            <label style="color:red" id="lblMsg"></label>
+
+                            <input type="hidden" id="txthPint" name="txthPint" />
+                            <input type="hidden" id="txtEmailAddress" name="txtEmailAddress" />
+                            <input type="hidden" id="txtFullName" name="txtFullName" />
+                            <input type="hidden" id="txtResId" name="txtResId" />
+
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-8">
+                        <button type="button" id="btnRequestOTP" class="theme_button color1 topmargin_30">Request OTP</button>
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="form-group validate-required" id="billing_first_name_field">
+                            <label for="txtPassword" class="control-label">
+                                <span class="grey">OTP PIN:</span>
+                                <span class="required">*</span>
+                            </label> <input type="password" class="form-control " name="txtPin" id="txtPin" placeholder="OTP Pin">
+                            <label style="color:red" id="otpMsg"></label>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group validate-required" id="billing_first_name_field">
+                            <label for="txtPassword" class="control-label">
+                                <!--  <span class="grey">
+                        Terms & Conditions
+                    </span>
+                    <span class="required">*</span>-->
+                            </label>
+                            <div class="form-group validate-required" id="billing_first_name_field">
+                                <input type="checkbox" class="term-condition" name="termCondition" id="termCondition">
+                                <label for="termCondition" class="control-label">
+                                  
+                                        Term & Condition
+                                    </label>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-8">
+                        <button type="submit" id="RegisterForm" class="theme_button color1 topmargin_30">Register</button> <button type="reset" class="theme_button">Clear Form</button>
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+                <div class="register-popup">
+                    <div class="register-header">
+                        <strong>Terms & Conditions www.a5lahore.pk</strong>
+                        <span class="closee-it">
+                            <i class="fa fa-times"></i>
+                        </span>
+                    </div>
+                    <div class="register-content">
+                        <p>All Users must read the Terms and Conditions before registering, accessing and using the www.A5Lahore.pk. By accessing and using this website you agree to be bound by the Terms and Conditions set out below. If you do not wish to be bound by these Terms and Conditions you should not register, access or use the Website.</p>
+                        <h5>House Rules</h5>
+                        <p>You agree to use the www.a5lahore.pk services including Community to Community services, Groups, social media channels and website in accordance with the rules documented in TnC. Posts, forms filled online for & in any of the services provided in the website including all Community to Community services, e-Services including Complaint management system, Incident reporting, Billing, InBox messaging and public posting sections of the website:</p>
+
+                        
+                    </div>
+                    <div class="register-footer">
+                        <a href="#" class="theme_button color1 accept-it">I Accept the Terms & Conditions</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- Modal -->
+<div class="modal" id="basicExampleModal" role="dialog" aria-labelledby="exampleModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                ...
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    $('.closee-it, .overlay-bg').on('click', function (e) {
+        e.preventDefault();
+        $('.register-popup').removeClass('open');
+        $('.overlay-bg').removeClass('open');
+        $('.term-condition').prop('checked', false);
+    });
+    $('#termCondition').on('click', function (e) {
+        e.preventDefault();
+        $('.register-popup').addClass('open');
+        $('.overlay-bg').addClass('open');
+    });
+    $('.accept-it').on('click', function (e) {
+        e.preventDefault();
+        $('.register-popup').removeClass('open');
+        $('.overlay-bg').removeClass('open');
+        $('.term-condition').prop('checked', true);
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        //  $body = $("body");
+        /* $(document).on({
+             ajaxStart: function () { $body.addClass("loading"); },
+             ajaxStop: function () { $body.removeClass("loading"); }
+         });*/
+      
+        $("#btnRequestOTP").click(function () {
+            var MobileNo = $("#txtMobileNumber").val();
+            if (MobileNo == "") {
+                $("#lblMsg").html("Please Enter Register Mobile number");
+            }
+            $("#btnRequestOTP").attr('disabled', 'disabled');
+            $.ajax({
+                type: "POST",
+                url: '/Home/RegisterProcess',
+                data: { txtMobileNo: MobileNo },
+                success: function (response) {
+                    var html = '';
+
+                    $.each(response, function (key, item) {
+                        //  alert(item.Password);
+                        if (item.Id == 0) {
+                            $("#lblMsg").html("Invalid mobile number");
+                            $("#txthPint").val("");
+                        }
+                        else {
+                            $("#txthPint").val(item.OTP);
+                            $("#txtEmailAddress").val(item.EmailAddress);
+                            var sFullName = item.FirstName + ' ' + item.LastName;
+                            $("#txtFullName").val(sFullName);
+                            $("#txtResId").val(item.Id);
+                            $("#lblMsg").html("You PIN Code is = " + item.OTP);
+                        }
+                        $("#btnRequestOTP").attr('disabled', false);
+                    });
+
+                }
+            });
+        });
+
+        $("#typeform").validate({
+            rules: {
+                txtMobileNumber: {
+                    required: true,
+                   
+                },
+                txtPin: {
+                    required: true,
+                    equalTo:"#txthPint"
+                },
+                termCondition: {
+                    required:true
+                }
+                //ConfirmPassword:
+                //{
+                //    required: true,
+                //    minlength: 6,
+                //    equalTo: "#Password"
+                //}
+
+            }
+           
+        });
+
+    });
+    //$("#RegisterForm").click(function (e) {
+    //    var OTP = $("#txthPint").val();
+    //    var PIN = $("#txtPin").val();
+
+    //    if (PIN == "") {
+
+    //        $("#otpMsg").html("OTP PIN Required");
+
+    //        if (OTP != PIN) {
+    //            $("#otpMsg").html("Invalid Pin Code");
+    //            //if ()
+    //            //alert($("#chkTC").prop("checked"));
+    //            if ($("#chkTC").prop("checked") == false) {
+    //                $("#TCMsg").html("Please checked  Terms & Condistion");
+    //            }
+    //            else {
+    //                e.preventDefault();
+    //            }
+    //        }
+    //    }
+    //    else {
+    //        if (OTP != PIN) {
+    //            $("#otpMsg").html("Invalid Pin Code");
+    //            if ($("#chkTC").prop("checked") == false) {
+    //                $("#TCMsg").html("Please checked  Terms & Condistion");
+    //            }
+    //            else {
+    //                e.preventDefault();
+    //            }
+    //        }
+    //    }
+
+
+    //});
+
+</script>
+
+@{
+    Html.RenderPartial("footer");
+}

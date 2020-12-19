@@ -1,0 +1,208 @@
+﻿<div class="content-wrapper">
+    @if (ViewData["EmployeeDeduction"] != null)
+    {
+        System.Data.DataSet dsEmployeeDeductionLookUp = ViewData["EmployeeDeduction"] as System.Data.DataSet;
+        System.Data.DataTable dtEmployee = dsEmployeeDeductionLookUp.Tables[0];
+
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Employee Deduction Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Employee Deduction</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <form class="form-horizontal" method="post" id="typeform" action="EmployeeDeduction/UpdateEmployeeDeduction">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+
+                            @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                            {
+                                <div class="card card-info">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <div class="card-header">
+                                            <h3 class="card-title" id="hdHeading">Edit Employee Deduction</h3>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="card-header">
+                                            <h3 class="card-title" id="hdHeading">Edit Employee Deduction</h3>
+                                        </div>
+                                    }
+                                    <!-- /.card-header -->
+                                    <!-- form start -->
+
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Control Number</label>
+                                                    <select id="cmbControlNumber" name="cmbControlNumber" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="" selected="selected">Select ControlNo</option>
+                                                        @foreach (System.Data.DataRow drEmployee in (dtEmployee as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drEmployee["Id"].ToString()">@drEmployee["ControlNumber"].ToString()</option>
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="txtControlNo" id="txtControlNo" />
+
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Employee Name</label>
+                                                    <select disabled id="cmbEmployee" name="cmbEmployee" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select Employee</option>
+                                                        @foreach (System.Data.DataRow drEmployee in (dtEmployee as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drEmployee["Id"].ToString()">@drEmployee["FirstName"].ToString()</option>
+                                                        }
+                                                    </select>
+                                                    <input type="hidden" name="txtEmployeeName" id="txtEmployeeName" />
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="card">
+
+
+                                                <div class="card-body">
+                                                    <table id="EmployeeDeduction" class="table table-bordered table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Deduction Code</th>
+                                                                <th>Deduction Name</th>
+                                                                <th>Deduction Amount</th>
+
+
+                                                            </tr>
+
+                                                        </thead>
+                                                        <tbody id="EmployeeDeductiondetail"></tbody>
+
+                                                    </table>
+
+
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer">
+                                            @if (Session["AddRight"] as String == "True")
+                                            {
+                                                <button type="submit" href="" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                            }
+
+                                            <button type="button" class="btn btn-default float-right">Cancel</button>
+                                        </div>
+
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <!-- /.card-footer -->
+
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </section>
+        <!-- /.content -->
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        $('.select2').select2()
+
+        //Initialize Select2 Elements
+        $('.select2bs4').select2({
+            theme: 'bootstrap4'
+        })
+
+        $("#cmbControlNumber").change(function () {
+            $("#txtControlNo").val($("#cmbControlNumber option:selected").text());
+            var EmployeeId = $("#cmbControlNumber").val();
+            $("#cmbEmployee").val(EmployeeId).change();
+        });
+        $("#cmbEmployee").change(function () {
+            // alert('emp');
+            $("#txtEmployeeName").val($("#cmbEmployee option:selected").text());
+            var EmployeeId = $("#cmbEmployee").val();
+        });
+
+        $("#cmbControlNumber").change(function () {
+            var CNo = $("#cmbControlNumber").val();
+
+            $.ajax({
+                type: "GET",
+                url: '/EmployeeDeduction/LoadEmployeeDeductionDetailsById/' + CNo,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    var shtml = '';
+
+                    $.each(response, function (key, item) {
+                        shtml += '<tr>';
+                        shtml += '<td>' + item.DeductionCode + '<input type="hidden" name="txtDeductionCode[]" value=' + item.DeductionCode + '>' + '</td>';
+                        shtml += '<td>' + item.DeductionName + '<input type="hidden" name="txtDeductionName[]" value=' + item.DeductionName + '>' + '</td>';
+                        shtml += '<td>' + '<input type="number" name="txtDeductionAmount[]" value=' + item.DeductionAmount + '>' + '</td>';
+                        shtml += '<td>' + '<input type="text" name="txtEmployeeDeductionId[]" value=' + item.Id + '>' + '</td>';
+                        shtml += '<td>' +'<input type="Hidden" name="txtEmployeeId[]" value=' + item.EmployeeId + '>' + '</td>';
+                        shtml += '</tr>';
+
+                        $('#EmployeeDeductiondetail').html(shtml);
+
+
+
+                    });
+                    ;
+                }
+            });
+
+        }).change();
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+
+    });
+</script>
+
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+</style>

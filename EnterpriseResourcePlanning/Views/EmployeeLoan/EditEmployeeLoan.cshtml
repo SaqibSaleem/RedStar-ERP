@@ -1,0 +1,337 @@
+﻿<div class="content-wrapper">
+    @if (ViewData["EmployeeLoan"] != null)
+    {
+        System.Data.DataSet dsEmployeeLoanEdit = ViewData["EmployeeLoan"] as System.Data.DataSet;
+        System.Data.DataTable dtEmployeeLoan = dsEmployeeLoanEdit.Tables[0];
+        System.Data.DataTable dtLoanType = dsEmployeeLoanEdit.Tables[1];
+
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Edit Employee Loan</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Edit Employee Loan</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Employee Loan</h3>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Employee Loan</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form class="form-horizontal" method="post" action="~/EmployeeLoan/UpdateEmployeeLoan">
+                                    <div class="card-body">
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Loan Type <span style="color:red" class="required">*</span></label>
+                                            <div class="col-md-8">
+                                                <select name="LoanTypeId" id="LoanTypeId" class="form-control">
+
+                                                    <option value="-1" selected="selected">Select Loan Type</option>
+                                                    @if (dtLoanType.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtLoanType.Rows)
+                                                        {
+                                                            if (dr["Id"].ToString() == dtEmployeeLoan.Rows[0]["LoanTypeId"].ToString())
+                                                            {
+                                                                <option selected value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                            }
+
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" id="LoanTypeName" name="LoanTypeName" />
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Loan Amount</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="LoanAmount" name="LoanAmount" value="@dtEmployeeLoan.Rows[0]["LoanAmount"].ToString()">
+                                                        <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtEmployeeLoan.Rows[0]["Id"].ToString()">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Loan Balance</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="text" class="form-control" id="LoanBalance" name="LoanBalance" value="@dtEmployeeLoan.Rows[0]["LoanBalance"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">LoanDate</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="date" class="form-control" id="LoanDate" name="LoanDate" value="@dtEmployeeLoan.Rows[0]["LoanDate"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Installment Amount</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="InstallmentAmount" name="InstallmentAmount" value="@dtEmployeeLoan.Rows[0]["InstallmentAmount"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Markup Rate</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="MarkupRate" name="MarkupRate" value="@dtEmployeeLoan.Rows[0]["MarkupRate"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Markup Amount</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="MarkupAmount" name="MarkupAmount" value="@dtEmployeeLoan.Rows[0]["MarkupAmount"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Markup Balance</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="MarkupBalance" name="MarkupBalance" value="@dtEmployeeLoan.Rows[0]["MarkupBalance"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Markup Installment</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="MarkupInstallment" name="MarkupInstallment" value="@dtEmployeeLoan.Rows[0]["MarkupInstallment"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Employee Contribution</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="EmployeeContribution" name="EmployeeContribution" value="@dtEmployeeLoan.Rows[0]["EmployeeContribution"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Company Contribution</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="CompanyContribution" name="CompanyContribution" value="@dtEmployeeLoan.Rows[0]["CompanyContribution"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">ZakatType</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="text" class="form-control" id="ZakatType" name="ZakatType" value="@dtEmployeeLoan.Rows[0]["ZakatType"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Zakat Amount</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="ZakatAmount" name="ZakatAmount" value="@dtEmployeeLoan.Rows[0]["ZakatAmount"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Application Type</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="text" class="form-control" id="ApplicationType" name="ApplicationType" value="@dtEmployeeLoan.Rows[0]["ApplicationType"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">No Of Installment</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="NoOfInstallment" name="NoOfInstallment" value="@dtEmployeeLoan.Rows[0]["NoOfInstallment"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Zakat Deduction</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <select name="ZakatDeduction" id="ZakatDeduction" class="form-control">
+
+                                                            <option value="@dtEmployeeLoan.Rows[0]["ZakatDeduction"].ToString()" selected="selected">Select Zakat Deduction</option>
+                                                            <option value="YES">YES</option>
+                                                            <option value="NO">NO</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Cash Recive Amt</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="CashReciveAmt" name="CashReciveAmt" value="@dtEmployeeLoan.Rows[0]["CashReciveAmt"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Amount Recived</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="AmountRecivedTillDate" name="AmountRecivedTillDate" value="@dtEmployeeLoan.Rows[0]["AmountRecivedTillDate"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Opening Balance </label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="text" class="form-control" id="OpeningBalanceCurrentYr" name="OpeningBalanceCurrentYr" value="@dtEmployeeLoan.Rows[0]["OpeningBalanceCurrentYr"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Amount Recived</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="text" class="form-control" id="AmountRecivedCurrentYr" name="AmountRecivedCurrentYr" value="@dtEmployeeLoan.Rows[0]["AmountRecivedCurrentYr"].ToString()">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                            <div class="col-sm-9">
+                                                <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
+                                            </div>
+                                        </div>
+
+
+                                        <!-- /.card-body -->
+                                        <div class="card-footer">
+                                            @if (Session["AddRight"] as String == "True")
+                                            {
+                                                <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                            }
+                                            <button type="button" class="btn btn-default float-right">Cancel</button>
+                                        </div>
+                                        <!-- /.card-footer -->
+                                    </div>
+                                </form>
+
+                            </div>
+
+
+
+                        }
+                    </div>
+                </div>
+
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+    }
+    <!-- /.container-fluid -->
+</div>
+<!-- /.content -->
+
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        $("#LoanTypeId").change(function () {
+            $("#LoanTypeName").val($("#LoanTypeId option:selected").text());
+        }).change();
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+
+
+    });
+</script>

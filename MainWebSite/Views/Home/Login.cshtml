@@ -1,0 +1,95 @@
+﻿<section class="page_breadcrumbs ds background_cover section_padding_top_65 section_padding_bottom_65">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 text-center">
+                <h2>Member Login</h2>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ls section_padding_top_100 section_padding_bottom_100">
+    <div class="container">
+        <div class="shipping-calculator-form with_padding">
+            <form class="shop-register" id="typeform" action="~/Home/LoginProcess" method="post">
+                <div class="row">
+                    <div class="col-sm-4"></div>
+                    <div style="color:red" class="col-sm-6">
+                        @ViewData["Error"]
+
+                    </div>
+                    <div class="col-sm-2"></div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="form-group validate-required" id="billing_first_name_field">
+                            <label for="txtMobileNumber" class="control-label">
+                                <span class="grey">Mobile Number:</span>
+                                <span class="required">*</span>
+                            </label> <input type="number" class="form-control" name="txtMobileNo" id="txtMobileNo" placeholder="03xxx">
+                            <label style="color:red" id="lblMsg"></label>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="form-group validate-required" id="billing_first_name_field">
+                            <label for="txtPassword" class="control-label">
+                                <span class="grey">Password:</span>
+                                <span class="required">*</span>
+                            </label> <input type="password" class="form-control " name="txtPassword" id="txtPassword" placeholder="Password">
+                            <label style="color:red" id="lblPass"></label>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-8">
+                        <button type="submit" id="btnLogin" class="theme_button color1 topmargin_30">Login</button> <button type="reset" class="theme_button">Clear Form</button>
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+
+    $(document).ready(function () {
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+
+    });
+
+    $("#btnLogin").click(function (e) {
+        var Num = $("#txtMobileNo").val();
+        var Pass = $("#txtPassword").val();
+
+        if (Num == "" && Pass == "") {
+            $("#lblMsg").html("Please Enter Register Mobile number");
+            $("#lblPass").html("Please Enter Password");
+            e.preventDefault();
+        }
+    });
+</script>
+
+
+@{
+    Html.RenderPartial("footer");
+}

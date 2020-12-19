@@ -1,0 +1,732 @@
+﻿<div class="content-wrapper">
+    @if (ViewData["ItemLookUp"] != null)
+    {
+        System.Data.DataSet dsInventoryLookup = ViewData["ItemLookUp"] as System.Data.DataSet;
+        System.Data.DataTable dtBrandInfo = dsInventoryLookup.Tables[1];
+        System.Data.DataTable dtCategoryInfo = dsInventoryLookup.Tables[2];
+        System.Data.DataTable dtItemTypeInfo = dsInventoryLookup.Tables[3];
+        System.Data.DataTable dtAttributeInfo = dsInventoryLookup.Tables[4];
+        System.Data.DataTable dtStoreInfo = dsInventoryLookup.Tables[0];
+        System.Data.DataTable dtVendor = dsInventoryLookup.Tables[5];
+        System.Data.DataTable dtItem = dsInventoryLookup.Tables[6];
+        System.Data.DataTable dtItemStoreLocation = dsInventoryLookup.Tables[7];
+        System.Data.DataTable dtItemVendor = dsInventoryLookup.Tables[8];
+        System.Data.DataTable dtItemAttribute = dsInventoryLookup.Tables[9];
+        System.Data.DataTable dtUnit = dsInventoryLookup.Tables[10];
+
+
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Item Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Item</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                        <div class="card card-info">
+                            @if (Session["EditRight"] as String == "True")
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Edit Item</h3>
+                                </div>
+                            }
+                            
+                            <!-- /.card-header -->
+                            <!-- form start -->
+                            <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/Item/UpdateInventoryItem">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Item Code</label>
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtItem.Rows[0]["Id"].ToString()">
+                                                <input type="text" class="form-control" id="Code" name="Code" placeholder="Code" value="@dtItem.Rows[0]["Code"].ToString()">
+                                            </div>
+
+                                        </div>
+                                        <!-- /.col -->
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Item Name</label>
+                                                <input type="text" class="form-control" id="Name" name="Name" placeholder="Item Name"  value="@dtItem.Rows[0]["Name"].ToString()">
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Barcode</label>
+                                                <input type="text" class="form-control" id="BarCode" name="BarCode" placeholder="BarCode" value="@dtItem.Rows[0]["BarCode"].ToString()">
+                                            </div>
+
+
+                                        </div>
+                                        <!-- /.col -->
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label>Picture</label>
+                                            <input type="file" class="form-control" id="flnPicture" name="flnPicture">
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <img id="imgSrc" src="" width="75" height="75" />
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label>Unit</label>
+                                            <div>
+                                                <select class="form-control" name="cmbUnit" id="cmbUnit">
+                                                    <option value="-1">Select Unit</option>
+                                                    @if (dtUnit.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtUnit.Rows)
+                                                        {
+                                                            if (dr["Id"].ToString() == @dtItem.Rows[0]["UnitId"].ToString())
+                                                            {
+                                                                <option selected value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                            }
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="UnitName" id="UnitName" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @*DropDown*@
+                                    <div class="row">
+
+                                        <div class="col-md-4">
+                                            <label>Brand</label>
+                                            <div>
+                                                <select class="form-control" name="cmbBrand" id="cmbBrand">
+                                                    <option value="-1">Select Brand</option>
+                                                    @if (dtBrandInfo.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow drBrand in dtBrandInfo.Rows)
+                                                        {
+                                                            if (drBrand["Id"].ToString() == dtItem.Rows[0]["BrandId"].ToString())
+                                                            {
+                                                                <option selected value="@drBrand["Id"].ToString()">@drBrand["Name"].ToString()</option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value="@drBrand["Id"].ToString()">@drBrand["Name"].ToString()</option>
+                                                            }
+                                                            
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="BrandName" id="BrandName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label> Category</label>
+                                            <div>
+                                                <select class="form-control" name="cmbCategory" id="cmbCategory">
+                                                    <option value="-1">Select Category</option>
+                                                    @if (dtCategoryInfo.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtCategoryInfo.Rows)
+                                                        {
+                                                            if (dr["Id"].ToString()== dtItem.Rows[0]["CategoryId"].ToString())
+                                                            {
+                                                                <option selected value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                            }
+                                                            else
+                                                            {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                            }
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="CategoryName" id="CategoryName" />
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label> Item Type</label>
+                                                <div>
+                                                    <select class="form-control" name="cmbItemType" id="cmbItemType">
+                                                        <option value="-1">Select Item Type</option>
+                                                        @if (dtItemTypeInfo.Rows.Count > 0)
+                                                        {
+                                                            foreach (System.Data.DataRow dr in dtItemTypeInfo.Rows)
+                                                            {
+                                                                if (dr["Id"].ToString()== dtItem.Rows[0]["ItemTypeId"].ToString())
+                                                                {
+                                                                    <option value="@dr["Id"].ToString()" selected>@dr["Name"].ToString()</option>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                }
+                                                            }
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="ItemTypeName" id="ItemTypeName" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Sale Price</label>
+                                                <input type="number" class="form-control" id="SalePrice" name="SalePrice" placeholder="Sale Price" value="@dtItem.Rows[0]["SalePrice"].ToString()">
+                                            </div>
+
+                                        </div>
+                                        <!-- /.col -->
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Tax Value</label>
+                                                <input type="number" class="form-control" id="TaxValue" name="TaxValue" placeholder="Tax Value" value="@dtItem.Rows[0]["TaxValue"].ToString()">
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Purchase Price</label>
+                                                <input type="number" class="form-control" id="PurchasePrice" name="PurchasePrice" placeholder="Purchase Price" value="@dtItem.Rows[0]["PurchasePrice"].ToString()">
+                                            </div>
+
+
+                                        </div>
+                                        <!-- /.col -->
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Net Price</label>
+                                                <input type="number" class="form-control" id="NetPrice" name="NetPrice" placeholder="Net Price" value="@dtItem.Rows[0]["NetPrice"].ToString()">
+                                            </div>
+
+                                        </div>
+                                        <!-- /.col -->
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Tax Rate</label>
+                                                <input type="number" class="form-control" id="TaxRate" name="TaxRate" placeholder="Tax Rate" value="@dtItem.Rows[0]["TaxRate"].ToString()"/>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Min Stock Value</label>
+                                                <input type="number" class="form-control" id="MinStockValue" name="MinStockValue" placeholder="Min Stock Value" value="@dtItem.Rows[0]["MinStockValue"].ToString()">
+                                            </div>
+
+
+                                        </div>
+                                        <!-- /.col -->
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <label>Store</label>
+                                            <div class="form-group">
+                                                <select class="form-control" name="cmbStore" id="cmbStore">
+                                                    <option value="-1">Select Store</option>
+                                                    @if (dtStoreInfo.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtStoreInfo.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="StoreName" id="StoreName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>Rack No</label>
+                                                <select name="RackNo" id="RackNo" class="form-control">
+
+                                                    <option value="-1" selected="selected">Select Rack</option>
+                                                    @for (int i = 0; i <= 100; i++)
+                                                    {
+                                                        <option value="@i">@i</option>
+                                                    }
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>Location</label>
+                                                <select name="Location" id="Location" class="form-control">
+
+                                                    <option value="-1" selected="selected">Select Location</option>
+                                                    <option value="None">None</option>
+                                                    <option value="North">North</option>
+                                                    <option value="East">East</option>
+                                                    <option value="West">West</option>
+                                                    <option value="South">South</option>
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>&nbsp;</label>
+                                                <button type="button" class="btn btn-info form-control" id="btnAddStore" onclick="AddStoreLocation();">Add</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="card">
+
+                                                <!-- /.card-header -->
+                                                <div class="card-body">
+
+                                                    <table id="expStore" class="table table-bordered table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Store</th>
+                                                                <th>Rack No</th>
+                                                                <th>Location</th>
+                                                                <th>&nbsp;</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="tbStoreLocation">
+                                                            @if(dtItemStoreLocation.Rows.Count>0)
+                                                            {
+                                                                foreach(System.Data.DataRow dr in dtItemStoreLocation.Rows)
+                                                                {
+                                                            <tr>
+                                                                
+                                                                <td><input class="form-control" type="hidden" name="txtItemStoreId[]" value="@dr["Id"].ToString()" /><input class="form-control" type="hidden" name="txtStoreId[]" value="@dr["StoreId"].ToString()" /><input class="form-control"  name="txtStoreName[]" type="text" value="@dr["StoreName"].ToString()" /></td>
+                                                                <td><input class="form-control" type="text" name="txtRackNo[]" value="@dr["RackNo"].ToString()" /></td>
+                                                                <td><input class="form-control" type="text" name="txtLocation[]" value="@dr["Location"].ToString()" /></td>
+                                                            </tr>
+                                                                }
+                                                            }
+                                                        </tbody>
+                                                    </table>
+
+                                                </div>
+                                                <!-- /.card-body -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label>Vendor</label>
+                                            <div class="form-group">
+                                                <select class="form-control" name="cmbVendor" id="cmbVendor">
+                                                    <option value="-1">Select Vendor</option>
+                                                    @if (dtVendor.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtVendor.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="VendorName" id="VendorName" />
+                                            </div>
+                                        </div>
+                                        <div class="co-md-6">
+                                            <div class="form-group">
+                                                <label>&nbsp;</label>
+                                                <button type="button" class="btn btn-info form-control" id="btnAddVendor" onclick="AddVendor();">Add</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="card">
+
+                                                <!-- /.card-header -->
+                                                <div class="card-body">
+
+                                                    <table id="expVendor" class="table table-bordered table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Vendor</th>
+
+                                                                <th>&nbsp;</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="tbItemVendor">
+
+                                                            @if (dtItemVendor.Rows.Count > 0)
+                                                            {
+                                                                foreach (System.Data.DataRow dr in dtItemVendor.Rows)
+                                                                {
+                                                            <tr>
+                                                                <td>
+                                                                    <input type="hidden" name="txtVendorId[]" value="@dr["VendorId"].ToString()">
+                                                                    <input type="text" name="txtVendorName[]" class="form-control" value="@dr["VendorName"].ToString()">
+                                                                </td>
+                                                            </tr>
+                                                                        }
+                                                                        }
+                                                                   
+                                                                </tbody>
+                                                    </table>
+
+                                                </div>
+                                                <!-- /.card-body -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label>Attribute</label>
+                                            <div class="form-group">
+                                                <select class="form-control" name="cmbAttribute" id="cmbAttribute">
+                                                    <option value="-1">Select Attribute</option>
+                                                    @if (dtAttributeInfo.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtAttributeInfo.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="AttributeName" id="AttributeName" />
+                                            </div>
+                                        </div>
+                                        <div class="co-md-4">
+                                            <div class="form-group">
+                                                <label>Value</label>
+                                                <input type="text" name="txtValue" id="txtvalue" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="co-md-4">
+                                            <div class="form-group">
+                                                <label>&nbsp;</label>
+                                                <button type="button" class="btn btn-info form-control" id="btnAddVendor" onclick="AddAttribute();">Add</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="card">
+
+                                                <!-- /.card-header -->
+                                                <div class="card-body">
+
+                                                    <table id="expAttribute" class="table table-bordered table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Attribute</th>
+                                                                <th>Value</th>
+                                                                <th>&nbsp;</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="tbItemAttribute">
+
+
+                                                            @if (dtItemAttribute.Rows.Count > 0)
+                                                            {
+                                                                foreach (System.Data.DataRow dr in dtItemAttribute.Rows)
+                                                                {
+                                                            <tr>
+                                                                <td><input type="hidden" name="txtAttributeId[]" value="@dr["AttributeId"].ToString()"><input type="text" name="txtAttributeName[]" class="form-control" value="@dr["AttributeName"].ToString()"></td>
+                                                                <td><input type="text" name="txtAttributeValue[]" class="form-control" value="@dr["AttributeValue"].ToString()"></td>
+                                                            </tr>
+                                                                        }
+                                                                        }
+                                                                  
+                                                                </tbody>
+                                                    </table>
+
+                                                </div>  
+                                                <!-- /.card-body -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                        <div class="col-sm-9">
+                                            @if (@dtItem.Rows[0]["Status"].ToString() == "1")
+                                            {
+                                                <input type="checkbox" class="form-check-input" id="chkStatus" name="Status" checked>
+                                            }
+                                            else
+                                            {
+                                                <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <!-- /.card-body -->
+                                <div class="card-footer">
+                                   
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    
+                                    <button type="button" class="btn btn-default float-right">Cancel</button>
+                                </div>
+                                <!-- /.card-footer -->
+
+                            </form>
+
+                        </div>
+
+
+
+                        }
+                    </div>
+                </div>
+
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    var tRowCounter = 1;
+    var tRowVendorCounter = 1;
+    var tRowAttributeCounter = 1;
+    function AddStoreLocation()
+    {
+
+        var sStoreName = $("#cmbStore option:selected").text();
+        var sStoreId = $("#cmbStore").val();
+        var sRackNo = $("#RackNo").val();
+        var sLocation = $("#Location").val();
+        //alert(sStoreName);
+        var sHtml = '<tr id="trStore' + tRowCounter+'">';
+        sHtml += '<td><input type="hidden" name="txtStoreId[]" value=' + sStoreId +'><input  type="text" name="txtStoreName[]" class="form-control" value=' + sStoreName+'></td>';
+        sHtml += '<td><input  class="form-control" type="text" name="txtRackNo[]" value=' + sRackNo +'></td>';
+        sHtml += '<td><input  class="form-control" type="text" name="txtLocation[]" value=' + sLocation + '></td>';
+        sHtml += '<td><button type="button" class="btn btn-info form-control" id="btnRemoveRow" onclick="RemoveStoreRow(' + tRowCounter +')">Remove</button></td>';
+        sHtml += '</tr>';
+        $("#tbStoreLocation").append(sHtml);
+        tRowCounter = tRowCounter + 1;
+        //alert("test");
+
+    }
+    function RemoveStoreRow(iRowId) {
+        var sRowId = "#trStore" + iRowId;
+        $(sRowId).remove();
+    }
+    function RemoveVendorRow(iRowId) {
+        var sRowId = "#trVendor" + iRowId;
+        $(sRowId).remove();
+    }
+    function RemoveAttributeRow(iRowId) {
+        var sRowId = "#trAttribute" + iRowId;
+        $(sRowId).remove();
+    }
+    function AddVendor() {
+        var sVendorName = $("#cmbVendor option:selected").text()
+        var iVendorId = $("#cmbVendor").val();
+        var sHtml = '<tr id="trVendor' + tRowVendorCounter + '">';
+        sHtml += '<td><input type="hidden" name="txtVendorId[]" value=' + iVendorId + '><input  type="text" name="txtVendorName[]" class="form-control" value=' + sVendorName + '></td>';
+        sHtml += '<td><button type="button" class="btn btn-info form-control" id="btnRemoveRow" onclick="RemoveVendorRow(' + tRowVendorCounter + ')">Remove</button></td>';
+        sHtml += '</tr>';
+        $("#tbItemVendor").append(sHtml);
+        tRowVendorCounter = tRowVendorCounter + 1;
+    }
+    function AddAttribute() {
+        var sAttributeName = $("#cmbAttribute option:selected").text()
+        var iAttributeId = $("#cmbAttribute").val();
+        var sAttributeValue = $("#txtvalue").val();
+        var sHtml = '<tr id="trAttribute' + tRowAttributeCounter + '">';
+        sHtml += '<td><input type="hidden" name="txtAttributeId[]" value=' + iAttributeId + '><input  type="text" name="txtAttributeName[]" class="form-control" value=' + sAttributeName + '></td>';
+        sHtml += '<td><input  type="text" name="txtAttributeValue[]" class="form-control" value=' + sAttributeValue + '></td>';
+        sHtml += '<td><button type="button" class="btn btn-info form-control" id="btnRemoveRow" onclick="RemoveAttributeRow(' + tRowAttributeCounter + ')">Remove</button></td>';
+        sHtml += '</tr>';
+        $("#tbItemAttribute").append(sHtml);
+        tRowAttributeCounter = tRowAttributeCounter + 1;
+    }
+    $(document).ready(function () {
+        $("#cmbStore").change(function () {
+            $("#StoreName").val($("#cmbStore option:selected").text());
+        }).change();
+        $("#cmbBrand").change(function () {
+            $("#BrandName").val($("#cmbBrand option:selected").text());
+        }).change();
+        $("#cmbCategory").change(function () {
+            $("#CategoryName").val($("#cmbCategory option:selected").text());
+        }).change();
+        $("#cmbItemType").change(function () {
+            $("#ItemTypeName").val($("#cmbItemType option:selected").text());
+        }).change();
+        $("#cmbAttribute").change(function () {
+            $("#AttributeName").val($("#cmbAttribute option:selected").text());
+        }).change();
+        $("#cmbVendor").change(function () {
+            $("#VendorName").val($("#VendorName option:selected").text());
+        }).change();
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+         LoadData();
+
+
+        $("#typeform").validate({
+            rules: {
+                Name: {
+                    required: true
+                },
+                Code: {
+                    required: true
+                },
+            },
+            messages: {
+                Name: {
+                    required: "Please fill this field",
+                },
+                Code: {
+                    required: "Please fill this field",
+                },
+            },
+            errorElement: "span",
+            errorPlacement: function (error, element) {
+                error.addClass('Invalid-feedback');
+                element.closest('.form-group').append(error);
+            },
+            highlight: function (element, errorClass, validClass) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element, errorClass, validClass) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+    });
+
+
+
+
+
+
+    function EditRecord(Id) {
+            $("#btnSaveUpdate").text("Update");
+            $("#hdHeading").text("Edit Brand");
+
+            $.ajax({
+                type: "GET",
+                url: '/Item/LoadItemById/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+                        $("#hdId").val(item.Id);
+                        $("#Code").val(item.Code);
+                        $("#Name").val(item.Name);
+                        $("#BarCode").val(item.BarCode);
+                        $("#SalePrice").val(item.SalePrice);
+                        $("#TaxValue").val(item.TaxValue);
+                        $("#PurchasePrice").val(item.PurchasePrice);
+                        $("#NetPrice").val(item.NetPrice);
+                        $("#TaxRate").val(item.TaxRate);
+                        $("#MinStockValue").val(item.MinStockValue);
+                        $("#BrandName").val(item.BrandName);
+                        $("#cmbBrand").val(item.BrandId);
+                        $("#CategoryName").val(item.CategoryName);
+                        $("#cmbCategory").val(item.CategoryId);
+                        $("#ItemTypeName").val(item.ItemTypeName);
+                        $("#cmbItemType").val(item.ItemTypeId);
+                        $("#AttributeName").val(item.ItemAttribute);
+                        $("#RackNo").val(item.RackNo);
+                        $("#Location").val(item.Location);
+                        $("#cmbAttribute").val(item.AttributeId);
+                        $("#cmbStore").val(item.StoreId);
+                        $("#StoreName").val(item.StoreName);
+                        $("#imgSrc").attr("src", item.Picture);
+                        if (item.Status == 1) {
+                            $("#chkStatus").prop("checked", true);
+                        }
+                        else {
+                            $("#chkStatus").prop("checked", false);
+                        }
+
+
+                    });
+;                }
+            });
+    }
+
+    function DeleteRecord(Id) {
+            var result = confirm("Are you sure want to delete?");
+            if (result) {
+                //Logic to delete the item
+
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "GET",
+                    url: '/Item/DeleteItem/' + Id,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        LoadData();
+                        Clearfields();
+                    }
+                });
+
+            }
+    }
+
+    function Clearfields() {
+        $('#Name').val(null);
+        $('#Code').val(null);
+        $('#BarCode').val(null);
+        $("#chkStatus").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+        $('#flnPicture').val("");
+        $("#imgSrc").attr("src", null);
+        $('#cmbAttribute').val('-1');
+        $('#cmbCategory').val('-1');
+        $('#cmbBrand').val('-1');
+        $('#cmbItemType').val('-1');
+        $('#SalePrice').val(null);
+        $('#TaxValue').val(null);
+        $('#PurchasePrice').val(null);
+        $('#MinStockValue').val(null);
+        $('#TaxRate').val(null);
+        $('#NetPrice').val(null);
+        $('#RackNo').val('-1');
+        $('#Location').val('-1');
+        $('#cmbStore').val('-1');
+    }
+
+</script>

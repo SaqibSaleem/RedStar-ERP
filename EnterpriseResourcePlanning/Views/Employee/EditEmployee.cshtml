@@ -1,0 +1,1173 @@
+﻿@{
+    var blnStatus = true;
+    var AllowanceCounter = 1;
+    var DeductionCounter = 1;
+    var LeaveCounter = 1;
+}
+
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    @if (ViewData["EmployeeLookup"] != null)
+    {
+        System.Data.DataSet dsEmployeeLookup = ViewData["EmployeeLookup"] as System.Data.DataSet;
+        System.Data.DataTable dtHrGroup = dsEmployeeLookup.Tables[8];
+        System.Data.DataTable dtHrNationality = dsEmployeeLookup.Tables[4];
+        System.Data.DataTable dtHrReligious = dsEmployeeLookup.Tables[6];
+        System.Data.DataTable dtHrFactory = dsEmployeeLookup.Tables[7];
+        System.Data.DataTable dtHrDepartment = dsEmployeeLookup.Tables[9];
+        System.Data.DataTable dtHrDesignation = dsEmployeeLookup.Tables[10];
+        System.Data.DataTable dtHrGrade = dsEmployeeLookup.Tables[11];
+        System.Data.DataTable dtHrCategory = dsEmployeeLookup.Tables[12];
+        System.Data.DataTable dtPayrollAllowance = dsEmployeeLookup.Tables[13];
+        System.Data.DataTable dtPayrollDeduction = dsEmployeeLookup.Tables[14];
+        System.Data.DataTable dthrLeaveType = dsEmployeeLookup.Tables[18];
+        System.Data.DataTable dthrEmployee = dsEmployeeLookup.Tables[16];
+        System.Data.DataTable dthrEmployeeBankInfo = dsEmployeeLookup.Tables[17];
+        System.Data.DataTable dthrEmployeeAllowance = dsEmployeeLookup.Tables[19];
+        System.Data.DataTable dthrEmployeeDeduction = dsEmployeeLookup.Tables[20];
+
+        System.Data.DataTable dthrEmployeeJobInformation = dsEmployeeLookup.Tables[21];
+        System.Data.DataTable dtPayrollPayType = dsEmployeeLookup.Tables[22];
+        System.Data.DataTable dtEmployeeType = dsEmployeeLookup.Tables[23];
+        System.Data.DataTable dtSkills = dsEmployeeLookup.Tables[24];
+            <section class="content-header">
+                <div class="container-fluid">
+
+                    <div class="row mb-2">
+                        <div class="col-sm-6">
+                            <h1>Employee Management</h1>
+                        </div>
+                        <div class="col-sm-6">
+                            <ol class="breadcrumb float-sm-right">
+                                <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                                <li class="breadcrumb-item active">Employee</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div><!-- /.container-fluid -->
+            </section>
+        foreach (System.Data.DataRow drhrEmployee in (dthrEmployee as System.Data.DataTable).Rows)
+        {
+            <!-- Main content -->
+            <section class="content">
+                <div class="container-fluid">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["EditRight"] as String == "True")
+                            {
+
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Edit Employee</h3>
+                                </div>
+                            }
+                            <!-- /.card-header -->
+                            <!-- form start -->
+                            <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/Employee/UpdateEmployee">
+                                <div class="card card-default">
+
+                                    <!-- /.card-header -->
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>First Name</label><span style="color:red" class="required">*</span>
+                                                    <input type="text" class="form-control" id="txtFirstName" name="txtFirstName" placeholder="First Name" value="@drhrEmployee["FirstName"]">
+                                                    <input type="hidden" class="form-control" id="hdEmpId" name="hdEmpId" value="@drhrEmployee["Id"]">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Middle Name</label>
+                                                    <input type="text" class="form-control" id="txtSecondName" name="txtSecondName" placeholder="Second Name" value="@drhrEmployee["SecondName"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Last Name</label><span style="color:red" class="required">*</span>
+                                                    <input type="text" class="form-control" id="txtFamilyName" name="txtFamilyName" placeholder="Last Name" value="@drhrEmployee["FamilyName"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Father Name</label><span style="color:red" class="required">*</span>
+                                                    <input type="text" class="form-control" id="txtFatherName" name="txtFatherName" placeholder="Father Name" value="@drhrEmployee["FatherName"]">
+                                                </div>
+
+                                            </div>
+
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Next Of Kin</label><span style="color:red" class="required">*</span>
+                                                    <input type="text" class="form-control" id="txtKin" name="txtKin" placeholder="Next Of Kin" value="@drhrEmployee["NextOfKin"]">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Security Card No.</label><span style="color:red" class="required">*</span>
+                                                    <input type="text" class="form-control" id="txtSecurityCard" name="txtSecurityCard" placeholder="Security Card Number" value="@drhrEmployee["SecutityCardNo"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Employee Number</label><span style="color:red" class="required">*</span>
+                                                    <input type="text" class="form-control" id="txtControlNo" name="txtControlNo" placeholder="Employee Number" value="@drhrEmployee["ControlNumber"]">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Attendance Mach. Number</label><span style="color:red" class="required">*</span>
+                                                    <input type="text" class="form-control" id="txtAttMachineNo" name="txtAttMachineNo" placeholder="Attendance Machine Number" value="@drhrEmployee["AttendanceMachineNo"]">
+                                                </div>
+
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+
+                                            <!-- /.col -->
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Date of Birth</label><span style="color:red" class="required">*</span>
+
+                                                    <div class="input-group date" id="joiningdate" data-target-input="nearest">
+                                                        <input type="text" class="form-control datetimepicker-input" data-target="#joiningdate" id="txtDateOfBirth" name="txtDateOfBirth" value="@drhrEmployee["DateOfBirth"]" />
+                                                        <div class="input-group-append" data-target="#joiningdate" data-toggle="datetimepicker">
+                                                            <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Email Address</label><span style="color:red" class="required">*</span>
+                                                    <input type="email" class="form-control" id="txtEmailAddress" name="txtEmailAddress" placeholder="Email Address" value="@drhrEmployee["EmailAddress"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Blood Group</label><span style="color:red" class="required">*</span>
+                                                    <select name="BloodGroup" id="BloodGroup" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="">Select a Blood Group…</option>
+                                                        @if (drhrEmployee["BloodGroup"].ToString() == "A+")
+                                                        {
+                                                            <option selected value="A+">A+</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="A+">A+</option>
+                                                        }
+                                                        @if (drhrEmployee["BloodGroup"].ToString() == "A-")
+                                                        {
+                                                            <option selected value="A-">A-</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="A-">A-</option>
+                                                        }
+                                                        @if (drhrEmployee["BloodGroup"].ToString() == "B+")
+                                                        {
+                                                            <option selected value="B+">B+</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="B+">B+</option>
+                                                        }
+                                                        @if (drhrEmployee["BloodGroup"].ToString() == "B-")
+                                                        {
+                                                            <option selected value="B-">B-</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="B-">B-</option>
+                                                        }
+                                                        @if (drhrEmployee["BloodGroup"].ToString() == "O+")
+                                                        {
+                                                            <option value="O+" selected>O+</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="O+">O+</option>
+                                                        }
+                                                        @if (drhrEmployee["BloodGroup"].ToString() == "O-")
+                                                        {
+                                                            <option value="O-" selected>O-</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="O-">O-</option>
+                                                        }
+                                                        @if (drhrEmployee["BloodGroup"].ToString() == "AB+")
+                                                        {
+                                                            <option value="AB+" selected>AB+</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="AB+">AB+</option>
+                                                        }
+                                                        @if (drhrEmployee["BloodGroup"].ToString() == "AB-")
+                                                        {
+                                                            <option value="AB-" selected>AB-</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="AB-">AB-</option>
+                                                        }
+
+
+                                                    </select>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>CNIC</label><span style="color:red" class="required">*</span>
+                                                    <input type="text" class="form-control" id="txtCNIC" name="txtCNIC" placeholder="CNIC" data-inputmask="'mask': '99999-9999999-9'" value="@drhrEmployee["CNic"]">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Mobile Number</label><span style="color:red" class="required">*</span>
+                                                    <input type="text" class="form-control" id="txtMobileNumber" name="txtMobileNumber" placeholder="Mobile Number" value="@drhrEmployee["MobileNumber"]">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Landline Number</label>
+                                                    <input type="text" class="form-control" id="txtPhoneNumber" name="txtPhoneNumber" placeholder="Landline Number" value="@drhrEmployee["PhoneNumber"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Emergency Number</label><span style="color:red" class="required">*</span>
+                                                    <input type="number" class="form-control" id="txtEmergencyNumber" name="txtEmergencyNumber" placeholder="Emergency Number" value="@drhrEmployee["EmergencyPhone"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                             
+                                 
+                                        <!-- /.row -->
+                                     
+                                        <div class="row">
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label>EOBI </label>
+                                                    <div class="icheck-primary">
+                                                        @if (drhrEmployee["isEOBI"].ToString() == "1")
+                                                        {
+                                                            <input checked type="checkbox" id="chkEOBI" name="chkEOBI">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkEOBI" name="chkEOBI">
+                                                        }
+                                                        <label for="chkEOBI">
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label>NTN </label>
+                                                    <div class="icheck-primary">
+                                                        @if (drhrEmployee["isNTN"].ToString() == "1")
+                                                        {
+                                                            <input checked type="checkbox" id="chkNTN" name="chkNTN">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkNTN" name="chkNTN">
+                                                        }<label for="chkNTN">
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label>Social Security </label>
+                                                    <div class="icheck-primary">
+                                                        @if (drhrEmployee["isSSN"].ToString() == "1")
+                                                        {
+                                                            <input checked type="checkbox" id="chkSecurity" name="chkSecurity">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkSecurity" name="chkSecurity">
+                                                        }
+                                                        <label for="chkSecurity">
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label>PF </label>
+                                                    <div class="icheck-primary">
+                                                        @if (drhrEmployee["isPF"].ToString() == "1")
+                                                        {
+                                                            <input checked type="checkbox" id="chkPF" name="chkPF">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkPF" name="chkPF">
+                                                        }<label for="chkPF">
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label>Overtime </label>
+                                                    <div class="icheck-primary">
+                                                        @if (drhrEmployee["isOverTime"].ToString() == "1")
+                                                        {
+                                                            <input checked type="checkbox" id="chkOverTime" name="chkOverTime">
+
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkOverTime" name="chkOverTime">
+                                                        }
+
+                                                        <label for="chkOverTime">
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label>Holiday </label>
+                                                    <div class="icheck-primary">
+                                                        @if (drhrEmployee["isHoliday"].ToString() == "1")
+                                                        {
+                                                            <input checked type="checkbox" id="chkHoliday" name="chkHoliday">
+
+
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkHoliday" name="chkHoliday">
+
+                                                        }
+
+                                                        <label for="chkHoliday">
+                                                        </label>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <!-- /.row -->
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>EOBI Number</label>
+                                                    <input type="text" class="form-control" id="txtEOBINumber" name="txtEOBINumber" placeholder="EOBI Number" value="@drhrEmployee["EOBIPESSINo"]">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>NTN Number</label>
+                                                    <input type="text" class="form-control" id="txtNTNNumber" name="txtNTNNumber" placeholder="NTN Number" value="@drhrEmployee["NTNNumber"]">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Social Security Number</label>
+                                                    <input type="text" class="form-control" id="txtSocialSecurityNo" name="txtSocialSecurityNo" placeholder="Socail Security Number" value="@drhrEmployee["SSNNumber"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Booking Acct Number</label>
+                                                    <input type="text" class="form-control" id="txtAcctNo" name="txtAcctNo" placeholder="Booking Acct Number" value="@drhrEmployee["AdonisNumber"]">
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Current Address</label>
+                                                    <textarea class="form-control" id="txtTempAddress" name="txtTempAddress">@drhrEmployee["Address"]</textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Permanent Address</label>
+                                                    <textarea class="form-control" id="txtPerAddress" name="txtPerAddress">@drhrEmployee["PresentAddress"]</textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Nationality</label>
+                                                    <select id="cmbNationality" name="cmbNationality" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select Nationality</option>
+                                                        @foreach (System.Data.DataRow drNationality in (dtHrNationality as System.Data.DataTable).Rows)
+                                                        {
+                                                            if (drhrEmployee["NationalityId"].ToString() == drNationality["Id"].ToString())
+                                                            {
+                                                                <option selected value="@drNationality["Id"].ToString()">@drNationality["Nationality"].ToString()</option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value="@drNationality["Id"].ToString()">@drNationality["Nationality"].ToString()</option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                    <input type="hidden" name="txtNationality" id="txtNationality" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+
+                                                <div class="form-group">
+                                                    <label>Religion</label>
+                                                    <select id="cmbReligion" name="cmbReligion" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                        <option value="-1" selected="selected">Select Religion</option>
+
+                                                        @foreach (System.Data.DataRow drReligious in (dtHrReligious as System.Data.DataTable).Rows)
+                                                        {
+                                                            if (drhrEmployee["ReligionId"].ToString() == drReligious["Id"].ToString())
+                                                            {
+                                                                <option selected value="@drReligious["Id"].ToString()">@drReligious["ReligionName"].ToString()</option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value="@drReligious["Id"].ToString()">@drReligious["ReligionName"].ToString()</option>
+                                                            }
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="txtRegligion" id="txtRegligion" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Martial Status</label>
+                                                    <select id="cmbMartialStatus" name="cmbMartialStatus" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select Martial Status</option>
+                                                        @if (drhrEmployee["MartialStatus"].ToString() == "Signle")
+                                                        {
+                                                            <option selected value="Signle">Single</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="Signle">Single</option>
+                                                        }
+                                                        @if (drhrEmployee["MartialStatus"].ToString() == "Married")
+                                                        {
+                                                            <option selected value="Married">Married</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="Married">Married</option>
+                                                        }
+                                                        @if (drhrEmployee["MartialStatus"].ToString() == "Divorce")
+                                                        {
+                                                            <option value="Divorce" selected>Divorce</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="Divorce">Divorce</option>
+                                                        }
+
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Job Status</label>
+                                                    <select id="cmbJobStatus" name="cmbJobStatus" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="" selected="selected">Select Job Status</option>
+                                                        @if (drhrEmployee["JobStatus"].ToString() == "Permanent")
+                                                        {
+                                                            <option value="Permanent" selected>Permanent</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="Permanent">Permanent</option>
+                                                        }
+                                                        @if (drhrEmployee["JobStatus"].ToString() == "Temprory")
+                                                        {
+                                                            <option value="Temprory" selected>Temprory</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="Temprory">Temprory</option>
+                                                        }
+                                                        @if (drhrEmployee["JobStatus"].ToString() == "Contract")
+                                                        {
+                                                            <option value="Contract" selected>Contract</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="Contract">Contract</option>
+                                                        }
+                                                        @if (drhrEmployee["JobStatus"].ToString() == "Consultant")
+                                                        {
+                                                            <option value="Consultant" selected>Consultant</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="Consultant">Consultant</option>
+                                                        }
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Employee Status</label>
+
+                                                    <div class="icheck-primary">
+                                                        @if (drhrEmployee["Status"].ToString() == "1")
+                                                        {
+                                                            <input checked type="checkbox" id="chkEmployeeStatus" name="chkEmployeeStatus">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" id="chkEmployeeStatus" name="chkEmployeeStatus">
+                                                        }
+                                                        <label for="chkEmployeeStatus">
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="exampleInputFile">Picture</label>
+                                                    <div class="input-group">
+                                                        <div class="custom-file">
+                                                            <input type="file" class="custom-file-input" id="exampleInputFile">
+                                                            <label class="custom-file-label" for="exampleInputFile">Choose file</label>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- /.card-body -->
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+
+                                                <div class="card card-primary card-tabs">
+                                                    <div class="card-header p-0 pt-1">
+                                                        <ul class="nav nav-tabs" id="custom-tabs-one-tab" role="tablist">
+                                                            <li class="nav-item">
+                                                                <a class="nav-link active" id="jobinformation" data-toggle="pill" href="#custom-tabs-one-home" role="tab" aria-controls="custom-tabs-one-home" aria-selected="true">Job Information</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link" id="education" data-toggle="pill" href="#customjobinfo" role="tab" aria-controls="custom-tabs-one-profile" aria-selected="false">Education</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link" id="Family" data-toggle="pill" href="#customfamily" role="tab" aria-controls="customfamily" aria-selected="false">Family</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link" id="Reffernce" data-toggle="pill" href="#customrefference" role="tab" aria-controls="" aria-selected="false">Refference</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link" id="SalaryInfo" data-toggle="pill" href="#customsalaryinfo" role="tab" aria-controls="custom-tabs-one-settings" aria-selected="false">Salary Information</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link" id="leaveInfo" data-toggle="pill" href="#customleaveinfo" role="tab" aria-controls="custom-tabs-one-settings" aria-selected="false">Leave Information</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link" id="bankInfo" data-toggle="pill" href="#custombankinfo" role="tab" aria-controls="custom-tabs-one-settings" aria-selected="false">Bank Information</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <div class="tab-content" id="custom-tabs-one-tabContent">
+                                                            <div class="tab-pane fade show active" id="custom-tabs-one-home" role="tabpanel" aria-labelledby="jobinformation">
+                                                                <h3>Job Information</h3>
+                                                                <div class="row">
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label>Company</label>
+                                                                            <input type="hidden" name="hdJobInformationId" value="@dthrEmployeeJobInformation.Rows[0]["Id"].ToString()" />
+                                                                            <select id="cmbFactory" name="cmbFactory" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                                                <option value="" selected="selected">Select Company</option>
+                                                                                @foreach (System.Data.DataRow drFactory in (dtHrFactory as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    if (dthrEmployeeJobInformation.Rows[0]["FactoryId"].ToString() == drFactory["Id"].ToString())
+                                                                                    {
+                                                                                        <option selected value="@drFactory["Id"].ToString()">@drFactory["Name"].ToString()</option>
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <option value="@drFactory["Id"].ToString()">@drFactory["Name"].ToString()</option>
+                                                                                    }
+
+                                                                                }
+
+                                                                            </select>
+                                                                            <input type="hidden" name="txtFactory" id="txtFactory" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label>Group</label>
+                                                                            <select name="cmbGroup" id="cmbGroup" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                                                <option value="" selected="selected">Select Group</option>
+                                                                                @foreach (System.Data.DataRow drHrGroup in (dtHrGroup as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    if (dthrEmployeeJobInformation.Rows[0]["GroupId"].ToString() == drHrGroup["Id"].ToString())
+                                                                                    {
+                                                                                        <option selected value="@drHrGroup["Id"].ToString()">@drHrGroup["Name"].ToString()</option>
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <option value="@drHrGroup["Id"].ToString()">@drHrGroup["Name"].ToString()</option>
+                                                                                    }
+
+                                                                                }
+
+                                                                            </select>
+                                                                            <input type="hidden" name="txtGroup" id="txtGroup" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label>Department</label>
+                                                                            <select name="cmbDepartment" id="cmbDepartment" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                                                <option value="" selected="selected">Select Department</option>
+                                                                                @foreach (System.Data.DataRow drHrDepartment in (dtHrDepartment as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    if (dthrEmployeeJobInformation.Rows[0]["DepartmentId"].ToString() == drHrDepartment["Id"].ToString())
+                                                                                    {
+                                                                                        <option selected value="@drHrDepartment["Id"].ToString()">@drHrDepartment["Name"].ToString()</option>
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <option value="@drHrDepartment["Id"].ToString()">@drHrDepartment["Name"].ToString()</option>
+                                                                                    }
+
+                                                                                }
+                                                                            </select>
+                                                                            <input type="hidden" name="txtDepartment" id="txtDepartment" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label>Designation</label>
+                                                                            <select name="cmbDesignation" id="cmbDesignation" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                                                <option value="" selected="selected">Select Designation</option>
+                                                                                @foreach (System.Data.DataRow drHrDesignation in (dtHrDesignation as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    if (dthrEmployeeJobInformation.Rows[0]["DesignationId"].ToString() == drHrDesignation["Id"].ToString())
+                                                                                    {
+                                                                                        <option selected value="@drHrDesignation["Id"].ToString()">@drHrDesignation["DesgnationName"].ToString()</option>
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <option value="@drHrDesignation["Id"].ToString()">@drHrDesignation["DesgnationName"].ToString()</option>
+                                                                                    }
+                                                                                }
+                                                                            </select>
+                                                                            <input type="hidden" name="txtDesignation" id="txtDesignation" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label>Grade</label>
+                                                                            <select name="cmbGrade" id="cmbGrade" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                                                <option value="-1" selected="selected">Select Grade</option>
+                                                                                @foreach (System.Data.DataRow drHrGrade in (dtHrGrade as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    if (dthrEmployeeJobInformation.Rows[0]["GradeId"].ToString() == drHrGrade["Id"].ToString())
+                                                                                    {
+                                                                                        <option selected value="@drHrGrade["Id"].ToString()">@drHrGrade["GradeName"].ToString()</option>
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <option value="@drHrGrade["Id"].ToString()">@drHrGrade["GradeName"].ToString()</option>
+                                                                                    }
+                                                                                }
+                                                                            </select>
+                                                                            <input type="hidden" name="txtGrade" id="txtGrade" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label>Employee Category</label>
+                                                                            <select name="cmbEmployeeCategory" id="cmbEmployeeCategory" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                                                <option value="" selected="selected">Select Employee Category</option>
+                                                                                @foreach (System.Data.DataRow drHrCategory in (dtHrCategory as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    if (dthrEmployeeJobInformation.Rows[0]["EmployeeCategoryId"].ToString() == drHrCategory["Id"].ToString())
+                                                                                    {
+                                                                                        <option selected value="@drHrCategory["Id"].ToString()">@drHrCategory["CategoryName"].ToString()</option>
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <option value="@drHrCategory["Id"].ToString()">@drHrCategory["CategoryName"].ToString()</option>
+                                                                                    }
+                                                                                }
+                                                                            </select>
+                                                                            <input type="hidden" name="txtEmployeeCategory" id="txtEmployeeCategory" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label>Salary Payment Method</label><span style="color:red" class="required">*</span>
+                                                                            <select name="cmbSalaryPayMethod" id="cmbSalaryPayMethod" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                                                <option value="" selected="selected">Select Pay Method</option>
+                                                                                @foreach (System.Data.DataRow drPayrollPayType in (dtPayrollPayType as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    <option value="@drPayrollPayType["Id"].ToString()">@drPayrollPayType["MethodName"].ToString()</option>
+                                                                                }
+                                                                            </select>
+                                                                            <input type="hidden" name="txtPayMethodName" id="txtPayMethodName" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-4">
+
+                                                                        <div class="form-group">
+                                                                            <label>Date of Joining</label><span style="color:red" class="required">*</span>
+
+                                                                            <div class="input-group date" id="reservationdate" data-target-input="nearest">
+                                                                                <input type="text" class="form-control datetimepicker-input" data-target="#reservationdate" id="txtDateOfJoining" name="txtDateOfJoining"  value="@drhrEmployee["DateOfJoining"]" />
+                                                                                <div class="input-group-append" data-target="#reservationdate" data-toggle="datetimepicker">
+                                                                                    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tab-pane fade" id="customjobinfo" role="tabpanel" aria-labelledby="education">
+                                                                <h3>Education</h3>
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tab-pane fade" id="customfamily" role="tabpanel" aria-labelledby="Family">
+                                                                <h2>Family</h2>
+                                                            </div>
+                                                            <div class="tab-pane fade" id="customrefference" role="tabpanel" aria-labelledby="Reffernce">
+                                                                <h4>Refference</h4>
+                                                            </div>
+                                                            <div class="tab-pane fade" id="customsalaryinfo" role="tabpanel" aria-labelledby="SalaryInfo">
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <h5>Allowance</h5>
+                                                                        <table id="tbAllowance" class="table table-bordered table-hover">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>Sr</th>
+                                                                                    <th>Code</th>
+                                                                                    <th>Name</th>
+                                                                                    <th>Amount</th>
+
+                                                                                </tr>
+
+
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach (System.Data.DataRow drEmployeeAllowance in (dthrEmployeeAllowance as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    <tr>
+                                                                                        <td>@AllowanceCounter</td>
+                                                                                        <td>
+                                                                                            @drEmployeeAllowance["AllowanceCode"]
+                                                                                            <input type="hidden" name="txtEmployeeAllowaceId[]" id="txtAllowaceId" value="@drEmployeeAllowance["Id"]" />
+                                                                                        </td>
+                                                                                        <td>@drEmployeeAllowance["AllowanceName"]</td>
+                                                                                        <td>
+                                                                                            <input type="hidden" name="txtAllowaceId[]" id="txtAllowaceId" value="@drEmployeeAllowance["AllowanceId"]" />
+                                                                                            <input type="hidden" name="txtAllowanceCode[]" id="txtAllowanceCode" value="@drEmployeeAllowance["AllowanceCode"]" />
+                                                                                            <input type="hidden" name="txtAllowanceName[]" id="txtAllowanceName" value="@drEmployeeAllowance["AllowanceName"]" />
+
+
+                                                                                            <input type="number" name="txtAllowance[]" id="txtAllowance" value="@drEmployeeAllowance["AllowanceAmount"]" />
+
+
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    AllowanceCounter = AllowanceCounter + 1;
+                                                                                }
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <h5>Deduction</h5>
+                                                                        <table id="tbDeduction" class="table table-bordered table-hover">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>Sr</th>
+                                                                                    <th>Code</th>
+                                                                                    <th>Name</th>
+                                                                                    <th>Amount</th>
+
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach (System.Data.DataRow drEmplpoyeeDeduction in (dthrEmployeeDeduction as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    <tr>
+                                                                                        <td>@DeductionCounter</td>
+                                                                                        <td>@drEmplpoyeeDeduction["DeductionCode"]</td>
+                                                                                        <td>@drEmplpoyeeDeduction["DeductionName"]</td>
+                                                                                        <td>
+                                                                                            <input type="hidden" id="txtDeductionId" name="txtEmployeeDeductionId[]" value="@drEmplpoyeeDeduction["Id"]" />
+                                                                                            <input type="hidden" id="txtDeductionId" name="txtDeductionId[]" value="@drEmplpoyeeDeduction["DeductionId"]" />
+                                                                                            <input type="hidden" id="txtDeductionCode" name="txtDeductionCode[]" value="@drEmplpoyeeDeduction["DeductionCode"]" />
+                                                                                            <input type="hidden" id="txtDeductionName" name="txtDeductionName[]" value="@drEmplpoyeeDeduction["DeductionName"]" />
+                                                                                            <input type="number" id="txtDeduction" name="txtDeduction[]" value="@drEmplpoyeeDeduction["DeductionAmount"]" />
+                                                                                        </td>
+
+                                                                                    </tr>
+                                                                                    DeductionCounter = DeductionCounter + 1;
+                                                                                }
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tab-pane fade" id="customleaveinfo" role="tabpanel" aria-labelledby="leaveinfo">
+                                                                <h4>Leave Information</h4>
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <table id="tbLeaves" class="table table-bordered table-hover">
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>Sr</th>
+                                                                                    <th>Code</th>
+                                                                                    <th>Name</th>
+                                                                                    <th>Allowed Leave</th>
+
+                                                                                </tr>
+
+
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @if (dthrLeaveType.Rows.Count > 0)
+                                                                                {
+                                                                                    foreach (System.Data.DataRow drhrLeaveType in (dthrLeaveType as System.Data.DataTable).Rows)
+                                                                                    {
+                                                                                        <tr>
+                                                                                            <td>@LeaveCounter</td>
+
+                                                                                            <td>
+                                                                                                <input type="hidden" name="txtEmployeeLeaveTypeId[]" id="txtEmployeeLeaveTypeId" value="@drhrLeaveType["Id"]" />
+                                                                                                <input type="hidden" name="txtLeaveTypeId[]" id="txtLeaveTypeId" value="@drhrLeaveType["LeaveTypeId"]" />
+                                                                                                <input type="hidden" name="txtLeaveTypeName[]" id="txtLeaveTypeName" value="@drhrLeaveType["LeaveTypeName"]" />
+                                                                                                <input type="hidden" name="txtLeaveTypeCode[]" id="txtLeaveTypeCode" value="@drhrLeaveType["LeaveCode"]" />
+                                                                                                @drhrLeaveType["LeaveCode"]
+                                                                                            </td>
+                                                                                            <td>@drhrLeaveType["LeaveTypeName"]</td>
+                                                                                            <td><input type="number" name="txtLeaveType[]" id="txtLeaveType" value="@drhrLeaveType["Entitlement"]" /></td>
+                                                                                        </tr>
+                                                                                        LeaveCounter = LeaveCounter + 1;
+                                                                                    }
+                                                                                }
+                                                                            </tbody>
+
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tab-pane fade" id="custombankinfo" role="tabpanel" aria-labelledby="Reffernce">
+                                                                <h4>Bank Information</h4>
+                                                                <input type="hidden" name="hdBankInfoId" value="@dthrEmployeeBankInfo.Rows[0]["Id"]" />
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Bank Name</label>
+                                                                            <div class="col-md-6 col-lg-6 col-sm-6">
+                                                                                <input type="text" class="form-control" id="txtBankName" name="txtBankName" placeholder="Bank Name" value="@dthrEmployeeBankInfo.Rows[0]["BankName"]">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Bank Branch</label>
+                                                                            <div class="col-md-6 col-lg-6 col-sm-6">
+                                                                                <input type="text" class="form-control" id="txtBankBranch" name="txtBankBranch" placeholder="Bank Branch" value="@dthrEmployeeBankInfo.Rows[0]["BranchName"]">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Branch Code</label>
+                                                                            <div class="col-md-6 col-lg-6 col-sm-6">
+                                                                                <input type="text" class="form-control" id="txtBranchCode" name="txtBranchCode" placeholder="Bank Brach Code" value="@dthrEmployeeBankInfo.Rows[0]["BranchCode"]">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Account Title</label>
+                                                                            <div class="col-md-6 col-lg-6 col-sm-6">
+                                                                                <input type="text" class="form-control" id="txtAccountTitle" name="txtAccountTitle" placeholder="Account Title" value="@dthrEmployeeBankInfo.Rows[0]["AccountTitle"]">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-3 col-lg-3 col-sm-3 col-form-label">Account Number</label>
+                                                                            <div class="col-md-9 col-lg-9 col-sm-9">
+                                                                                <input type="text" class="form-control" id="txtAccountNumber" name="txtAccountNumber" placeholder="Account Number" value="@dthrEmployeeBankInfo.Rows[0]["AccountNumber"]">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    <!-- /.card -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer">
+
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+
+                                            <button type="button" class="btn btn-default float-right">Cancel</button>
+                                        </div>
+
+                                        </div>
+                                     </div>   
+                                 </form>
+                        </div>
+                    }
+
+
+                    <!-- /.row -->
+                </div>
+                <!-- /.container-fluid -->
+            </section>
+            <!-- /.content -->
+        }
+    }
+    </div>
+
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        //Initialize Select2 Elements
+        $('.select2').select2()
+
+        //Initialize Select2 Elements
+        $('.select2bs4').select2({
+            theme: 'bootstrap4'
+        })
+
+
+
+        //Date range picker
+        $('#reservationdate').datetimepicker({
+            format: 'L'
+        });
+        //Date range picker
+        $('#joiningdate').datetimepicker({
+            format: 'L'
+        });
+        //Date range picker
+        $('#reservation').daterangepicker()
+        //Date range picker with time picker
+        $('#reservationtime').daterangepicker({
+            timePicker: true,
+            timePickerIncrement: 30,
+            locale: {
+                format: 'MM/DD/YYYY hh:mm A'
+            }
+        })
+        //Date range as a button
+        $('#daterange-btn').daterangepicker(
+            {
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                },
+                startDate: moment().subtract(29, 'days'),
+                endDate: moment()
+            },
+            function (start, end) {
+                $('#reportrange span').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'))
+            }
+        )
+
+
+        $("input[data-bootstrap-switch]").each(function () {
+            $(this).bootstrapSwitch('state', $(this).prop('checked'));
+        });
+
+        $("#cmbNationality").change(function () {
+            $("#txtNationality").val($("#cmbNationality option:selected").text());
+        }).change();
+
+        $("#cmbReligion").change(function () {
+            $("#txtRegligion").val($("#cmbReligion option:selected").text());
+        }).change();
+
+        $("#cmbFactory").change(function () {
+            $("#txtFactory").val($("#cmbFactory option:selected").text());
+        }).change();
+
+        $("#cmbGroup").change(function () {
+            $("#txtGroup").val($("#cmbGroup option:selected").text());
+        }).change();
+
+        $("#cmbDepartment").change(function () {
+            $("#txtDepartment").val($("#cmbDepartment option:selected").text());
+        }).change();
+
+        $("#cmbDesignation").change(function () {
+            $("#txtDesignation").val($("#cmbDesignation option:selected").text());
+        }).change();
+
+        $("#cmbGrade").change(function () {
+            $("#txtGrade").val($("#cmbGrade option:selected").text());
+        }).change();
+
+        $("#cmbEmployeeCategory").change(function () {
+            $("#txtEmployeeCategory").val($("#cmbEmployeeCategory option:selected").text());
+        }).change();
+
+        $("#typeform").validate({
+            rules: {
+                txtFullName: {
+                    required: true
+                },
+                txtControlNo: {
+                    required: true
+                },
+                txtDateOfJoining: {
+                    required: true
+                },
+                txtDateOfBirth: {
+                    required: true
+                },
+                cmbFactory: {
+                    required: true
+                },
+                cmbGroup: {
+                    required: true
+                },
+                cmbDepartment: {
+                    required: true
+                },
+                cmbDesignation: {
+                    required: true
+                },
+                cmbEmployeeCategory: {
+                    required: true
+                }
+                ,
+                cmbEmployeeCategory: {
+                    required: true
+                },
+                cmbJobStatus: {
+                    required: true
+                },
+                cmbSalaryPayMethod: {
+                    required: true
+                }
+            },
+            messages: {
+                txtFullName: {
+                    required: "Employee Name is required.",
+                },
+                txtControlNo: {
+                    required: "Employee Control Number is required.",
+                },
+                txtDateOfJoining: {
+                    required: "Date of Joining is required.",
+                },
+                txtDateOfBirth: {
+                    required: "Date of Birth is required.",
+                },
+
+            }
+        });
+    });
+</script>
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+    .error {
+        color: red;
+    }
+</style>

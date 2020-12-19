@@ -1,0 +1,415 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using DBConnect.Models.DL.DataAccess;
+using System.Data.SqlClient;
+using System.Data;
+using InventoryBO;
+
+namespace InventoryBL
+{
+    public class ItemBL
+    {
+        public List<ItemBO> LoadItem()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_load_item";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<ItemBO> lst = new List<ItemBO>();
+          
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ItemBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Code = dr["Code"].ToString(),
+                        Name = dr["Name"].ToString(),
+                        BarCode = dr["BarCode"].ToString(),
+                        Picture = dr["Picture"].ToString(),
+                        SalePrice = Convert.ToDouble(dr["SalePrice"]),
+                        PurchasePrice = Convert.ToDouble(dr["PurchasePrice"]),
+                        NetPrice = Convert.ToDouble(dr["NetPrice"]),
+                        TaxRate = Convert.ToDouble(dr["TaxRate"]),
+                        MinStockValue = Convert.ToDouble(dr["MinStockValue"]),
+                        BrandId = Convert.ToInt32(dr["BrandId"].ToString()),
+                        BrandName = dr["BrandName"].ToString(),
+                        CategoryId = Convert.ToInt32(dr["CategoryId"].ToString()),
+                        CategoryName = dr["CategoryName"].ToString(),
+                        ItemTypeId = Convert.ToInt32(dr["ItemTypeId"].ToString()),
+                        ItemTypeName = dr["ItemTypeName"].ToString(),
+                      sStatus = dr["Status"].ToString()
+                      
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<ItemBO> SaveItem(ItemBO objItemBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_insert_item";
+
+            sqlCmd.Parameters.AddWithValue("@Code", objItemBO.Code);
+            sqlCmd.Parameters.AddWithValue("@Name", objItemBO.Name);
+            sqlCmd.Parameters.AddWithValue("@BarCode", objItemBO.BarCode);
+            sqlCmd.Parameters.AddWithValue("@Picture", objItemBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@SalePrice", objItemBO.SalePrice);
+            sqlCmd.Parameters.AddWithValue("@TaxValue", objItemBO.TaxValue);
+            sqlCmd.Parameters.AddWithValue("@PurchasePrice", objItemBO.PurchasePrice);
+            sqlCmd.Parameters.AddWithValue("@NetPrice", objItemBO.NetPrice);
+            sqlCmd.Parameters.AddWithValue("@TaxRate", objItemBO.TaxRate);
+            sqlCmd.Parameters.AddWithValue("@MinStockValue", objItemBO.MinStockValue);
+            sqlCmd.Parameters.AddWithValue("@BrandId", objItemBO.BrandId);
+            sqlCmd.Parameters.AddWithValue("@BrandName", objItemBO.BrandName);
+            sqlCmd.Parameters.AddWithValue("@CategoryId", objItemBO.CategoryId);
+            sqlCmd.Parameters.AddWithValue("@CategoryName", objItemBO.CategoryName);
+            sqlCmd.Parameters.AddWithValue("@ItemTypeId", objItemBO.ItemTypeId);
+            sqlCmd.Parameters.AddWithValue("@ItemTypeName", objItemBO.ItemTypeName);
+            sqlCmd.Parameters.AddWithValue("@AttributeId", objItemBO.AttributeId);
+            sqlCmd.Parameters.AddWithValue("@AttributeName", objItemBO.AttributeName);
+            sqlCmd.Parameters.AddWithValue("@Status", objItemBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", objItemBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", objItemBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", objItemBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", objItemBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@Location", objItemBO.Location);
+            sqlCmd.Parameters.AddWithValue("@RackNo", objItemBO.RackNo);
+            sqlCmd.Parameters.AddWithValue("@StoreId", objItemBO.StoreId);
+            sqlCmd.Parameters.AddWithValue("@StoreName", objItemBO.StoreName);
+
+
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<ItemBO> lst = new List<ItemBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ItemBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Code = dr["Code"].ToString(),
+                        Name = dr["Name"].ToString(),
+                        BarCode = dr["BarCode"].ToString(),
+                        Picture = dr["Picture"].ToString(),
+                        SalePrice = Convert.ToDouble(dr["SalePrice"]),
+                        //TaxValue = Convert.ToDouble(dr["TaxValue"]),
+                        PurchasePrice = Convert.ToDouble(dr["PurchasePrice"]),
+                        NetPrice = Convert.ToDouble(dr["NetPrice"]),
+                        TaxRate = Convert.ToDouble(dr["TaxRate"]),
+                        MinStockValue = Convert.ToDouble(dr["MinStockValue"]),
+                        BrandId = Convert.ToInt32(dr["BrandId"].ToString()),
+                        BrandName = dr["BrandName"].ToString(),
+                        CategoryId = Convert.ToInt32(dr["CategoryId"].ToString()),
+                        CategoryName = dr["CategoryName"].ToString(),
+                        ItemTypeId = Convert.ToInt32(dr["ItemTypeId"].ToString()),
+                        ItemTypeName = dr["ItemTypeName"].ToString(),
+                        AttributeId = Convert.ToInt32(dr["AttributeId"].ToString()),
+                        AttributeName = dr["AttributeName"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        Location = dr["Location"].ToString(),
+                        RackNo = dr["RackNo"].ToString(),
+                        //StoreId = Convert.ToInt32(dr["StoreId"].ToString()),
+                        StoreName = dr["StoreName"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public int SaveInventoryItem(ItemBO objItemBO,DataTable dtStore,DataTable dtVendor,DataTable dtAttribute)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_insert_item_new";
+
+            sqlCmd.Parameters.AddWithValue("@Code", objItemBO.Code);
+            sqlCmd.Parameters.AddWithValue("@Name", objItemBO.Name);
+            sqlCmd.Parameters.AddWithValue("@BarCode", objItemBO.BarCode);
+            sqlCmd.Parameters.AddWithValue("@Picture", objItemBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@SalePrice", objItemBO.SalePrice);
+            sqlCmd.Parameters.AddWithValue("@TaxValue", objItemBO.TaxValue);
+            sqlCmd.Parameters.AddWithValue("@PurchasePrice", objItemBO.PurchasePrice);
+            sqlCmd.Parameters.AddWithValue("@NetPrice", objItemBO.NetPrice);
+            sqlCmd.Parameters.AddWithValue("@TaxRate", objItemBO.TaxRate);
+            sqlCmd.Parameters.AddWithValue("@MinStockValue", objItemBO.MinStockValue);
+            sqlCmd.Parameters.AddWithValue("@BrandId", objItemBO.BrandId);
+            sqlCmd.Parameters.AddWithValue("@BrandName", objItemBO.BrandName);
+            sqlCmd.Parameters.AddWithValue("@CategoryId", objItemBO.CategoryId);
+            sqlCmd.Parameters.AddWithValue("@CategoryName", objItemBO.CategoryName);
+            sqlCmd.Parameters.AddWithValue("@ItemTypeId", objItemBO.ItemTypeId);
+            sqlCmd.Parameters.AddWithValue("@ItemTypeName", objItemBO.ItemTypeName);
+            sqlCmd.Parameters.AddWithValue("@Status", objItemBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", objItemBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", objItemBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", objItemBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", objItemBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@UnitId", objItemBO.UnitId);
+            sqlCmd.Parameters.AddWithValue("@UnitName", objItemBO.UnitName);
+
+            sqlCmd.Parameters.AddWithValue("@type_item_store", dtStore);
+            sqlCmd.Parameters.AddWithValue("@type_item_vendor", dtVendor);
+            sqlCmd.Parameters.AddWithValue("@type_item_attribute", dtAttribute);
+
+
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+          
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                return 1;
+
+            }
+            else
+            {
+                return 0;
+            }
+            
+        }
+        public int UpdateInventoryItem(ItemBO objItemBO, DataTable dtStore, DataTable dtVendor, DataTable dtAttribute)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_update_item_new";
+            sqlCmd.Parameters.AddWithValue("@Id", objItemBO.Id);
+            sqlCmd.Parameters.AddWithValue("@Code", objItemBO.Code);
+            sqlCmd.Parameters.AddWithValue("@Name", objItemBO.Name);
+            sqlCmd.Parameters.AddWithValue("@BarCode", objItemBO.BarCode);
+            sqlCmd.Parameters.AddWithValue("@Picture", objItemBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@SalePrice", objItemBO.SalePrice);
+            sqlCmd.Parameters.AddWithValue("@TaxValue", objItemBO.TaxValue);
+            sqlCmd.Parameters.AddWithValue("@PurchasePrice", objItemBO.PurchasePrice);
+            sqlCmd.Parameters.AddWithValue("@NetPrice", objItemBO.NetPrice);
+            sqlCmd.Parameters.AddWithValue("@TaxRate", objItemBO.TaxRate);
+            sqlCmd.Parameters.AddWithValue("@MinStockValue", objItemBO.MinStockValue);
+            sqlCmd.Parameters.AddWithValue("@BrandId", objItemBO.BrandId);
+            sqlCmd.Parameters.AddWithValue("@BrandName", objItemBO.BrandName);
+            sqlCmd.Parameters.AddWithValue("@CategoryId", objItemBO.CategoryId);
+            sqlCmd.Parameters.AddWithValue("@CategoryName", objItemBO.CategoryName);
+            sqlCmd.Parameters.AddWithValue("@ItemTypeId", objItemBO.ItemTypeId);
+            sqlCmd.Parameters.AddWithValue("@ItemTypeName", objItemBO.ItemTypeName);
+            sqlCmd.Parameters.AddWithValue("@Status", objItemBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", objItemBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", objItemBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@UnitId", objItemBO.UnitId);
+            sqlCmd.Parameters.AddWithValue("@UnitName", objItemBO.UnitName);
+            sqlCmd.Parameters.AddWithValue("@type_item_store", dtStore);
+            sqlCmd.Parameters.AddWithValue("@type_item_vendor", dtVendor);
+            sqlCmd.Parameters.AddWithValue("@type_item_attribute", dtAttribute);
+
+
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                return 1;
+
+            }
+            else
+            {
+                return 0;
+            }
+
+        }
+        public List<ItemBO> UpdateItem(ItemBO objItemBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_update_item";
+            sqlCmd.Parameters.AddWithValue("@Id", objItemBO.Id);
+            sqlCmd.Parameters.AddWithValue("@Code", objItemBO.Code);
+            sqlCmd.Parameters.AddWithValue("@Name", objItemBO.Name);
+            sqlCmd.Parameters.AddWithValue("@BarCode", objItemBO.BarCode);
+            sqlCmd.Parameters.AddWithValue("@Picture", objItemBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@SalePrice", objItemBO.SalePrice);
+            sqlCmd.Parameters.AddWithValue("@TaxValue", objItemBO.TaxValue);
+            sqlCmd.Parameters.AddWithValue("@PurchasePrice", objItemBO.PurchasePrice);
+            sqlCmd.Parameters.AddWithValue("@NetPrice", objItemBO.NetPrice);
+            sqlCmd.Parameters.AddWithValue("@TaxRate", objItemBO.TaxRate);
+            sqlCmd.Parameters.AddWithValue("@MinStockValue", objItemBO.MinStockValue);
+            sqlCmd.Parameters.AddWithValue("@BrandId", objItemBO.BrandId);
+            sqlCmd.Parameters.AddWithValue("@BrandName", objItemBO.BrandName);
+            sqlCmd.Parameters.AddWithValue("@CategoryId", objItemBO.CategoryId);
+            sqlCmd.Parameters.AddWithValue("@CategoryName", objItemBO.CategoryName);
+            sqlCmd.Parameters.AddWithValue("@ItemTypeId", objItemBO.ItemTypeId);
+            sqlCmd.Parameters.AddWithValue("@ItemTypeName", objItemBO.ItemTypeName);
+            sqlCmd.Parameters.AddWithValue("@AttributeId", objItemBO.AttributeId);
+            sqlCmd.Parameters.AddWithValue("@AttributeName", objItemBO.AttributeName);
+            sqlCmd.Parameters.AddWithValue("@Status", objItemBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", objItemBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", objItemBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@Location", objItemBO.Location);
+            sqlCmd.Parameters.AddWithValue("@RackNo", objItemBO.RackNo);
+            sqlCmd.Parameters.AddWithValue("@StoreId", objItemBO.StoreId);
+            sqlCmd.Parameters.AddWithValue("@StoreName", objItemBO.StoreName);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<ItemBO> lst = new List<ItemBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ItemBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Code = dr["Code"].ToString(),
+                        Name = dr["Name"].ToString(),
+                        BarCode = dr["BarCode"].ToString(),
+                        Picture = dr["Picture"].ToString(),
+                        SalePrice = Convert.ToDouble(dr["SalePrice"]),
+                        //TaxValue = Convert.ToDouble(dr["TaxValue"]),
+                        PurchasePrice = Convert.ToDouble(dr["PurchasePrice"]),
+                        NetPrice = Convert.ToDouble(dr["NetPrice"]),
+                        TaxRate = Convert.ToDouble(dr["TaxRate"]),
+                        MinStockValue = Convert.ToDouble(dr["MinStockValue"]),
+                        BrandId = Convert.ToInt32(dr["BrandId"].ToString()),
+                        BrandName = dr["BrandName"].ToString(),
+                        CategoryId = Convert.ToInt32(dr["CategoryId"].ToString()),
+                        CategoryName = dr["CategoryName"].ToString(),
+                        ItemTypeId = Convert.ToInt32(dr["ItemTypeId"].ToString()),
+                        ItemTypeName = dr["ItemTypeName"].ToString(),
+                        AttributeId = Convert.ToInt32(dr["AttributeId"].ToString()),
+                        AttributeName = dr["AttributeName"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        Location = dr["Location"].ToString(),
+                        RackNo = dr["RackNo"].ToString(),
+                        //StoreId = Convert.ToInt32(dr["StoreId"].ToString()),
+                        StoreName = dr["StoreName"].ToString(),
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<ItemBO> DeleteItem(ItemBO objItemBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_delete_item";
+            sqlCmd.Parameters.AddWithValue("@Id", objItemBO.Id);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<ItemBO> lst = new List<ItemBO>();
+           
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ItemBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                        // Status = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<ItemBO> LoadItemById(ItemBO objItemBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_load_item_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", objItemBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            List<ItemBO> lst = new List<ItemBO>();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ItemBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Code = dr["Code"].ToString(),
+                        Name = dr["Name"].ToString(),
+                        BarCode = dr["BarCode"].ToString(),
+                        Picture = dr["Picture"].ToString(),
+                        SalePrice = Convert.ToDouble(dr["SalePrice"]),
+                        //TaxValue = Convert.ToDouble(dr["TaxValue"]),
+                        PurchasePrice = Convert.ToDouble(dr["PurchasePrice"]),
+                        NetPrice = Convert.ToDouble(dr["NetPrice"]),
+                        TaxRate = Convert.ToDouble(dr["TaxRate"]),
+                        MinStockValue = Convert.ToDouble(dr["MinStockValue"]),
+                        BrandId = Convert.ToInt32(dr["BrandId"].ToString()),
+                        BrandName = dr["BrandName"].ToString(),
+                        CategoryId = Convert.ToInt32(dr["CategoryId"].ToString()),
+                        CategoryName = dr["CategoryName"].ToString(),
+                        ItemTypeId = Convert.ToInt32(dr["ItemTypeId"].ToString()),
+                        ItemTypeName = dr["ItemTypeName"].ToString(),
+                        AttributeId = Convert.ToInt32(dr["AttributeId"].ToString()),
+                        AttributeName = dr["AttributeName"].ToString(),
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                        Location = dr["Location"].ToString(),
+                        RackNo = dr["RackNo"].ToString(),
+                        //StoreId = Convert.ToInt32(dr["StoreId"].ToString()),
+                        StoreName = dr["StoreName"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataSet LoadIventoryLookup()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_item_lookup";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+        public DataSet LoadEditIventoryLookup(ItemBO objItemBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_item_edit_lookup";
+            sqlCmd.Parameters.AddWithValue("@ItemId", objItemBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+    }
+}

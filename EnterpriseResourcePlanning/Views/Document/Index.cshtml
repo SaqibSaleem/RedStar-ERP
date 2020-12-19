@@ -1,0 +1,458 @@
+﻿@if (ViewData["Document"] != null)
+{
+    System.Data.DataSet dsDocumentLookup = ViewData["Document"] as System.Data.DataSet;
+    System.Data.DataTable dtDocumentType = dsDocumentLookup.Tables[0];
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Document Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Document</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Add New Document</h3>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Document</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form class="form-horizontal" method="post" id="typeform">
+                                    <div class="card-body">
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Document Name</label>
+                                            <div class="col-sm-10">
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                                <input type="text" class="form-control" id="DocumentName" name="DocumentName" placeholder="Document Name">
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Document</label>
+                                            <div class="col-sm-8">
+                                                <input type="file" class="form-control" id="DocumentUrl" name="DocumentUrl">
+
+                                            </div>
+                                            <div class="col-sm-2">
+                                                <img id="imgSrc" src="" width="75" height="75" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Document Type</label>
+                                            <div class="col-sm-8">
+                                                <select class="form-control" name="DocumentTypeId" id="DocumentTypeId">
+                                                    <option value="-1">Select Type</option>
+                                                    @if (dtDocumentType.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtDocumentType.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["DocumentTypeName"].ToString()</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="DocumentTypeName" id="DocumentTypeName" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                            <div class="col-sm-9">
+                                                <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <div class="card-footer">
+                                        @if (Session["AddRight"] as String == "True")
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                        }
+                                        <button type="submit" class="btn btn-default float-right">Cancel</button>
+                                    </div>
+                                    <!-- /.card-footer -->
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        @if (Session["ViewRight"] as String == "True")
+                        {
+                            <div class="card">
+
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="example2" class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Sr #</th>
+                                                <th>Document Name</th>
+                                                <th>Document Type Name </th>
+                                                <th>Status</th>
+                                                <th>Manage</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbCmsType"></tbody>
+                                    </table>
+
+                                </div>
+                                <!-- /.card-body -->
+                            </div>
+                            <!-- /.card -->
+                            <!-- /.card -->
+                        }
+                    </div>
+                    <!-- /.col -->
+                </div>
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+}
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        $("#DocumentTypeId").change(function () {
+            $("#DocumentTypeName").val($("#DocumentTypeId option:selected").text());
+        }).change();
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+         LoadData();
+
+
+        $("#typeform").validate({
+            rules: {
+                DocumentName: {
+                    required: true
+                },
+            },
+            messages: {
+                DocumentName: {
+                    required: "Please fill this field",
+                },
+            },
+            errorElement: "span",
+            errorPlacement: function (error, element) {
+                error.addClass('Invalid-feedback');
+                element.closest('.form-group').append(error);
+            },
+            highlight: function (element, errorClass, validClass) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element, errorClass, validClass) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+    });
+
+    $.validator.setDefaults({
+        submitHandler: function (e) {
+
+            if ($("#btnSaveUpdate").text() == "Save") {
+
+                    var formData = new FormData();
+                    $('#example2').dataTable().fnClearTable();
+                    $('#example2').dataTable().fnDestroy();
+                    var valdata = $("#typeform").serialize();
+                var files = $("#DocumentUrl").get(0).files;
+                   // alert(files[0].name);
+                    formData.append("file", files[0]);
+
+                formData.append("DocumentTypeId", $('#DocumentTypeId').val());
+                formData.append("DocumentTypeName", $('#DocumentTypeName').val());
+                formData.append("DocumentName", $('#DocumentName').val());
+                    formData.append("Status", $("input[name='Status']:checked").val());
+                    $.ajax({
+                        type: "POST",
+                        url: '/Document/SaveDocument',
+                        cache: false,
+                        contentType: false, // Not to set any content header
+                        processData: false, // Not to process data
+                        data: formData,
+
+                        success: function (response) {
+                            Clearfields();
+                            var html = '';
+                            var Counter = 1;
+                            $.each(response, function (key, item) {
+                                html += '<tr>';
+                                html += '<td>' + Counter + '</td>';
+                                html += '<td>' + item.DocumentName + '</td>';
+                                html += '<td>' + item.DocumentTypeName + '</td>';
+                                html += '<td>' + item.sStatus + '</td>';
+                                //html += '<td><img src=' + item.Picture + ' width="75" height="75"></td>';
+
+
+
+                                  html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                                    @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                                    html += '</td>';
+                                Counter++;
+                            });
+
+                            $('#tbCmsType').html(html);
+
+                            $('#example2').DataTable({
+                                dom: 'Bfrtip',
+                                buttons: [
+                                    'copyHtml5',
+                                    'excelHtml5',
+                                    'csvHtml5',
+                                    'pdfHtml5'
+                                ],
+                                "paging": true,
+                                "lengthChange": true,
+                                "searching": true,
+                                "ordering": true,
+                                "info": true,
+                                "autoWidth": false,
+                                "responsive": true,
+
+                            });
+                        }
+                    });
+                }
+            else if ($("#btnSaveUpdate").text() == "Update") {
+
+                var formData = new FormData();
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                var valdata = $("#typeform").serialize();
+                var files = $("#DocumentUrl").get(0).files;
+                alert(files[0].name);
+                formData.append("file", files[0]);
+                formData.append("hdId", $('#hdId').val());
+                formData.append("DocumentTypeId", $('#DocumentTypeId').val());
+                formData.append("DocumentTypeName", $('#DocumentTypeName').val());
+                formData.append("DocumentName", $('#DocumentName').val());
+                    formData.append("Status", $("input[name='Status']:checked").val());
+                    $.ajax({
+                        type: "POST",
+                        url: '/Document/UpdateDocument',
+                        cache: false,
+                        contentType: false, // Not to set any content header
+                        processData: false, // Not to process data
+                        data: formData,
+                        success: function (response) {
+                            var html = '';
+                            var Counter = 1;
+                            $.each(response, function (key, item) {
+                                Clearfields();
+                                html += '<tr>';
+                                html += '<td>' + Counter + '</td>';
+                                html += '<td>' + item.DocumentName + '</td>';
+                                html += '<td>' + item.DocumentTypeName + '</td>';
+                                html += '<td>' + item.sStatus + '</td>';
+                                //html += '<td><img src=' + item.Picture + ' width="75" height="75"></td>';
+                                  html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                                    @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                                    html += '</td>';
+                                Counter++;
+                            });
+
+                            $('#tbCmsType').html(html);
+
+                            $('#example2').DataTable({
+                                dom: 'Bfrtip',
+                                buttons: [
+                                    'copyHtml5',
+                                    'excelHtml5',
+                                    'csvHtml5',
+                                    'pdfHtml5'
+                                ],
+                                "paging": true,
+                                "lengthChange": true,
+                                "searching": true,
+                                "ordering": true,
+                                "info": true,
+                                "autoWidth": false,
+                                "responsive": true,
+
+                            });
+                        }
+                    });
+                }
+        }
+    });
+
+    function LoadData() {
+
+            $.ajax({
+                type: "GET",
+                url: '/Document/LoadDocument',
+                data: $(this).serialize(),
+                success: function (response) {
+                    var html = '';
+                    var Counter = 1;
+                    $.each(response, function (key, item) {
+
+                        html += '<tr>';
+                       html += '<td>' + Counter + '</td>';
+                        html += '<td>' + item.DocumentName + '</td>';
+                        html += '<td>' + item.DocumentTypeName + '</td>';
+                        html += '<td>' + item.sStatus + '</td>';
+                                //html += '<td><img src=' + item.Picture + ' width="75" height="75"></td>';
+                        html += '<td>';
+                       @if (Session["EditRight"] as String == "True")
+                         {
+                              <text>
+                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                </text>
+                        }
+                        @if (Session["DeleteRight"] as String == "True")
+                         {
+                              <text>
+                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                </text>
+                        }
+                        html += '</td>';
+                            Counter++;
+                        });
+
+                    $('#tbCmsType').html(html);
+                    $('#example2').DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'copyHtml5',
+                            'excelHtml5',
+                            'csvHtml5',
+                            'pdfHtml5'
+                        ],
+                        "paging": true,
+                        "lengthChange": true,
+                        "searching": true,
+                        "ordering": true,
+                        "info": true,
+                        "autoWidth": false,
+                        "responsive": true,
+
+                    });
+                }
+            });
+    }
+
+    function EditRecord(Id) {
+            $("#btnSaveUpdate").text("Update");
+            $("#hdHeading").text("Edit Brand");
+
+            $.ajax({
+                type: "GET",
+                url: '/Document/LoadDocumentById/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+                        $("#hdId").val(item.Id);
+                        $("#DocumentName").val(item.DocumentName);
+                        $("#DocumentTypeId").val(item.DocumentTypeId);
+                        $("#DocumentTypeName").val(item.DocumentTypeName);
+                        $("#imgSrc").attr("src", item.DocumentUrl);
+                        if (item.Status == 1) {
+                            $("#chkStatus").prop("checked", true);
+                        }
+                        else {
+                            $("#chkStatus").prop("checked", false);
+                        }
+
+
+                    });
+;                }
+            });
+    }
+
+    function DeleteRecord(Id) {
+            var result = confirm("Are you sure want to delete?");
+            if (result) {
+                //Logic to delete the item
+
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "GET",
+                    url: '/Document/DeleteDocument/' + Id,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        LoadData();
+                        Clearfields();
+                    }
+                });
+
+            }
+    }
+
+    function Clearfields() {
+        $('#DocumentName').val(null);
+        $("#chkStatus").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+        $('#DocumentUrl').val("");
+        $("#imgSrc").attr("src", null);
+        $('#DocumentTypeId').val('-1');
+    }
+
+</script>

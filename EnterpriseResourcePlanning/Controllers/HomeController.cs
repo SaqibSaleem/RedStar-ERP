@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using SecurityBO;
+using SecurityBL;
+using System.Data;
+using HrisBL;
+using HrisBO;
+namespace EnterpriseResourcePlanning.Controllers
+{
+    public class HomeController : Controller
+    {
+        public ActionResult Index()
+        {
+
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10017;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataTable dtSecurity = objSecZoneGateBL.LoadSecurityByZoneFormId(objSecZoneGateBO);
+            DataSet dsLeftMenu = objSecZoneGateBL.LoadLeftMenu(objSecZoneGateBO);
+            ViewData["dsLoadMenu"] = dsLeftMenu;
+            ViewData["leftmenu"] = "";
+            ViewData["leftmenuOpen"] = "";
+            return View();
+        }
+
+        public ActionResult About()
+        {
+            ViewBag.Message = "Your application description page.";
+
+            return View();
+        }
+
+        public ActionResult Contact()
+        {
+            ViewBag.Message = "Your contact page.";
+
+            return View();
+        }
+        public ActionResult AttendenceMobile()
+        {
+            return View();
+        }
+        public ActionResult AttendanceDetail(string id,string sDate)
+        {
+            ViewBag.Status = id;
+            ViewBag.sDate = sDate;
+            return View();
+        }
+    }
+}

@@ -1,0 +1,555 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4D4EDFF9-6A0A-4200-B658-06749EAF9AE4}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EnterpriseResourcePlanning</RootNamespace>
+    <AssemblyName>EnterpriseResourcePlanning</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Stimulsoft.Base, Version=2019.3.4.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Stimulsoft Designer 2019.3.4\Stimulsoft.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report, Version=2019.3.4.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Stimulsoft Designer 2019.3.4\Stimulsoft.Report.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Design">
+      <HintPath>C:\Program Files (x86)\Stimulsoft Designer 2019.3.4\Stimulsoft.Report.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Design.WebViewer, Version=2019.3.4.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Stimulsoft Designer 2019.3.4\Stimulsoft.Report.Design.WebViewer.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Mvc, Version=2019.3.4.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Stimulsoft Designer 2019.3.4\Stimulsoft.Report.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Web, Version=2019.3.4.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Stimulsoft Designer 2019.3.4\Stimulsoft.Report.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Win, Version=2019.3.4.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Stimulsoft Designer 2019.3.4\Stimulsoft.Report.Win.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.4\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.4\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AttendanceManagement\EmployeeAttendance\EmployeeAttendanceController.cs" />
+    <Compile Include="Controllers\AttendanceManagement\EmployeeLeaveApplication\EmployeeLeaveApplicationController.cs" />
+    <Compile Include="Controllers\AttendanceManagement\EmployeeShortLeave\EmployeeShortLeaveController.cs" />
+    <Compile Include="Controllers\AttendanceManagement\EmployeeTourManagement\EmployeeTourController.cs" />
+    <Compile Include="Controllers\AttendanceManagement\HolidayManagement\HolidayController.cs" />
+    <Compile Include="Controllers\BankManagement\BankController.cs" />
+    <Compile Include="Controllers\BillingManagement\BillingAmountController.cs" />
+    <Compile Include="Controllers\BillingManagement\BillingCategoryController.cs" />
+    <Compile Include="Controllers\BusinessTypeManagement\BusinessTypeController.cs" />
+    <Compile Include="Controllers\ComplaintManagement\CategoryController.cs" />
+    <Compile Include="Controllers\ComplaintManagement\CmsCategoryController.cs" />
+    <Compile Include="Controllers\ComplaintManagement\CmsComplaintCategoryController.cs" />
+    <Compile Include="Controllers\ComplaintManagement\CmsComplaintSubCategoryController.cs" />
+    <Compile Include="Controllers\ComplaintManagement\CmsIncidentCategoryController.cs" />
+    <Compile Include="Controllers\ComplaintManagement\Cms_incident_Sub_CategoryController.cs" />
+    <Compile Include="Controllers\ComplaintManagement\ComplaintDepartmentController.cs" />
+    <Compile Include="Controllers\ComplaintManagement\ComplaintNatureController.cs" />
+    <Compile Include="Controllers\ComplaintManagement\ComplaintTypeController.cs" />
+    <Compile Include="Controllers\ComplaintManagement\TypeController.cs" />
+    <Compile Include="Controllers\CourseTrainingManagement\CourseTrainingController.cs" />
+    <Compile Include="Controllers\DepartmentManagement\DepartmentController.cs" />
+    <Compile Include="Controllers\DesignationManagement\DesignationController.cs" />
+    <Compile Include="Controllers\EmployeeManagement\EmployeeController.cs" />
+    <Compile Include="Controllers\GeneralSettingManagement\CityManagement\CityController.cs" />
+    <Compile Include="Controllers\GeneralSettingManagement\CountryManagement\CountryController.cs" />
+    <Compile Include="Controllers\GeneralSettingManagement\FinancialYearManagement\FinancialYearController.cs" />
+    <Compile Include="Controllers\GeneralSettingManagement\NotificationTypeManagement\NotificationTypeController.cs" />
+    <Compile Include="Controllers\GeneralSettingManagement\StateManagement\StateController.cs" />
+    <Compile Include="Controllers\GradeManagement\GradeController.cs" />
+    <Compile Include="Controllers\GroupManagement\GroupController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\HrCategoryManagement\HrCategoryController.cs" />
+    <Compile Include="Controllers\IndustryManagement\IndustryController.cs" />
+    <Compile Include="Controllers\InstituteManagement\InstituteController.cs" />
+    <Compile Include="Controllers\InterestManagement\InterestController.cs" />
+    <Compile Include="Controllers\InventoryManagment\AttributeManagement\AttributeController.cs" />
+    <Compile Include="Controllers\InventoryManagment\BrandManagement\BrandController.cs" />
+    <Compile Include="Controllers\InventoryManagment\CategoryManagement\InvCategoryController.cs" />
+    <Compile Include="Controllers\InventoryManagment\DiscountTypeManagement\DiscountTypeController.cs" />
+    <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemController.cs" />
+    <Compile Include="Controllers\InventoryManagment\ItemTypeManagement\ItemTypeController.cs" />
+    <Compile Include="Controllers\InventoryManagment\StoreManagement\StoreController.cs" />
+    <Compile Include="Controllers\InventoryManagment\StoreRequisitionIssueItemManagement\StoreRequisitionIssueItemController.cs" />
+    <Compile Include="Controllers\InventoryManagment\StoreRequisitionManagement\StoreRequisitionController.cs" />
+    <Compile Include="Controllers\InventoryManagment\UnitManagement\UnitController.cs" />
+    <Compile Include="Controllers\InventoryManagment\VendorManagement\VendorController.cs" />
+    <Compile Include="Controllers\JobManagement\CareerLevelController.cs" />
+    <Compile Include="Controllers\JobManagement\JobCategoryController.cs" />
+    <Compile Include="Controllers\JobManagement\JobTypeController.cs" />
+    <Compile Include="Controllers\JobManagement\ResultTypeController.cs" />
+    <Compile Include="Controllers\JobStatusManagement\JobStatusController.cs" />
+    <Compile Include="Controllers\LeaveTypeManagement\LeaveTypeController.cs" />
+    <Compile Include="Controllers\LoanManagement\EmployeeLoanController.cs" />
+    <Compile Include="Controllers\NationalityManagement\NationalityController.cs" />
+    <Compile Include="Controllers\PayrollManagement\AllowanceManagement\AllowanceController.cs" />
+    <Compile Include="Controllers\PayrollManagement\DeductionManagement\DeductionController.cs" />
+    <Compile Include="Controllers\PayrollManagement\EmployeeAllowanceManagement\EmployeeAllowanceController.cs" />
+    <Compile Include="Controllers\PayrollManagement\EmployeeDeductionManagement\EmployeeDeductionController.cs" />
+    <Compile Include="Controllers\PayrollManagement\EmployeePayroll\EmployeePayrollController.cs" />
+    <Compile Include="Controllers\ProfressionManagement\ProfessionController.cs" />
+    <Compile Include="Controllers\RelationManagement\RelationController.cs" />
+    <Compile Include="Controllers\ReligionManagement\ReligionController.cs" />
+    <Compile Include="Controllers\ResidentManagement\EmployementTypeController.cs" />
+    <Compile Include="Controllers\ResidentManagement\ResidentController.cs" />
+    <Compile Include="Controllers\ResidentManagement\ResidentDomesticStaffController.cs" />
+    <Compile Include="Controllers\ResidentManagement\ResidentPropertyTypeController.cs" />
+    <Compile Include="Controllers\ResidentManagement\ResidentRegisterController.cs" />
+    <Compile Include="Controllers\ResidentManagement\ResidentTypeController.cs" />
+    <Compile Include="Controllers\ResidentManagement\ResidentVehcileController.cs" />
+    <Compile Include="Controllers\ResidentManagement\VehicleTypeController.cs" />
+    <Compile Include="Controllers\SecurityManagement\AddUserController.cs" />
+    <Compile Include="Controllers\SecurityManagement\FormsController.cs" />
+    <Compile Include="Controllers\SecurityManagement\ModuleController.cs" />
+    <Compile Include="Controllers\SecurityManagement\UserController.cs" />
+    <Compile Include="Controllers\SecurityManagement\ZoneController.cs" />
+    <Compile Include="Controllers\Setting\AttendanceMachineController.cs" />
+    <Compile Include="Controllers\Setting\CmsContentController.cs" />
+    <Compile Include="Controllers\Setting\DocumentController.cs" />
+    <Compile Include="Controllers\Setting\DocumentTypeController.cs" />
+    <Compile Include="Controllers\Setting\FactoryController.cs" />
+    <Compile Include="Controllers\ShiftManagement\EmployeeShiftController.cs" />
+    <Compile Include="Controllers\ShiftManagement\ShiftController.cs" />
+    <Compile Include="Controllers\SkillManagement\SkillController.cs" />
+    <Compile Include="Controllers\TestReportController.cs" />
+    <Compile Include="Controllers\ZKTecho\ZkTechoController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Content\Reports\newempreport.mdz" />
+    <Content Include="Content\Reports\rptEmployeeAttendance.mrt" />
+    <Content Include="Content\Reports\rptEmpReport.mdc" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Scripts\jquery-3.3.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.3.1.js" />
+    <Content Include="Scripts\jquery-3.3.1.min.js" />
+    <Content Include="Scripts\jquery-3.3.1.slim.js" />
+    <Content Include="Scripts\jquery-3.3.1.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Type\Index.cshtml" />
+    <Content Include="Views\Type\AddType.cshtml" />
+    <Content Include="Views\Type\EditType.cshtml" />
+    <Content Include="Views\Shared\footer.cshtml" />
+    <Content Include="Views\LeaveType\Index.cshtml" />
+    <Content Include="Views\Shared\_LayoutLoginRegister.cshtml" />
+    <Content Include="Views\User\Login.cshtml" />
+    <Content Include="Views\Shift\Index.cshtml" />
+    <Content Include="Views\Group\Index.cshtml" />
+    <Content Include="Views\Department\Index.cshtml" />
+    <Content Include="Views\Brand\Index.cshtml" />
+    <Content Include="Views\InvCategory\Index.cshtml" />
+    <Content Include="Views\Holiday\Index.cshtml" />
+    <Content Include="Views\Employee\Index.cshtml" />
+    <Content Include="Views\Allowance\Index.cshtml" />
+    <Content Include="Views\Deduction\Index.cshtml" />
+    <Content Include="Views\AttendanceMachine\Index.cshtml" />
+    <Content Include="Views\Employee\AddEmployee.cshtml" />
+    <Content Include="Views\Employee\EditEmployee.cshtml" />
+    <Content Include="Views\EmployeeShift\Index.cshtml" />
+    <Content Include="Views\EmployeeShift\ApplyNewShift.cshtml" />
+    <Content Include="Views\EmployeeAttendance\Index.cshtml" />
+    <Content Include="Views\EmployeeLeaveApplication\Index.cshtml" />
+    <Content Include="Views\EmployeeTour\Index.cshtml" />
+    <Content Include="Views\Designation\Index.cshtml" />
+    <Content Include="Views\Factory\Index.cshtml" />
+    <Content Include="Views\EmployeeAttendance\AddNewAttendance.cshtml" />
+    <Content Include="Views\EmployeeShortLeave\Index.cshtml" />
+    <Content Include="Views\Relation\Index.cshtml" />
+    <Content Include="Views\Interest\Index.cshtml" />
+    <Content Include="Views\Industry\Index.cshtml" />
+    <Content Include="Views\Nationality\Index.cshtml" />
+    <Content Include="Views\Institute\Index.cshtml" />
+    <Content Include="Views\Religion\Index.cshtml" />
+    <Content Include="Views\CourseTraining\Index.cshtml" />
+    <Content Include="Views\EmployeePayroll\Index.cshtml" />
+    <Content Include="Views\ItemType\Index.cshtml" />
+    <Content Include="Views\Unit\Index.cshtml" />
+    <Content Include="Views\Vendor\Index.cshtml" />
+    <Content Include="Views\Store\Index.cshtml" />
+    <Content Include="Views\Country\Index.cshtml" />
+    <Content Include="Views\State\Index.cshtml" />
+    <Content Include="Views\City\Index.cshtml" />
+    <Content Include="Views\Forms\Index.cshtml" />
+    <Content Include="Views\Module\Index.cshtml" />
+    <Content Include="Views\AddUser\Index.cshtml" />
+    <Content Include="Views\Zone\Index.cshtml" />
+    <Content Include="Views\Grade\Index.cshtml" />
+    <Content Include="Views\Item\Index.cshtml" />
+    <Content Include="Views\HrCategory\Index.cshtml" />
+    <Content Include="Views\Attribute\Index.cshtml" />
+    <Content Include="Views\EmployeeAttendance\AddNewDepartmentAttendance.cshtml" />
+    <Content Include="Views\TestReport\Index.cshtml" />
+    <Content Include="Views\EmployeeAttendance\EditEmployeeAttendance.cshtml" />
+    <Content Include="Views\User\Index.cshtml" />
+    <Content Include="Views\ResidentPropertyType\Index.cshtml" />
+    <Content Include="Views\ResidentType\Index.cshtml" />
+    <Content Include="Views\VehicleType\Index.cshtml" />
+    <Content Include="Views\JobCategory\Index.cshtml" />
+    <Content Include="Views\JobType\Index.cshtml" />
+    <Content Include="Views\Cms_incident_Sub_Category\Index.cshtml" />
+    <Content Include="Views\CmsCategory\Index.cshtml" />
+    <Content Include="Views\EmployeeAttendance\EmployeeDailyAttendanceRepotView.cshtml" />
+    <Content Include="Views\EmployeeAttendance\MissingCheckInOut.cshtml" />
+    <Content Include="Views\CmsComplaintCategory\Index.cshtml" />
+    <Content Include="Views\CmsComplaintSubCategory\Index.cshtml" />
+    <Content Include="Views\CmsIncidentCategory\Index.cshtml" />
+    <Content Include="Views\Resident\Index.cshtml" />
+    <Content Include="Views\ResidentRegister\Index.cshtml" />
+    <Content Include="Views\Profession\Index.cshtml" />
+    <Content Include="Views\BusinessType\Index.cshtml" />
+    <Content Include="Views\Bank\Index.cshtml" />
+    <Content Include="Views\CareerLevel\Index.cshtml" />
+    <Content Include="Views\ResultType\Index.cshtml" />
+    <Content Include="Views\BillingCategory\Index.cshtml" />
+    <Content Include="Views\BillingAmount\Index.cshtml" />
+    <Content Include="Views\ResidentVehcile\Index.cshtml" />
+    <Content Include="Views\Item\AddNewItem.cshtml" />
+    <Content Include="Views\Item\EditItem.cshtml" />
+    <Content Include="Views\EmployeeAttendance\EditProcessAttendance.cshtml" />
+    <Content Include="Views\EmployeeAttendance\OverTimeApproval.cshtml" />
+    <Content Include="Views\LoanType\Index.cshtml" />
+    <Content Include="Views\StoreRequisition\Index.cshtml" />
+    <Content Include="Views\StoreRequisition\AddNewStoreRequisition.cshtml" />
+    <Content Include="Views\DiscountType\Index.cshtml" />
+    <Content Include="Views\FinancialYear\Index.cshtml" />
+    <Content Include="Views\ComplaintNature\Index.cshtml" />
+    <Content Include="Views\EmployeeLoan\Index.cshtml" />
+    <Content Include="Views\DocumentType\Index.cshtml" />
+    <Content Include="Views\Document\Index.cshtml" />
+    <Content Include="Views\CmsContent\Index.cshtml" />
+    <Content Include="Views\NotificationType\Index.cshtml" />
+    <Content Include="Views\ComplaintType\Index.cshtml" />
+    <Content Include="Views\ComplaintDepartment\Index.cshtml" />
+    <Content Include="Views\JobStatus\Index.cshtml" />
+    <Content Include="Views\Skill\Index.cshtml" />
+    <Content Include="Views\Home\AttendenceMobile.cshtml" />
+    <Content Include="Views\Home\AttendanceDetail.cshtml" />
+    <Content Include="Views\Resident\AddNewResident.cshtml" />
+    <Content Include="Views\ResidentRegister\AddNewResidentRegister.cshtml" />
+    <Content Include="Views\EmployementType\Index.cshtml" />
+    <Content Include="Views\StoreRequisition\EditStoreRequisition.cshtml" />
+    <Content Include="Views\StoreRequisition\PrintStoreRequistion.cshtml" />
+    <Content Include="Views\Shared\_LayoutPrint.cshtml" />
+    <Content Include="Views\EmployeeLoan\AddEmployeeLoan.cshtml" />
+    <Content Include="Views\EmployeeLoan\EditEmployeeLoan.cshtml" />
+    <Content Include="Views\Resident\EditResident.cshtml" />
+    <Content Include="Views\EmployeeAllowance\Index.cshtml" />
+    <Content Include="Views\EmployeeDeduction\Index.cshtml" />
+    <Content Include="Views\StoreRequisitionIssueItem\Index.cshtml" />
+    <Content Include="Views\StoreRequisitionIssueItem\AddNewStoreRequisitionItemIssue.cshtml" />
+    <Content Include="Views\StoreRequisitionIssueItem\LoadIssueItemDetailPrintById.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Controllers\InventoryManagment\PurchaseOrderManagement\" />
+    <Folder Include="Models\" />
+    <Folder Include="Views\EditType\" />
+    <Folder Include="Views\ResidentDomesticStaff\" />
+    <Folder Include="Views\ZkTecho\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.3.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.3.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BillingBL\BillingBL.csproj">
+      <Project>{f04e449c-14c4-48eb-92e0-7be00fcd3cc6}</Project>
+      <Name>BillingBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BillingBO\BillingBO.csproj">
+      <Project>{9c5d2920-488c-4fa1-ab0a-092a021a78cd}</Project>
+      <Name>BillingBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CmsBL\CmsBL.csproj">
+      <Project>{7911a11c-d47e-49cd-933a-2146ee271208}</Project>
+      <Name>CmsBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CmsBO\CmsBO.csproj">
+      <Project>{0773a6fd-9905-45ea-9e6a-74acf10445a7}</Project>
+      <Name>CmsBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ComplaintBL\ComplaintBL.csproj">
+      <Project>{b99d2f7a-e114-4091-ab42-07af057ea4a1}</Project>
+      <Name>ComplaintBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ComplaintBO\ComplaintBO.csproj">
+      <Project>{13108ce6-ed08-46ec-bd6c-f3d1b802d1b8}</Project>
+      <Name>ComplaintBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\GeneralSettingBL\GeneralSettingBL.csproj">
+      <Project>{f6525015-a934-4a05-8e46-e15bf1a13558}</Project>
+      <Name>GeneralSettingBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\GeneralSettingBO\GeneralSettingBO.csproj">
+      <Project>{72f5cc32-d29f-4545-9bcd-07167f7b8edb}</Project>
+      <Name>GeneralSettingBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HrisBL\HrisBL.csproj">
+      <Project>{57295f29-5aff-492b-83eb-b810a2cad32e}</Project>
+      <Name>HrisBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\HrisBO\HrisBO.csproj">
+      <Project>{3a1fb1e5-f4dd-4ea6-8852-7a63a9ce6596}</Project>
+      <Name>HrisBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\InventoryBL\InventoryBL.csproj">
+      <Project>{a0e68501-f923-42c0-ae98-9ecff9a98431}</Project>
+      <Name>InventoryBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\InventoryBO\InventoryBO.csproj">
+      <Project>{89c86b26-26ec-45f9-a3f9-f269ced34874}</Project>
+      <Name>InventoryBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JobBL\JobBL.csproj">
+      <Project>{e5e21d76-2805-47ad-9c13-c7975fab72e0}</Project>
+      <Name>JobBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\JobBO\JobBO.csproj">
+      <Project>{d249dd19-cf2f-4d03-911e-fb5b7d387331}</Project>
+      <Name>JobBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LoanBL\LoanBL.csproj">
+      <Project>{f3678b5e-cb7c-455a-9dad-67cbcfc6cc64}</Project>
+      <Name>LoanBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LoanBO\LoanBO.csproj">
+      <Project>{aacd9199-9217-4591-a41c-68ed0b5f1db8}</Project>
+      <Name>LoanBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PayrollBL\PayrollBL.csproj">
+      <Project>{ceb785b9-e3c1-499d-918f-962583a0ac6d}</Project>
+      <Name>PayrollBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PayrollBO\PayrollBO.csproj">
+      <Project>{25359466-0642-46d0-953a-955ef8dad0ff}</Project>
+      <Name>PayrollBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ResidentbBO\ResidentbBO.csproj">
+      <Project>{e84ec3e5-0227-406b-b08f-a64d2dd799d6}</Project>
+      <Name>ResidentbBO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\ResidentsBL\ResidentsBL.csproj">
+      <Project>{e7a676bb-d9f4-4d93-9e43-c579847101d3}</Project>
+      <Name>ResidentsBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SecurityBL\SecurityBL.csproj">
+      <Project>{5f1c0b44-1992-46fc-a3da-f3c05e7e62e1}</Project>
+      <Name>SecurityBL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SecurityBO\SecurityBO.csproj">
+      <Project>{f1682845-af55-4639-a910-713461dbb93a}</Project>
+      <Name>SecurityBO</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="zkemkeeper">
+      <Guid>{FE9DED34-E159-408E-8490-B720A5E632C7}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>15765</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:15765/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

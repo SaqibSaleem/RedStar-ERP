@@ -1,0 +1,426 @@
+﻿@{
+    var blnStatus = true;
+
+}
+<div class="content-wrapper">
+    @if (ViewData["LeaveApplicationLookup"] != null)
+    {
+        System.Data.DataSet dsLeaveApplicationLookup = ViewData["LeaveApplicationLookup"] as System.Data.DataSet;
+        System.Data.DataTable dtHrEmployee = dsLeaveApplicationLookup.Tables[0];
+        System.Data.DataTable dtHrLeaveType = dsLeaveApplicationLookup.Tables[1];
+
+
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Leave Application Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Leave Application</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Add New Leave Application</h3>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Leave Application</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form class="form-horizontal" method="post" id="typeform">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Control Number</label>
+                                                    <select id="cmbControlNumber" name="cmbControlNumber" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select ControlNo</option>
+                                                        @foreach (System.Data.DataRow drEmployee in (dtHrEmployee as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drEmployee["Id"].ToString()">@drEmployee["ControlNumber"].ToString()</option>
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="txtControlNo" id="txtControlNo" />
+
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Employee Name</label>
+                                                    <select id="cmbEmployee" name="cmbEmployee" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select Employee</option>
+                                                        @foreach (System.Data.DataRow drEmployee in (dtHrEmployee as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drEmployee["Id"].ToString()">@drEmployee["FullName"].ToString()</option>
+                                                        }
+                                                    </select>
+                                                    <input type="hidden" name="txtEmployeeName" id="txtEmployeeName" />
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Leave Type</label>
+                                                    <select id="cmbLeaveType" name="cmbLeaveType" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select Leave Type</option>
+                                                        @foreach (System.Data.DataRow drHrLeaveType in (dtHrLeaveType as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drHrLeaveType["Id"].ToString()">@drHrLeaveType["Name"].ToString()</option>
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="txtLeaveType" id="txtLeaveType" />
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6"></div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>From Date</label>
+
+                                                    <input type="date" name="txtFromDate" id="txtFromDate" class="form-control" />
+
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>To Date</label>
+
+                                                    <input type="date" name="txtToDate" id="txtToDate" class="form-control" />
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Leave Full/Half Day</label>
+                                                    <select id="cmbLeaveFullHalf" name="cmbLeaveFullHalf" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select Full/Half Day</option>
+                                                        <option value="Full Day">Full Day</option>
+                                                        <option value="Half Day">Half Day</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Leave First/Second Half</label>
+                                                    <select id="cmbLeaveFirstSecond" name="cmbLeaveFirstSecond" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select First/Second Half</option>
+                                                        <option value="First Half">First Half</option>
+                                                        <option value="Second">Second Half</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Leave Status </label>
+                                                    <select id="cmbLeaveStatus" name="cmbLeaveStatus" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="1" selected="selected">Pending</option>
+                                                        <option value="2">Approved</option>
+                                                        <option value="3">Reject</option>
+                                                    </select>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Remarks </label>
+                                                  <textarea name="txtRemarks" id="txtRemarks" class="form-control"></textarea>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <div class="card-footer">
+                                        @if (Session["AddRight"] as String == "True")
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                        }
+                                        <button type="submit" class="btn btn-default float-right">Cancel</button>
+                                    </div>
+                                    <!-- /.card-footer -->
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        @if (Session["ViewRight"] as String == "True")
+                        {
+                            <div class="card">
+
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="example2" class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Sr #</th>
+                                                <th>Code</th>
+                                                <th>Name</th>
+                                                <th>Leave Type</th>
+                                                <th>From Date</th>
+                                                <th>To Date</th>
+                                                <th>Full/Half</th>
+                                                <th>First/Second</th>
+                                                <th>Leave Status</th>
+                                                <th>Total Leaves</th>
+                                                <th>Manage</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbCmsType"></tbody>
+                                    </table>
+
+                                </div>
+                                <!-- /.card-body -->
+                            </div>
+                            <!-- /.card -->
+                            <!-- /.card -->
+                        }
+                    </div>
+                    <!-- /.col -->
+                </div>
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    }
+    </div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    function LoadData() {
+        $.ajax({
+                        type: "POST",
+            url: '/EmployeeLeaveApplication/LoadData',
+                        data: $(this).serialize(),
+                        success: function (response) {
+                            var html = '';
+                            var Counter = 1;
+                            $.each(response, function (key, item) {
+                                html += '<tr>';
+                                html += '<td>' + Counter + '</td>';
+                                html += '<td>' + item.EmployeeCode + '</td>';
+                                html += '<td>' + item.EmployeeName + '</td>';
+                                html += '<td>' + item.LeaveTypeName + '</td>';
+                                var completedStartDate = new Date(parseInt(item.FromDate.replace("/Date(", "").replace(")/")));
+
+                                html += '<td>' + completedStartDate.getDate() + '/' + completedStartDate.getMonth() + '/' + completedStartDate.getFullYear() +'</td>';
+                                var completedEndDate = new Date(parseInt(item.ToDate.replace("/Date(", "").replace(")/")));
+
+                                html += '<td>' + completedEndDate.getDate() + '/' + completedEndDate.getMonth() + '/' + completedEndDate.getFullYear() + '</td>';
+                                html += '<td>' + item.LeaveStatus + '</td>';
+                                html += '<td>' + item.FirstSecondHalf + '</td>'
+                                html += '<td>' + item.FirstSecondHalf + '</td>';
+                                html += '<td>' + item.TotalLeaves + '</td>';
+                                  html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                                    @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                                    html += '</td>';
+                                Counter++;
+                            });
+
+                            $('#tbCmsType').html(html);
+
+                            $('#example2').DataTable({
+                                dom: 'Bfrtip',
+                                buttons: [
+                                    'copyHtml5',
+                                    'excelHtml5',
+                                    'csvHtml5',
+                                    'pdfHtml5'
+                                ],
+                                "paging": true,
+                                "lengthChange": true,
+                                "searching": true,
+                                "ordering": true,
+                                "info": true,
+                                "autoWidth": false,
+                                "responsive": true,
+
+                            });
+                        }
+                    });
+    }
+    function EditRecord() {
+
+    }
+    $(document).ready(function () {
+        LoadData();
+        $('.select2').select2()
+
+        //Initialize Select2 Elements
+        $('.select2bs4').select2({
+            theme: 'bootstrap4'
+        })
+        $("#cmbControlNumber").change(function () {
+
+            //alert('control');
+            $("#txtControlNo").val($("#cmbControlNumber option:selected").text());
+            var EmployeeId = $("#cmbControlNumber").val();
+            $("#cmbEmployee").val(EmployeeId).change();
+            //alert(EmployeeId);
+           // $("#cmbEmployee").prop('selectedIndex', EmployeeId);
+            //document.getElementById('#cmbEmployee').value = EmployeeId;
+        });
+        $("#cmbEmployee").change(function () {
+           // alert('emp');
+            $("#txtEmployeeName").val($("#cmbEmployee option:selected").text());
+           var EmployeeId = $("#cmbEmployee").val();
+          //  $("#cmbControlNumber").val(EmployeeId).change();
+            //$("#cmbControlNumber").prop('selectedIndex', EmployeeId);
+           // document.getElementById('#cmbControlNumber').value = EmployeeId;
+        });  
+        $("#cmbLeaveType").change(function () {
+            
+            $("#txtLeaveType").val($("#cmbLeaveType option:selected").text());
+            
+        });
+        $body = $("body");
+
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        $('#typeform').submit(function (e) {
+            if ($("#btnSaveUpdate").text() == "Save") {
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                 e.preventDefault();
+                    $.ajax({
+                        type: "POST",
+                        url: '/EmployeeLeaveApplication/SaveEmployeeLeaveApplication',
+                        data: $(this).serialize(),
+                        success: function (response) {
+                            var html = '';
+                            var Counter = 1;
+                            $.each(response, function (key, item) {
+                                html += '<tr>';
+                                html += '<td>' + Counter + '</td>';
+                                html += '<td>' + item.EmployeeCode + '</td>';
+                                html += '<td>' + item.EmployeeName + '</td>';
+                                html += '<td>' + item.LeaveTypeName + '</td>';
+                                var completedStartDate = new Date(parseInt(item.FromDate.replace("/Date(", "").replace(")/")));
+
+                                html += '<td>' + completedStartDate.getDate() + '/' + completedStartDate.getMonth() + '/' + completedStartDate.getFullYear() + '</td>';
+                                var completedEndDate = new Date(parseInt(item.ToDate.replace("/Date(", "").replace(")/")));
+
+                                html += '<td>' + completedEndDate.getDate() + '/' + completedEndDate.getMonth() + '/' + completedEndDate.getFullYear() + '</td>';
+
+                                html += '<td>' + item.LeaveStatus + '</td>';
+                                html += '<td>' + item.FirstSecondHalf + '</td>'
+                                html += '<td>' + item.FirstSecondHalf + '</td>';
+                                html += '<td>' + item.TotalLeaves + '</td>';
+                                  html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                                    @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                                    html += '</td>';
+                                Counter++;
+                            });
+
+                            $('#tbCmsType').html(html);
+
+                            $('#example2').DataTable({
+                                dom: 'Bfrtip',
+                                buttons: [
+                                    'copyHtml5',
+                                    'excelHtml5',
+                                    'csvHtml5',
+                                    'pdfHtml5'
+                                ],
+                                "paging": true,
+                                "lengthChange": true,
+                                "searching": true,
+                                "ordering": true,
+                                "info": true,
+                                "autoWidth": false,
+                                "responsive": true,
+
+                            });
+                        }
+                    });
+            }
+            else if ($("#btnSaveUpdate").text() == "Update") {
+            }
+        });
+
+
+        });
+
+</script>
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+</style>

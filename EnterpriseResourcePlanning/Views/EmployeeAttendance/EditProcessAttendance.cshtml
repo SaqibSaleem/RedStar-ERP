@@ -1,0 +1,725 @@
+﻿@{
+    var blnStatus = true;
+
+}
+<div class="content-wrapper">
+    @if (ViewData["LeaveApplicationLookup"] != null)
+    {
+        System.Data.DataSet dsLeaveApplicationLookup = ViewData["LeaveApplicationLookup"] as System.Data.DataSet;
+        System.Data.DataTable dtHrEmployee = dsLeaveApplicationLookup.Tables[0];
+        System.Data.DataTable dtHrLeaveType = dsLeaveApplicationLookup.Tables[1];
+        System.Data.DataTable dtYear = dsLeaveApplicationLookup.Tables[2];
+        System.Data.DataTable dtMonth = dsLeaveApplicationLookup.Tables[3];
+        System.Data.DataTable dtShift = dsLeaveApplicationLookup.Tables[4];
+        System.Data.DataTable dtLeaveStatus = dsLeaveApplicationLookup.Tables[5];
+
+
+
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-8">
+                        <h1>Edit Employee Process Attendance Management</h1>
+                    </div>
+                    <div class="col-sm-4">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Edit Employee Process Attendance</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Process Employee Attendance</h3>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Leave Application</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form class="form-horizontal" method="post" id="typeform">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Control Number</label>
+                                                    <select id="cmbControlNumber" name="cmbControlNumber" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="" selected="selected">Select ControlNo</option>
+                                                        @foreach (System.Data.DataRow drEmployee in (dtHrEmployee as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drEmployee["Id"].ToString()">@drEmployee["ControlNumber"].ToString()</option>
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="txtControlNo" id="txtControlNo" />
+
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Employee Name</label>
+                                                    <select id="cmbEmployee" name="cmbEmployee" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select Employee</option>
+                                                        @foreach (System.Data.DataRow drEmployee in (dtHrEmployee as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drEmployee["Id"].ToString()">@drEmployee["FullName"].ToString()</option>
+                                                        }
+                                                    </select>
+                                                    <input type="hidden" name="txtEmployeeName" id="txtEmployeeName" />
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Select Year</label>
+                                                    <select id="cmbYear" name="cmbYear" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select Year</option>
+                                                        @foreach (System.Data.DataRow drYear in (dtYear as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drYear["YearNo"].ToString()">@drYear["YearNo"].ToString()</option>
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="txtLeaveType" id="txtLeaveType" />
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+
+                                                <div class="form-group">
+                                                    <label>Select Month</label>
+                                                    <select id="cmbMonth" name="cmbMonth" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select Month</option>
+                                                        @foreach (System.Data.DataRow drMonth in (dtMonth as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drMonth["MonthNo"].ToString()">@drMonth["MonthNo"].ToString()</option>
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="txtLeaveType" id="txtLeaveType" />
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- /.card-body -->
+                                        <div class="card-footer">
+
+                                            <button onclick="LoadData()" type="button" class="btn btn-info" id="btnLoadAttendance">Load Attendance</button>
+
+                                            <button type="submit" class="btn btn-default float-right">Cancel</button>
+                                        </div>
+                                        <!-- /.card-footer -->
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <form id="frmAttendance" method="post" action="UpdateProcessAttendance">
+                    <div class="row">
+                        <div class="col-12">
+
+                            <div class="card">
+
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="example2" class="table table-bordered table-hover" style="width:100%">
+                                        <thead>
+                                            <tr>
+                                                <th>Sr #</th>
+                                                <th>Attendance Date</th>
+                                                <th>Shift</th>
+
+                                                <th>Shift Start/End Time</th>
+                                                <th>Check In / Check Out</th>
+                                                <th>Attendance Status</th>
+                                                <th>Late In</th>
+                                                <th>Early Out</th>
+
+                                                <th>Extra Time</th>
+                                                <th>Approved OT</th>
+                                                <th>Approved</th>
+
+
+
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbCmsType"></tbody>
+                                    </table>
+
+                                </div>
+                                <div class="card-footer">
+
+                                    <button type="submit" class="btn btn-info" id="btnSaveAttendance">Update Attendance</button>
+
+                                    <button type="submit" class="btn btn-default float-right">Cancel</button>
+                                </div>
+                                <!-- /.card-body -->
+                            </div>
+                            <!-- /.card -->
+                            <!-- /.card -->
+
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                </form>
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <script>
+            function diff(start, end) {
+                start = start.split(":");
+                end = end.split(":");
+                var startDate = new Date(0, 0, 0, start[0], start[1], 0);
+                var endDate = new Date(0, 0, 0, end[0], end[1], 0);
+                var diff = endDate.getTime() - startDate.getTime();
+                var hours = Math.floor(diff / 1000 / 60 / 60);
+                diff -= hours * 1000 * 60 * 60;
+                var minutes = Math.floor(diff / 1000 / 60);
+
+                return (hours < 9 ? "0" : "") + hours + ":" + (minutes < 9 ? "0" : "") + minutes;
+            }
+            function LoadData() {
+                var blnStatus = false;
+                var sControlNo = $("#cmbControlNumber").val();
+                var ShiftId = $("#cmbShift").val();
+                var cmbMonth = $("#cmbMonth").val();
+                var cmbYear = $("#cmbYear").val();
+                if (sControlNo == "") {
+                    alert("Please Select Control Number");
+                    return;
+                }
+                if (cmbYear == -1) {
+                    alert("Please Select Year");
+                    return;
+                }
+                if (cmbMonth == -1) {
+                    alert("Please Select Month");
+                    return;
+                }
+
+                $.ajax({
+                    type: "POST",
+                    url: '/EmployeeAttendance/LoadProcessAttendanceByEmpIdDate',
+                    data: { EmployeeId: sControlNo, YearNo: cmbYear, MonthNo:cmbMonth },
+                    success: function (response) {
+                        //alert(response);
+                        if (response == "") {
+                            blnStatus = false;
+                            $("#btnSaveAttendance").prop("disabled", false);
+                        }
+                        var Counter = 1;
+                        var html = "";
+                        $.each(response, function (key, item) {
+                           // if (item.Id > 0) {
+                                blnStatus = true;
+                              // alert(blnStatus);
+                              //  alert("Attendance Already added");
+
+                                html += '<tr>';
+                            html += '<td><input type="hidden" name="NewhdIds[]" value="' + item.Id +'"><input type="hidden" name="hdIds[]" value=' + item.Id +'>' + Counter + '</td>';
+                            var completedStartDate = new Date(parseInt(item.AttendanceDate.replace("/Date(", "").replace(")/")));
+                            var outputStartDate = completedStartDate.getDate() + "\\" + (completedStartDate.getMonth() + 1) + "\\" + completedStartDate.getFullYear();
+
+                            html += '<td>' + outputStartDate + '</td>';
+                            var completedStartDate = new Date(parseInt(item.CheckInTime.replace("/Date(", "").replace(")/")));
+                            var comStartMin = "";
+                            var comStartHour = "";
+                            if (completedStartDate.getMinutes() < 10) {
+                                comStartMin = "0" + completedStartDate.getMinutes();
+                            }
+                            else {
+                                comStartMin = completedStartDate.getMinutes();
+                            }
+                            if (completedStartDate.getHours() < 10) {
+                                comStartHour = "0" + completedStartDate.getHours();
+                            }
+                            else {
+                                comStartHour = completedStartDate.getHours();
+                            }
+                            var sStartTime = comStartHour + ":" + comStartMin + ":00";
+                            var completedEndDate = new Date(parseInt(item.CheckOutTime.replace("/Date(", "").replace(")/")));
+                            var comEndMin = "";
+                            var comEndHour = "";
+                            if (completedEndDate.getMinutes() < 10) {
+                                comEndMin = "0" + completedEndDate.getMinutes();
+                            }
+                            else {
+                                comEndMin = completedEndDate.getMinutes();
+                            }
+                            if (completedEndDate.getHours() < 10) {
+                                comEndHour = "0" + completedEndDate.getHours();
+                            }
+                            else {
+                                comEndHour = completedEndDate.getHours();
+                            }
+                            var sEndTime = comEndHour + ":" + comEndMin + ":00";
+
+                            html += '<td>';
+                            html+= '<select onchange="LoadShiftById(' + Counter + ')" id="cmbShiftEmp' + Counter + '" name="cmbShiftEmp[]" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">';
+
+                          @foreach (System.Data.DataRow drHrShift in (dtShift as System.Data.DataTable).Rows)
+                          {
+
+                                   <text>
+                        if (item.ShiftId == @drHrShift["Id"]) {
+
+                            html += '<option value="';
+                            html += '@drHrShift["Id"]';
+                            html += '" selected="selected">';
+                            html += '@drHrShift["Name"]';
+                            html += '</option> ';
+                        }
+                        else {
+                            html += '<option value=';
+                            html += '@drHrShift["Id"]';
+                            html += '>';
+
+                            html += '@drHrShift["Name"]';
+                            html += '</option>';
+                        }
+                          </text>
+
+
+                            }
+                            html += '</select>';
+                            html += '</td>';
+                            var completedShiftStartDate = new Date(parseInt(item.ShiftStartTime.replace("/Date(", "").replace(")/")));
+
+                            var comShiftStartMin = "";
+                            var comShiftStartHour = "";
+                            if (completedShiftStartDate.getMinutes() < 10) {
+                                comShiftStartMin = "0" + completedShiftStartDate.getMinutes();
+                            }
+                            else {
+                                comShiftStartMin = completedShiftStartDate.getMinutes();
+                            }
+                            if (completedShiftStartDate.getHours() < 10) {
+                                comShiftStartHour = "0" + completedShiftStartDate.getHours();
+                            }
+                            else {
+                                comShiftStartHour = completedShiftStartDate.getHours();
+                            }
+                            var sShiftStartTime = comShiftStartHour + ":" + comShiftStartMin + ":00";
+
+
+                            var completedShiftEndDate = new Date(parseInt(item.ShiftEndTime.replace("/Date(", "").replace(")/")));
+
+                            var comShiftEndMin = "";
+                            var comShiftEndHour = "";
+                            if (completedShiftEndDate.getMinutes() < 10) {
+                                comShiftEndMin = "0" + completedShiftEndDate.getMinutes();
+                            }
+                            else {
+                                completedShiftEndDate = completedShiftEndDate.getMinutes();
+                            }
+                            if (completedShiftEndDate.getHours() < 10) {
+                                comShiftEndHour = "0" + completedShiftEndDate.getHours();
+                            }
+                            else {
+                                comShiftEndHour = completedShiftEndDate.getHours();
+                            }
+                            var sShiftEndTime = comShiftEndHour + ":" + comShiftEndMin + ":00";
+
+                            html += '<td><input name="txtShiftStartTime[]" id="txtShiftStartTime' + Counter+'" type="time" value="' + sShiftStartTime + '">';
+                            html += '<input name="txtShiftEndTime[]" id="txtShiftEndTime' + Counter +'" type="time" value="' + sShiftEndTime + '"></td>';
+
+
+                            html += '<td><input name="txtCheckinTime[]" id="txtCheckinTime' + Counter+'" type="time" value="' + sStartTime + '">';
+                            html += '<input name="txtCheckoutTime[]" id="txtCheckoutTime' + Counter+'" type="time" value="' + sEndTime + '"></td>';
+
+                            html += '<td>';
+                            html += '<select  id="cmbAttendanceStatus' + Counter + '" name="cmbAttendanceStatus[]" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">';
+
+                          @foreach (System.Data.DataRow drLeaveStatus in (dtLeaveStatus as System.Data.DataTable).Rows)
+                          {
+
+                                   <text>
+                            if (item.AttendanceStatus == '@drLeaveStatus["Code"]') {
+
+                            html += '<option value="';
+                            html += '@drLeaveStatus["Code"]';
+                            html += '" selected="selected">';
+                            html += '@drLeaveStatus["Code"]';
+                            html += '</option> ';
+                        }
+                        else {
+                            html += '<option value=';
+                            html += '@drLeaveStatus["Code"]';
+                            html += '>';
+
+                            html += '@drLeaveStatus["Code"]';
+                            html += '</option>';
+                        }
+                          </text>
+
+
+                            }
+                            html += '</select>';
+                            //+ item.AttendanceStatus +
+                           html+='</td>';
+                            html += '<td><input style="width:50px" name="txtLateIn[]" id="txtLateIn' + Counter+'" type="number" value="' + item.LateIn + '">';
+                            html += '<td><input style="width:50px" name="txtEarlyOut[]" id="txtEarlyOut' + Counter+'" type="number" value="' + item.EarlyOut + '">';
+                            html += '<td><input style="width:50px" name="txtExtraTime[]" id="txtExtraTime' + Counter+'" type="number" value="' + item.ExtraTime + '">';
+                            html += '<td><input style="width:50px" name="txtApprovedOT[]" type="number" value="' + item.OverTime + '">';
+                            if (item.ApprovedId == 1) {
+                                html += '<td><input type="checkbox" checked name="chkOverTime' + Counter + '"></td>';
+                            }
+                            else {
+                                html += '<td><input type="checkbox" name="chkOverTime' + Counter + '"></td>';
+                            }
+
+                                html += '</tr>';
+                               // return;
+                            //}
+                            Counter = Counter+1;
+
+
+                        });
+                       //alert(html);
+                        $('#tbCmsType').html(html);
+                        $("#btnSaveAttendance").prop("disabled", false);
+
+
+                    }
+                });
+               // alert(blnStatus);
+
+
+
+
+     //   alert(html);
+
+
+
+
+     }
+          
+            function AddMoreChnageShift(CounterId) {
+                $("#divHtml" + CounterId).empty();
+                //alert(CounterId);
+                var ShiftId = $("#cmbShiftEmp" + CounterId).val();
+                var cmbMonth = $("#cmbMonth").val();
+                var cmbYear = $("#cmbYear").val();
+                var iMonthNo = cmbMonth;
+                if (iMonthNo < 10) {
+                    iMonthNo = "0" + iMonthNo;
+                }
+                else {
+                    iMonthNo = cmbMonth;
+                }
+                var iDay = 0;
+                if (CounterId < 10) {
+                    iDay = "0" + CounterId;
+                }
+                else {
+                    iDay = CounterId;
+                }
+                var sDate = cmbYear + '-' + iMonthNo + '-' + iDay;
+
+                var html = '<br><input type="time" name="txtStartTimeEmp[]" id="txtStartTimeEmpAdd' + CounterId + '"><input type="time" name="txtEndTimeEmp[]" id="txtEndTimeEmpAdd' + CounterId +'">';
+                html += '<input type="hidden" name="cmbShiftEmpNew[]" id="cmbShiftEmpAdd' + CounterId + '" value=' + ShiftId + '>';
+                var sStartTime = $("#txtStartTime").val();
+                var sEndTime = $("#txtEndTime").val();
+                var sShiftName = $("#txtShift").val();
+                var sShiftCode = $("#txtShiftCode").val();
+                //alert(sStartTime);
+                html += '<input type="hidden" name="txtShiftNameEmp[]" id="txtShiftNameEmpAdd' + CounterId + '" value="' + sShiftName + '"/>';
+                html += '<input type="hidden" name="txtShiftCodeEmp[]" id="txtShiftCodeEmpAdd' + CounterId + '" value="' + sShiftCode + '"/>';
+
+                html += '<input name="txtAttendanceDate[]" type="hidden" value="' + sDate + '" > ';
+                html += '<input name="txtYearNo[]" type="hidden" value="' + $("#cmbYear").val() + '" > ';
+                html += '<input name="txtMonthNo[]" type="hidden" value="' + $("#cmbMonth").val() + '" > ';
+                html += '<input name="txtControlNo[]" type="hidden" value="' + $("#cmbControlNumber").val() + '" > ';
+
+
+                $("#divHtml" + CounterId).html(html);
+            }
+            function LoadShiftById(CounterId) {
+                var sControlId = "cmbShiftEmp" + CounterId
+               // alert(sControlId);
+                var ShiftId = $("#" + sControlId).val();
+                var sControlStartTime = "txtStartTimeEmp" + CounterId;
+                var sControlEndTime = "txtEndTimeEmp" + CounterId;
+                var sControlShiftName = "txtShiftNameEmp" + CounterId;
+
+                var sControlShiftCode = "txtShiftCodeEmp" + CounterId;
+                var sControlShiftNameAdd = "txtShiftNameEmpAdd" + CounterId;
+                var sControlShiftCodeAdd = "txtShiftCodeEmpAdd" + CounterId;
+
+                var sControlCheckinTime = "txtCheckinTime" + CounterId;
+                var sControlCheckOutTime = "txtCheckoutTime" + CounterId;
+                var sControlExtraTime = "txtExtraTime" + CounterId;
+           //     alert(sControlCheckOutTime);
+                var sControlLateIn = "txtLateIn" + CounterId;
+                var sControlEarlyOut = "txtEarlyOut" + CounterId;
+                // alert(sControlStartTime);
+               // $("#cmbShiftEmpAdd" + CounterId).val(ShiftId);
+
+                /*$("#cmbShiftEmpAdd2").val(ShiftId);
+                $("#cmbShiftEmpAdd3").val(ShiftId);
+                $("#cmbShiftEmpAdd4").val(ShiftId);*/
+               // $("#divHtml" + CounterId).html("");
+              
+                $("#cmbShiftEmpAdd" + CounterId).val(ShiftId);
+                var sControlStartTimeAdd = "txtShiftStartTime" + CounterId;
+                var sControlEndTimeAdd = "txtShiftEndTime" + CounterId;
+
+                $.ajax({
+                    type: "POST",
+                    url: '/Shift/LoadShiftById',
+                    data: { ShiftId: ShiftId },
+                    success: function (response) {
+
+                        $.each(response, function (key, item) {
+                            $("#" + sControlShiftName).val(item.Name);
+                            $("#" + sControlShiftNameAdd).val(item.Name);
+                            $("#" + sControlShiftCode).val(item.Code);
+                            $("#" + sControlShiftCodeAdd).val(item.Code);
+                            var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
+                            var comStartMin = "";
+                            var comStartHour = "";
+                            if (completedStartDate.getMinutes() < 10) {
+                                comStartMin = "0" + completedStartDate.getMinutes();
+                            }
+                            else {
+                                comStartMin = completedStartDate.getMinutes();
+                            }
+                            if (completedStartDate.getHours() < 10) {
+                                comStartHour = "0" + completedStartDate.getHours();
+                            }
+                            else {
+                                comStartHour = completedStartDate.getHours();
+                            }
+                            var sStartTime = comStartHour + ":" + comStartMin + ":00";
+                            // alert(sStartTime);
+                            //  $("#txtStartTime").val(sStartTime);
+
+                            $("#" + sControlStartTimeAdd).val(sStartTime);
+
+                            var tCheckInTime = $("#" + sControlCheckinTime).val();
+                            //alert(tCheckInTime);
+                            var gCheckInHrs = diff(sStartTime, tCheckInTime);
+                          //  alert(gCheckInHrs);
+
+                            var hms = gCheckInHrs;   // your input string
+                            var a = hms.split(':'); // split it at the colons
+
+                            // Hours are worth 60 minutes.
+                            var minutes = (+a[0]) * 60 + (+a[1]);
+                           // alert(minutes);
+                            if (minutes == "") {
+                               // alert('test');
+                                $("#" + sControlLateIn).val(0);
+                            }
+                            else {
+                                $("#" + sControlLateIn).val(minutes);
+                            }
+                            
+                            var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
+                            var comEndMin = "";
+                            var comEndHour = "";
+                            if (completedEndDate.getMinutes() < 10) {
+                                comEndMin = "0" + completedEndDate.getMinutes();
+                            }
+                            else {
+                                comEndMin = completedEndDate.getMinutes();
+                            }
+                            if (completedEndDate.getHours() < 10) {
+                                comEndHour = "0" + completedEndDate.getHours();
+                            }
+                            else {
+                                comEndHour = completedEndDate.getHours();
+                            }
+                            var sEndTime = comEndHour + ":" + comEndMin + ":00";
+
+                            var tCheckOutTime = $("#"+sControlCheckOutTime).val();
+                          //  alert(tCheckOutTime);
+                            var gCheckOutHrs = diff(tCheckOutTime, sEndTime);
+                            var gExtraMins = diff(sEndTime, tCheckOutTime);
+                           // alert(gCheckOutHrs);
+                          
+                            var hmsc = gCheckOutHrs;   // your input string
+                            var ac = hmsc.split(':'); // split it at the colons
+
+                            // Hours are worth 60 minutes.
+                            var minutesc = (+ac[0]) * 60 + (+ac[1]);
+                           // alert(minutesc);
+                            if (minutesc == "") {
+                                // alert('test');
+                                $("#" + sControlEarlyOut).val(0);
+                            }
+                            else {
+                                $("#" + sControlEarlyOut).val(minutesc);
+                            }
+                           
+                            $("#" + sControlEndTimeAdd).val(sEndTime);
+
+
+                            var hmsextra = gExtraMins;   // your input string
+                            var aextra = hmsextra.split(':'); // split it at the colons
+
+                            // Hours are worth 60 minutes.
+                            var minuteextra = (+aextra[0]) * 60 + (+aextra[1]);
+                            // alert(minutesc);
+                            if (minuteextra == "") {
+                                // alert('test');
+                                $("#" + sControlExtraTime).val(0);
+                            }
+                            else {
+                                $("#" + sControlExtraTime).val(minuteextra);
+                            }
+                           
+                        });
+
+
+                    }
+                });
+            }
+        </script>
+        <!-- /.content -->
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+
+    var lastday = function (y, m) {
+        return new Date(y, m + 1, 0).getDate();
+    }
+    function EditRecord() {
+
+    }
+    $(document).ready(function () {
+
+        $('.select2').select2()
+
+        //Initialize Select2 Elements
+        $('.select2bs4').select2({
+            theme: 'bootstrap4'
+        })
+        $("#cmbControlNumber").change(function () {
+
+            //alert('control');
+            $("#txtControlNo").val($("#cmbControlNumber option:selected").text());
+            var EmployeeId = $("#cmbControlNumber").val();
+            $("#cmbEmployee").val(EmployeeId).change();
+            //alert(EmployeeId);
+           // $("#cmbEmployee").prop('selectedIndex', EmployeeId);
+            //document.getElementById('#cmbEmployee').value = EmployeeId;
+        });
+        $("#cmbEmployee").change(function () {
+           // alert('emp');
+            $("#txtEmployeeName").val($("#cmbEmployee option:selected").text());
+           var EmployeeId = $("#cmbEmployee").val();
+          //  $("#cmbControlNumber").val(EmployeeId).change();
+            //$("#cmbControlNumber").prop('selectedIndex', EmployeeId);
+           // document.getElementById('#cmbControlNumber').value = EmployeeId;
+        });
+        $("#cmbShift").change(function () {
+            $("#txtShift").val($("#cmbShift option:selected").text());
+
+            //
+            var ShiftId = $("#cmbShift").val();
+            $.ajax({
+                type: "POST",
+                url: '/Shift/LoadShiftById',
+                data: { ShiftId: ShiftId },
+                success: function (response) {
+
+                    $.each(response, function (key, item) {
+                        $("#txtShiftCode").val(item.Code);
+                        var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
+                        var comStartMin = "";
+                        var comStartHour = "";
+                        if (completedStartDate.getMinutes() < 10) {
+                            comStartMin = "0" + completedStartDate.getMinutes();
+                        }
+                        else {
+                            comStartMin = completedStartDate.getMinutes();
+                        }
+                        if (completedStartDate.getHours() < 10) {
+                            comStartHour = "0" + completedStartDate.getHours();
+                        }
+                        else {
+                            comStartHour = completedStartDate.getHours();
+                        }
+                        var sStartTime = comStartHour + ":" + comStartMin + ":00";
+                        // alert(sStartTime);
+                        $("#txtStartTime").val(sStartTime);
+                        var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
+                        var comEndMin = "";
+                        var comEndHour = "";
+                        if (completedEndDate.getMinutes() < 10) {
+                            comEndMin = "0" + completedEndDate.getMinutes();
+                        }
+                        else {
+                            comEndMin = completedEndDate.getMinutes();
+                        }
+                        if (completedEndDate.getHours() < 10) {
+                            comEndHour = "0" + completedEndDate.getHours();
+                        }
+                        else {
+                            comEndHour = completedEndDate.getHours();
+                        }
+                        var sEndTime = comEndHour + ":" + comEndMin + ":00";
+                        $("#txtEndTime").val(sEndTime);
+                        // var optiondepartment = new Option(item.Name, item.Id);
+                        // $(optiondepartment).html(item.Name);
+                        // $("#cmbDepartment").append(optiondepartment);
+                    });
+
+
+                }
+            });
+
+        });
+        $body = $("body");
+
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        $('#frmAttendance').submit(function (e) {
+                    });
+
+        });
+
+</script>
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+</style>

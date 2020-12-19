@@ -1,0 +1,426 @@
+﻿
+<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Course Training Management</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Course</li>
+                    </ol>
+                </div>
+            </div>
+        </div> @*container fluid*@
+    </section>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["AddRight"] as String == "True")
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Add New Course</h3>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="card-header">
+                                    <div class="card-title" id="hdHeading">Edit Course</div>
+                                </div>
+                            }
+                            @*card header
+                                form start*@
+                            <form class="form-horizontal" method="post" id="formid">
+                                <div class="card-body">
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Course Code</label>
+                                        <div class="col-sm-10">
+                                            <input type="hidden" class="form-control" id="hdId" name="hdId" />
+                                            <input type="text" class="form-control" id="txtCode" name="Code" placeholder="Course Code" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Start Time</label>
+                                        <div class="col-sm-10">
+                                            <input type="time" class="form-control" id="txtFromdate" name="txtFromdate" placeholder="Course start Date" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">End Time</label>
+                                        <div class="col-sm-10">
+                                            <input type="time" id="txtTodate" name="txtTodate" class="form-control" placeholder="End Date" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Remarks</label>
+                                        <div class="col-sm-10">
+                                            <textarea name="Remarks" id="txtRemarks" class="form-control"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                        <div class="col-sm-5">
+                                            <input type="checkbox" class="form-check-input" id="chkStatus" name="Status" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /.card-body -->
+                                <div class="card-footer">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    }
+                                    <button type="submit" class="btn btn-danger float-right">Cancel</button>
+                                </div>
+                                @*Footer End*@
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    @if (Session["ViewRight"] as String == "True")
+                    {
+                        <div class="card">
+                            @*card Body*@
+                            <div class="card-body">
+                                <table id="tabledata" class="table table-bordered table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Sr #</th>
+                                            <th>Course Code</th>
+                                            <th>Remarks</th>
+                                            <th>Start Time</th>
+                                            <th>End Time</th>
+                                            <th>Status</th>
+                                            <th>Manage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody"></tbody>
+                                </table>
+                            </div>
+
+                        </div>
+
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    // For data load
+    function LoadData() {
+      //  alert('test');
+            $.ajax({
+                type: "POST",
+                url: '/CourseTraining/LoadData',
+                data: $(this).serialize(),
+                success: function (response) {
+
+                    var html = '';
+                    var Counter = 1;
+                    $.each(response, function (key, item) {
+                        html += '<tr>';
+                        html += '<td>' + Counter + '</td>';
+                        html += '<td>' + item.CourseId + '</td>';
+                        html += '<td>' + item.Remarks + '</td>';
+                        html += '<td>' + item.FromDate + '</td>';
+                        html += '<td>' + item.ToDate + '</td>';
+
+
+                        html += '<td>' + item.Status + '</td>';
+                         html += '<td>';
+                       @if (Session["EditRight"] as String == "True")
+                         {
+                              <text>
+                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                </text>
+                        }
+                        @if (Session["DeleteRight"] as String == "True")
+                         {
+                              <text>
+                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                </text>
+                        }
+                        html += '</td>';
+                            Counter++;
+
+                        //html += '<tr>';
+                        //html += '<td>';
+                        //html += item.CourseId;
+                        //html += '</td>';
+                        html += '</tr>';
+                        });
+                        $('#tbody').html(html);
+                        $('#tabledata').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+
+                    });
+                }
+            });
+        }
+
+    function DeleteRecord(Id) {
+            var result = confirm("Are you sure want to delete?");
+            if (result) {
+                $('#tabledata').dataTable().fnClearTable();
+                $('#tabledata').dataTable().fnDestroy();
+                $.ajax({
+                    type: "GET",
+                    url: '/CourseTraining/DeleteTrainingCourse/' + Id,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        LoadData();
+                    }
+                });
+
+            }
+        }
+    // For edit record
+    function EditRecord(Id) {
+        $("#btnSaveUpdate").text("Update");
+        $("#hdHeading").text("Edit");
+        $.ajax({
+            type: "GET",
+            url: '/CourseTraining/EditTrainingCourse/' + Id,
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    $("#hdId").val(item.Id);
+                    $("#txtCode").val(item.CourseId);
+                    $("#txtFromdate").val(item.FromDate);
+                    $("#txtTodate").val(item.ToDate);
+                    $("#txtRemarks").html(item.Remarks);
+
+                    if (item.Status == 1) {
+                        $("#chkStatus").prop("checked", true);
+                    }
+                    else {
+                        $("#chkStatus").prop("checked", false);
+                    }
+                });
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        $(window).on('load', function () {
+            LoadData();
+        });
+        $body = $("body");
+
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        /*  $("p").click(function () {
+          }*/
+
+       // $("#typeform").validate();
+
+        $('#formid').validate({
+            rules: {
+                Code: {
+                    required: true,
+                    email: false,
+                },
+
+            },
+            messages: {
+                Code: {
+                    required: "Please Enter Code"
+                },
+
+
+            },
+            errorElement: 'span',
+            errorPlacement: function (error, element) {
+                error.addClass('invalid-feedback');
+               element.closest('.form-group').append(error);
+            },
+            highlight: function (element, errorClass, validClass) {
+                $(element).addClass('is-invalid');
+            },
+            unhighlight: function (element, errorClass, validClass) {
+                $(element).removeClass('is-invalid');
+            }
+        });
+
+
+    });
+
+    $.validator.setDefaults({
+
+              submitHandler: function (e) {
+            if ($("#btnSaveUpdate").text() == "Save") {
+                $('#tabledata').dataTable().fnClearTable();
+                $('#tabledata').dataTable().fnDestroy();
+                $.ajax({
+                    type: "POST",
+                    url: '/CourseTraining/SaveTrainingCourse',
+                    data: $("#formid").serialize(),
+                    success: function (response) {
+                        var html = '';
+                        var Counter = 1;
+                        $.each(response, function (key, item) {
+                             html += '<tr>';
+                        html += '<td>' + Counter + '</td>';
+                        html += '<td>' + item.CourseId + '</td>';
+                        html += '<td>' + item.Remarks + '</td>';
+
+                            var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
+
+                            var comStartMin = "0";
+                            if (completedStartDate.getMinutes() < 10) {
+                                comStartMin = "0" + completedStartDate.getMinutes();
+                            }
+                            var comStartSec = "0";
+                            if (completedStartDate.getSeconds() < 10) {
+                                comStartSec = "0" + completedStartDate.getSeconds();
+                            }
+                            html += '<td>' + completedStartDate.getHours() + ':' + comStartMin + ':' + comStartSec + '</td>';
+                            html += '<td>' + item.Status + '</td>';
+                            html += '<td>';
+                             @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                            @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                            html += '</td>';
+                            Counter++;
+                        });
+                        $('#tbody').html(html);
+                        $('#tabledata').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+                        });
+                    }
+                });
+            }
+            else if ($("#btnSaveUpdate").text() == "Update") {
+                    $('#tabledata').dataTable().fnClearTable();
+                    $('#tabledata').dataTable().fnDestroy();
+                    LoadData();
+                    $.ajax({
+                        type: "POST",
+                        url: '/CourseTraining/UpdateTrainingCourse',
+                        data: $("#formid").serialize(),
+                        success: function (response) {
+                            var html = '';
+                            var Counter = 1;
+                            $.each(response, function (key, item) {
+                                html += '<tr>';
+                                html += '<td>' + Counter + '</td>';
+                                html += '<td>' + item.CourseId + '</td>';
+                                html += '<td>' + item.Remarks + '</td>';
+                                var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
+
+                                html += '<td>' + completedStartDate.getHours() + ' : ' + completedStartDate.getMinutes() + ' : ' + completedStartDate.getSeconds() + '</td>';
+                                var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
+
+                                html += '<td>' + completedEndDate.getHours() + ' : ' + completedEndDate.getMinutes() + ' : ' + completedEndDate.getSeconds() + '</td>';
+
+                                html += '<td>' + item.Status + '</td>';
+                                  html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                                    @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                                    html += '</td>';
+                                Counter++;
+
+                        });
+
+                        $('#tbody').html(html);
+
+                        $('#tabledata').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+
+                        });
+                    }
+                });
+            }
+
+
+
+        } // submitHandler
+
+    });
+
+
+
+
+
+</script>
+
+

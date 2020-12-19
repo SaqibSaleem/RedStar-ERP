@@ -1,0 +1,513 @@
+﻿@if (ViewData["ResidentPropertyType"] != null)
+{
+    System.Data.DataTable dtResidentPropertyType = ViewData["ResidentPropertyType"] as System.Data.DataTable;
+
+
+
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Manage Property</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Manage Property</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Add New Property</h3>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Property</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/Resident/SaveResident">
+                                    <div class="card-body">
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label"> Property Type <span style="color:red">*</span></label>
+                                            <div class="col-sm-10">
+                                                <input type="hidden" class="form-control" id="ResidentPropertyTypeName" name="ResidentPropertyTypeName">
+
+                                                <select id="ResidentPropertyTypeId" name="ResidentPropertyTypeId" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                    <option value="" selected="selected">Select Property Type</option>
+                                                    @foreach (System.Data.DataRow drResidentPropertyType in (dtResidentPropertyType as System.Data.DataTable).Rows)
+                                                    {
+                                                        <option value="@drResidentPropertyType["Id"].ToString()">@drResidentPropertyType["TypeName"].ToString()</option>
+                                                    }
+                                                </select>
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label" id="lblBlockNo">Block No
+                                            <span style="color:red">*</span>
+                                            </label>
+                                            <div class="col-sm-4">
+                                                <select id="cmbMarketNo" class="form-control" name="cmbMarketNo">
+                                                    <option value="">Select Market</option>
+                                                    <option value="M1">M1</option>
+                                                    <option value="M2">M2</option>
+                                                </select>
+                                                <input type="text" class="form-control" id="BlockNo" name="BlockNo" placeholder="">
+
+                                            </div>
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label" id="lblHouseNo">Property No 
+                                            
+                                            <span style="color:red">*</span></label>
+                                            <div class="col-sm-4">
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                                <input type="text" class="form-control" id="ResidentNo" name="ResidentNo" placeholder="">
+                                                <span id="msgResidentNo" style="color:red"></span>
+                                            </div>
+
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-sm-12  text-center">
+                                                <h2 class="card-title" id="hdHeading" style="color:red"><strong>Owner Detail</strong></h2>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Owner Name <span style="color:red">*</span></label>
+                                            <div class="col-sm-4">
+                                                <input type="text" class="form-control" id="FirstName" name="FirstName" placeholder="Owner Name">
+
+                                            </div>
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">CNIC <span style="color:red">*</span></label>
+                                            <div class="col-sm-4">
+                                                <input class="form-control"  type="text" data-inputmask="'mask': '99999-9999999-9'" placeholder="12345-6789012-3" name="CNIC" id="CNIC" required="">
+                                                <span id="msgCNICNo" style="color:red"></span>
+
+                                            </div>
+                                        </div>
+                                        <!--
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Middle Name</label>
+                                            <div class="col-sm-4">
+                                                <input type="text" class="form-control" id="MiddleName" name="MiddleName" placeholder="Middle Name">
+
+                                            </div>
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Last Name</label>
+                                            <div class="col-sm-4">
+                                                <input type="text" class="form-control" id="LastName" name="LastName" placeholder="Last Name">
+
+                                            </div>
+
+                                        </div>-->
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Contact Number <span style="color:red">*</span></label>
+                                            <div class="col-sm-4">
+                                                <input type="text" class="form-control" id="ContactNo" name="ContactNo" placeholder="Contact #">
+                                                <span id="msgMobileNo" style="color:red"></span>
+                                            </div>
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Email Address <span style="color:red">*</span></label>
+                                            <div class="col-sm-4">
+                                                <input type="email" class="form-control" id="EmailAddress" name="EmailAddress" placeholder="Email Address" required>
+                                                <span id="msgEmailAddress" style="color:red"></span>
+                                            </div>
+                                        </div>
+
+
+                                        @*<div class="form-group row">
+                                                <label for="inputEmail3" class="col-sm-2 col-form-label">Description</label>
+                                                <div class="col-sm-10">
+                                                    <input type="text" class="form-control" id="Description" name="Description" placeholder="Description">
+
+                                                </div>
+                                            </div>*@
+                                        <div class="form-group row">
+
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Expiry Date</label>
+                                            <div class="col-sm-4">
+                                                <input type="date" class="form-control" id="ExpiryDate" name="ExpiryDate">
+                                                <input type="date" class="form-control" id="CurrentDate" name="CurrentDate">
+                                            </div>
+
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Allotment Document</label>
+                                            <div class="col-sm-4">
+                                                <input type="file" class="form-control" id="Documents" name="Documents">
+
+                                            </div>
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Copy of CNIC</label>
+                                            <div class="col-sm-4">
+                                                <input type="file" class="form-control" id="CopyOfCNIC" name="CopyOfCNIC">
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+
+                                            <div class="col-sm-2">
+
+                                            </div>
+                                            <div class="col-sm-4">
+                                                
+                                            </div>
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Active</label>
+                                            <div class="col-sm-4">
+                                                <input checked type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <div class="card-footer">
+                                        @if (Session["AddRight"] as String == "True")
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                        }
+                                        <button type="submit" class="btn btn-default float-right">Cancel</button>
+                                    </div>
+                                    <!-- /.card-footer -->
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+     
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+}
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+
+
+
+   
+   
+    var blnEmailStatus = false;
+    var blnCNICStatus = false;
+    var blnMobileNoStatus = false;   
+    var blnHouseNo = false;
+    $(document).ready(function () {
+
+        var now = new Date();
+
+        var day = ("0" + now.getDate()).slice(-2);
+        var month = ("0" + (now.getMonth() + 1)).slice(-2);
+
+        var today = now.getFullYear() + "-" + (month) + "-" + (day);
+
+        $('#CurrentDate').val(today);
+        $('#CurrentDate').hide();
+        $(":input").inputmask();
+        $('#cmbMarketNo').hide();
+        $("#cmbMarketNo").change(function () {
+            // alert($("#cmbMarketNo").val());
+            $("#BlockNo").val($("#cmbMarketNo").val());
+        });
+        $("#ResidentPropertyTypeId").change(function () {
+
+            //alert('control');
+            $("#ResidentPropertyTypeName").val($("#ResidentPropertyTypeId option:selected").text());
+            if ($("#ResidentPropertyTypeId option:selected").text() == "APT") {
+                $("#lblBlockNo").html("Block No <span style='color:red'>*</span>");
+                $("#lblHouseNo").html("House No <span style='color:red'>*</span>");
+                $('#BlockNo').attr('readonly', false);
+                $('#BlockNo').rules('add', 'required');
+                $('#cmbMarketNo').hide();
+                $('#BlockNo').show();
+            }
+            else if ($("#ResidentPropertyTypeId option:selected").text() == "Market") {
+                $("#lblBlockNo").html("Market No <span style='color:red'>*</span>");
+                $("#lblHouseNo").html("Shop No <span style='color:red'>*</span>");
+                $('#BlockNo').attr('readonly', false);
+                $('#cmbMarketNo').show();
+                $('#BlockNo').hide();
+            }
+            else if ($("#ResidentPropertyTypeId option:selected").text() == "SU" || $("#ResidentPropertyTypeId option:selected").text() == "SD") {
+                $("#lblBlockNo").html("Block No <span style='color:red'>*</span>");
+                $('#BlockNo').attr('readonly', true);
+                $('#BlockNo').val('');
+                $('#BlockNo').rules('remove', 'required');
+                $("#lblHouseNo").html("House No <span style='color:red'>*</span>");
+                $('#cmbMarketNo').hide();
+                $('#BlockNo').show();
+            }
+            else if ($("#ResidentPropertyTypeId option:selected").text() == "Offices") {
+                $("#lblBlockNo").html("Block No <span style='color:red'>*</span>");
+                $('#BlockNo').attr('readonly', true);
+                $('#BlockNo').rules('remove', 'required');
+                $("#lblHouseNo").html("Office No <span style='color:red'>*</span>");
+                $('#cmbMarketNo').hide();
+                $('#BlockNo').show();
+            }
+            //$('#test').attr('readonly', true);
+        });
+        jQuery.validator.addMethod("greaterThan",
+            function (value, element, params) {
+                if (value == "") {
+                    return true;
+                }
+                   // alert('test');
+                    if (!/Invalid|NaN/.test(new Date(value))) {
+                        return new Date(value) >= new Date($(params).val());
+                    }
+
+                    return isNaN(value) && isNaN($(params).val())
+|| (Number(value) >= Number($(params).val()));
+                                       
+                }, 'Expiry date must be equal or greater than current date.');
+    
+      //   LoadData();
+
+       /* $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });*/
+        /*jQuery.validator.addMethod("emaildotcom", function (value, element) {
+
+            var re = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+            return re.test(value);
+            // return this.optional(element) || /^[\w.]+$/i.test(value);
+        }, "Invalid Email Format");
+        */
+        jQuery.validator.addMethod("emailfull", function(value, element) {
+            return this.optional(element) || /^([a-z\d!#$%&'*+\-\/=?^_`{|}~\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]+(\.[a-z\d!#$%&'*+\-\/=?^_`{|}~\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]+)*|"((([ \t]*\r\n)?[ \t]+)?([\x01-\x08\x0b\x0c\x0e-\x1f\x7f\x21\x23-\x5b\x5d-\x7e\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]|\\[\x01-\x09\x0b\x0c\x0d-\x7f\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]))*(([ \t]*\r\n)?[ \t]+)?")@@(([a-z\d\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]|[a-z\d\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF][a-z\d\-._~\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]*[a-z\d\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])\.)+([a-z\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]|[a-z\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF][a-z\d\-._~\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]*[a-z\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])\.?$/i.test(value);
+        }, "Invalid Email Format");
+
+        $("#typeform").validate({
+            rules: {
+                ResidentPropertyTypeId: {
+                    required: true
+                },
+                FirstName: {
+                    required: true
+                },
+                ResidentNo: {
+                    required: true
+                },
+                CNIC: {
+                    required: true,
+                   
+                },
+                EmailAddress:{
+                        required: true,
+                    email: true,
+                    emailfull:true
+                },
+                ContactNo: {
+                    required: true,
+                    minlength: 11,
+                    maxlength: 11
+                },
+                BlockNo: {
+                    required:true
+                },
+                ExpiryDate: { greaterThan: "#CurrentDate" }
+            },
+            messages: {
+                FirstName: {
+                    required: "Please fill this field",
+                },
+                ResidentNo: {
+                    required: "Please fill this field",
+                },
+                CNIC: {
+                    minlength: "CNIC should be at least 13 numbers"
+                }
+            },
+            submitHandler: function (form) {
+            //  alert(CheckEmailAvailability());
+             
+                if (blnEmailStatus == true && blnCNICStatus == true && blnMobileNoStatus == true && blnHouseNo==true) {
+                    form.submit();
+                }
+                else {
+
+                }
+              //  
+            }
+        });
+        //$("#typeform").submit(function () {
+        //    alert("Submitted");
+        //});
+    });
+    $('#EmailAddress').change(function () {
+        CheckEmailAvailability();
+    });
+    function CheckEmailAvailability() {
+        var email = $("#EmailAddress").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Resident/CheckResidentEmailCNICMobileNo',
+            data: {
+                EmailAddress: email,Status:1
+            },
+            success: function (response) {
+               
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgEmailAddress").html("");
+                        blnEmailStatus = true;
+                    }
+                    else {
+                        $("#msgEmailAddress").html("Email address already exists");
+                       // alert("Email address already exists");
+                       // $("#EmailAddress").focus();
+                        blnEmailStatus= false;
+                    }
+                    //alert(item.Id);
+                });
+              
+            }
+        });
+    //    return blnEmailStatus;
+
+    }
+    $('#CNIC').change(function () {
+        CheckCNCIAvailability();
+    });
+    function CheckCNCIAvailability() {
+        var CNIC = $("#CNIC").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Resident/CheckResidentEmailCNICMobileNo',
+            data: {
+                EmailAddress: CNIC, Status: 2
+            },
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgCNICNo").html("");
+                        blnCNICStatus= true;
+                    }
+                    else {
+                        $("#msgCNICNo").html("CNIC number already exists");
+                        blnCNICStatus = false;
+                   //     $("#CNIC").focus();
+                    }
+                    //alert(item.Id);
+                });
+
+            }
+        });
+       
+    }
+    $('#ContactNo').change(function () {
+        CheckMobileAvailability();
+    });
+    function CheckMobileAvailability() {
+        var ContactNo = $("#ContactNo").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Resident/CheckResidentEmailCNICMobileNo',
+            data: {
+                EmailAddress: ContactNo, Status: 3
+            },
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgMobileNo").html("");
+                        blnMobileNoStatus= true;
+                    }
+                    else {
+                        $("#msgMobileNo").html("Mobile No already exists");
+                        blnMobileNoStatus = false;
+                      //  $("#ContactNo").focus();
+                    }
+                    //alert(item.Id);
+                });
+
+            }
+        });
+       
+    }
+    $('#ResidentNo').change(function () {
+        CheckHouseNo();
+    });
+    function CheckHouseNo()
+    {
+       
+        var HouseNo = $("#ResidentNo").val();
+        var BlockNo = $("#BlockNo").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Resident/CheckResidentHouseNo',
+            data: {
+                BlockNo: BlockNo,HouseNo: HouseNo, Status: 4
+            },
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgResidentNo").html("");
+                        blnHouseNo= true;
+                    }
+                    else {
+                        $("#msgResidentNo").html("Resident No already exists");
+                        blnHouseNo = false;
+                     //   $("#ResidentNo").focus()
+                    }
+                    //alert(item.Id);
+                });
+
+            }
+        });
+       
+    }
+     function IsEmail(email) {
+  var regex = /^([a-zA-Z0-9_\.\-\+])+\(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;
+  if(!regex.test(email)) {
+    return false;
+  }else{
+    return true;
+  }
+}
+    function Clearfields() {
+        $('#FirstName').val(null);
+        $('#MiddleName').val(null);
+        $('#LastName').val(null);
+        $('#CNIC').val(null);
+        $('#ResidentNo').val(null);
+        $('#Documents').val("");
+        $("#imgSrc").attr("src", null);
+        $("#chkStatus").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+        $("#Description").val(null);
+    }
+</script>
+

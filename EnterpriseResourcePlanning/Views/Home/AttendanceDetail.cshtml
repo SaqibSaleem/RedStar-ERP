@@ -1,0 +1,182 @@
+﻿<!-- Content Wrapper. Contains page content -->
+
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-8">
+                <div class="col-sm-12 col-12 col-md-12 col-lg-12 text-center">
+                    <h1 class="m-0 text-dark text-center" id="idHeading">Present Employee</h1>
+                </div>
+                <!-- /.col -->
+
+            </div><!-- /.row -->
+        </div>
+        <div class="col-sm-12 col-12 col-md-12 col-lg-12 text-right">
+            <a style="color:darkblue" href="Index" class="btn btn-danger">Back</a>
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 col-6 col-lg-6 col-sm-6">
+                <div class="form-group">
+                    <label class="text-center">Date</label>
+                    <input type="hidden" id="iStatus" name="iStatus" value="@ViewBag.Status" />
+                    <input type="hidden" id="sDate" name="sDate" value="@ViewBag.sDate" />
+                    <input type="date" class="form-control" id="txtDate" name="txtDate">
+                </div>
+            </div>
+            <div class="col-md-6 col-6 col-lg-6 col-sm-6">
+                <div class="form-group">
+                    <label class="text-center">&nbsp;</label>
+                    <button id="btnadd" class="form-control btn btn-primary" name="btnadd">Load Data</button>
+                </div>
+            </div>
+            <!-- /.col -->
+            <!-- /.col -->
+        </div>
+        <div class="card card-solid">
+            <div class="card-body pb-0">
+                <div class="row d-flex align-items-stretch" id="divHtml">
+                    @*<div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">
+                            <div class="card bg-light">
+                                <div class="card-header text-muted border-bottom-0">
+
+                                </div>
+                                <div class="card-body pt-0">
+                                    <div class="row">
+                                        <div class="col-7">
+                                            <h2 class="lead"><b>Nicole Pearson</b></h2>
+                                            <p class="text-muted text-sm"><b>Department: </b> Web Designer </p>
+                                            <ul class="ml-0 mb-0 fa-ul text-muted">
+                                                <li class="small"> <strong>Check In </strong>: 12:10:20</li>
+                                                <li class="small"> <strong>Check Out </strong>: 12:10:20</li>
+                                                <li class="small"> <strong>Late In </strong>: 7 Min</li>
+                                                <li class="small"> <strong>Early Out </strong>: 23 Min</li>
+                                                <li class="small"> <strong>Extra Time</strong>: 0 Min</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-5 text-center">
+                                            <img src="../../dist/img/user1-128x128.jpg" alt="" class="img-circle img-fluid">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="text-right">
+
+                                        <a href="#" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-user"></i> View Profile
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+
+                </div>
+            </div>
+            <!-- /.card-body -->
+            <!-- /.card-footer -->
+        </div>
+    </div>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+@{ Html.RenderPartial("footer"); }
+<script>
+    $(document).ready(function () {
+        $body = $("body");
+
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        var sStatus = $("#iStatus").val();
+        if (sStatus == "2") {
+
+            $("#idHeading").html("Absent Employee");
+        }
+        else if (sStatus == "6") {
+
+            $("#idHeading").html("Present Employee");
+        }
+        else if (sStatus == "3") {
+
+            $("#idHeading").html("Late Employee");
+        }
+        else if (sStatus == "4") {
+
+            $("#idHeading").html("Early Exit Employee");
+        }
+        else if (sStatus == "5") {
+
+            $("#idHeading").html("Over Time");
+        }
+        var sDate = $("#sDate").val();
+        LoadData(sDate, sStatus);
+        $body = $("body");
+
+
+
+    });
+
+    function LoadData(aDate, aStatus) {
+        $.ajax({
+            type: "POST",
+            url: "http://95.216.241.20:1234/EmployeeAttendance/LoadEmployeeAttendanceStatusByDate",
+            data: { AttendanceDate: aDate, Status: aStatus },
+            success: function (response) {
+                var html = '';
+                var Counter = 1;
+                $.each(response, function (key, item) {
+                    var sHtml = '<div class="col-12 col-sm-6 col-md-4 d-flex align-items-stretch">';
+                    sHtml += '<div class="card bg-light">';
+                    sHtml += '<div class="card-header text-muted border-bottom-0">';
+
+                    sHtml += '</div>';
+                    sHtml += '<div class="card-body pt-0">';
+                    sHtml += '<div class="row">';
+                    sHtml += '<div class="col-7">';
+                    sHtml += '<h2 class="lead"><b>' + item.FullName + '</b></h2>';
+                    sHtml += '<p class="text-muted text-sm"><b>Department: </b> ' + item.DepartmentName + ' </p>';
+                    sHtml += '<ul class="ml-0 mb-0 fa-ul text-muted">';
+                    var CheckInDate = new Date(parseInt(item.CheckInTime.replace("/Date(", "").replace(")/")));
+                   
+                    var CheckOutDate = new Date(parseInt(item.CheckOutTime.replace("/Date(", "").replace(")/")));
+
+                    sHtml += '<li class="small"> <strong>Check In </strong>:  ' + CheckInDate.getHours() + ':' + CheckInDate.getMinutes() + ':' + CheckInDate.getSeconds() + '</li>';
+                    sHtml += '<li class="small"> <strong>Check Out </strong>:  ' + CheckOutDate.getHours() + ':' + CheckOutDate.getMinutes() + ':' + CheckOutDate.getSeconds() + '</li>';
+                    sHtml += '<li class="small"> <strong>Late In </strong>: ' + item.LateIn + ' Min</li>';
+                    sHtml += '<li class="small"> <strong>Early Out </strong>: ' + item.EarlyOut + ' Min</li>';
+                    sHtml += '<li class="small"> <strong>Extra Time</strong>: ' + item.OverTime + ' Min</li>';
+                    sHtml += '</ul>';
+                    sHtml += '</div>';
+                    sHtml += '<div class="col-5 text-center">';
+                    sHtml += '<img src="../../dist/img/AdminLTELogo.png" alt="" class="img-circle img-fluid">';
+                    sHtml += '</div>';
+                    sHtml += '</div>';
+                    sHtml += '</div>';
+                    sHtml += '<div class="card-footer">';
+                    sHtml += '<div class="text-right">';
+
+                    sHtml += '<a href="#" class="btn btn-sm btn-primary">';
+                    sHtml += '<i class="fas fa-user"></i> View Profile';
+                    sHtml += '</a>';
+                    sHtml += '</div>';
+                    sHtml += '</div>';
+                    sHtml += ' </div>';
+                    sHtml += '</div >';
+                    $("#divHtml").append(sHtml);
+
+
+
+
+                });
+            }
+        });
+
+
+    }
+
+</script>

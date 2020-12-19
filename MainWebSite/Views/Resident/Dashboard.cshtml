@@ -1,0 +1,1249 @@
+﻿@{
+    System.Data.DataSet dsResidentInterestLookUp = ViewData["dsResidentDashboard"] as System.Data.DataSet;
+    System.Data.DataTable dtResidentDomesticStaff = dsResidentInterestLookUp.Tables[0];
+    System.Data.DataTable dtResidentVehicleRegister = dsResidentInterestLookUp.Tables[1];
+    System.Data.DataTable dtResidentInterest = dsResidentInterestLookUp.Tables[2];
+    System.Data.DataTable dtResidentSportsClub = dsResidentInterestLookUp.Tables[3];
+    var CounterResDomStaff = 1;
+    var CounterResVehicle = 1;
+}
+<section class="page_breadcrumbs ds background_cover section_padding_top_65 section_padding_bottom_65">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 text-center">
+                <h2>Resident Dashboard</h2>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+<div class="row">
+    <div class="col-md-1 col-lg-1 col-xs-12 col-sm-12" style="padding:0px;">
+        <img class="img-responsive xs-hide" src="~/images/ads/160x600-nespresso.jpg" />
+        <img src="~/images/ads/Advertise-here-Banner.png" class="xs-show">
+    </div>
+    <div class="col-md-10 col-lg-10 col-xs-12">
+
+
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+
+                <a class="nav-link active" data-toggle="tab" href="#dashboard">
+                    <i class="rt-icon2-home2"></i>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+
+                <a class="nav-link" data-toggle="tab" href="#cms">
+                    <i class="rt-icon2-stack3"></i>CMS
+                </a>
+            </li>
+            <li class="nav-item">
+
+                <a class="nav-link" data-toggle="tab" href="#ebilling">
+                    <i class="rt-icon2-calculator2"></i>
+                    E-Billing
+                </a>
+            </li>
+            <li class="nav-item">
+
+                <a class="nav-link" data-toggle="tab" href="#BloodBank1">
+                    <i class="rt-icon2-book"></i>
+                    Blood Bank
+                </a>
+            </li>
+            <li class="nav-item">
+
+                <a class="nav-link" data-toggle="tab" href="#jobcenter">
+                    <i class="rt-icon2-inbox"></i>
+                    Job Center
+                </a>
+            </li>
+            <li class="nav-item">
+
+                <a class="nav-link" data-toggle="tab" href="#portalregister">
+                    <i class="rt-icon2-portfolio"></i>
+                    My Profile
+                </a>
+            </li>
+        </ul>
+        <div class="tab-content no-border ">
+            <div id="dashboard" class="tab-pane active">
+                <div class="row table-bordered">
+                    <div class="col-lg-6 col-md-6">
+                        <div id="chartContainer" style="height: 300px; max-width: 920px; margin: 0px auto;"></div>
+                        <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <div id="chartComplaint" style="height: 300px; max-width: 920px; margin: 0px auto;"></div>
+                        <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+                        <a href="~/Resident/DomesticStaff">
+
+                            Add New Staff
+                        </a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Domestic Staff
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse1">
+                                    <div class="panel-body">
+
+                                        <table class="table table-striped" id="myTable">
+                                            <thead>
+                                                <tr class="f">
+                                                    <th>#</th>
+                                                    <th>Name</th>
+                                                    <th>Type</th>
+                                                    <th>CNIC</th>
+                                                    <th>Security Pass</th>
+                                                    <th>Expiry Date</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (dtResidentDomesticStaff.Rows.Count > 0)
+                                                {
+
+                                                    foreach (System.Data.DataRow dr in dtResidentDomesticStaff.Rows)
+                                                    {
+                                                        <tr>
+                                                            <td>@CounterResDomStaff</td>
+                                                            <td>@dr["FullName"]</td>
+                                                            <td>@dr["EmployeementType"]</td>
+                                                            <td>@dr["CNIC"]</td>
+                                                            <td>@dr["CardExpiryDate"]</td>
+                                                            <td>@dr["SecCardNo"]</td>
+                                                            <td class="text-center">
+                                                                <a href="#">
+                                                                    <i class="rt-icon2-edit"></i>
+                                                                </a>
+                                                                <a href="#">
+                                                                    <i class="rt-icon2-tick"></i>
+                                                                </a>
+                                                            </td>
+                                                        </tr>
+                                                        CounterResDomStaff = CounterResDomStaff + 1;
+                                                    }
+                                                }
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+                        <a href="~/ResidentVehicleInfo">
+
+                            Add New Vehicle Pass
+                    </div>
+                    </a>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion2" href="#collapse2">
+                                            Vehicles
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse2" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <table class="table table-striped" id="tbVehcilePass">
+                                            <thead>
+                                                <tr class="f">
+                                                    <th>#</th>
+
+                                                    <th>Type</th>
+                                                    <th>Sticker Number</th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (dtResidentVehicleRegister.Rows.Count > 0)
+                                                {
+
+                                                    foreach (System.Data.DataRow dr in dtResidentVehicleRegister.Rows)
+                                                    {
+                                                        <tr>
+                                                            <td>@CounterResVehicle</td>
+                                                            <td>Car </td>
+                                                            <td>434343</td>
+
+                                                        </tr>
+                                                        CounterResVehicle = CounterResVehicle + 1;
+
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+
+            </div>
+            <div id="cms" class="container tab-pane fade">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Your Complaint History
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+
+                                        <table class="table table-striped">
+                                            <thead>
+                                                <tr class="f">
+                                                    <th>Sr #</th>
+                                                    <th>ID</th>
+                                                    <th>UTN</th>
+                                                    <th>Department</th>
+                                                    <th>Date</th>
+                                                    <th>Nature</th>
+                                                    <th>Status</th>
+                                                    <th>Action</th>
+                                                    <th>Cancel</th>
+                                                    <th>History</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Comp8</td>
+                                                    <td>HR</td>
+                                                    <td>25-May-2020</td>
+                                                    <td>No Water in Block</td>
+                                                    <td>Status</td>
+                                                    <td class="text-center">
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+
+                                                    </td>
+                                                    <td>
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+
+                                                    </td>
+                                                    <td>
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2</td>
+                                                    <td>Comp9</td>
+                                                    <td>HR</td>
+                                                    <td>25-May-2020</td>
+                                                    <td>No Water in Block</td>
+                                                    <td>Status</td>
+                                                    <td class="text-center">
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+
+                                                    </td>
+                                                    <td>
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+
+                                                    </td>
+                                                    <td>
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td>3</td>
+                                                    <td>Comp10</td>
+                                                    <td>HR</td>
+                                                    <td>25-May-2020</td>
+                                                    <td>No Water in Block</td>
+                                                    <td>Status</td>
+                                                    <td class="text-center">
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+
+                                                    </td>
+                                                    <td>
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+
+                                                    </td>
+                                                    <td>
+                                                        <a href="#">
+                                                            <i class="rt-icon2-download-outline"></i>
+                                                        </a>
+
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Your Complaint History
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <section class="ls section_padding_top_100 section_padding_bottom_100">
+                                            <div class="container">
+                                                <div class="row">
+                                                    <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="SaveEmployee">
+
+                                                        <div class="row">
+                                                            <div class="col-md-5">
+                                                                <div class="form-group">
+                                                                    <label>Full Name</label>
+                                                                    <input type="text" class="form-control" id="txtFullName" name="txtFullName" placeholder="Full Name">
+                                                                </div>
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                            <div class="col-md-2">
+                                                            </div>
+                                                            <div class="col-md-5">
+                                                                <div class="form-group">
+                                                                    <label>Phone Number</label>
+                                                                    <input type="text" class="form-control" id="txtControlNo" name="txtControlNo" placeholder="Phone Number">
+                                                                </div>
+
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Address</label>
+                                                                    <input type="text" class="form-control" id="txtControlNo" name="txtControlNo" placeholder="Address">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-5">
+                                                                <div class="form-group">
+                                                                    <label>Complaint Type</label>
+
+                                                                    <select>
+                                                                        <option>Select Complaint Type</option>
+                                                                    </select>
+                                                                </div>
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                            <div class="col-md-2">
+                                                            </div>
+                                                            <div class="col-md-5">
+                                                                <div class="form-group">
+                                                                    <label>Department</label>
+
+                                                                    <select>
+                                                                        <option>Select Department</option>
+                                                                    </select>
+                                                                </div>
+
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-5">
+                                                                <div class="form-group">
+                                                                    <label>Category</label>
+
+                                                                    <select>
+                                                                        <option>Select Category</option>
+                                                                    </select>
+                                                                </div>
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                            <div class="col-md-2">
+                                                            </div>
+                                                            <div class="col-md-5">
+                                                                <div class="form-group">
+                                                                    <label>Sub-Category</label>
+
+                                                                    <select>
+                                                                        <option>Select Sub-Category</option>
+                                                                    </select>
+                                                                </div>
+
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-5">
+                                                                <div class="form-group">
+                                                                    <label>Nature</label>
+
+                                                                    <select>
+                                                                        <option>Select Nature</option>
+                                                                    </select>
+                                                                </div>
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                            <div class="col-md-2">
+                                                            </div>
+                                                            <div class="col-md-5">
+                                                                <div class="form-group">
+                                                                    <label>Date</label>
+
+                                                                    <input type="date" class="form-control" />
+                                                                </div>
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Detail</label>
+
+                                                                    <textarea class="form-control"></textarea>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-2">
+                                                                <div class="form-group">
+
+                                                                    <button type="submit" class="theme_button">Save</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </section>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Your Complaint Detail
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <section class="ls section_padding_top_100 section_padding_bottom_100">
+                                            <div class="container">
+                                                <div class="row">
+                                                    <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="SaveEmployee">
+
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Upload Content</label>
+                                                                    <input type="file" class="form-control" id="txtFullName" name="txtFullName" placeholder="Full Name">
+                                                                </div>
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                            <!-- /.col -->
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-2">
+                                                                <div class="form-group">
+
+                                                                    <button type="submit" class="theme_button">Save</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </section>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+
+            </div>
+            <div id="ebilling" class="container tab-pane fade">
+
+                <h3>E-Billing</h3>
+                <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
+            </div>
+            <div id="jobcenter" class="container tab-pane fade">
+
+                <h3>Job Center</h3>
+                <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
+            </div>
+            <div id="portalregister" class="container tab-pane fade">
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Personal Information
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-md-12 col-lg-12">
+                                                <h4>Faisal Javed</h4>
+                                            </div>
+                                            <div class="col-md-12 col-lg-12">
+                                                <span>Web Developer</span>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel"> Date of Birth</span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                09-Aug-1982
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel">Blood Group</span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                A+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel">Phone 1</span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                0323-2353356
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel"> Phone 2</span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                0323-2353356
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel">CNIC</span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                35023-323453-5
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel">Inerests</span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                Writting,Jogging,Swimming
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel">Profession</span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                Engineer
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel">Sports</span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                Cricket, Football
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel"> Email</span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                info@gmail.com
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel">  Sports</span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                Cricket, Football
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Related Relations
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+
+                                        <div class="row">
+
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel">
+                                                    <img src="~/images/faces/04.jpg" class="img-circle" width="75" height="75" />
+
+                                                </span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                Saqib Naeem
+                                            </div>
+                                            <div class="col-lg-3">
+                                                <span class="colorLabel">
+                                                    0432-3434322
+
+                                                </span>
+                                            </div>
+                                            <div class="col-lg-3">
+                                                0432-3434322
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Domestic Staff
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <table class="table table-striped">
+                                            <thead>
+                                                <tr class="f">
+                                                    <th>#</th>
+                                                    <th>Name</th>
+                                                    <th>Employeement Type</th>
+                                                    <th>CNIC</th>
+                                                    <th>Mobile</th>
+
+
+                                                </tr>
+                                            </thead>
+                                            <tbody id="DomesticBody"></tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Vehicles
+                                        </a>
+
+                                    </h4>
+                                </div>
+                                <div id="collapse1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <table class="table table-striped" @*id="example2"*@>
+                                            <thead>
+                                                <tr class="f">
+                                                    <th>#</th>
+                                                    <th>Brand</th>
+                                                    <th>Model</th>
+                                                    <th>Color</th>
+                                                    <th>Registration No</th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody id="ResidentBody"></tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Interest
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <form class="shop-register" method="post" action="SaveResidentInterest">
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="billing_state" class="control-label">
+                                                            <span class="grey">Interest:</span>
+                                                            <span class="required">*</span>
+                                                        </label>
+                                                        <select @*class="form-control"*@ name="InterestId" id="InterestId">
+                                                            @*<option value="-1">Select Vehcile Type</option>*@
+                                                            @if (dtResidentInterest.Rows.Count > 0)
+                                                            {
+                                                                foreach (System.Data.DataRow dr in dtResidentInterest.Rows)
+                                                                {
+                                                                    <option value="@dr["Id"].ToString()">@dr["InterestName"].ToString()</option>
+                                                                }
+                                                            }
+                                                        </select>
+                                                        <input type="hidden" name="InterestName" id="InterestName" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <button type="submit" class="theme_button color1 topmargin_30">Add</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <table class="table table-striped" @*id="example2"*@>
+                                            <thead>
+                                                <tr class="f">
+                                                    <th>#</th>
+                                                    <th>Interest Name</th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody id="InterestTable"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Sports & Clubs
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <form class="shop-register" method="post" action="SaveResidentSportsClub">
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="billing_state" class="control-label">
+                                                            <span class="grey">Sports:</span>
+                                                            <span class="required">*</span>
+                                                        </label>
+                                                        <select @*class="form-control"*@ name="SportsId" id="SportsId">
+                                                            @*<option value="-1">Select Vehcile Type</option>*@
+                                                            @if (dtResidentSportsClub.Rows.Count > 0)
+                                                            {
+                                                                foreach (System.Data.DataRow dr in dtResidentSportsClub.Rows)
+                                                                {
+                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                }
+                                                            }
+                                                        </select>
+                                                        <input type="hidden" name="SportsName" id="SportsName" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <button type="submit" class="theme_button color1 topmargin_30">Add</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <table class="table table-striped" @*id="example2"*@>
+                                            <thead>
+                                                <tr class="f">
+                                                    <th>#</th>
+                                                    <th>Sport Name</th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody id="SportTable"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
+            <div id="BloodBank1" class="container tab-pane fade">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion10">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion10" href="#collapse10">
+                                            Blood Request
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse10" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <section class="ls section_padding_top_100 section_padding_bottom_100">
+                                            <div class="container">
+                                                <div class="row">
+                                                    <form class="form-horizontal" method="post" action="SaveBloodDonationResident">
+
+                                                        <div class="row">
+                                                            <div class="col-md-5">
+                                                                <div class="form-group">
+                                                                    <label>Blood Group</label>
+                                                                    <div class="col-sm-10">
+                                                                        <select name="BloodGroup" id="BloodGroup">
+                                                                            <option value="O-">O-</option>
+                                                                            <option value="O+">O+</option>
+                                                                            <option value="A-">A-</option>
+                                                                            <option value="A+">A+</option>
+                                                                            <option value="B-">B-</option>
+                                                                            <option value="B+">B+</option>
+                                                                            <option value="AB-">AB-</option>
+                                                                            <option value="AB+">AB+</option>
+
+                                                                        </select>
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                            <div class="col-md-2">
+                                                            </div>
+                                                            <div class="col-md-5">
+                                                                <div class="form-group">
+                                                                    <label>Required Date</label>
+                                                                    <input type="date" class="form-control" id="RequiredDate" name="RequiredDate">
+                                                                    <input type="hidden" id="ResidentId" name="ResidentId" value="@Session["ResidentId"]" />
+                                                                </div>
+
+
+                                                            </div>
+                                                            <!-- /.col -->
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Detail</label>
+
+                                                                    <textarea id="Detail" name="Detail" class="form-control"></textarea>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-2">
+                                                                <div class="form-group">
+
+                                                                    <button type="submit" class="theme_button">Save</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-12">
+
+                                                        <div class="card">
+
+                                                            <!-- /.card-header -->
+                                                            <div class="card-body">
+
+                                                                <table id="example2" class="table table-striped">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>Sr #</th>
+                                                                            <th>Blood Group</th>
+                                                                            <th>Required Date</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody id="tbCmsType"></tbody>
+                                                                </table>
+
+                                                            </div>
+                                                            <!-- /.card-body -->
+                                                        </div>
+                                                        <!-- /.card -->
+                                                        <!-- /.card -->
+
+                                                    </div>
+                                                    <!-- /.col -->
+                                                </div>
+                                            </div>
+                                        </section>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-md-1 col-lg-1 col-sm-12 col-xs-12 small-banner-mobile xs-hide" style="padding:0px;">
+        <img src="~/images/ads/banner-half-1.jpg" class="img-responsive" />
+        <img src="~/images/ads/banner-half-1.jpg" class="img-responsive" style="margin-top:30px;" />
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12 col-lg-12">
+        <img src="~/images/ads/Advertise-here-Banner.png" />
+    </div>
+</div>
+
+<!-- jQuery -->
+
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(function () {
+        var chart = new CanvasJS.Chart("chartContainer", {
+            animationEnabled: true,
+            title: {
+                text: "Billing"
+            },
+            data: [{
+                type: "pie",
+                startAngle: 240,
+                yValueFormatString: "##0.00\"%\"",
+                indexLabel: "{label} {y}",
+                dataPoints: [
+                    { y: 40.00, label: "Discount" },
+                    { y: 20.00, label: "Welfare Fund" },
+                    { y: 10.00, label: "Masjid" },
+                    { y: 5.00, label: "Fines" },
+                    { y: 1.26, label: "Others" }
+                ]
+            }]
+        });
+        chart.render();
+
+        var chartComplaint = new CanvasJS.Chart("chartComplaint", {
+            animationEnabled: true,
+            title: {
+                text: "Complaint"
+            },
+            data: [{
+                type: "pie",
+                startAngle: 240,
+                yValueFormatString: "##0.00\"%\"",
+                indexLabel: "{label} {y}",
+                dataPoints: [
+                    { y: 20.00, label: "Open" },
+                    { y: 20.00, label: "Close" },
+                    { y: 40.00, label: "Processing" },
+                    { y: 10.00, label: "Cancel" },
+                    { y: 10.00, label: "Pending" }
+                ]
+            }]
+        });
+        chartComplaint.render();
+    })
+</script>
+
+<script>
+
+
+    var ResId = $("#ResidentId").val();
+    $(document).ready(function () {
+        // alert("test");
+        $("#InterestId").change(function () {
+            $("#InterestName").val($("#InterestId option:selected").text());
+        }).change();
+        $("#SportsId").change(function () {
+            $("#SportsName").val($("#SportsId option:selected").text());
+        }).change();
+        $.ajax({
+            type: "GET",
+            url: '/Resident/LoadBloodDonationResidentById',
+            data: $(this).serialize(),
+            success: function (response) {
+                var html = '';
+                var Counter = 1;
+                $.each(response, function (key, item) {
+                    html += '<tr>';
+                    html += '<td>' + Counter + '</td>';
+                    html += '<td>' + item.BloodGroup + '</td>';
+                    var BloodRequiredDate = new Date(parseInt(item.RequiredDate.replace("/Date(", "").replace(")/")));
+
+                    html += '<td>' + BloodRequiredDate.getDate() + '/' + BloodRequiredDate.getMonth() + '/' + BloodRequiredDate.getFullYear() + '</td>';
+                    //html += '<td>' + item.RequiredDate + '</td>';
+                    Counter++;
+                });
+
+                $('#tbCmsType').html(html);
+
+            }
+        });
+        $.ajax({
+            type: "GET",
+            url: '/ResidentVehicleInfo/LoadResidentVehicleInfoByResident',
+            data: $(this).serialize(),
+            success: function (response) {
+                var html = '';
+                var Counter = 1;
+                $.each(response, function (key, item) {
+
+
+                    html += '<tr>';
+                    html += '<td>' + Counter + '</td>';
+                    html += '<td>' + item.VehicleTypeName + '</td>';
+                    html += '<td>' + item.Model + '</td>';
+                    html += '<td>' + item.Color + '</td>';
+                    html += '<td>' + item.VehicleNumber + '</td>';
+                    Counter++;
+                });
+
+                $('#ResidentBody').html(html);
+
+            }
+        });
+        $.ajax({
+            type: "GET",
+            url: '/Resident/LoadResidentInterestId',
+            data: $(this).serialize(),
+            success: function (response) {
+                var html = '';
+                var Counter = 1;
+                $.each(response, function (key, item) {
+                    html += '<tr>';
+                    html += '<td>' + Counter + '</td>';
+                    html += '<td>' + item.InterestName + '</td>';
+
+                    //html += '<td>' + item.RequiredDate + '</td>';
+                    Counter++;
+                });
+
+                $('#InterestTable').html(html);
+
+            }
+        });
+        $.ajax({
+            type: "GET",
+            url: '/Resident/LoadResidentSportsClubById',
+            data: $(this).serialize(),
+            success: function (response) {
+                var html = '';
+                var Counter = 1;
+                $.each(response, function (key, item) {
+                    html += '<tr>';
+                    html += '<td>' + Counter + '</td>';
+                    html += '<td>' + item.SportsName + '</td>';
+
+                    //html += '<td>' + item.RequiredDate + '</td>';
+                    Counter++;
+                });
+
+                $('#SportTable').html(html);
+
+            }
+        });
+        $.ajax({
+            type: "GET",
+            url: '/Resident/LoadResidentDomesticStaffByResident',
+            data: $(this).serialize(),
+            success: function (response) {
+                var html = '';
+                var Counter = 1;
+                $.each(response, function (key, item) {
+                    html += '<tr>';
+                    html += '<td>' + Counter + '</td>';
+                    html += '<td>' + item.FullName + '</td>';
+                    html += '<td>' + item.EmployeementType + '</td>';
+                    html += '<td>' + item.CNIC + '</td>';
+                    html += '<td>' + item.MobileNo + '</td>';
+
+                    //html += '<td>' + item.RequiredDate + '</td>';
+                    Counter++;
+                });
+
+                $('#DomesticBody').html(html);
+
+            }
+        });
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+
+    });
+
+</script>
+<script>
+    $(document).ready(function () {
+        $('#myTable').DataTable();
+        $('#tbVehcilePass').DataTable();
+    });
+</script>
+

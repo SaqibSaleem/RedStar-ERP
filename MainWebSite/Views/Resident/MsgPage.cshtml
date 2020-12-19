@@ -1,0 +1,37 @@
+﻿<section class="page_breadcrumbs ds background_cover section_padding_top_65 section_padding_bottom_65">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 text-center">
+                <h2>Member Register</h2>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ls section_padding_top_100 section_padding_bottom_100">
+    <div class="container">
+        <div class="shipping-calculator-form with_padding">
+            <form class="shop-register" role="form" action="~/Resident/RegisterProcess" method="post">
+          
+                <div class="row">
+                    <div class="col-sm-2">
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="form-group validate-required" id="billing_first_name_field">
+                           
+                            <label style="color:red" id="otpMsg">
+
+                                @ViewData["Msg"]
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>

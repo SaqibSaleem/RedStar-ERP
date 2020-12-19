@@ -1,0 +1,373 @@
+﻿<div class="content-wrapper">
+    @if (ViewData["EmployeeLoan"] != null)
+    {
+        System.Data.DataSet dsEmployeeLoanLookup = ViewData["EmployeeLoan"] as System.Data.DataSet;
+        System.Data.DataTable dtLoanType = dsEmployeeLoanLookup.Tables[0];
+        System.Data.DataTable dtEmployee = dsEmployeeLoanLookup.Tables[1];
+
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Employee Loan Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Employee Loan</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Add New Item</h3>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Item</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form id="typeform" class="form-horizontal" method="post" action="~/EmployeeLoan/SaveEmployeeLoan">
+                                    <div class="card-body">
+                                        <div class="row">
+
+                                        
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Loan Type <span style="color:red">*</span> </label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+
+                                                        <select name="LoanTypeId" id="LoanTypeId" class="form-control">
+
+                                                            <option value="" selected="selected">Select Loan Type</option>
+                                                            @if (dtLoanType.Rows.Count > 0)
+                                                            {
+                                                                foreach (System.Data.DataRow dr in dtLoanType.Rows)
+                                                                {
+                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                }
+                                                            }
+
+                                                        </select>
+                                                        <input type="hidden" id="LoanTypeName" name="LoanTypeName" />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Employee <span style="color:red">*</span></label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+
+                                                        <select class="form-control" name="EmployeeId" id="EmployeeId">
+                                                            <option value="">Select Employee</option>
+
+
+                                                            @if (dtEmployee.Rows.Count > 0)
+                                                            {
+                                                                foreach (System.Data.DataRow dr in dtEmployee.Rows)
+                                                                {
+                                                                    <option value="@dr["Id"].ToString()">@dr["FullName"].ToString()</option>
+                                                                }
+                                                            }
+
+                                                        </select>
+                                                        <input type="hidden" name="FullName" id="FullName" />
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Loan Amount
+                                                        <span style="color:red">*</span>
+                                                    </label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="LoanAmount" name="LoanAmount" placeholder="Loan Amount">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">
+                                                        Loan Balance
+                                                        <span style="color:red">*</span>
+                                                    </label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="LoanBalance" name="LoanBalance" placeholder="Loan Balance">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">
+                                                        Loan Date
+                                                        <span style="color:red">*</span>
+                                                    </label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="date" class="form-control" id="LoanDate" name="LoanDate" placeholder="Loan Amount">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Installment Amount
+                                                    <span style="color:red">*</span>
+                                                    </label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="InstallmentAmount" name="InstallmentAmount" placeholder="Installment Amount">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Markup Rate</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="MarkupRate" name="MarkupRate" placeholder="Markup Rate">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Markup Amount</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="MarkupAmount" name="MarkupAmount" placeholder="Markup Amount">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Markup Balance</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="MarkupBalance" name="MarkupBalance" placeholder="Markup Balance">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Markup Installment</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="MarkupInstallment" name="MarkupInstallment" placeholder="Markup Installment">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Employee Contribution</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="EmployeeContribution" name="EmployeeContribution" placeholder="Employee Contribution">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Company Contribution</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="CompanyContribution" name="CompanyContribution" placeholder="Company Contribution">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Zakat Type</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="text" class="form-control" id="ZakatType" name="ZakatType" placeholder="Zakat Type">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Zakat Amount</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="ZakatAmount" name="ZakatAmount" placeholder="Zakat Amount">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Application Type</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="text" class="form-control" id="ApplicationType" name="ApplicationType" placeholder="Application Type">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">No Of Installment</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="NoOfInstallment" name="NoOfInstallment" placeholder="No Of Installment">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Zakat Deduction</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <select name="ZakatDeduction" id="ZakatDeduction" class="form-control">
+
+                                                            <option value="-1" selected="selected">Select Zakat Deduction</option>
+                                                            <option value="YES">YES</option>
+                                                            <option value="NO">NO</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Cash Recive Amt</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="number" class="form-control" id="CashReciveAmt" name="CashReciveAmt" placeholder="Cash Recive Amount">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                      
+                                        
+
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                            <div class="col-sm-9">
+                                                <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
+                                            </div>
+                                        </div>
+
+
+                                        <!-- /.card-body -->
+                                        <div class="card-footer">
+                                            @if (Session["AddRight"] as String == "True")
+                                            {
+                                                <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                            }
+                                            <button type="button" class="btn btn-default float-right">Cancel</button>
+                                        </div>
+                                        <!-- /.card-footer -->
+                                    </div>
+                                </form>
+
+                            </div>
+
+
+
+                        }
+                    </div>
+                </div>
+
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+    }
+    <!-- /.container-fluid -->
+</div>
+<!-- /.content -->
+
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        $("#LoanTypeId").change(function () {
+            $("#LoanTypeName").val($("#LoanTypeId option:selected").text());
+        }).change();
+        $("#EmployeeId").change(function () {
+            $("#FullName").val($("#LoanTypeId option:selected").text());
+        }).change();
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        $("#typeform").validate({
+            rules: {
+                LoanTypeId: {
+                    required: true
+                },
+                EmployeeId:
+                {
+                    required: true
+                },
+                LoanAmount: {
+                    required:true  
+                },
+                LoanBalance: {
+                    required:true
+                },
+                LoanDate: {
+                    required: true
+                },
+                InstallmentAmount: {
+                    required: true
+                }
+
+            },
+            messages: {
+                
+
+            }
+        });
+
+    });
+</script>
