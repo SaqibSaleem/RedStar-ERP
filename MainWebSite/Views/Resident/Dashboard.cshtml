@@ -4,6 +4,9 @@
     System.Data.DataTable dtResidentVehicleRegister = dsResidentInterestLookUp.Tables[1];
     System.Data.DataTable dtResidentInterest = dsResidentInterestLookUp.Tables[2];
     System.Data.DataTable dtResidentSportsClub = dsResidentInterestLookUp.Tables[3];
+    System.Data.DataTable dtHrInterest = dsResidentInterestLookUp.Tables[4];
+    System.Data.DataTable dtSports = dsResidentInterestLookUp.Tables[5];
+    System.Data.DataTable dtResidentInfo = dsResidentInterestLookUp.Tables[6];
     var CounterResDomStaff = 1;
     var CounterResVehicle = 1;
 }
@@ -584,93 +587,104 @@
                                         </a>
                                     </h4>
                                 </div>
-                                <div id="collapse1" class="panel-collapse collapse in">
-                                    <div class="panel-body">
-                                        <div class="row">
-                                            <div class="col-md-12 col-lg-12">
-                                                <h4>Faisal Javed</h4>
+                                @foreach (System.Data.DataRow drResident in (dtResidentInfo as System.Data.DataTable).Rows)
+                                {
+                                    <div id="collapse1" class="panel-collapse collapse in">
+                                        <div class="panel-body">
+                                            <div class="row">
+                                                <div class="col-md-12 col-lg-12">
+                                                    <h4>@drResident["FirstName"]</h4>
+                                                </div>
+                                                <div class="col-md-12 col-lg-12">
+                                                    <span>@drResident["ProfessionName"]</span>
+                                                </div>
                                             </div>
-                                            <div class="col-md-12 col-lg-12">
-                                                <span>Web Developer</span>
-                                            </div>
-                                        </div>
-                                        <div class="row">
+                                            <div class="row">
 
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel"> Date of Birth</span>
+                                                <div class="col-lg-3">
+                                                    <span class="colorLabel"> Date of Birth</span>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    @drResident["DateOfBirth"]
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <span class="colorLabel">Blood Group</span>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    @drResident["BloodGroup"]
+                                                </div>
                                             </div>
-                                            <div class="col-lg-3">
-                                                09-Aug-1982
-                                            </div>
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel">Blood Group</span>
-                                            </div>
-                                            <div class="col-lg-3">
-                                                A+
-                                            </div>
-                                        </div>
-                                        <div class="row">
+                                            <div class="row">
 
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel">Phone 1</span>
+                                                <div class="col-lg-3">
+                                                    <span class="colorLabel">Phone 1</span>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    @drResident["MobileNo"]
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <span class="colorLabel"> Phone 2</span>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    @drResident["RndNo"]
+                                                </div>
                                             </div>
-                                            <div class="col-lg-3">
-                                                0323-2353356
-                                            </div>
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel"> Phone 2</span>
-                                            </div>
-                                            <div class="col-lg-3">
-                                                0323-2353356
-                                            </div>
-                                        </div>
-                                        <div class="row">
+                                            <div class="row">
 
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel">CNIC</span>
+                                                <div class="col-lg-3">
+                                                    <span class="colorLabel">CNIC</span>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    @drResident["CNICNo"]
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <span class="colorLabel">Inerests</span>
+                                                </div>
+                                                @foreach (System.Data.DataRow ResidentInterestInfo in (dtResidentInterest as System.Data.DataTable).Rows)
+                                                {
+                                                    <div class="col-lg-3">
+                                                        @ResidentInterestInfo["InterestName"]
+                                                    </div>
+                                                }
                                             </div>
-                                            <div class="col-lg-3">
-                                                35023-323453-5
-                                            </div>
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel">Inerests</span>
-                                            </div>
-                                            <div class="col-lg-3">
-                                                Writting,Jogging,Swimming
-                                            </div>
-                                        </div>
-                                        <div class="row">
+                                            <div class="row">
 
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel">Profession</span>
+                                                <div class="col-lg-3">
+                                                    <span class="colorLabel">Resident Type</span>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    @drResident["ResidentTypeName"]
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <span class="colorLabel">Sports</span>
+                                                </div>
+                                                @foreach (System.Data.DataRow ResidentSportsInfo in (dtResidentSportsClub as System.Data.DataTable).Rows)
+                                                {
+                                                    <div class="col-lg-3">
+                                                        @ResidentSportsInfo["SportsName"]
+                                                    </div>
+                                                }
                                             </div>
-                                            <div class="col-lg-3">
-                                                Engineer
-                                            </div>
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel">Sports</span>
-                                            </div>
-                                            <div class="col-lg-3">
-                                                Cricket, Football
-                                            </div>
-                                        </div>
-                                        <div class="row">
+                                            <div class="row">
 
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel"> Email</span>
-                                            </div>
-                                            <div class="col-lg-3">
-                                                info@gmail.com
-                                            </div>
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel">  Sports</span>
-                                            </div>
-                                            <div class="col-lg-3">
-                                                Cricket, Football
+                                                <div class="col-lg-3">
+                                                    <span class="colorLabel"> Email</span>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    @drResident["EmailAddress"]
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <span class="colorLabel">  Address</span>
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    @drResident["Address"]
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                }
+
+
                             </div>
 
 
@@ -830,9 +844,9 @@
                                                         </label>
                                                         <select @*class="form-control"*@ name="InterestId" id="InterestId">
                                                             @*<option value="-1">Select Vehcile Type</option>*@
-                                                            @if (dtResidentInterest.Rows.Count > 0)
+                                                            @if (dtHrInterest.Rows.Count > 0)
                                                             {
-                                                                foreach (System.Data.DataRow dr in dtResidentInterest.Rows)
+                                                                foreach (System.Data.DataRow dr in dtHrInterest.Rows)
                                                                 {
                                                                     <option value="@dr["Id"].ToString()">@dr["InterestName"].ToString()</option>
                                                                 }
@@ -842,7 +856,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6">
-                                                    <button type="submit" class="theme_button color1 topmargin_30">Add</button>
+                                                    <button type="button" id="InterestAdd" class="theme_button color1 topmargin_30">Add</button>
                                                 </div>
                                             </form>
                                         </div>
@@ -892,9 +906,9 @@
                                                         </label>
                                                         <select @*class="form-control"*@ name="SportsId" id="SportsId">
                                                             @*<option value="-1">Select Vehcile Type</option>*@
-                                                            @if (dtResidentSportsClub.Rows.Count > 0)
+                                                            @if (dtSports.Rows.Count > 0)
                                                             {
-                                                                foreach (System.Data.DataRow dr in dtResidentSportsClub.Rows)
+                                                                foreach (System.Data.DataRow dr in dtSports.Rows)
                                                                 {
                                                                     <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
                                                                 }
@@ -904,7 +918,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-6">
-                                                    <button type="submit" class="theme_button color1 topmargin_30">Add</button>
+                                                    <button type="button" id="SportsAdd" class="theme_button color1 topmargin_30">Add</button>
                                                 </div>
                                             </form>
                                         </div>
@@ -1116,10 +1130,12 @@
 
     var ResId = $("#ResidentId").val();
     $(document).ready(function () {
+
         // alert("test");
         $("#InterestId").change(function () {
             $("#InterestName").val($("#InterestId option:selected").text());
         }).change();
+
         $("#SportsId").change(function () {
             $("#SportsName").val($("#SportsId option:selected").text());
         }).change();
@@ -1237,6 +1253,55 @@
             ajaxStop: function () { $body.removeClass("loading"); }
         });
 
+    });
+    $("#InterestAdd").click(function () {
+        alert();
+        var InterestID = $("#InterestId").val();
+        var InterestNAME = $("#InterestName").val();
+        $.ajax({
+            type: "POST",
+            url: '/Resident/SaveResidentInterest',
+            data: { InterestId: InterestID, InterestName: InterestNAME },
+            success: function (response) {
+                var html = '';
+                var Counter = 1;
+                $.each(response, function (key, item) {
+                    html += '<tr>';
+                    html += '<td>' + Counter + '</td>';
+                    html += '<td>' + item.InterestName + '</td>';
+
+                    //html += '<td>' + item.RequiredDate + '</td>';
+                    Counter++;
+                });
+
+                $('#InterestTable').html(html);
+
+            }
+        });
+    });
+    $("#SportsAdd").click(function () {
+        var SPORTID = $("#SportsId").val();
+        var SPORTNAME = $("#SportsName").val();
+        $.ajax({
+            type: "POST",
+            url: '/Resident/SaveResidentSportsClub',
+            data: { SportsId: SPORTID, SportsName: SPORTNAME },
+            success: function (response) {
+                var html = '';
+                var Counter = 1;
+                $.each(response, function (key, item) {
+                    html += '<tr>';
+                    html += '<td>' + Counter + '</td>';
+                    html += '<td>' + item.SportsName + '</td>';
+
+                    //html += '<td>' + item.RequiredDate + '</td>';
+                    Counter++;
+                });
+
+                $('#SportTable').html(html);
+
+            }
+        });
     });
 
 </script>

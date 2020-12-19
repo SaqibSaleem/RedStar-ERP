@@ -15,7 +15,7 @@ namespace MainWebSite.Controllers
         {
             // Get Resident Vehicle LookUp
             ResidentVehicleInfoBL residentVehicleInfoBL = new ResidentVehicleInfoBL();
-           System.Data.DataSet dtResidentVehicleInfo = residentVehicleInfoBL.LoadResidentVehicleInfoLookup();
+            System.Data.DataSet dtResidentVehicleInfo = residentVehicleInfoBL.LoadResidentVehicleInfoLookup();
             ViewData["ResidentVehicleInfo"] = dtResidentVehicleInfo;
             return View();
         }
@@ -48,12 +48,19 @@ namespace MainWebSite.Controllers
             if (files.Count > 0)
             {
                 HttpPostedFileBase file = files[0];
-                string fname;
-                fname = file.FileName;
-                fname = Path.Combine(Server.MapPath("~/VehiclePicture/"), fname);
-                var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
-                file.SaveAs(fname);
-                ResidentVehicleInfoBO.Picture = baseUrl + "VehiclePicture/" + file.FileName;
+                if (file.ContentLength > 0)
+                {
+                    string fname;
+                    fname = file.FileName;
+                    fname = Path.Combine(Server.MapPath("~/VehiclePicture/"), fname);
+                    var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
+                    file.SaveAs(fname);
+                    ResidentVehicleInfoBO.Picture = baseUrl + "VehiclePicture/" + file.FileName;
+                }
+                else
+                {
+                    ResidentVehicleInfoBO.Picture = "NoUpdate";
+                }
             }
             else
             {
@@ -72,7 +79,7 @@ namespace MainWebSite.Controllers
             ResidentVehicleInfoBO.Brand = collection["Brand"];
             ResidentVehicleInfoBO.Model = collection["Model"];
             ResidentVehicleInfoBO.Color = collection["Color"];
-            ResidentVehicleInfoBO.ManufactureYear = Convert.ToDateTime(collection["ManufactureYear"]);
+            ResidentVehicleInfoBO.ManufactureYear = Convert.ToDateTime("2020-11-15");
             ResidentVehicleInfoBO.VehicleNumber = collection["VehicleNumber"];
             ResidentVehicleInfoBO.ValidTill = Convert.ToDateTime("1900-01-01");
             ResidentVehicleInfoBO.DriverNo = Convert.ToInt32(collection["DriverNo"]);
@@ -83,7 +90,8 @@ namespace MainWebSite.Controllers
             //ResidentVehicleInfoBO.ResidentNo = collection["ResidentNo"];
 
             ResidentVehicleInfoBL ResidentVehicleInfoBL = new ResidentVehicleInfoBL();
-            return Json(ResidentVehicleInfoBL.SaveResidentVehicleInfo(ResidentVehicleInfoBO), JsonRequestBehavior.AllowGet);
+            ResidentVehicleInfoBL.SaveResidentVehicleInfo(ResidentVehicleInfoBO);
+            return Redirect("Index");
 
         }
         [HttpPost]
