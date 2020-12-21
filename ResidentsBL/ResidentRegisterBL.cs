@@ -366,6 +366,63 @@ namespace ResidentsBL
             }
             return lst;
         }
+        public List<ResidentRegisterBO> UpdateResidentRegisterProfileClient(ResidentRegisterBO objResidentRegisterBO)
+            {
+                SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+                DBHandler objDBHandler = new DBHandler();
+                DataTable dt = new DataTable();
+                SqlCommand sqlCmd = new SqlCommand();
+                sqlCmd.CommandText = "usp_resident_register_Member_update_client";
+                sqlCmd.Parameters.AddWithValue("@Id", objResidentRegisterBO.Id);
+                //// sqlCmd.Parameters.AddWithValue("@FirstName", objResidentRegisterBO.FirstName);
+                sqlCmd.Parameters.AddWithValue("@MiddleName", objResidentRegisterBO.MiddleName);
+                sqlCmd.Parameters.AddWithValue("@LastName", objResidentRegisterBO.LastName);
+                sqlCmd.Parameters.AddWithValue("@Gender", objResidentRegisterBO.Gender);
+                sqlCmd.Parameters.AddWithValue("@DateOfBirth", objResidentRegisterBO.DateOfBirth);
+                sqlCmd.Parameters.AddWithValue("@AboutMe", objResidentRegisterBO.AboutMe);
+                sqlCmd.Parameters.AddWithValue("@Address", objResidentRegisterBO.Address);
+                //sqlCmd.Parameters.AddWithValue("@Password", objResidentRegisterBO.Password);
+                sqlCmd.Parameters.AddWithValue("@LandLineNo", objResidentRegisterBO.LandLineNo);
+                sqlCmd.Parameters.AddWithValue("@ProfessionId", objResidentRegisterBO.ProfessionId);
+                sqlCmd.Parameters.AddWithValue("@ProfessionName", objResidentRegisterBO.ProfessionName);
+                sqlCmd.Parameters.AddWithValue("@InterestId", objResidentRegisterBO.InterestId);
+                sqlCmd.Parameters.AddWithValue("@InterestName", objResidentRegisterBO.InterestName);
+                sqlCmd.Parameters.AddWithValue("@Status", objResidentRegisterBO.Status);
+                sqlCmd.Parameters.AddWithValue("@ModifiedBy", objResidentRegisterBO.ModifiedBy);
+                sqlCmd.Parameters.AddWithValue("@ModifiedDate", objResidentRegisterBO.ModifiedDate);
+                sqlCmd.Parameters.AddWithValue("@BloodGroup", objResidentRegisterBO.BloodGroup);
+                sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+                dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+                List<ResidentRegisterBO> lst = new List<ResidentRegisterBO>();
+                objMSSQLDBHandler.Close();
+                if (dt.Rows.Count > 0)
+                {
+
+                    foreach (DataRow dr in dt.Rows)
+                    {
+                        lst.Add(new ResidentRegisterBO
+                        {
+                            Id = Convert.ToInt32(dr["Id"].ToString()),
+                            //FirstName = dr["FirstName"].ToString(),
+                            //MiddleName = dr["MiddleName"].ToString(),
+                            //LastName = dr["LastName"].ToString(),
+                            //Gender = dr["Gender"].ToString(),
+                            //DateOfBirth = Convert.ToDateTime(dr["DateOfBirth"].ToString()),
+                            //AboutMe = dr["AboutMe"].ToString(),
+                            //Password = dr["Password"].ToString(),
+                            //Address = dr["Address"].ToString(),
+                            //LandLineNo = dr["LandLineNo"].ToString(),
+                            //sStatus = dr["Status"].ToString(),
+                            ////ProfessionId = Convert.ToInt32(dr["ProfessionId"].ToString()),
+                            //ProfessionName = dr["ProfessionName"].ToString(),
+                            ////InterestId = Convert.ToInt32(dr["InterestId"].ToString()),
+                            //InterestName = dr["InterestName"].ToString(),
+                        });
+                    }
+
+                }
+                return lst;
+            }
         public DataSet LoadResidentRegistrationLookup(ResidentRegisterBO objResidentRegisterBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -461,6 +518,74 @@ namespace ResidentsBL
             }
             return lst;
         }
+        public DataSet UpdateResidentRegistrationLookup(ResidentRegisterBO objResidentRegisterBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_register_lookup_Update";
+            sqlCmd.Parameters.AddWithValue("@Id", objResidentRegisterBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
 
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+
+        public int UpdateResidentRegister(ResidentRegisterBO objResidentRegisterBO, DataTable dtResidentVehicle, DataTable dtResidentDomesticStaff)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_register_Update";
+            sqlCmd.Parameters.AddWithValue("@Id", objResidentRegisterBO.Id);
+            sqlCmd.Parameters.AddWithValue("@ResidentId", objResidentRegisterBO.ResidentId);
+            sqlCmd.Parameters.AddWithValue("@ResidentNo", objResidentRegisterBO.ResidentNo);
+            sqlCmd.Parameters.AddWithValue("@ResidentTypeId", objResidentRegisterBO.ResidentTypeId);
+            sqlCmd.Parameters.AddWithValue("@ResidentTypeName", objResidentRegisterBO.ResidentTypeName);
+            sqlCmd.Parameters.AddWithValue("@FirstName", objResidentRegisterBO.FirstName);
+            sqlCmd.Parameters.AddWithValue("@MiddleName", objResidentRegisterBO.MiddleName);
+            sqlCmd.Parameters.AddWithValue("@LastName", objResidentRegisterBO.LastName);
+            sqlCmd.Parameters.AddWithValue("@Gender", objResidentRegisterBO.Gender);
+            sqlCmd.Parameters.AddWithValue("@AboutMe", objResidentRegisterBO.AboutMe);
+            sqlCmd.Parameters.AddWithValue("@Address", objResidentRegisterBO.Address);
+            sqlCmd.Parameters.AddWithValue("@EmailAddress", objResidentRegisterBO.EmailAddress);
+            sqlCmd.Parameters.AddWithValue("@Password", objResidentRegisterBO.Password);
+            sqlCmd.Parameters.AddWithValue("@LandLineNo", objResidentRegisterBO.LandLineNo);
+            sqlCmd.Parameters.AddWithValue("@MobileNo", objResidentRegisterBO.MobileNo);
+            sqlCmd.Parameters.AddWithValue("@ProfilePicture", objResidentRegisterBO.ProfilePicture);
+            sqlCmd.Parameters.AddWithValue("@ProfessionId", objResidentRegisterBO.ProfessionId);
+            sqlCmd.Parameters.AddWithValue("@ProfessionName", objResidentRegisterBO.ProfessionName);
+            sqlCmd.Parameters.AddWithValue("@InterestId", objResidentRegisterBO.InterestId);
+            sqlCmd.Parameters.AddWithValue("@InterestName", objResidentRegisterBO.InterestName);
+            sqlCmd.Parameters.AddWithValue("@CNICNo", objResidentRegisterBO.CNICNo);
+            sqlCmd.Parameters.AddWithValue("@Status", objResidentRegisterBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", objResidentRegisterBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", objResidentRegisterBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@TotalNumberOfResident", objResidentRegisterBO.TotalNumberOfResident);
+            sqlCmd.Parameters.AddWithValue("@TanentAgreement", objResidentRegisterBO.TanentAgreement);
+
+            sqlCmd.Parameters.AddWithValue("@type_resident_vehicle_update", dtResidentVehicle);
+            sqlCmd.Parameters.AddWithValue("@type_resident_staff_update", dtResidentDomesticStaff);
+
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<ResidentRegisterBO> lst = new List<ResidentRegisterBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+                int Id = Convert.ToInt32(dt.Rows[0][0].ToString());
+                if (Id > 0)
+                {
+                    return 1;
+                }
+                else
+                {
+                    return Id;
+                }
+            }
+            return 0;
+        }
     }
 }

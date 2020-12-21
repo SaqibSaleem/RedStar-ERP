@@ -250,7 +250,8 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
       //      return Json(ResidentRegisterBL.SaveResidentRegister(ResidentRegisterBO), JsonRequestBehavior.AllowGet);
 
         }
-        [HttpPost]
+
+        /*[HttpPost]
         public ActionResult UpdateResidentRegister(FormCollection collection)
         {
             ResidentRegisterBO ResidentRegisterBO = new ResidentRegisterBO();
@@ -303,7 +304,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
 
             ResidentRegisterBL ResidentRegisterBL = new ResidentRegisterBL();
             return Json(ResidentRegisterBL.UpdateResidentRegister(ResidentRegisterBO), JsonRequestBehavior.AllowGet);
-        }
+        }*/
         [HttpPost]
         public ActionResult CheckResidentEmailCNICMobileNo(FormCollection collection)
         {
@@ -325,6 +326,180 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             ResidentBL objResidentBL = new ResidentBL();
             return Json(objResidentBL.CheckResidentBlockHouse(residentBO), JsonRequestBehavior.AllowGet);
 
+
+        }
+
+        public ActionResult EditResidentRegister(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10055;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            ResidentRegisterBL residentTypeBL = new ResidentRegisterBL();
+            ResidentRegisterBO objResidentRegisterBO = new ResidentRegisterBO();
+            objResidentRegisterBO.Id = Convert.ToInt32(id);
+            DataSet dsResidentInfo = residentTypeBL.UpdateResidentRegistrationLookup(objResidentRegisterBO);
+
+
+            ViewData["UpdateResidentInfo"] = dsResidentInfo;
+
+
+            return View();
+        }
+        [HttpPost]
+        public ActionResult UpdateResidentRegister(FormCollection collection)
+        {
+            ResidentRegisterBO ResidentRegisterBO = new ResidentRegisterBO();
+            ResidentRegisterBO.Id = Convert.ToInt32(collection["hdId"]);
+            ResidentRegisterBO.ResidentId = Convert.ToInt32(collection["cmbResidentNo"]);
+            ResidentRegisterBO.ResidentNo = collection["ResidentNo"];
+            ResidentRegisterBO.FirstName = collection["FirstName"];
+            ResidentRegisterBO.EmailAddress = collection["EmailAddress"];
+            ResidentRegisterBO.MobileNo = collection["MobileNo"];
+            ResidentRegisterBO.ProfessionId = Convert.ToInt32(collection["cmbProfession"]);
+            ResidentRegisterBO.ProfessionName = collection["ProfessionName"];
+            ResidentRegisterBO.CNICNo = collection["CNICNo"];
+            if (collection["Status"] == null)
+            {
+                ResidentRegisterBO.Status = 0;
+            }
+            else if (collection["Status"].ToString() == "on")
+            {
+                ResidentRegisterBO.Status = 1;
+            }
+
+            ResidentRegisterBO.ResidentTypeId = 1; //Convert.ToInt32(collection["cmbResidentType"]);
+            ResidentRegisterBO.ResidentTypeName = "Primary";//collection["ResidentTypeName"];
+
+            ResidentRegisterBO.MiddleName = "";
+            ResidentRegisterBO.LastName = "";
+            ResidentRegisterBO.Gender = "";
+            if (collection["TotalNumberOfResident"] == "")
+            {
+                ResidentRegisterBO.TotalNumberOfResident = 0;
+            }
+            else
+            {
+                ResidentRegisterBO.TotalNumberOfResident = Convert.ToInt32(collection["TotalNumberOfResident"]);
+            }
+
+            HttpFileCollectionBase files = Request.Files;
+            if (files.Count > 0)
+            {
+                HttpPostedFileBase file = files[0];
+                if (file.ContentLength > 0)
+                {
+                    string fname;
+                    fname = file.FileName;
+                    fname = Path.Combine(Server.MapPath("~/ResidentRegisterPic/"), fname);
+                    var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
+                    file.SaveAs(fname);
+                    ResidentRegisterBO.ProfilePicture = baseUrl + "ResidentRegisterPic/" + file.FileName;
+                }
+                else
+                {
+                    ResidentRegisterBO.ProfilePicture = "NoUpdate";
+                }
+                HttpPostedFileBase fileTwo = files[1];
+                if (fileTwo.ContentLength > 0)
+                {
+                    string fnameTwo;
+                    fnameTwo = fileTwo.FileName;
+                    fnameTwo = Path.Combine(Server.MapPath("~/ResidentRegisterPic/"), fnameTwo);
+                    var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
+                    fileTwo.SaveAs(fnameTwo);
+                    ResidentRegisterBO.TanentAgreement = baseUrl + "ResidentRegisterPic/" + fileTwo.FileName;
+                }
+                else
+                {
+                    ResidentRegisterBO.TanentAgreement = "NoUpdate";
+                }
+            }
+            else
+            {
+                ResidentRegisterBO.ProfilePicture = "NoUpdate";
+                ResidentRegisterBO.TanentAgreement = "NoUpdate";
+            }
+            ResidentRegisterBO.AboutMe = "";
+
+            ResidentRegisterBO.Password = "";
+            ResidentRegisterBO.Address = "";
+            ResidentRegisterBO.LandLineNo = "";
+
+            ResidentRegisterBO.InterestId = -1;
+            ResidentRegisterBO.InterestName = "";
+
+            ResidentRegisterBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
+            ResidentRegisterBO.ModifiedDate = System.DateTime.Now;
+            string[] arrVehicleId = collection["txtResidentVehicleId[]"].Split(',');
+            string[] arrVehicleTypeId = collection["cmbVehicleType[]"].Split(',');
+            string[] arrVehicleTypeName = collection["VehicleTypeName[]"].Split(',');
+            string[] arrVehicleStickerNo = collection["txtStickerNo[]"].Split(',');
+
+            DataTable dtResidentVehicle = new DataTable();
+            dtResidentVehicle.Columns.Add("VehicleId", typeof(int));
+            dtResidentVehicle.Columns.Add("VehicleTypeId", typeof(int));
+            dtResidentVehicle.Columns.Add("VehicleTypeName", typeof(string));
+            dtResidentVehicle.Columns.Add("StickerNo", typeof(string));
+            for (int i = 0; i < arrVehicleTypeId.Length; i++)
+            {
+                dtResidentVehicle.Rows.Add(Convert.ToInt32(arrVehicleId[i]),
+                    Convert.ToInt32(arrVehicleTypeId[i]),
+                    arrVehicleTypeName[i].ToString(),
+                    arrVehicleStickerNo[i].ToString()
+                    );
+            }
+            string[] arrStaffId = collection["txtResidentStaffId[]"].Split(',');
+            string[] arrEmploymentTypeId = collection["cmbEmployeementType[]"].Split(',');
+            string[] arrEmploymentTypeName = collection["txtEmployeementType[]"].Split(',');
+            string[] arrName = collection["txtStaffName[]"].Split(',');
+            string[] arrCNIC = collection["txtStaffCnic[]"].Split(',');
+            string[] arrSecPassNo = collection["txtStaffCardNo[]"].Split(',');
+            string[] arrSecExpiryDate = collection["txtStaffCardExpiry[]"].Split(',');
+
+
+
+
+            DataTable dtDomesticStaff = new DataTable();
+            dtDomesticStaff.Columns.Add("StaffId", typeof(int));
+            dtDomesticStaff.Columns.Add("EmploymentTypeId", typeof(int));
+            dtDomesticStaff.Columns.Add("EmploymentTypeName", typeof(string));
+            dtDomesticStaff.Columns.Add("Name", typeof(string));
+            dtDomesticStaff.Columns.Add("CNIC", typeof(string));
+            dtDomesticStaff.Columns.Add("SecurityPassNo", typeof(string));
+            dtDomesticStaff.Columns.Add("SecurityPassExpiry", typeof(DateTime));
+
+            for (int i = 0; i < arrEmploymentTypeId.Length; i++)
+            {
+                dtDomesticStaff.Rows.Add(Convert.ToInt32(arrStaffId[i]),
+                    Convert.ToInt32(arrEmploymentTypeId[i]),
+                    arrEmploymentTypeName[i].ToString(),
+                    arrName[i].ToString(), arrCNIC[i].ToString(), arrSecPassNo[i].ToString(),
+                    Convert.ToDateTime(arrSecExpiryDate[i].ToString())
+                    );
+            }
+
+            ResidentRegisterBL ResidentRegisterBL = new ResidentRegisterBL();
+            int Id = ResidentRegisterBL.UpdateResidentRegister(ResidentRegisterBO, dtResidentVehicle, dtDomesticStaff);
+            return RedirectToAction("Index", "ResidentRegister");
 
         }
     }

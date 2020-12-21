@@ -404,7 +404,7 @@
                        @if (Session["EditRight"] as String == "True")
                          {
                               <text>
-                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                        html += '<a  href="ResidentRegister/EditResidentRegister/?id=' + item.Id + '">Edit</a>';
                                 </text>
                         }
                         @if (Session["DeleteRight"] as String == "True")

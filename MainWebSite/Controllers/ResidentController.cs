@@ -277,17 +277,7 @@ namespace MainWebSite.Controllers
             return Json(sportsClubBL.LoadResidentSportsClubById(sportsClubBO), JsonRequestBehavior.AllowGet);
         }
         // Domestic Staff
-        public ActionResult DomesticStaff()
-        {
-           /* if (Session["ResidentId"] == null)
-            {
-                return RedirectToAction("Login", "Home");
-            }*/
-            ResidentDomesticStaffBL residentDomesticStaffBL = new ResidentDomesticStaffBL();
-            System.Data.DataSet dtResidentDomesticStaff = residentDomesticStaffBL.LoadResidentRegistrationLookup();
-            ViewData["ResidentDomesticStaff"] = dtResidentDomesticStaff;
-            return View();
-        }
+        [HttpPost]
         public ActionResult SaveResidentDomesticStaff(FormCollection collection)
         {
             ResidentDomesticStaffBO residentDomesticStaffBO = new ResidentDomesticStaffBO();
@@ -396,7 +386,7 @@ namespace MainWebSite.Controllers
             residentDomesticStaffBO.CreatedDate = System.DateTime.Now;
             residentDomesticStaffBO.NextOfKin = collection["NextOfKin"];
             residentDomesticStaffBO.Gender = collection["Gender"];
-            residentDomesticStaffBO.InHousePartTime = collection["Gender"];
+            residentDomesticStaffBO.InHousePartTime = collection["InHousePartTime"];
             if (collection["Status"] == null)
             {
                 residentDomesticStaffBO.Status = 0;
@@ -406,8 +396,8 @@ namespace MainWebSite.Controllers
                 residentDomesticStaffBO.Status = 1;
             }
             ResidentDomesticStaffBL residentDomesticStaffBL = new ResidentDomesticStaffBL();
-            DataTable dt=   residentDomesticStaffBL.SaveResidentDomesticStaffFromClient(residentDomesticStaffBO);
-            if(dt.Rows.Count>0)
+            DataTable dt = residentDomesticStaffBL.SaveResidentDomesticStaffFromClient(residentDomesticStaffBO);
+            if (dt.Rows.Count > 0)
             {
                 return RedirectToAction("MsgPage/2", "Resident");
             }
@@ -415,7 +405,7 @@ namespace MainWebSite.Controllers
             {
                 return RedirectToAction("MsgPage/3", "Resident");
             }
-            
+
         }
         [HttpGet]
         public ActionResult LoadResidentDomesticStaffByResident()
@@ -440,6 +430,62 @@ namespace MainWebSite.Controllers
                 ViewData["Msg"] = "Error ! Please contact administrator";
             }
             return View();
+
+        }
+        public ActionResult DomesticStaff()
+        {
+            /* if (Session["ResidentId"] == null)
+             {
+                 return RedirectToAction("Login", "Home");
+             }*/
+            ResidentDomesticStaffBL residentDomesticStaffBL = new ResidentDomesticStaffBL();
+            System.Data.DataSet dtResidentDomesticStaff = residentDomesticStaffBL.LoadResidentRegistrationLookup();
+            ViewData["ResidentDomesticStaff"] = dtResidentDomesticStaff;
+            return View();
+        }
+        public ActionResult MemberProfileUpdate()
+        {
+            ResidentRegisterBO objResidentRegisterBO = new ResidentRegisterBO();
+            objResidentRegisterBO.Id = Convert.ToInt32(Session["ResidentId"]);
+            ResidentRegisterBL residentRegisterBL = new ResidentRegisterBL();
+            System.Data.DataSet dtResident = residentRegisterBL.LoadResidentRegistrationLookup(objResidentRegisterBO);
+            ViewData["ResidentUpdateLookup"] = dtResident;
+            return View();
+        }
+        [HttpPost]
+        public ActionResult MemberProfileUpdate(FormCollection collection)
+        {
+            ResidentRegisterBO ResidentRegisterBO = new ResidentRegisterBO();
+            ResidentRegisterBO.Id = Convert.ToInt32(collection["hdId"]);
+            //ResidentRegisterBO.FirstName = collection["FirstName"];
+            ResidentRegisterBO.MiddleName = collection["MiddleName"];
+            ResidentRegisterBO.LastName = collection["LastName"];
+            ResidentRegisterBO.Gender = collection["Gender"];
+            ResidentRegisterBO.AboutMe = collection["AboutMe"];
+            //ResidentRegisterBO.Password = collection["Password"];
+            ResidentRegisterBO.BloodGroup = collection["BloodGroup"];
+            ResidentRegisterBO.Address = collection["Address"];
+            ResidentRegisterBO.LandLineNo = collection["LandLineNo"];
+            ResidentRegisterBO.DateOfBirth = Convert.ToDateTime(collection["DateOfBirth"]);
+            ResidentRegisterBO.ProfessionId = Convert.ToInt32(collection["ProfessionId"]);
+            ResidentRegisterBO.ProfessionName = collection["ProfessionName"];
+            ResidentRegisterBO.InterestId = Convert.ToInt32(collection["InterestId"]);
+            ResidentRegisterBO.InterestName = collection["InterestName"];
+            if (collection["Status"] == null)
+            {
+                ResidentRegisterBO.Status = 3;
+            }
+            else if (collection["Status"].ToString() == "on")
+            {
+                ResidentRegisterBO.Status = 3;
+            }
+
+            ResidentRegisterBO.ModifiedBy = Convert.ToInt32(Session["ResidentId"]);
+            ResidentRegisterBO.ModifiedDate = System.DateTime.Now;
+
+            ResidentRegisterBL residentRegisterBL = new ResidentRegisterBL();
+            residentRegisterBL.UpdateResidentRegisterClient(ResidentRegisterBO);
+            return RedirectToAction("Login", "Home");
 
         }
     }

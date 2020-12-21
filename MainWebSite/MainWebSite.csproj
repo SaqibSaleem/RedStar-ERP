@@ -188,6 +188,7 @@
     <Content Include="Views\Home\MsgPage.cshtml" />
     <Content Include="Views\Resident\MsgPage.cshtml" />
     <Content Include="Views\Shared\footer.cshtml" />
+    <Content Include="Views\Resident\MemberProfileUpdate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

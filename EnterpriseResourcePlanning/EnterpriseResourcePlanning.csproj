@@ -389,6 +389,7 @@
     <Content Include="Views\StoreRequisitionIssueItem\Index.cshtml" />
     <Content Include="Views\StoreRequisitionIssueItem\AddNewStoreRequisitionItemIssue.cshtml" />
     <Content Include="Views\StoreRequisitionIssueItem\LoadIssueItemDetailPrintById.cshtml" />
+    <Content Include="Views\ResidentRegister\EditResidentRegister.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

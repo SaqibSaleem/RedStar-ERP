@@ -60,11 +60,11 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@VehcileTypeId", objResidentVehicleInfoBO.VehcileTypeId);
             sqlCmd.Parameters.AddWithValue("@VehicleTypeName", objResidentVehicleInfoBO.VehicleTypeName);
             sqlCmd.Parameters.AddWithValue("@Brand", objResidentVehicleInfoBO.Brand);
-            sqlCmd.Parameters.AddWithValue("@Picture", objResidentVehicleInfoBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@VehicleDocument", objResidentVehicleInfoBO.Picture);
             sqlCmd.Parameters.AddWithValue("@Model", objResidentVehicleInfoBO.Model);
             sqlCmd.Parameters.AddWithValue("@Color", objResidentVehicleInfoBO.Color);
             sqlCmd.Parameters.AddWithValue("@ManufactureYear", objResidentVehicleInfoBO.ManufactureYear);
-            sqlCmd.Parameters.AddWithValue("@VehicleNumber", objResidentVehicleInfoBO.VehicleNumber);
+            sqlCmd.Parameters.AddWithValue("@VehichleNo", objResidentVehicleInfoBO.VehicleNumber);
             sqlCmd.Parameters.AddWithValue("@ValidTill", objResidentVehicleInfoBO.ValidTill);
             sqlCmd.Parameters.AddWithValue("@DriverNo", objResidentVehicleInfoBO.DriverNo);
             sqlCmd.Parameters.AddWithValue("@Status", objResidentVehicleInfoBO.Status);

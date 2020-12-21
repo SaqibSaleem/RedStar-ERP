@@ -1,0 +1,1056 @@
+﻿@{
+    var VehicleCounter = 1;
+    var StaffCounter = 1;
+}
+@{
+
+    System.Data.DataSet dsResidentInfo = ViewData["UpdateResidentInfo"] as System.Data.DataSet;
+    System.Data.DataTable dtProfession = dsResidentInfo.Tables[0];
+    System.Data.DataTable dtResidentRegiter = dsResidentInfo.Tables[1];
+    System.Data.DataTable dtVehicleType = dsResidentInfo.Tables[2];
+    System.Data.DataTable dtVehicleRegister = dsResidentInfo.Tables[3];
+    System.Data.DataTable dtDomesticStaff = dsResidentInfo.Tables[4];
+    System.Data.DataTable dtEmployeementType = dsResidentInfo.Tables[5];
+}
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Manage Resident</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                        <li class="breadcrumb-item active">Manage Resident</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["AddRight"] as String == "True")
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Add New Resident</h3>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Edit Resident</h3>
+                                </div>
+                            }
+                            <!-- /.card-header -->
+                            <!-- form start -->
+                            @foreach (System.Data.DataRow drResidentRegister in (dtResidentRegiter as System.Data.DataTable).Rows)
+                            {
+                                <form class="form-horizontal" method="post" id="typeform" action="~/ResidentRegister/UpdateResidentRegister">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <label>Property No.<span style="color:red">*</span></label>
+                                                <div class="col-sm-10">
+                                                    <select class="form-control" name="cmbResidentNo" id="cmbResidentNo">
+
+                                                        @foreach (System.Data.DataRow drResidentNo in (dtResidentRegiter as System.Data.DataTable).Rows)
+                                                        {
+
+                                                            <option selected value="@drResidentNo["Id"].ToString()">@drResidentNo["ResidentNo"].ToString()</option>
+
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="ResidentNo" id="ResidentNo" />
+                                                    <span style="color:red" id="msgResidentNo"></span>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Owner as a Resident</label>
+                                                    <input type="checkbox" class="form-control" id="chkOwnerAsResident" name="chkOwnerAsResident">
+                                                </div>
+
+                                            </div>
+
+                                            <!-- /.col -->
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Name<span style="color:red">*</span></label>
+                                                    <input type="hidden" class="form-control" id="hdId" name="hdId" value="@drResidentRegister["Id"]">
+                                                    <input type="text" class="form-control" id="FirstName" name="FirstName" value="@drResidentRegister["FirstName"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>CNIC<span style="color:red">*</span></label>
+
+                                                    <input class="form-control" id="CNICNo" name="CNICNo" value="@drResidentRegister["CNICNo"]" type="text" data-inputmask="'mask': '99999-9999999-9'">
+                                                    <span style="color:red" id="msgCNICNo"></span>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Email Address<span style="color:red">*</span></label>
+
+                                                    <input type="email" class="form-control" id="EmailAddress" name="EmailAddress" value="@drResidentRegister["EmailAddress"]">
+                                                    <span id="msgEmailAddress" style="color:red"></span>
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Mobile Number<span style="color:red">*</span></label>
+                                                    <input type="number" class="form-control" id="MobileNo" name="MobileNo" value="@drResidentRegister["MobileNo"]">
+                                                    <span style="color:red" id="msgMobileNo"></span>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label>Profession Name</label>
+                                                <div class="col-sm-10">
+                                                    <select class="form-control" name="cmbProfession" id="cmbProfession">
+                                                        <option value="-1">Select Profession</option>
+                                                        @foreach (System.Data.DataRow drProfession in (dtProfession as System.Data.DataTable).Rows)
+                                                        {
+                                                            if (dtResidentRegiter.Rows[0]["ProfessionId"].ToString() == drProfession["Id"].ToString())
+                                                            {
+                                                                <option selected value="@drProfession["Id"].ToString()">@drProfession["ProfessionName"].ToString()</option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value="@drProfession["Id"].ToString()">@drProfession["Profession"].ToString()</option>
+                                                            }
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="ProfessionName" id="ProfessionName" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Total Number of Resident</label>
+                                                    <input type="number" class="form-control" id="TotalNumberOfResident" name="TotalNumberOfResident" value="@drResidentRegister["TotalNumberOfResident"]">
+                                                </div>
+
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="inputEmail3" class=" col-form-label">Copy of CNIC</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="file" class="form-control" id="flnPicture" name="flnPicture">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="inputEmail3" class="col-form-label">Copy of Tenant agreement</label>
+                                                    <div class="col-sm-8">
+                                                        <input type="file" class="form-control" id="flnTenant" name="flnTenant">
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="inputEmail3" class="col-form-label">Active/Inactive</label>
+                                                    <div class="col-sm-8">
+                                                        @if (drResidentRegister["Status"].ToString() == "1")
+                                                        {
+                                                            <input checked type="checkbox" id="chkEOBI" name="chkEOBI">
+                                                        }
+                                                        else
+                                                        {
+                                                            <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                                        }
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card card-info">
+
+                                                    <div class="card-header">
+                                                        <h3 class="card-title" id="hdHeading">Vehicle Information</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @*<div class="row">
+                                                                   <div class="col-md-4">
+                                                                        <label>Vehicle Type</label>
+                                                                        <div class="col-sm-10">
+                                                                            <select class="form-control" name="cmbVehicleTypeMain" id="cmbVehicleTypeMain">
+                                                                                <option value="-1">Select Vehicle Type</option>
+
+                                                                                @foreach (System.Data.DataRow drVehicleType in (dtVehicleType as System.Data.DataTable).Rows)
+                                            {
+                                                if (dtVehicleRegister.Rows[0]["VehcileTypeId"].ToString() == drVehicleType["Id"].ToString())
+                                                {
+                                                    <option selected value="@drVehicleType["Id"].ToString()">@drVehicleType["VechileTypeName"].ToString()</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@drVehicleType["Id"].ToString()">@drVehicleType["VechileTypeName"].ToString()</option>
+                                                }
+                                            }
+
+                                                                            </select>
+                                                                            <input type="hidden" name="VehicleTypeNameMain" id="VehicleTypeNameMain " />
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label>Security Sticker Number</label>
+                                                                            <input type="number" class="form-control" id="SecurityStickerNbr" name="SecurityStickerNbr" placeholder="Security Sticker Nbr">*
+                                                                            <span id="msgSecurityStickerNo" style="color:red"></span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label>&nbsp;</label>
+                                                                            <button type="button" class="form-control btn btn-primary" id="btnAddVehcileType">Add </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>*@
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card">
+
+                                                    <!-- /.card-header -->
+                                                    <div class="card-body">
+
+                                                        <table id="vehicleinformation" class="table table-bordered table-hover">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Sr #</th>
+                                                                    <th>Vehicle Type</th>
+                                                                    <th>Security Sticker Number</th>
+                                                                    <th></th>
+
+                                                                </tr>
+
+                                                            </thead>
+                                                            <tbody id="tbvehicleinfodetail">
+                                                                @foreach (System.Data.DataRow drResidentVehicle in (dtVehicleRegister as System.Data.DataTable).Rows)
+                                                                {
+                                                                    <tr>
+                                                                        <td>@VehicleCounter</td>
+
+
+                                                                        <td>
+                                                                            <select class="form-control" name="cmbVehicleType[]" id="VehicleTypeId">
+                                                                                <option value="-1">Select Vehicle Type</option>
+
+                                                                                @foreach (System.Data.DataRow drVehicleType in (dtVehicleType as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    if (dtVehicleRegister.Rows[0]["VehcileTypeId"].ToString() == drVehicleType["Id"].ToString())
+                                                                                    {
+                                                                                        <option selected value="@drVehicleType["Id"].ToString()">@drVehicleType["VechileTypeName"].ToString()</option>
+                                                                                    }
+                                                                                    else
+                                                                                    {
+                                                                                        <option value="@drVehicleType["Id"].ToString()">@drVehicleType["VechileTypeName"].ToString()</option>
+                                                                                    }
+                                                                                }
+
+                                                                            </select>
+                                                                            <input type="hidden" name="VehicleTypeName[]" id="VehicleName" value="@drResidentVehicle["VehicleTypeName"].ToString()" />
+
+                                                                        </td>
+                                                                        <td><input type="text" name="txtStickerNo[]" id="txtStickerNo" value="@drResidentVehicle["StickerNo"]" /></td>
+                                                                        <td>
+                                                                            <input type="hidden" name="txtResidentVehicleId[]" id="txtResidentVehicleId" value="@drResidentVehicle["Id"]" />
+                                                                        </td>
+                                                                    </tr>
+                                                                    VehicleCounter = VehicleCounter + 1;
+                                                                }
+                                                            </tbody>
+                                                        </table>
+
+                                                    </div>
+                                                    <!-- /.card-body -->
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card card-info">
+
+                                                    <div class="card-header">
+                                                        <h3 class="card-title" id="hdHeading">Domestic Staff Information</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!--<div class="row">
+                                            <div class="col-md-3">
+                                                <label>Employeement Type</label>
+                                                <div class="col-sm-10">
+                                                    <select class="form-control" name="cmbEmployeementType" id="cmbEmployeementType">
+                                                        <option value="-1">Select Employeement Type</option>-->
+                                        @*@foreach (System.Data.DataRow drStaff in (dtEmployeementType as System.Data.DataTable).Rows)
+                                            {
+                                                if (dtDomesticStaff.Rows[0]["EmployeementTypeId"].ToString() == drStaff["Id"].ToString())
+                                                {
+                                                    <option selected value="@drStaff["Id"].ToString()">@drStaff["Name"].ToString()</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@drStaff["Id"].ToString()">@drStaff["Name"].ToString()</option>
+                                                }
+                                            }*@
+
+                                        <!--</select>
+                                                    <input type="hidden" name="EmployeementTypeName" id="EmployeementTypeName" />
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Name</label>
+                                                    <input type="text" class="form-control" id="txtDomesticStaffName" name="txtDomesticStaffName" placeholder="Name">
+                                                    <span style="color:red" id="msgName"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>CNIC</label>
+                                                    <input type="text" class="form-control" id="txtDomesticStaffNameCNIC" name="txtDomesticStaffNameCNIC" placeholder="CNIC" data-inputmask="'mask': '99999-9999999-9'">
+                                                    <span style="color:red" id="msgCNIC"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Security Pass Number</label>
+                                                    <input type="text" class="form-control" id="txtDomesticStaffSecPassNo" name="txtDomesticStaffSecPassNo" placeholder="Security Pass No">
+                                                    <span style="color:red" id="msgSecPassNo"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Security Pass Expiry</label>
+                                                    <input type="date" class="form-control" id="txtDomesticStaffSecExpiry" name="txtDomesticStaffSecExpiry" placeholder="Security Pass No">
+                                                    <span style="color:red" id="msgPassExpDate"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>&nbsp;</label>
+                                                    <button type="button" class="form-control btn btn-primary" id="btnAddDomesticStaff">Add </button>
+                                                </div>
+                                            </div>
+
+                                        </div>-->
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="card">
+
+                                                <!-- /.card-header -->
+                                                <div class="card-body">
+
+                                                    <table id="DomesticStaffinformation" class="table table-bordered table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <td>Sr#</td>
+                                                                <th>Type</th>
+                                                                <th>Name</th>
+                                                                <th>CNIC</th>
+                                                                <th>Security Pass No</th>
+
+                                                                <th>Security Pass Expiry</th>
+                                                                <th></th>
+
+                                                            </tr>
+
+                                                        </thead>
+                                                        <tbody id="tbvehicleinfodetail">
+                                                            @foreach (System.Data.DataRow drResidentStaff in (dtDomesticStaff as System.Data.DataTable).Rows)
+                                                            {
+                                                                <tr>
+                                                                    <td>@StaffCounter</td>
+
+
+                                                                    <td>
+                                                                        <select class="form-control" name="cmbEmployeementType[]" id="cmbEmployeementType">
+                                                                            <option value="-1">Select Employeement Type</option>
+
+                                                                            @foreach (System.Data.DataRow drStaff in (dtEmployeementType as System.Data.DataTable).Rows)
+                                                                            {
+                                                                                if (dtDomesticStaff.Rows[0]["EmployeementTypeId"].ToString() == drStaff["Id"].ToString())
+                                                                                {
+                                                                                    <option selected value="@drStaff["Id"].ToString()">@drStaff["Name"].ToString()</option>
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    <option value="@drStaff["Id"].ToString()">@drStaff["Name"].ToString()</option>
+                                                                                }
+                                                                            }
+
+                                                                        </select>
+
+                                                                        <input type="hidden" name="txtEmployeementType[]" id="EmployeementTypeName" value="@drResidentStaff["EmployeementType"].ToString()" />
+
+                                                                    </td>
+                                                                    <td><input type="text" name="txtStaffName[]" id="txtStaffName" value="@drResidentStaff["FullName"]" /></td>
+                                                                    <td><input type="text" name="txtStaffCnic[]" id="txtStaffCnic" value="@drResidentStaff["CNIC"]" /></td>
+                                                                    <td><input type="text" name="txtStaffCardNo[]" id="txtStaffCardNo" value="@drResidentStaff["SecCardNo"]" /></td>
+                                                                    <td><input type="date" name="txtStaffCardExpiry[]" id="txtStaffCardExpiry" value="@drResidentStaff["CardExpiryDate"]" /></td>
+                                                                    <td>
+                                                                        <input type="hidden" name="txtResidentStaffId[]" id="txtResidentStaffId" value="@drResidentStaff["Id"]" />
+                                                                    </td>
+                                                                </tr>
+                                                                StaffCounter = StaffCounter + 1;
+                                                            }
+                                                        </tbody>
+                                                    </table>
+
+                                                </div>
+                                                <!-- /.card-body -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <div class="card-footer">
+                                        @if (Session["AddRight"] as String == "True")
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                        }
+                                        <button type="button" class="btn btn-default float-right">Cancel</button>
+                                    </div>
+                                    <!-- /.card-footer -->
+                                </form>
+                            }
+
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    var blnEmailStatus = false;
+    var blnCNICStatus = false;
+    var blnMobileNoStatus = false;
+    var blnHouseNo = false;
+    var blnVehicleStatus = false;
+    var blnDomesticCNICStatus = false;
+    var blnDomesticSecPassStatus = false;
+    var RowVehicleId = 1;
+    var RowDomesticId = 1;
+    $(document).ready(function () {
+        $("#cmbProfession").change(function () {
+            $("#ProfessionName").val($("#cmbProfession option:selected").text());
+        }).change();
+        $("#VehicleTypeId").change(function () {
+            alert();
+            $("#VehicleName").val($("#VehicleTypeId option:selected").text());
+        }).change();
+        $("#cmbEmployeementType").change(function () {
+            $("#EmployeementTypeName").val($("#cmbEmployeementType option:selected").text());
+        }).change();
+
+        var now = new Date();
+
+        var day = ("0" + now.getDate()).slice(-2);
+        var month = ("0" + (now.getMonth() + 1)).slice(-2);
+
+        var today = now.getFullYear() + "-" + (month) + "-" + (day);
+
+        $('#CurrentDate').val(today);
+        $('#CurrentDate').hide();
+        $(":input").inputmask();
+        $("#cmbResidentNo").change(function () {
+            $("#ResidentNo").val($("#cmbResidentNo option:selected").text());
+            CheckHouseNo();
+        }).change();
+
+        $("#cmbInterest").change(function () {
+            $("#InterestName").val($("#cmbInterest option:selected").text());
+        }).change();
+        //$("#cmbVehicleType").change(function () {
+        //    $("#VehicleTypeName").val($("#cmbVehicleType option:selected").text());
+        //}).change();
+
+
+        $("#chkOwnerAsResident").click(function () {
+
+            //alert($("#cmbEmployeementType").val());
+            if ($("#chkOwnerAsResident").prop("checked") == true) {
+                if ($("#cmbResidentNo").val() == -1) {
+                    $("#chkOwnerAsResident").prop("checked", false);
+
+                    alert("Select Resident");
+                }
+                else {
+                    var iResidentId = $("#cmbResidentNo").val();
+                    $.ajax({
+                        type: "GET",
+                        url: '/Resident/LoadResidentById/' + iResidentId,
+                        contentType: "application/json;charset=utf-8",
+                        dataType: "json",
+                        success: function (response) {
+                            // alert(response);
+                            $.each(response, function (key, item) {
+                                $('#FirstName').attr('readonly', true);
+                                $('#CNICNo').attr('readonly', true);
+                                $('#EmailAddress').attr('readonly', true);
+                                $('#MobileNo').attr('readonly', true);
+                                $("#FirstName").val(item.FirstName);
+                                $("#CNICNo").val(item.CNIC);
+                                $("#EmailAddress").val(item.EmailAddress);
+                                $("#MobileNo").val(item.CellNo);
+                            });
+
+                        }
+                    });
+                }
+
+            }
+            else {
+                $('#FirstName').val('');
+                $('#CNICNo').val('');
+                $('#EmailAddress').val('');
+                $('#MobileNo').val('');
+                $('#FirstName').attr('readonly', false);
+                $('#CNICNo').attr('readonly', false);
+                $('#EmailAddress').attr('readonly', false);
+                $('#MobileNo').attr('readonly', false);
+            }
+        });
+        var VechileTypeCounter = 1;
+        $("#btnAddVehcileType").click(function () {
+
+            if ($("#cmbVehicleTypeMain").val() == -1) {
+
+                $('#msgVehicleType').html("Select Vehicle Type");
+                return false;
+            }
+            else {
+                $('#msgVehicleType').html("");
+            }
+            if ($("#SecurityStickerNbr").val() == "") {
+                $("#msgSecurityStickerNo").html("This field is required");
+                return false;
+            }
+            else {
+                $("#msgSecurityStickerNo").html("");
+            }
+            if (parseInt($("#SecurityStickerNbr").val()) < 100) {
+                $("#msgSecurityStickerNo").html("Security Sticker Number greater than 99 and less than 10000 ");
+                return false;
+            }
+            else {
+                $("#msgSecurityStickerNo").html("");
+            }
+            if (parseInt($("#SecurityStickerNbr").val()) > 9999) {
+                $("#msgSecurityStickerNo").html("Security Sticker Number greater than 99 and less than 10000 ");
+                return false;
+            }
+            else {
+                $("#msgSecurityStickerNo").html("");
+            }
+            /*if (parseInt($("#SecurityStickerNbr").val()) < 0) {
+                $("#msgSecurityStickerNo").html("Security pass number greater than 99 and less than 10000 ");
+                return false;
+            }*/
+            if (blnVehicleStatus == true) {
+                var sVehcTypeHtml = '<tr id="tr' + RowVehicleId + '">';
+                sVehcTypeHtml += '<td>' + VechileTypeCounter + '</td>';
+                sVehcTypeHtml += '<td><input type="hidden" name="txttbVehicleId[]" value=' + $("#cmbVehicleTypeMain").val() + '><input type="hidden" name="txttbVehicleNameMain[]" value=' + $("#VehicleTypeNameMain").val() + '>' + $("#VehicleTypeNameMain").val() + '</td>';
+                sVehcTypeHtml += '<td><input type="hidden" name="txttbSecurityStickerNbr[]" value=' + $("#SecurityStickerNbr").val() + '>' + $("#SecurityStickerNbr").val() + '</td>';
+                sVehcTypeHtml += '<td><button id="btnRemoveVehcileType" type="button" class="btn  btn-danger"  onclick="RemoveVehcileRow(' + RowVehicleId + ')">Remove</button></td>';
+
+                sVehcTypeHtml += '</tr>';
+                $("#tbvehicleinfodetail").append(sVehcTypeHtml);
+                VechileTypeCounter = VechileTypeCounter + 1;
+                $("#cmbVehicleTypeMain").val('-1');
+                $("#SecurityStickerNbr").val('');
+            }
+            else {
+                $("#msgSecurityStickerNo").html("Security Sticker Number already exists");
+            }
+        });
+        $("#SecurityStickerNbr").blur(function () {
+
+
+            var StickerNo = $("#SecurityStickerNbr").val();
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: '/ResidentVehcile/CheckVehicleSticker',
+                data: {
+                    StickerNo: StickerNo
+                },
+                success: function (response) {
+
+                    $.each(response, function (key, item) {
+                        if (item.Id == 0) {
+                            $("#msgSecurityStickerNo").html("");
+                            blnVehicleStatus = true;
+                        }
+                        else {
+                            $("#msgSecurityStickerNo").html("Security Sticker Number already exists");
+                            // alert("Email address already exists");
+                            // $("#EmailAddress").focus();
+                            blnVehicleStatus = false;
+                        }
+                        //alert(item.Id);
+                    });
+
+                }
+            });
+        });
+        $("#txtDomesticStaffNameCNIC").change(function () {
+            var StickerNo = $("#txtDomesticStaffNameCNIC").val();
+
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: '/ResidentDomesticStaff/CheckDomesticStickerNumber',
+                data: {
+                    StickerNo: StickerNo, Status: 2
+                },
+                success: function (response) {
+
+                    $.each(response, function (key, item) {
+                        if (item.Id == 0) {
+                            $("#msgCNIC").html("");
+                            blnDomesticCNICStatus = true;
+                        }
+                        else {
+                            $("#msgCNIC").html("CNIC Number already exists");
+                            // alert("Email address already exists");
+                            // $("#EmailAddress").focus();
+                            blnDomesticCNICStatus = false;
+                        }
+                        //alert(item.Id);
+                    });
+
+                }
+            });
+        });
+        $("#txtDomesticStaffSecPassNo").change(function () {
+            var StickerNo = $("#txtDomesticStaffSecPassNo").val();
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: '/ResidentDomesticStaff/CheckDomesticStickerNumber',
+                data: {
+                    StickerNo: StickerNo, Status: 1
+                },
+                success: function (response) {
+
+                    $.each(response, function (key, item) {
+                        if (item.Id == 0) {
+                            $("#msgSecPassNo").html("");
+                            blnDomesticSecPassStatus = true;
+                        }
+                        else {
+                            $("#msgSecPassNo").html("Security Pass Number already exists");
+                            // alert("Email address already exists");
+                            // $("#EmailAddress").focus();
+                            blnDomesticSecPassStatus = false;
+                        }
+                        //alert(item.Id);
+                    });
+
+                }
+            });
+        });
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        $("#btnAddDomesticStaff").click(function () {
+            //alert(ValidateExpiryBackDate($("#txtDomesticStaffSecExpiry").val(), $("#CurrentDate").val()));
+            if ($("#cmbEmployeementType").val() == -1) {
+                $('#msgEmployeementType').html("Select Employement Type");
+                return false;
+            }
+            else {
+                $('#msgEmployeementType').html("");
+            }
+            if ($("#txtDomesticStaffName").val() == "") {
+                $('#msgName').html("This field is required");
+                return false;
+            }
+            else {
+                $('#msgName').html("");
+            }
+            if ($("#txtDomesticStaffNameCNIC").val() == "") {
+                $('#msgCNIC').html("This field is required");
+                return false;
+            }
+            else {
+                $('#msgCNIC').html("");
+            }
+
+            if ($("#txtDomesticStaffSecPassNo").val() == "") {
+                $('#msgSecPassNo').html("This field is required");
+                return false;
+            }
+            else {
+                $('#msgSecPassNo').html("");
+            }
+
+            if (parseInt($("#txtDomesticStaffSecPassNo").val()) < 1000) {
+                $("#msgSecPassNo").html("Security Sticker Number greater than 99 and less than 10000 ");
+                return false;
+            }
+            else {
+                $("#msgSecPassNo").html("");
+            }
+            if (parseInt($("#txtDomesticStaffSecPassNo").val()) > 99999) {
+                $("#msgSecPassNo").html("Security Sticker Number greater than 99 and less than 10000 ");
+                return false;
+            }
+            else {
+                $("#msgSecPassNo").html("");
+            }
+
+            if ($("#txtDomesticStaffSecExpiry").val() == "") {
+                $('#msgPassExpDate').html("This field is required");
+                return false;
+            }
+            else {
+                $('#msgPassExpDate').html("");
+            }
+            if (!ValidateExpiryBackDate($("#txtDomesticStaffSecExpiry").val(), $("#CurrentDate").val())) {
+                $('#msgPassExpDate').html("Expiry date must be equal or greater than current date.");
+                return false;
+            }
+            else {
+                $('#msgPassExpDate').html("");
+            }
+            if (blnDomesticCNICStatus == true) {
+                if (blnDomesticSecPassStatus == true) {
+                    var sDomesticStaffHtml = '<tr>';
+                    sDomesticStaffHtml += '<td><input type="hidden" name="txttbDomesticStaffTypeId[]" value="' + $("#cmbEmployeementType").val() + '"><input type="hidden" name="txttbDomesticStaffTypeName[]" value="' + $("#EmployeementTypeName").val() + '">' + $("#EmployeementTypeName").val() + '</td>';
+                    sDomesticStaffHtml += '<td><input type="hidden" name="txttbDomesticStaffName[]" value="' + $("#txtDomesticStaffName").val() + '">' + $("#txtDomesticStaffName").val() + '</td>';
+                    sDomesticStaffHtml += '<td><input type="hidden" name="txttbDomesticStaffNameCNIC[]" value="' + $("#txtDomesticStaffNameCNIC").val() + '">' + $("#txtDomesticStaffNameCNIC").val() + '</td>';
+                    sDomesticStaffHtml += '<td><input type="hidden" name="txttbDomesticStaffSecPassNo[]" value="' + $("#txtDomesticStaffSecPassNo").val() + '">' + $("#txtDomesticStaffSecPassNo").val() + '</td>';
+                    sDomesticStaffHtml += '<td><input type="hidden" name="txttbDomesticStaffSecExpiry[]" value="' + $("#txtDomesticStaffSecExpiry").val() + '">' + $("#txtDomesticStaffSecExpiry").val() + '</td>';
+                    sDomesticStaffHtml += '<td><button id="btnRemoveDomesticStaff" class="btn  btn-danger">Remove</button></td>';
+                    sDomesticStaffHtml += '</tr>';
+                    $("#DomesticStaffinformation").append(sDomesticStaffHtml);
+                }
+                else {
+                    $("#msgSecPassNo").html("Security Pass Number already exists");
+                }
+            }
+            else {
+                $("#msgCNIC").html("CNIC Number already exists");
+            }
+        });
+        //    LoadData();
+
+        jQuery.validator.addMethod("emailfull", function (value, element) {
+            return this.optional(element) || /^([a-z\d!#$%&'*+\-\/=?^_`{|}~\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]+(\.[a-z\d!#$%&'*+\-\/=?^_`{|}~\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]+)*|"((([ \t]*\r\n)?[ \t]+)?([\x01-\x08\x0b\x0c\x0e-\x1f\x7f\x21\x23-\x5b\x5d-\x7e\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]|\\[\x01-\x09\x0b\x0c\x0d-\x7f\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]))*(([ \t]*\r\n)?[ \t]+)?")@@(([a-z\d\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]|[a-z\d\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF][a-z\d\-._~\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]*[a-z\d\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])\.)+([a-z\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]|[a-z\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF][a-z\d\-._~\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]*[a-z\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])\.?$/i.test(value);
+        }, "Invalid Email Format");
+
+        $("#typeform").validate({
+            rules: {
+                cmbResidentNo: {
+                    required: true
+                },
+                FirstName: {
+                    required: true
+                },
+                LastName: {
+                    required: true
+                },
+                EmailAddress: {
+                    required: true,
+                    email: true,
+                    emailfull: true
+                },
+
+                CNICNo: {
+                    required: true
+                },
+                MobileNo: {
+                    required: true,
+                    minlength: 11,
+                    maxlength: 11
+                },
+                TotalNumberOfResident:
+                {
+                    range: [1, 20]
+                }
+
+            },
+            messages: {
+                FirstName: {
+                    required: "Please fill this field",
+                },
+                LastName: {
+                    required: "Please fill this field",
+                },
+                EmailAddress: {
+                    required: "Please fill this field",
+                },
+                Password: {
+                    required: "Please fill this field",
+                },
+                CNICNo: {
+                    required: "Please fill this field",
+                },
+                MobileNo: {
+                    required: "Please fill this field",
+                },
+
+            },
+            submitHandler: function (form) {
+                //  alert(CheckEmailAvailability());
+
+                if (blnEmailStatus == true && blnCNICStatus == true && blnMobileNoStatus == true && blnHouseNo == true) {
+                    form.submit();
+                }
+                else {
+
+                }
+                //
+            }
+        });
+    });
+
+    function AddVehicle(Id) {
+        $("#btnSaveUpdate").text("Update");
+        $("#hdHeading").text("Edit Brand");
+
+        $.ajax({
+            type: "GET",
+            url: '/ResidentRegister/LoadResidentRegisterById/' + Id,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                alert(response);
+                $.each(response, function (key, item) {
+                    $("#hdId").val(item.Id);
+                    $("#ResidentNo").val(item.ResidentNo);
+                    $("#cmbResidentNo").val(item.ResidentId);
+                    $("#cmbResidentType").val(item.ResidentTypeId);
+                    $("#ResidentTypeName").val(item.ResidentTypeName);
+                    $("#FirstName").val(item.FirstName);
+                    $("#MiddleName").val(item.MiddleName);
+                    $("#LastName").val(item.LastName);
+                    $("#Gender").val(item.Gender);
+                    $("#DateOfBirth").val(item.DateOfBirth);
+                    $("#AboutMe").val(item.AboutMe);
+                    $("#EmailAddress").val(item.EmailAddress);
+                    $("#Password").val(item.Password);
+                    $("#Address").val(item.Address);
+                    $("#LandLineNo").val(item.LandLineNo);
+                    $("#MobileNo").val(item.MobileNo);
+                    $("#cmbProfession").val(item.ProfessionId);
+                    $("#ProfessionName").val(item.ProfessionName);
+                    $("#cmbInterest").val(item.InterestId);
+                    $("#InterestName").val(item.InterestName);
+                    $("#CNICNo").val(item.CNICNo);
+                    $("#imgSrc").attr("src", item.ProfilePicture);
+                    if (item.Status == 1) {
+                        $("#chkStatus").prop("checked", true);
+                    }
+                    else {
+                        $("#chkStatus").prop("checked", false);
+                    }
+
+
+                });
+                ;
+            }
+        });
+    }
+    $('#EmailAddress').change(function () {
+        CheckEmailAvailability();
+    });
+    function CheckEmailAvailability() {
+        var email = $("#EmailAddress").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/ResidentRegister/CheckResidentEmailCNICMobileNo',
+            data: {
+                EmailAddress: email, Status: 1
+            },
+            success: function (response) {
+
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgEmailAddress").html("");
+                        blnEmailStatus = true;
+                    }
+                    else {
+                        $("#msgEmailAddress").html("Email address already exists");
+                        // alert("Email address already exists");
+                        // $("#EmailAddress").focus();
+                        blnEmailStatus = false;
+                    }
+                    //alert(item.Id);
+                });
+
+            }
+        });
+        //    return blnEmailStatus;
+
+    }
+    $('#CNICNo').change(function () {
+
+        CheckCNCIAvailability();
+    });
+    function CheckCNCIAvailability() {
+        var CNIC = $("#CNICNo").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/ResidentRegister/CheckResidentEmailCNICMobileNo',
+            data: {
+                EmailAddress: CNIC, Status: 2
+            },
+            success: function (response) {
+
+                $.each(response, function (key, item) {
+                    //alert(item.Id);
+                    if (item.Id == 0) {
+                        $("#msgCNICNo").html("");
+                        blnCNICStatus = true;
+                    }
+                    else {
+                        $("#msgCNICNo").html("CNIC number already exists");
+                        blnCNICStatus = false;
+                        //     $("#CNIC").focus();
+                    }
+                    //alert(item.Id);
+                });
+
+            }
+        });
+
+    }
+    $('#MobileNo').change(function () {
+        CheckMobileAvailability();
+    });
+    function CheckMobileAvailability() {
+        var ContactNo = $("#MobileNo").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/ResidentRegister/CheckResidentEmailCNICMobileNo',
+            data: {
+                EmailAddress: ContactNo, Status: 3
+            },
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgMobileNo").html("");
+                        blnMobileNoStatus = true;
+                    }
+                    else {
+                        $("#msgMobileNo").html("Mobile No already exists");
+                        blnMobileNoStatus = false;
+                        //  $("#ContactNo").focus();
+                    }
+                    //alert(item.Id);
+                });
+
+            }
+        });
+
+    }
+
+    //function CheckHouseNo() {
+
+    //    var HouseNo = $("#cmbResidentNo").val();
+
+    //    // var BlockNo = $("#BlockNo").val();
+    //    $.ajax({
+    //        type: 'post',
+    //        async: false,
+    //        url: '/ResidentRegister/CheckResidentEmailCNICMobileNo',
+    //        data: {
+    //            EmailAddress: HouseNo, Status: 4
+    //        },
+    //        success: function (response) {
+    //            $.each(response, function (key, item) {
+    //                if (item.Id == 0) {
+    //                    $("#msgResidentNo").html("");
+    //                    blnHouseNo = true;
+    //                }
+    //                else {
+    //                    $("#msgResidentNo").html("Resident No already exists");
+    //                    blnHouseNo = false;
+    //                    //   $("#ResidentNo").focus()
+    //                }
+    //                //alert(item.Id);
+    //            });
+
+    //        }
+    //    });
+
+    //}
+
+
+
+    function ValidateExpiryBackDate(value, params) {
+        //  alert(value);
+        // alert(params);
+        // alert('test');
+        if (new Date(value) >= new Date(params)) {
+            //alert('test');
+            return true;
+        }
+        return false;
+        //return isNaN(value) && isNaN(params)
+        //   || (Number(value) >= Number(params));
+
+    }
+    function RemoveVehcileRow(RemoveRowId) {
+        var sRowId = "#tr" + RemoveRowId;
+        $(sRowId).remove();
+    }
+</script>

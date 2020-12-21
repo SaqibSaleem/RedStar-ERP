@@ -90,7 +90,7 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@RptStatus", 2);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
-            
+
             return dt;
         }
         public List<ResidentDomesticStaffBO> LoadResidentDomesticStaffByResident(ResidentDomesticStaffBO objResidentDomesticStaffBO)
@@ -170,5 +170,7 @@ namespace ResidentsBL
             }
             return lst;
         }
+      
+
     }
 }

@@ -1,0 +1,217 @@
+﻿@if (ViewData["ResidentUpdateLookup"] != null)
+{
+    System.Data.DataSet dsResidentUpdateLookUp = ViewData["ResidentUpdateLookup"] as System.Data.DataSet;
+    System.Data.DataTable dtResidentDomesticStaff = dsResidentUpdateLookUp.Tables[0];
+    System.Data.DataTable dtResidentVehicleRegister = dsResidentUpdateLookUp.Tables[1];
+    System.Data.DataTable dtResidentInterest = dsResidentUpdateLookUp.Tables[2];
+    System.Data.DataTable dtResidentSportsClub = dsResidentUpdateLookUp.Tables[3];
+    System.Data.DataTable dtHrInterest = dsResidentUpdateLookUp.Tables[4];
+    System.Data.DataTable dtSports = dsResidentUpdateLookUp.Tables[5];
+    System.Data.DataTable dtResidentInfo = dsResidentUpdateLookUp.Tables[6];
+    System.Data.DataTable dtProfession = dsResidentUpdateLookUp.Tables[7];
+    System.Data.DataTable dtInterest = dsResidentUpdateLookUp.Tables[8];
+
+    <section class="ls section_padding_top_100 section_padding_bottom_100">
+        <div class="container">
+            <div class="row">
+
+                <h3>Profile</h3>
+                <section class="ls section_padding_top_100 section_padding_bottom_100">
+                    <div class="container">
+                        <div class="row">
+                            @foreach (System.Data.DataRow drResident in (dtResidentInfo as System.Data.DataTable).Rows)
+                            {
+                                <form id="typeform" class="shop-register" method="post" action="~/Resident/MemberProfileUpdate">
+                                    <div class="col-sm-6">
+                                        <div class="form-group validate-required" id="billing_first_name_field">
+                                            <label for="billing_first_name" class="control-label">
+                                                <span class="grey">Property Number:</span>
+
+                                            </label>
+                                            <input type="hidden" name="hdId" value="@drResident["Id"]" />
+                                            <input type="text" readonly class="form-control" name="billing_first_name" id="billing_first_name" value="@drResident["ResidentNo"]">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group validate-required" id="billing_last_name_field">
+                                            <label for="billing_last_name" class="control-label">
+                                                <span class="grey">Resident Type:</span>
+                                                <span class="required">*</span>
+                                            </label> <input type="text" readonly class="form-control " name="billing_last_name" id="billing_last_name" value="@drResident["ResidentTypeName"]">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group" id="billing_company_field">
+                                            <label for="billing_company" class="control-label">
+                                                <span class="grey"> Name:</span>
+                                            </label> <input type="text" readonly class="form-control " name="FirstName" id="FirstName" value="@drResident["FirstName"]">
+                                        </div>
+                                        <div class="form-group validate-required" id="billing_last_name_field">
+                                            <label for="billing_last_name" class="control-label">
+                                                <span class="grey">Last Name:</span>
+                                                <span class="required">*</span>
+                                            </label> <input type="text" class="form-control " name="LastName" id="LastName" value="@drResident["LastName"]">
+                                        </div>
+                                        <div class="form-group validate-required" id="billing_last_name_field">
+                                            <label for="billing_last_name" class="control-label">
+                                                <span class="grey">Gender:</span>
+                                                <span class="required">*</span>
+                                            </label>
+                                            <select name="Gender" id="Gender">
+                                                <option value="@drResident["Gender"]">@drResident["Gender"]</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                            </select>
+
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group validate-required validate-email" id="billing_email_field">
+                                            <label for="billing_email" class="control-label">
+                                                <span class="grey">Middle Name:</span>
+                                                <span class="required">*</span>
+                                            </label> <input type="text" class="form-control " name="MiddleName" id="MiddleName" value="@drResident["MiddleName"]">
+                                        </div>
+                                        <div class="form-group validate-required validate-email" id="billing_email_field">
+                                            <label for="billing_email" class="control-label">
+                                                <span class="grey">Email Address:</span>
+                                                <span class="required">*</span>
+                                            </label> <input readonly type="text" class="form-control " name="billing_email" id="billing_email" value="@drResident["EmailAddress"]">
+                                        </div>
+                                        <div class="form-group" id="billing_password2_field">
+                                            <label for="billing_password2" class="control-label">
+                                                <span class="grey">LandLine:</span>
+                                                <span class="required">*</span>
+                                            </label> <input type="text" class="form-control " name="LandLineNo" id="LandLineNo" value="@drResident["LandLineNo"]">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group address-field validate-required" id="billing_address_fields">
+                                            <label for="billing_address_1" class="control-label">
+                                                <span class="grey">About Me:</span>
+                                                <span class="required">*</span>
+                                            </label> <input type="text" class="form-control " name="AboutMe" id="AboutMe" value="@drResident["AboutMe"]">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group address-field validate-required" id="billing_address_fields">
+                                            <label for="billing_address_1" class="control-label">
+                                                <span class="grey">Address:</span>
+                                                <span class="required">*</span>
+                                            </label> <input type="text" class="form-control " name="Address" id="Address" value="@drResident["Address"]">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group address-field validate-required" id="billing_city_field">
+                                            <label for="billing_city" class="control-label">
+                                                <span class="grey">Date of Birth:</span>
+                                                <span class="required">*</span>
+
+                                            </label> <input type="date" class="form-control " name="DateOfBirth" id="DateOfBirth" value="@drResident["DateOfBirth"]">
+                                        </div>
+
+                                        <div class="form-group validate-required validate-phone" id="billing_phone_field">
+                                            <label for="billing_phone" class="control-label">
+                                                <span class="grey">Profession:</span>
+                                                <span class="required">*</span>
+                                            </label>
+                                            <select name="ProfessionId" id="ProfessionId">
+                                                @foreach (System.Data.DataRow drProfession in (dtProfession as System.Data.DataTable).Rows)
+                                                {
+                                                    if (drResident["ProfessionId"].ToString() == drProfession["Id"].ToString())
+                                                    {
+                                                        <option selected value="@drProfession["Id"].ToString()">@drProfession["ProfessionName"].ToString()</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@drProfession["Id"].ToString()">@drProfession["ProfessionName"].ToString()</option>
+                                                    }
+                                                }
+                                            </select>
+                                            <input type="hidden" name="ProfessionName" id="ProfessionName" />
+                                        </div>
+
+
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="billing_state" class="control-label">
+                                                <span class="grey">Blood Group:</span>
+                                                <span class="required">*</span>
+                                            </label> <select name="BloodGroup" id="BloodGroup">
+                                                <option value="@drResident["BloodGroup"]">@drResident["BloodGroup"]</option>
+                                                <option value="A+">A+</option>
+                                                <option value="A-">A-</option>
+                                                <option value="B+">B+</option>
+                                                <option value="B-">B-</option>
+                                                <option value="O+">O+</option>
+                                                <option value="O-">O-</option>
+                                                <option value="AB+">AB+</option>
+                                                <option value="AB-">AB-</option>
+
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group validate-required validate-fax" id="billing_fax_field">
+                                            <label for="billing_fax" class="control-label">
+                                                <span class="grey">Interest:</span>
+                                                <span class="required">*</span>
+                                            </label>
+                                            <select name="InterestId" id="InterestId">
+
+                                                @foreach (System.Data.DataRow drInterest in (dtInterest as System.Data.DataTable).Rows)
+                                                {
+                                                    if (drResident["InterestId"].ToString() == drInterest["Id"].ToString())
+                                                    {
+                                                        <option selected value="@drInterest["Id"].ToString()">@drInterest["InterestName"].ToString()</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@drInterest["Id"].ToString()">@drInterest["InterestName"].ToString()</option>
+                                                    }
+                                                }
+                                            </select>
+                                            <input type="hidden" name="InterestName" id="InterestName" />
+
+                                        </div>
+
+                                    </div>
+                                    <div class="col-sm-12"> <button type="submit" class="theme_button color1 topmargin_30">Update Profile</button> <button type="reset" class="theme_button">Clear Form</button> </div>
+                                </form>
+                            }
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+    </section>
+}
+
+<script>
+    $(document).ready(function () {
+        $("#ProfessionId").change(function () {
+            $("#ProfessionName").val($("#ProfessionId option:selected").text());
+        }).change();
+
+        $("#InterestId").change(function () {
+            $("#InterestName").val($("#InterestId option:selected").text());
+        }).change();
+        alert();
+            jQuery.validator.addMethod("alphanumeric", function (value, element) {
+
+                var re = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}/;
+                return re.test(value);
+               // return this.optional(element) || /^[\w.]+$/i.test(value);
+            }, "Your password must contain at least one number, one lowercase and one uppercase letter");
+
+
+
+    });
+</script>
+
+
