@@ -241,8 +241,8 @@ namespace MainWebSite.Controllers
             ResidentInterestBO.CreatedBy = Convert.ToInt32(Session["ResidentId"]);
             ResidentInterestBO.CreatedDate = System.DateTime.Now;
             ResidentInterestBL ResidentInterestBL = new ResidentInterestBL();
-            ResidentInterestBL.SaveResidentInterest(ResidentInterestBO);
-            return RedirectToAction("Index", "Resident");
+            return Json(ResidentInterestBL.SaveResidentInterest(ResidentInterestBO), JsonRequestBehavior.AllowGet);
+
         }
         [HttpGet]
         public ActionResult LoadResidentInterestId()
@@ -264,8 +264,8 @@ namespace MainWebSite.Controllers
             sportsClubBO.CreatedBy = Convert.ToInt32(Session["ResidentId"]);
             sportsClubBO.CreatedDate = System.DateTime.Now;
             SportsClubBL sportsClubBL = new SportsClubBL();
-            sportsClubBL.SaveResidentSportsClub(sportsClubBO);
-            return RedirectToAction("Index", "Resident");
+            return Json(sportsClubBL.SaveResidentSportsClub(sportsClubBO), JsonRequestBehavior.AllowGet);
+
         }
         [HttpGet]
         public ActionResult LoadResidentSportsClubById()

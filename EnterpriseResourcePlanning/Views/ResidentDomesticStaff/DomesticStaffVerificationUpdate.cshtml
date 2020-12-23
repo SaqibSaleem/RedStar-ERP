@@ -1,0 +1,154 @@
+﻿<div class="content-wrapper">
+
+    @if (ViewData["ResidentDomesticStaffVerify"] != null)
+    {
+        System.Data.DataSet dsEmployeeLookup = ViewData["ResidentDomesticStaffVerify"] as System.Data.DataSet;
+        System.Data.DataTable dtStaffVarification = dsEmployeeLookup.Tables[0];
+
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Domestic Staff Request</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Domestic Staff Request</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+        foreach (System.Data.DataRow hrvarification in (dtStaffVarification as System.Data.DataTable).Rows)
+        {
+
+
+            <section class="content">
+                <div class="container-fluid">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["EditRight"] as String == "True")
+                            {
+
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Domestic Staff Request</h3>
+                                </div>
+                            }
+                            <!-- /.card-header -->
+                            <!-- form start -->
+                            <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/ResidentDomesticStaff/UpdateResidentDomesticStaffVarification">
+                                <div class="card card-default">
+
+                                    <!-- /.card-header -->
+                                    <div class="card-body">
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Resident No</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["ResidentNo"]">
+                                                    <input type="hidden" class="form-control" id="hdId" name="hdId" value="@hrvarification["Id"]">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>FullName</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["FullName"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>CNIC</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["CNIC"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Mobile No</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["MobileNo"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Employeement Type</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["EmployeementType"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Varification</label>
+                                                    <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                        @if (hrvarification["Status"].ToString() == "1")
+                                                        {
+                                                            <option value="-1">Rejected</option>
+                                                            <option value="0">Pending</option>
+                                                            <option value="1" selected>Approved</option>
+                                                        }
+                                                        else if (hrvarification["Status"].ToString() == "0")
+                                                        {
+                                                            <option value="-1">Rejected</option>
+                                                            <option value="0" selected>Pending</option>
+                                                            <option value="1">Approved</option>
+                                                        }
+                                                        else if (hrvarification["Status"].ToString() == "-1")
+                                                        {
+                                                            <option value="-1" selected>Rejected</option>
+                                                            <option value="0">Pending</option>
+                                                            <option value="1">Approved</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="-1">Rejected</option>
+                                                            <option value="0" selected>Pending</option>
+                                                            <option value="1">Approved</option>
+                                                        }
+                                                    </select>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+
+
+                                        <div class="card-footer">
+
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+
+                                            <button type="button" class="btn btn-default float-right">Cancel</button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    }
+
+
+                    <!-- /.row -->
+                </div>
+                <!-- /.container-fluid -->
+            </section>
+
+        }
+    }
+</div>

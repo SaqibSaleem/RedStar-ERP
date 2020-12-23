@@ -37,6 +37,9 @@ namespace ResidentsBL
                       
                         ResidentPropertyTypeId = Convert.ToInt32(dr["ResidentPropertyTypeId"].ToString()),
                         ResidentPropertyTypeName = dr["ResidentPropertyTypeName"].ToString(),
+                        ResidentPropertyBlock= dr["ResidentPropertyBlock"].ToString(),
+                        CellNo = dr["CellNo"].ToString(),
+                         
                     });
                 }
 

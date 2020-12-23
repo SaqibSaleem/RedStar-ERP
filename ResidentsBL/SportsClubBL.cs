@@ -94,5 +94,170 @@ namespace ResidentsBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public List<SportsClubBO> LoadSportsClubById(SportsClubBO pObjSportsClub)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_sports_club_load_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjSportsClub.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            List<SportsClubBO> lst = new List<SportsClubBO>();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new SportsClubBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Code = dr["Code"].ToString(),
+                        Name = dr["Name"].ToString(),
+                        Description = dr["Description"].ToString(),
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<SportsClubBO> LoadSportsClub()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_sports_club_load";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<SportsClubBO> lst = new List<SportsClubBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new SportsClubBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Code = dr["Code"].ToString(),
+                        Name = dr["Name"].ToString(),
+                        Description = dr["Description"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<SportsClubBO> DeleteSportsClub(SportsClubBO pObjSportsClub)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_sports_club_delete";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjSportsClub.Id);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<SportsClubBO> lst = new List<SportsClubBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new SportsClubBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                        // Status = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<SportsClubBO> SaveSportsClub(SportsClubBO pObjSportsClub)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_sports_club_insert";
+
+            sqlCmd.Parameters.AddWithValue("@Code", pObjSportsClub.Code);
+            sqlCmd.Parameters.AddWithValue("@Name", pObjSportsClub.Name);
+            sqlCmd.Parameters.AddWithValue("@Description", pObjSportsClub.Description);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjSportsClub.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", pObjSportsClub.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", pObjSportsClub.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<SportsClubBO> lst = new List<SportsClubBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new SportsClubBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Code = dr["Code"].ToString(),
+                        Name = dr["Name"].ToString(),
+                        Description = dr["Description"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<SportsClubBO> UpdateSportsClub(SportsClubBO pObjSportsClub)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_sports_club_Update";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjSportsClub.Id);
+            sqlCmd.Parameters.AddWithValue("@Code", pObjSportsClub.Code);
+            sqlCmd.Parameters.AddWithValue("@Name", pObjSportsClub.Name);
+            sqlCmd.Parameters.AddWithValue("@Description", pObjSportsClub.Description);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjSportsClub.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", pObjSportsClub.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", pObjSportsClub.ModifiedDate);
+
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<SportsClubBO> lst = new List<SportsClubBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new SportsClubBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Code = dr["Code"].ToString(),
+                        Name = dr["Name"].ToString(),
+                        Description = dr["Description"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
     }
+
 }

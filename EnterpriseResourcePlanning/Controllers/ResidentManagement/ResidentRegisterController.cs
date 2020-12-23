@@ -41,6 +41,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
                 ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
+            /*
             // Get Resident
             ResidentBL residentBL = new ResidentBL();
             DataTable dtResident = residentBL.LoadActiveResidents();
@@ -57,7 +58,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             InterestBL interestBL = new InterestBL();
             DataTable dtInterest = interestBL.LoadActiveInterest();
             ViewData["InterestInfo"] = dtInterest;
-
+            */
            
             return View();
         }
@@ -130,6 +131,8 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             ResidentRegisterBO.ResidentTypeId = 1; //Convert.ToInt32(collection["cmbResidentType"]);
             ResidentRegisterBO.ResidentTypeName = "Primary";//collection["ResidentTypeName"];
             ResidentRegisterBO.FirstName = collection["FirstName"];
+            ResidentRegisterBO.BlockNo= collection["BlockNo"];
+            ResidentRegisterBO.ResidentPropertyTypeName= collection["PropertyTypeName"];
             ResidentRegisterBO.MiddleName = "";
             ResidentRegisterBO.LastName = "";
             ResidentRegisterBO.Gender = "";
@@ -196,6 +199,15 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             {
                 ResidentRegisterBO.Status = 1;
             }
+            if (collection["chkOwnerAsResident"] == null)
+            {
+                ResidentRegisterBO.IsOwner = 0;
+            }
+            else if (collection["chkOwnerAsResident"].ToString() == "on")
+            {
+                ResidentRegisterBO.IsOwner = 1;
+            }
+            
             ResidentRegisterBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             ResidentRegisterBO.CreatedDate = System.DateTime.Now;
 

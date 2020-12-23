@@ -67,9 +67,9 @@
                                         <thead>
                                             <tr>
                                                 <th>Sr #</th>
-                                                <th>Property No</th>
-                                                <th>Type</th>
+                                                <th>Property</th>
                                                 <th>Name</th>
+                                                <th>Mobile No</th>
                                                 <th>Status</th>
                                                 <th>Manage</th>
                                             </tr>
@@ -113,9 +113,10 @@
 
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
-                        html += '<td>' + item.ResidentNo + '</td>';
-                        html += '<td>' + item.ResidentPropertyTypeName + '</td>';
+                        html += '<td>' + item.ResidentPropertyBlock + '</td>';
+                       
                         html += '<td>' + item.FirstName + '</td>';
+                        html += '<td>' + item.CellNo + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';
                        @if (Session["EditRight"] as String == "True")

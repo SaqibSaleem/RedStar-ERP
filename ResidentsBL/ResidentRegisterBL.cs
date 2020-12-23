@@ -51,7 +51,7 @@ namespace ResidentsBL
                         ProfessionName = dr["ProfessionName"].ToString(),
                         InterestId = Convert.ToInt32(dr["InterestId"].ToString()),
                         InterestName = dr["InterestName"].ToString(),
-
+                        ResidentPropertyBlock = dr["ResidentPropertyBlock"].ToString(),
                     });
                 }
 
@@ -92,7 +92,9 @@ namespace ResidentsBL
 
             sqlCmd.Parameters.AddWithValue("@TotalNumberOfResident", objResidentRegisterBO.TotalNumberOfResident);
             sqlCmd.Parameters.AddWithValue("@TanentAgreement", objResidentRegisterBO.TanentAgreement);
-            
+            sqlCmd.Parameters.AddWithValue("@BlockNo", objResidentRegisterBO.BlockNo);
+            sqlCmd.Parameters.AddWithValue("@ResidentPropertyTypeName", objResidentRegisterBO.ResidentPropertyTypeName);
+            sqlCmd.Parameters.AddWithValue("@@IsOwner", objResidentRegisterBO.IsOwner);
             sqlCmd.Parameters.AddWithValue("@type_resident_vehicle", dtResidentVehicle);
             sqlCmd.Parameters.AddWithValue("@type_resident_domestic_staff", dtResidentDomesticStaff);
 

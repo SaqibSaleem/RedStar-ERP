@@ -40,7 +40,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                 ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
-         
+
             //// Get Store
             //StoreBL storeBL = new StoreBL();
             //DataTable dtStore = storeBL.LoadActiveStores();
@@ -61,8 +61,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             //AttributeBL attributeBL = new AttributeBL();
             //DataTable dtAttribute = attributeBL.LoadActiveAttribute();
             //ViewData["AttributeInfo"] = dtAttribute;
-
-         
+            ItemBL objItemBL = new ItemBL();
+            DataTable dtItem = new DataTable();
+            dtItem = objItemBL.LoadItemDT();
+            ViewData["dtItem"] = dtItem;
             return View();
         }
         public ActionResult AddNewItem()

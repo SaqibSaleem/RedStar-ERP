@@ -1,6 +1,10 @@
-﻿<div class="content-wrapper">
-   
-<!-- Content Header (Page header) -->
+﻿@if (ViewData["dtItem"] != null)
+{
+    System.Data.DataTable dtItem = ViewData["dtItem"] as System.Data.DataTable;
+    var Counter = 1;
+    <div class="content-wrapper">
+
+        <!-- Content Header (Page header) -->
         <section class="content-header">
             <div class="container-fluid">
 
@@ -35,10 +39,10 @@
                                         </a>
                                     </div>
                                 }
-                               
+
                                 <!-- /.card-header -->
                                 <!-- form start -->
-                            
+
                             </div>
 
 
@@ -62,16 +66,36 @@
                                                 <th>Code</th>
                                                 <th>Item Name</th>
                                                 <th>Sale Price</th>
-                                                <th>Store</th>
+
                                                 <th>Brand</th>
                                                 <th>Category</th>
-                                              
+                                                <th>Type</th>
                                                 <th>Status</th>
-                                                <th>Picture</th>
+
                                                 <th>Manage</th>
                                             </tr>
                                         </thead>
-                                        <tbody id="tbCmsType"></tbody>
+                                        <tbody id="tbCmsType">
+                                            @foreach (System.Data.DataRow drItem in (dtItem as System.Data.DataTable).Rows)
+                                            {
+                                                <tr>
+                                                    <td>@Counter</td>
+                                                    <td>@drItem["Code"].ToString()</td>
+                                                    <td>@drItem["Name"].ToString()</td>
+                                                    <td>@drItem["SalePrice"].ToString()</td>
+                                                   
+                                                    <td>@drItem["BrandName"].ToString()</td>
+                                                    <td></td>
+
+                                                    <td>@drItem["ItemTypeName"].ToString()</td>
+                                                    <td>@drItem["Status"].ToString()</td>
+                                                    <td><a href="Item/EditItem/@drItem["Id"].ToString()">Edit</a> &nbsp;
+                                                        <a href="#" onclick="DeleteRecord(@drItem["Id"].ToString())">Delete</a>
+                                                    </td>
+                                                </tr>
+                                                Counter = Counter + 1;
+                                            }
+                                        </tbody>
                                     </table>
 
                                 </div>
@@ -88,18 +112,19 @@
             <!-- /.container-fluid -->
         </section>
         <!-- /.content -->
-    
+
     </div>
-@{
-    Html.RenderPartial("footer");
 }
-<script>
+    @{
+        Html.RenderPartial("footer");
+    }
+    <script>
     var tRowCounter = 1;
     var tRowVendorCounter = 1;
     var tRowAttributeCounter = 1;
     function AddStoreLocation()
     {
-      
+
         var sStoreName = $("#cmbStore option:selected").text();
         var sStoreId = $("#cmbStore").val();
         var sRackNo = $("#RackNo").val();
@@ -150,67 +175,39 @@
         $("#tbItemAttribute").append(sHtml);
         tRowAttributeCounter = tRowAttributeCounter + 1;
     }
-    $(document).ready(function () {
-        $("#cmbStore").change(function () {
-            $("#StoreName").val($("#cmbStore option:selected").text());
-        }).change();
-        $("#cmbBrand").change(function () {
-            $("#BrandName").val($("#cmbBrand option:selected").text());
-        }).change();
-        $("#cmbCategory").change(function () {
-            $("#CategoryName").val($("#cmbCategory option:selected").text());
-        }).change();
-        $("#cmbItemType").change(function () {
-            $("#ItemTypeName").val($("#cmbItemType option:selected").text());
-        }).change();
-        $("#cmbAttribute").change(function () {
-            $("#AttributeName").val($("#cmbAttribute option:selected").text());
-        }).change();
-        $("#cmbVendor").change(function () {
-            $("#VendorName").val($("#VendorName option:selected").text());
-        }).change();
+        $(document).ready(function () {
+            $('#example2').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copyHtml5',
+                    'excelHtml5',
+                    'csvHtml5',
+                    'pdfHtml5'
+                ],
+                "paging": true,
+                "lengthChange": true,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false,
+                "responsive": true,
+
+            });
+       
 
         $body = $("body");
         $(document).on({
             ajaxStart: function () { $body.addClass("loading"); },
             ajaxStop: function () { $body.removeClass("loading"); }
         });
-         LoadData();
+         //LoadData();
 
 
-        $("#typeform").validate({
-            rules: {
-                Name: {
-                    required: true
-                },
-                Code: {
-                    required: true
-                },
-            },
-            messages: {
-                Name: {
-                    required: "Please fill this field",
-                },
-                Code: {
-                    required: "Please fill this field",
-                },
-            },
-            errorElement: "span",
-            errorPlacement: function (error, element) {
-                error.addClass('Invalid-feedback');
-                element.closest('.form-group').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-            }
-        });
+  
     });
 
-   
-    
+
+
 
     function LoadData() {
 
@@ -231,7 +228,7 @@
                                 html += '<td>' + item.StoreName + '</td>';
                                 html += '<td>' + item.BrandName + '</td>';
                                 html += '<td>' + item.CategoryName + '</td>';
-                              
+
                                 html += '<td>' + item.sStatus + '</td>';
                                 html += '<td><img src=' + item.Picture + ' width="75" height="75"></td>';
                         html += '<td>';
@@ -333,7 +330,7 @@
                     contentType: "application/json;charset=utf-8",
                     dataType: "json",
                     success: function (response) {
-                        LoadData();
+                       // LoadData();
                         Clearfields();
                     }
                 });
@@ -364,4 +361,4 @@
         $('#cmbStore').val('-1');
     }
 
-</script>
+    </script>

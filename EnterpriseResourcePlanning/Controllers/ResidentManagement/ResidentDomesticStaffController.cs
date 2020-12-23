@@ -7,6 +7,8 @@ using ResidentbBO;
 using ResidentsBL;
 using SecurityBO;
 using SecurityBL;
+using System.Data;
+
 namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
 {
     public class ResidentDomesticStaffController : Controller
@@ -25,6 +27,81 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             objResidentDomesticStaffBO.Status =Convert.ToInt32(collection["Status"]);
             return Json(objResidentDomesticStaffBL.CheckStickerCNCIC(objResidentDomesticStaffBO), JsonRequestBehavior.AllowGet);
          
+        }
+        public ActionResult DomesticStaffVerification()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10075;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            return View();
+        }
+        [HttpGet]
+        public ActionResult LoadDomesticStaffRequest()
+        {
+            ResidentDomesticStaffBL objResidentDomesticStaff = new ResidentDomesticStaffBL();
+            return Json(objResidentDomesticStaff.LoadDomesticStaffRequest(), JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult DomesticStaffVerificationUpdate(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10075;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            ResidentDomesticStaffBO objResidentDomesticStaffBO = new ResidentDomesticStaffBO();
+            objResidentDomesticStaffBO.Id = Convert.ToInt32(id);
+            ResidentDomesticStaffBL objResidentDomesticStaffBL = new ResidentDomesticStaffBL();
+            DataSet dsResidentDomesticStaffInfo = objResidentDomesticStaffBL.LoadResidenDomesticStaffUpdateLookup(objResidentDomesticStaffBO);
+            ViewData["ResidentDomesticStaffVerify"] = dsResidentDomesticStaffInfo;
+            return View();
+        }
+        [HttpPost]
+        public ActionResult UpdateResidentDomesticStaffVarification(FormCollection collection)
+        {
+            ResidentDomesticStaffBO objResidentDomesticStaffBO = new ResidentDomesticStaffBO();
+            objResidentDomesticStaffBO.Id = Convert.ToInt32(collection["hdId"]);
+            objResidentDomesticStaffBO.Status = Convert.ToInt32(collection["Status"]);
+            objResidentDomesticStaffBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
+            objResidentDomesticStaffBO.ModifiedDate = System.DateTime.Now;
+            ResidentDomesticStaffBL objResidentDomesticStaffBL = new ResidentDomesticStaffBL();
+            objResidentDomesticStaffBL.UpdateStaffVerification(objResidentDomesticStaffBO);
+            return RedirectToAction("DomesticStaffVerification", "ResidentDomesticStaff");
         }
     }
 }

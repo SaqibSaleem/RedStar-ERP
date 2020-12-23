@@ -61,12 +61,14 @@
                                                         {
                                                             foreach (System.Data.DataRow dr in dtResidentNo.Rows)
                                                             {
-                                                                <option value="@dr["Id"].ToString()">@dr["ResidentNo"].ToString()</option>
+                                                                <option value="@dr["Id"].ToString()">@dr["ResidentPropertyBlock"].ToString()</option>
                                                             }
                                                         }
 
                                                     </select>
                                                     <input type="hidden" name="ResidentNo" id="ResidentNo" />
+                                                    <input type="hidden" name="BlockNo" id="BlockNo" />
+                                                    <input type="hidden" name="PropertyTypeName" id="PropertyTypeName" />
                                                     <span style="color:red" id="msgResidentNo"></span>
                                                 </div>
                                             </div>
@@ -171,7 +173,7 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label for="inputEmail3" class="col-form-label">Active/Inactive</label>
+                                                    <label for="inputEmail3" class="col-form-label">Active</label>
                                                     <div class="col-sm-8">
                                                         <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
 
@@ -400,7 +402,23 @@
         $('#CurrentDate').hide();
         $(":input").inputmask();
         $("#cmbResidentNo").change(function () {
-            $("#ResidentNo").val($("#cmbResidentNo option:selected").text());
+            var ResBlockType = $("#cmbResidentNo option:selected").text();
+            ResBlockType = ResBlockType.split("-");
+          //  alert(ResBlockType);
+            $("#ResidentNo").val(ResBlockType[1]);
+            $("#BlockNo").val(ResBlockType[2]);
+            $("#PropertyTypeName").val(ResBlockType[0]);
+           // $("#ResidentNo").val($("#cmbResidentNo option:selected").text());
+            $("#chkOwnerAsResident").prop('checked', false);
+            $("#FirstName").val('');
+            $("#CNICNo").val('');
+            $("#EmailAddress").val('');
+            $("#MobileNo").val('');
+
+            $('#FirstName').attr('readonly', false);
+            $('#CNICNo').attr('readonly', false);
+            $('#EmailAddress').attr('readonly', false);
+            $('#MobileNo').attr('readonly', false);
             CheckHouseNo();
         }).change();
         $("#cmbProfession").change(function () {

@@ -54,5 +54,85 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             return Json(objResidentVehicleInfoBL.CheckVehicleSticker(objResidentVehicleInfoBO), JsonRequestBehavior.AllowGet);
          
         }
+
+        public ActionResult VehicleVerification()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10083;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            //ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+            //DataSet dsResidentVehicleInfoBL = objResidentVehicleInfoBL.LoadResidentVehicleVerificationLookup();
+            //ViewData["ResidentVehicleVerification"] = dsResidentVehicleInfoBL; 
+            return View();
+        }
+        [HttpGet]
+        public ActionResult LoadVehicleRequest()
+        {
+            ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+            return Json(objResidentVehicleInfoBL.LoadVehicleRequest(), JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult VehicleVerificationUpdate(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10075;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            ResidentVehicleInfoBO objResidentVehicleInfoBO = new ResidentVehicleInfoBO();
+            objResidentVehicleInfoBO.Id = Convert.ToInt32(id);
+            ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+            DataSet dsResidentVehicleInfo = objResidentVehicleInfoBL.LoadResidentVehicleUpdateLookup(objResidentVehicleInfoBO);
+            ViewData["ResidentVehicleVerify"] = dsResidentVehicleInfo;
+            return View();
+        }
+        [HttpPost]
+        public ActionResult UpdateResidentVehicleVarification(FormCollection collection)
+        {
+            ResidentVehicleInfoBO objResidentVehicleInfoBO = new ResidentVehicleInfoBO();
+            objResidentVehicleInfoBO.Id = Convert.ToInt32(collection["hdId"]);
+            objResidentVehicleInfoBO.Status = Convert.ToInt32(collection["Status"]);
+            objResidentVehicleInfoBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
+            objResidentVehicleInfoBO.ModifiedDate = System.DateTime.Now;
+            ResidentVehicleInfoBL objreligionBL = new ResidentVehicleInfoBL();
+            objreligionBL.UpdateVerification(objResidentVehicleInfoBO);
+            return RedirectToAction("VehicleVerificationUpdate", "ResidentVehcile");
+        }
+
     }
 }

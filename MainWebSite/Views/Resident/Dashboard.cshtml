@@ -26,9 +26,25 @@
         <img class="img-responsive xs-hide" src="~/images/ads/160x600-nespresso.jpg" />
         <img src="~/images/ads/Advertise-here-Banner.png" class="xs-show">
     </div>
+
     <div class="col-md-10 col-lg-10 col-xs-12">
 
+        <div class="row table-bordered" style="background-color:#13813e;color:#ffffff">
+            <div class="col-1 col-md-1 col-sm-1 col-xs-1">
+                @dtResidentInfo.Rows[0]["FirstName"].ToString()
+               
+            </div>
+            <div class="col-11 col-md-11 col-sm-11 col-xs-11 text-right">
 
+                @dtResidentInfo.Rows[0]["ResidentPropertyTypeName"].ToString()
+                -
+                @dtResidentInfo.Rows[0]["ResidentNo"].ToString()
+
+                -
+                @dtResidentInfo.Rows[0]["BlockNo"].ToString()
+            </div>
+        </div>
+        <br />
         <ul class="nav nav-tabs">
             <li class="nav-item">
 
@@ -74,153 +90,145 @@
         </ul>
         <div class="tab-content no-border ">
             <div id="dashboard" class="tab-pane active">
+
                 <div class="row table-bordered">
-                    <div class="col-lg-6 col-md-6">
+                    <div class="col-lg-3 col-md-3">
                         <div id="chartContainer" style="height: 300px; max-width: 920px; margin: 0px auto;"></div>
                         <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
 
                     </div>
-                    <div class="col-lg-6 col-md-6">
+                    <div class="col-lg-3 col-md-3">
                         <div id="chartComplaint" style="height: 300px; max-width: 920px; margin: 0px auto;"></div>
                         <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
 
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-12 text-center">
-                        <a href="~/Resident/DomesticStaff">
+                    <div class="col-lg-3 col-md-3">
+                        <div id="chartSecurity" style="height: 300px; max-width: 920px; margin: 0px auto;"></div>
+                        <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
 
-                            Add New Staff
-                        </a>
+                    </div>
+                    <div class="col-lg-3 col-md-3">
+                        <div id="chartRec2Comm" style="height: 300px; max-width: 920px; margin: 0px auto;"></div>
+                        <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+
                     </div>
                 </div>
+
                 <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-12">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-sm-10">
+                                <div class="row">
+                                    <div class="col-sm-2 three-div">A</div>
+                                    <div class="col-sm-10">
+                                        @foreach (System.Data.DataRow drResident in (dtResidentInfo as System.Data.DataTable).Rows)
+                                        {
+                                            <div id="collapse1" class="panel-collapse collapse in">
+                                                <div class="panel-body">
+                                                    <div class="row">
+                                                        <div class="col-md-6 col-lg-6">
+                                                            <h4>@drResident["FirstName"]</h4>
+                                                        </div>
+                                                        <div class="col-md-6 col-lg-6">
+                                                            <span>@drResident["ProfessionName"]</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
 
-                        <div class="panel-group color4" id="accordion1">
-                            <div class="panel panel-default">
-                                <div class="panel-heading">
+                                                        <div class="col-lg-3">
+                                                            <span class="colorLabel"> Date of Birth</span>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            @drResident["DateOfBirth"]
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <span class="colorLabel">Blood Group</span>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            @drResident["BloodGroup"]
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
 
-                                    <h4 class="panel-title">
-                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
-                                            Domestic Staff
-                                        </a>
-                                    </h4>
-                                </div>
-                                <div id="collapse1">
-                                    <div class="panel-body">
+                                                        <div class="col-lg-3">
+                                                            <span class="colorLabel">Phone 1</span>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            @drResident["MobileNo"]
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <span class="colorLabel"> Phone 2</span>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            @drResident["LandLineNo"]
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
 
-                                        <table class="table table-striped" id="myTable">
-                                            <thead>
-                                                <tr class="f">
-                                                    <th>#</th>
-                                                    <th>Name</th>
-                                                    <th>Type</th>
-                                                    <th>CNIC</th>
-                                                    <th>Security Pass</th>
-                                                    <th>Expiry Date</th>
-                                                    <th>Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @if (dtResidentDomesticStaff.Rows.Count > 0)
-                                                {
+                                                        <div class="col-lg-3">
+                                                            <span class="colorLabel">CNIC</span>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            @drResident["CNICNo"]
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <span class="colorLabel">Inerests</span>
+                                                        </div>
+                                                        @foreach (System.Data.DataRow ResidentInterestInfo in (dtResidentInterest as System.Data.DataTable).Rows)
+                                                        {
+                                                            <div class="col-lg-3">
+                                                                @ResidentInterestInfo["InterestName"]
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                    <div class="row">
 
-                                                    foreach (System.Data.DataRow dr in dtResidentDomesticStaff.Rows)
-                                                    {
-                                                        <tr>
-                                                            <td>@CounterResDomStaff</td>
-                                                            <td>@dr["FullName"]</td>
-                                                            <td>@dr["EmployeementType"]</td>
-                                                            <td>@dr["CNIC"]</td>
-                                                            <td>@dr["CardExpiryDate"]</td>
-                                                            <td>@dr["SecCardNo"]</td>
-                                                            <td class="text-center">
-                                                                <a href="#">
-                                                                    <i class="rt-icon2-edit"></i>
-                                                                </a>
-                                                                <a href="#">
-                                                                    <i class="rt-icon2-tick"></i>
-                                                                </a>
-                                                            </td>
-                                                        </tr>
-                                                        CounterResDomStaff = CounterResDomStaff + 1;
-                                                    }
-                                                }
+                                                        <div class="col-lg-3">
+                                                            <span class="colorLabel">Resident Type</span>
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            @drResident["ResidentTypeName"]
+                                                        </div>
+                                                        <div class="col-lg-3">
+                                                            <span class="colorLabel">Sports</span>
+                                                        </div>
+                                                        @foreach (System.Data.DataRow ResidentSportsInfo in (dtResidentSportsClub as System.Data.DataTable).Rows)
+                                                        {
+                                                            <div class="col-lg-3">
+                                                                @ResidentSportsInfo["SportsName"]
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                    <div class="row">
 
-                                            </tbody>
-                                        </table>
+                                                        <div class="col-lg-3">
+                                                            <span class="colorLabel"> Email</span>
+                                                        </div>
+                                                        <div class="col-lg-9">
+                                                            @drResident["EmailAddress"]
+                                                        </div>
+                                                        
+                                                       
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
                                     </div>
+                                    <div class="col-sm-5 two-div pull-right">C</div>
+                                    <div class="col-sm-5 two-div pull-right">D</div>
+
                                 </div>
                             </div>
-
-
-                        </div>
-                    </div>
-
-                    <!--.col-*-->
-                </div>
-                <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-12 text-center">
-                        <a href="~/ResidentVehicleInfo">
-
-                            Add New Vehicle Pass
-                    </div>
-                    </a>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-12">
-
-                        <div class="panel-group color4" id="accordion1">
-                            <div class="panel panel-default">
-                                <div class="panel-heading">
-                                    <h4 class="panel-title">
-                                        <a data-toggle="collapse" data-parent="#accordion2" href="#collapse2">
-                                            Vehicles
-                                        </a>
-                                    </h4>
-                                </div>
-                                <div id="collapse2" class="panel-collapse collapse in">
-                                    <div class="panel-body">
-                                        <table class="table table-striped" id="tbVehcilePass">
-                                            <thead>
-                                                <tr class="f">
-                                                    <th>#</th>
-
-                                                    <th>Type</th>
-                                                    <th>Sticker Number</th>
-
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @if (dtResidentVehicleRegister.Rows.Count > 0)
-                                                {
-
-                                                    foreach (System.Data.DataRow dr in dtResidentVehicleRegister.Rows)
-                                                    {
-                                                        <tr>
-                                                            <td>@CounterResVehicle</td>
-                                                            <td>Car </td>
-                                                            <td>434343</td>
-
-                                                        </tr>
-                                                        CounterResVehicle = CounterResVehicle + 1;
-
-                                                    }
-                                                }
-                                            </tbody>
-                                        </table>
-
-                                    </div>
+                            <div class="col-sm-2">
+                                <div class="row">
+                                    <div class="col-sm-12 two-div-new">y</div>
+                                    <div class="col-sm-12 two-div-new">z</div>
                                 </div>
                             </div>
-
-
                         </div>
                     </div>
-
-                    <!--.col-*-->
                 </div>
+
 
             </div>
             <div id="cms" class="container tab-pane fade">
@@ -626,7 +634,7 @@
                                                     <span class="colorLabel"> Phone 2</span>
                                                 </div>
                                                 <div class="col-lg-3">
-                                                    @drResident["RndNo"]
+                                                    @drResident["LandLineNo"]
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -696,7 +704,7 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
 
-                        <div class="panel-group color4" id="accordion1">
+                        <div class="panel-group color4" id="accordion2">
                             <div class="panel panel-default">
                                 <div class="panel-heading">
 
@@ -744,41 +752,92 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
 
-                        <div class="panel-group color4" id="accordion1">
-                            <div class="panel panel-default">
-                                <div class="panel-heading">
-                                    <h4 class="panel-title">
-                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
-                                            Domestic Staff
-                                        </a>
-                                    </h4>
-                                </div>
-                                <div id="collapse1" class="panel-collapse collapse in">
-                                    <div class="panel-body">
-                                        <table class="table table-striped">
-                                            <thead>
-                                                <tr class="f">
-                                                    <th>#</th>
-                                                    <th>Name</th>
-                                                    <th>Employeement Type</th>
-                                                    <th>CNIC</th>
-                                                    <th>Mobile</th>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+                                <a href="~/Resident/DomesticStaff">
 
+                                    Add New Staff
+                                </a>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
 
-                                                </tr>
-                                            </thead>
-                                            <tbody id="DomesticBody"></tbody>
-                                        </table>
+                                <div class="panel-group color4" id="accordion1">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
 
+                                            <h4 class="panel-title">
+                                                <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                                    Domestic Staff
+                                                </a>
+                                            </h4>
+                                        </div>
+                                        <div id="collapse1">
+                                            <div class="panel-body">
+
+                                                <table class="table table-striped" id="myTable">
+                                                    <thead>
+                                                        <tr class="f">
+                                                            <th>#</th>
+                                                            <th>Name</th>
+                                                            <th>Type</th>
+                                                            <th>CNIC</th>
+                                                            <th>Security Pass</th>
+                                                            <th>Expiry Date</th>
+                                                            <th>Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @if (dtResidentDomesticStaff.Rows.Count > 0)
+                                                        {
+
+                                                            foreach (System.Data.DataRow dr in dtResidentDomesticStaff.Rows)
+                                                            {
+                                                                <tr>
+                                                                    <td>@CounterResDomStaff</td>
+                                                                    <td>@dr["FullName"]</td>
+                                                                    <td>@dr["EmployeementType"]</td>
+                                                                    <td>@dr["CNIC"]</td>
+                                                                    <td>@dr["CardExpiryDate"]</td>
+                                                                    <td>@dr["SecCardNo"]</td>
+                                                                    <td class="text-center">
+                                                                        <a href="#">
+                                                                            <i class="rt-icon2-edit"></i>
+                                                                        </a>
+                                                                        <a href="#">
+                                                                            <i class="rt-icon2-tick"></i>
+                                                                        </a>
+                                                                    </td>
+                                                                </tr>
+                                                                CounterResDomStaff = CounterResDomStaff + 1;
+                                                            }
+                                                        }
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
                                     </div>
+
+
                                 </div>
                             </div>
 
-
+                            <!--.col-*-->
                         </div>
                     </div>
 
                     <!--.col-*-->
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+                        <a href="~/ResidentVehicleInfo">
+
+                            Add New Vehicle Pass
+                        </a>
+                    </div>
+
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
@@ -787,26 +846,40 @@
                             <div class="panel panel-default">
                                 <div class="panel-heading">
                                     <h4 class="panel-title">
-                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                        <a data-toggle="collapse" data-parent="#accordion2" href="#collapse2">
                                             Vehicles
                                         </a>
-
                                     </h4>
                                 </div>
-                                <div id="collapse1" class="panel-collapse collapse in">
+                                <div id="collapse2" class="panel-collapse collapse in">
                                     <div class="panel-body">
-                                        <table class="table table-striped" @*id="example2"*@>
+                                        <table class="table table-striped" id="tbVehcilePass">
                                             <thead>
                                                 <tr class="f">
                                                     <th>#</th>
-                                                    <th>Brand</th>
-                                                    <th>Model</th>
-                                                    <th>Color</th>
-                                                    <th>Registration No</th>
+
+                                                    <th>Type</th>
+                                                    <th>Sticker Number</th>
 
                                                 </tr>
                                             </thead>
-                                            <tbody id="ResidentBody"></tbody>
+                                            <tbody>
+                                                @if (dtResidentVehicleRegister.Rows.Count > 0)
+                                                {
+
+                                                    foreach (System.Data.DataRow dr in dtResidentVehicleRegister.Rows)
+                                                    {
+                                                        <tr>
+                                                            <td>@CounterResVehicle</td>
+                                                            <td>Car </td>
+                                                            <td>434343</td>
+
+                                                        </tr>
+                                                        CounterResVehicle = CounterResVehicle + 1;
+
+                                                    }
+                                                }
+                                            </tbody>
                                         </table>
 
                                     </div>
@@ -819,7 +892,6 @@
 
                     <!--.col-*-->
                 </div>
-
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
 
@@ -1122,6 +1194,47 @@
             }]
         });
         chartComplaint.render();
+
+        var chartSecurity = new CanvasJS.Chart("chartSecurity", {
+            animationEnabled: true,
+            title: {
+                text: "Security"
+            },
+            data: [{
+                type: "pie",
+                startAngle: 240,
+                yValueFormatString: "##0.00\"%\"",
+                indexLabel: "{label} {y}",
+                dataPoints: [
+                    { y: 20.00, label: "Open" },
+                    { y: 20.00, label: "Close" },
+                    { y: 40.00, label: "Processing" },
+                    { y: 10.00, label: "Cancel" },
+                    { y: 10.00, label: "Pending" }
+                ]
+            }]
+        });
+        chartSecurity.render();
+        var chartRec2Comm = new CanvasJS.Chart("chartRec2Comm", {
+            animationEnabled: true,
+            title: {
+                text: "Rec 2 Community"
+            },
+            data: [{
+                type: "pie",
+                startAngle: 240,
+                yValueFormatString: "##0.00\"%\"",
+                indexLabel: "{label} {y}",
+                dataPoints: [
+                    { y: 20.00, label: "Open" },
+                    { y: 20.00, label: "Close" },
+                    { y: 40.00, label: "Processing" },
+                    { y: 10.00, label: "Cancel" },
+                    { y: 10.00, label: "Pending" }
+                ]
+            }]
+        });
+        chartRec2Comm.render();
     })
 </script>
 

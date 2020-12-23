@@ -28,7 +28,7 @@ namespace ResidentbBO
         public string BlockNo { set; get; }
         public string CellNo { set; get; }
         public string EmailAddress { set; get; }
-
+        public string ResidentPropertyBlock { set; get; }
 
     }
 }

@@ -216,6 +216,7 @@
     <Compile Include="Controllers\ResidentManagement\ResidentRegisterController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentTypeController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentVehcileController.cs" />
+    <Compile Include="Controllers\ResidentManagement\SportClubController.cs" />
     <Compile Include="Controllers\ResidentManagement\VehicleTypeController.cs" />
     <Compile Include="Controllers\SecurityManagement\AddUserController.cs" />
     <Compile Include="Controllers\SecurityManagement\FormsController.cs" />
@@ -390,13 +391,17 @@
     <Content Include="Views\StoreRequisitionIssueItem\AddNewStoreRequisitionItemIssue.cshtml" />
     <Content Include="Views\StoreRequisitionIssueItem\LoadIssueItemDetailPrintById.cshtml" />
     <Content Include="Views\ResidentRegister\EditResidentRegister.cshtml" />
+    <Content Include="Views\SportClub\Index.cshtml" />
+    <Content Include="Views\ResidentVehcile\VehicleVerification.cshtml" />
+    <Content Include="Views\ResidentVehcile\VehicleVerificationUpdate.cshtml" />
+    <Content Include="Views\ResidentDomesticStaff\DomesticStaffVerification.cshtml" />
+    <Content Include="Views\ResidentDomesticStaff\DomesticStaffVerificationUpdate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Controllers\InventoryManagment\PurchaseOrderManagement\" />
     <Folder Include="Models\" />
     <Folder Include="Views\EditType\" />
-    <Folder Include="Views\ResidentDomesticStaff\" />
     <Folder Include="Views\ZkTecho\" />
   </ItemGroup>
   <ItemGroup>

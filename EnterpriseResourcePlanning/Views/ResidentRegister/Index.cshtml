@@ -96,18 +96,7 @@
 <script>
      $(document).ready(function () {
 
-        $("#cmbResidentNo").change(function () {
-            $("#ResidentNo").val($("#cmbResidentNo option:selected").text());
-        }).change();
-        $("#cmbResidentType").change(function () {
-            $("#ResidentTypeName").val($("#cmbResidentType option:selected").text());
-        }).change();
-        $("#cmbProfession").change(function () {
-            $("#ProfessionName").val($("#cmbProfession option:selected").text());
-        }).change();
-        $("#cmbInterest").change(function () {
-            $("#InterestName").val($("#cmbInterest option:selected").text());
-        }).change();
+       
 
 
         $body = $("body");
@@ -118,61 +107,7 @@
          LoadData();
 
 
-        $("#typeform").validate({
-            rules: {
-                FirstName: {
-                    required: true
-                },
-                LastName: {
-                    required: true
-                },
-                EmailAddress: {
-                    required: true
-                },
-                Password: {
-                    required: true
-                },
-                CNICNo: {
-                    required: true
-                },
-                MobileNo: {
-                    required: true
-                },
-
-            },
-            messages: {
-                FirstName: {
-                    required: "Please fill this field",
-                },
-                LastName: {
-                    required: "Please fill this field",
-                },
-                EmailAddress: {
-                    required: "Please fill this field",
-                },
-                Password: {
-                    required: "Please fill this field",
-                },
-                CNICNo: {
-                    required: "Please fill this field",
-                },
-                MobileNo: {
-                    required: "Please fill this field",
-                },
-
-            },
-            errorElement: "span",
-            errorPlacement: function (error, element) {
-                error.addClass('Invalid-feedback');
-                element.closest('.form-group').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-            }
-        });
+     
     });
 
     $.validator.setDefaults({
@@ -396,7 +331,7 @@
                         html += '<td>' + item.FirstName + '</td>';
                         html += '<td>' + item.EmailAddress + '</td>';
                         html += '<td>' + item.MobileNo + '</td>';
-                        html += '<td>' + item.ResidentNo + '</td>';
+                        html += '<td>' + item.ResidentPropertyBlock + '</td>';
                         html += '<td>' + item.ProfessionName + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td><img src=' + item.ProfilePicture + ' width="75" height="75"></td>';

@@ -40,6 +40,9 @@ namespace ResidentbBO
         public string RndNo { get; set; }
         public int TotalNumberOfResident { set; get;  }
         public string TanentAgreement { set; get; }
-
+        public string BlockNo { set; get; }
+        public string ResidentPropertyTypeName { set; get; }
+        public string ResidentPropertyBlock { set; get; }
+        public int IsOwner { set; get; }
     }
 }

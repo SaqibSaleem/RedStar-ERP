@@ -316,5 +316,92 @@ namespace ResidentsBL
             }
             return lst;
         }
+        public DataSet LoadResidentVehicleVerificationLookup()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_verification_lookup_load";
+
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+        public List<ResidentVehicleInfoBO> LoadVehicleRequest()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_verification_lookup_load";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResidentVehicleInfoBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        ResidentNo = dr["ResidentNo"].ToString(),
+                        VehicleTypeName = dr["VehicleTypeName"].ToString(),
+                        VehicleNumber = dr["VehichleNo"].ToString(),
+                        StickerNo = dr["StickerNo"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataSet LoadResidentVehicleUpdateLookup(ResidentVehicleInfoBO objResidentVehicleInfoBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_varification_update_lookup";
+            sqlCmd.Parameters.AddWithValue("@Id", objResidentVehicleInfoBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+        public List<ResidentVehicleInfoBO> UpdateVerification(ResidentVehicleInfoBO pObjReligionBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_register_verify";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjReligionBO.Id);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjReligionBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", pObjReligionBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", pObjReligionBO.ModifiedDate);
+
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResidentVehicleInfoBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        sStatus = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
     }
 }

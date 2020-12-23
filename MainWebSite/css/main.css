@@ -18314,3 +18314,13 @@ header.affix .theme_button{
     float:right;
     cursor:pointer;
 }
+
+.two-div {
+    height:400px;
+}
+.two-div-new {
+    height:300px;
+}
+.three-div {
+    height:600px;
+}
