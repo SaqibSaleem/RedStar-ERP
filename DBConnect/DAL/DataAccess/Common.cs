@@ -32,14 +32,14 @@ namespace DBConnect.Models.DL.DataAccess
         // public static string strLocalDBHost = "WIN-P4RIPTJ9PS5\\MSSQLSERVER17";//"51.254.70.229";// "localhost";
         public static string strLocalDBHost = "95.216.241.20";//"51.254.70.229";// "localhost";
 
-        public static string strLocalDBName = "askari";//"askari";
+        public static string strLocalDBName = "erp";//"askari";
         public static string strLocalDBUser = "sa";//"sa";
         public static string strLocalDBPassword = "Sql_Passw0rd";//"admin";
 
         //        public static string strMrLocalDBHost = "WIN-P4RIPTJ9PS5\\MSSQLSERVER17";// "localhost";
         public static string strMrLocalDBHost = "95.216.241.20";// "localhost";
 
-        public static string strMrLocalDBName = "askari";//"askari";
+        public static string strMrLocalDBName = "erp";//"askari";
         public static string strMrLocalDBUser = "sa";//"sa";
         public static string strMrLocalDBPassword = "Sql_Passw0rd";//"admin";
 

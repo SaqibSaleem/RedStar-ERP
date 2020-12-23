@@ -396,6 +396,14 @@
     <Content Include="Views\ResidentVehcile\VehicleVerificationUpdate.cshtml" />
     <Content Include="Views\ResidentDomesticStaff\DomesticStaffVerification.cshtml" />
     <Content Include="Views\ResidentDomesticStaff\DomesticStaffVerificationUpdate.cshtml" />
+    <Content Include="Views\Item\InverntoryItem.cshtml" />
+    <Content Include="Views\Item\InverntoryItemDetails.cshtml" />
+    <Content Include="Views\Item\InverntoryMobile.cshtml" />
+    <Content Include="Views\StoreRequisition\StoreRequisitionMobile.cshtml" />
+    <Content Include="Views\StoreRequisition\StoreRequisitionMobileDetails.cshtml" />
+    <Content Include="Views\EmployeeAllowance\EmployeeAllowanceMobile.cshtml" />
+    <Content Include="Views\EmployeeAllowance\PayrollMobileView.cshtml" />
+    <Content Include="Views\EmployeeDeduction\EmployeeDeductionMobile.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

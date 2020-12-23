@@ -1,0 +1,124 @@
+﻿<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-12 col-12 col-md-12 col-lg-12 text-center">
+                    <h1 class="m-0 text-dark text-center">Inverntory Dashboard</h1>
+                </div>
+                <div class="col-sm-12 col-12 col-md-12 col-lg-12 text-right">
+                    <a style="color:white" href="Index" class="btn btn-danger">Back</a>
+                </div><!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <div class="container-fluid">
+        <!--<div class="row">
+            <div class="col-md-6 col-6 col-lg-6 col-sm-6">
+                <div class="form-group">
+                    <label class="text-center">Date</label>
+                    <input type="date" class="form-control" id="txtDate" name="txtDate">
+                </div>
+            </div>
+            <div class="col-md-6 col-6 col-lg-6 col-sm-6">
+                <div class="form-group">
+                    <label class="text-center">&nbsp;</label>
+                    <button id="btnadd" class="form-control btn btn-primary" name="btnadd">Load Data</button>
+                </div>
+            </div>-->
+        <!-- /.col -->
+        <!-- /.col -->
+        <!--</div>-->
+        <div class="row">
+            <div class="col-6 col-sm-6 col-md-3">
+                <a href="/Item/InverntoryItem" id="linkPresent">
+                    <div class="info-box">
+                        <span class="info-box-icon bg-success elevation-1"><i class="fa fa-user"></i></span>
+                        <div class="info-box-content">
+
+                            <span class="info-box-text" style="color:black">
+                                <b>
+                                    Item Master
+                                </b>
+                            </span>
+                            <label id="lblItem" class="info-box-number"></label>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                </a>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <div class="col-6 col-sm-6 col-md-3">
+                <a href="/StoreRequisition/StoreRequisitionMobile" id="linkAbsent">
+                    <div class="info-box mb-3">
+                        <span class="info-box-icon bg-danger elevation-1"><i class="fas fa-times"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text" style="color:black"><b>Store Requisition</b></span>
+                            <label id="lblStore" class="info-box-number"></label>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                </a>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <!-- fix for small devices only -->
+            <div class="clearfix hidden-md-up"></div>
+
+            <div class="col-6 col-sm-6 col-md-3">
+                <a href="#" id="linkLate">
+                    <div class="info-box mb-3">
+                        <span class="info-box-icon bg-warning elevation-1"><i class="fa fa-exclamation"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text" style="color:black"><b>Store Issuance</b></span>
+                            <label id="lblIssuance" class="info-box-number"></label>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                </a>
+                <!-- /.info-box -->
+            </div>
+
+            <!-- /.col -->
+            <div class="col-6 col-sm-6 col-md-3">
+                <a href="#" id="linkEarlyExit">
+                    <div class="info-box mb-3">
+                        <span class="info-box-icon bg-dark elevation-1"><i class="fas fa-home"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text" style="color:black"><b>Purchase Order</b></span>
+                            <label id="lblPurchaseOrder" class="info-box-number"></label>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                </a>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <div class="row">
+            <div class="col-6 col-sm-6 col-md-3">
+                <a href="#" id="linkOverTime">
+                    <div class="info-box">
+                        <span class="info-box-icon bg-primary elevation-1"><i class="fa fa-star"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text" style="color:black"><b>Stock</b></span>
+                            <label id="lblStock" class="info-box-number"></label>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                </a>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <!-- /.col -->
+        </div>
+
+    </div>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+@{ Html.RenderPartial("footer"); }

@@ -1,0 +1,178 @@
+﻿<div class="content-wrapper">
+    @if (ViewData["StoreRequisitionDetails"] != null)
+    {
+        System.Data.DataSet dsStoreRequisitionLookUp = ViewData["StoreRequisitionDetails"] as System.Data.DataSet;
+        System.Data.DataTable dtStoreRequisition = dsStoreRequisitionLookUp.Tables[0];
+        System.Data.DataTable dtStoreRequisitionDetails = dsStoreRequisitionLookUp.Tables[1];
+
+
+        @*< !-- Content Header (Page header) -->*@
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Store Requisition Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item active">Store Requisition</li>
+                            <li class="breadcrumb-item"><a class="btn btn-danger" href="~/StoreRequisition/StoreRequisitionMobile">Back</a></li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <form class="form-horizontal" method="post" id="typeform" action="UpdateStoreRequisition">
+                <div class="container-fluid">
+
+                    <div class="row">
+                        <div class="col-12">
+
+                            @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                            {
+                                <div class="card card-info">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <div class="card-header">
+                                            <h3 class="card-title" id="hdHeading">Add New Store Requisition</h3>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="card-header">
+                                            <h3 class="card-title" id="hdHeading">Edit Store Requisition</h3>
+                                        </div>
+                                    }
+                                    <!-- /.card-header -->
+                                    <!-- form start -->
+
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Requisition Date</label>
+                                                    <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtStoreRequisition.Rows[0]["Id"].ToString()">
+                                                    <input type="text" class="form-control" id="OrderDate" name="OrderDate" value="@dtStoreRequisition.Rows[0]["OrderDate"].ToString()">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Requisition No</label>
+                                                    <input type="text" class="form-control" id="BillNo" name="BillNo" value="@dtStoreRequisition.Rows[0]["BillNo"].ToString()" placeholder="Requisition No">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Name</label>
+                                                    <input type="text" class="form-control" id="BillNo" name="BillNo" value="@dtStoreRequisition.Rows[0]["FullName"].ToString()" placeholder="Requisition No">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Status</label>
+                                                    <input type="checkbox" class="form-control" id="Status" name="Status" checked>
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+
+
+
+
+
+
+
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <!-- /.card-footer -->
+
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card card-info">
+
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Store Requisition Detail</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="purchaseorderdetail" class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                            <tr>
+                                                <th>Item</th>
+                                                <th>Name</th>
+                                                <th>Quantity</th>
+                                                <th></th>
+
+                                            </tr>
+
+                                        </thead>
+                                        <tbody id="tbpurchaseorderdetail">
+                                            @foreach (System.Data.DataRow dt in dtStoreRequisitionDetails.Rows)
+                                            {
+                                                <tr>
+                                                    <td>@dt["ItemId"].ToString()</td>
+                                                    <td>@dt["ItemName"].ToString()</td>
+                                                    <td>@dt["Quantity"].ToString()</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+
+                                    </table>
+
+                                    <!-- /.card-body -->
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /.container-fluid -->
+                    </div>
+
+                </div>
+            </form>
+        </section>
+        <!-- /.content -->
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+
+        //$("#EmployeeId").change(function () {
+        //    $("#FullName").val($("#EmployeeId option:selected").text());
+        //}).change();
+        //$("#DiscountId").change(function () {
+        //    $("#DiscountType").val($("#DiscountId option:selected").text());
+        //}).change();
+        //$("#FinancialYearId").change(function () {
+        //    $("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+        //}).change();
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+    });
+</script>

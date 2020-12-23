@@ -1,0 +1,231 @@
+﻿<div class="content-wrapper">
+    @if (ViewData["ItemDetail"] != null)
+    {
+        System.Data.DataSet dsInventoryLookup = ViewData["ItemDetail"] as System.Data.DataSet;
+        System.Data.DataTable dtItemInfo = dsInventoryLookup.Tables[0];
+
+
+
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Item Details</h1>
+                    </div>
+                    <div class="col-sm-6 float-md-right">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active"><a href="/Item/InverntoryItem" class="btn btn-danger">Back</a></li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["EditRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Item Detail</h3>
+                                    </div>
+                                }
+
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/Item/UpdateInventoryItem">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Item Code</label>
+                                                    <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtItemInfo.Rows[0]["Id"].ToString()">
+                                                    <input type="text" class="form-control" id="Code" name="Code" placeholder="Code" value="@dtItemInfo.Rows[0]["Code"].ToString()">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Item Name</label>
+                                                    <input type="text" class="form-control" id="Name" name="Name" value="@dtItemInfo.Rows[0]["Name"].ToString()">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Barcode</label>
+                                                    <input type="text" class="form-control" id="BarCode" name="BarCode" value="@dtItemInfo.Rows[0]["BarCode"].ToString()">
+                                                </div>
+
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <label>Picture</label>
+
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <img id="imgSrc" src="" width="75" height="75" />
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Unit</label>
+                                                    <input type="text" class="form-control" id="BarCode" name="BarCode" value="@dtItemInfo.Rows[0]["UnitName"].ToString()">
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+                                        @*DropDown*@
+                                        <div class="row">
+
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Brand</label>
+                                                    <input type="text" class="form-control" id="BarCode" name="BarCode" value="@dtItemInfo.Rows[0]["BrandName"].ToString()">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Category</label>
+                                                    <input type="text" class="form-control" id="BarCode" name="BarCode" value="@dtItemInfo.Rows[0]["CategoryName"].ToString()">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Item Type</label>
+                                                    <input type="text" class="form-control" id="BarCode" name="BarCode" value="@dtItemInfo.Rows[0]["ItemTypeName"].ToString()">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-3">
+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Sale Price</label>
+                                                    <input type="number" class="form-control" id="SalePrice" name="SalePrice" placeholder="Sale Price" value="@dtItemInfo.Rows[0]["SalePrice"].ToString()">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Tax Value</label>
+                                                    <input type="number" class="form-control" id="TaxValue" name="TaxValue" placeholder="Tax Value" value="@dtItemInfo.Rows[0]["TaxValue"].ToString()">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Purchase Price</label>
+                                                    <input type="number" class="form-control" id="PurchasePrice" name="PurchasePrice" placeholder="Purchase Price" value="@dtItemInfo.Rows[0]["PurchasePrice"].ToString()">
+                                                </div>
+
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Net Price</label>
+                                                    <input type="number" class="form-control" id="NetPrice" name="NetPrice" placeholder="Net Price" value="@dtItemInfo.Rows[0]["NetPrice"].ToString()">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Tax Rate</label>
+                                                    <input type="number" class="form-control" id="TaxRate" name="TaxRate" placeholder="Tax Rate" value="@dtItemInfo.Rows[0]["TaxRate"].ToString()" />
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Min Stock Value</label>
+                                                    <input type="number" class="form-control" id="MinStockValue" name="MinStockValue" placeholder="Min Stock Value" value="@dtItemInfo.Rows[0]["MinStockValue"].ToString()">
+                                                </div>
+
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Store</label>
+                                                    <input type="text" class="form-control" id="BarCode" name="BarCode" value="@dtItemInfo.Rows[0]["StoreName"].ToString()">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>RackNo</label>
+                                                    <input type="text" class="form-control" id="BarCode" name="BarCode" value="@dtItemInfo.Rows[0]["RackNo"].ToString()">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Location</label>
+                                                    <input type="text" class="form-control" id="BarCode" name="BarCode" value="@dtItemInfo.Rows[0]["Location"].ToString()">
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+                                        <!-- /.card-body -->
+                                        @*<div class="card-footer">
+
+                                                <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+
+                                                <button type="button" class="btn btn-default float-right">Cancel</button>
+                                            </div>*@
+                                        <!-- /.card-footer -->
+
+                                </form>
+
+                            </div>
+
+
+
+                        }
+                    </div>
+                </div>
+
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}

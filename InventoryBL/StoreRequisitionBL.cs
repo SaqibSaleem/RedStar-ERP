@@ -428,5 +428,19 @@ namespace InventoryBL
             }
             return lst;
         }
+
+        public DataSet LoadStoreRequisitionMobileByIdLookup(StoreRequisitionBO objStoreRequisitionBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_store_requisition_mobile_load_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", objStoreRequisitionBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }
