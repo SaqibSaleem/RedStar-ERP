@@ -66,11 +66,14 @@
                                             System.Data.DataTable dtVehicleLog = ViewData["VehicleLog"] as System.Data.DataTable;
                                             foreach (System.Data.DataRow drVehicleLog in (dtVehicleLog as System.Data.DataTable).Rows)
                                             {
-                                                var base64 = Convert.ToBase64String((byte[])drVehicleLog["VechileImage"]);
-                                                var imgsrc = string.Format("data:image/jpg;base64,{0}", base64);
+                                                if (drVehicleLog["VechileImage"] != null)
+                                                {
+                                                    var base64 = Convert.ToBase64String((byte[])drVehicleLog["VechileImage"]);
+                                                    var imgsrc = string.Format("data:image/jpg;base64,{0}", base64);
 
-                                                var base64CNIC = Convert.ToBase64String((byte[])drVehicleLog["CNICImage"]);
-                                                var imgsrcCNIC = string.Format("data:image/jpg;base64,{0}", base64);
+                                                    var base64CNIC = Convert.ToBase64String((byte[])drVehicleLog["CNICImage"]);
+                                                    var imgsrcCNIC = string.Format("data:image/jpg;base64,{0}", base64);
+                                                }
                                         <tr>
                                             <td>@EmployeeCounter</td>
                                             <td>@drVehicleLog["VehicleNo"]</td>

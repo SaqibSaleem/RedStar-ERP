@@ -17,5 +17,6 @@ namespace ResidentbBO
         public int ModifiedBy { set; get; }
         public DateTime ModifiedDate { set; get; }
         public string sStatus { set; get; }
+        public string CodeGen { set; get; }
     }
 }

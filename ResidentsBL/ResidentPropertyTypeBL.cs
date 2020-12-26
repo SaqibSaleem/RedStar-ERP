@@ -33,6 +33,7 @@ namespace ResidentsBL
                         TypeName = dr["TypeName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
+                        CodeGen = dr["CodeGen"].ToString(),
 
                     });
                 }
@@ -69,7 +70,7 @@ namespace ResidentsBL
                         TypeName = dr["TypeName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
-
+                        CodeGen = dr["CodeGen"].ToString(),
                     });
                 }
 
@@ -107,6 +108,7 @@ namespace ResidentsBL
                         TypeName = dr["TypeName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
+                        CodeGen = dr["CodeGen"].ToString(),
                     });
                 }
 

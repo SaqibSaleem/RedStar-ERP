@@ -254,6 +254,11 @@
     var blnHouseNo = false;
     $(document).ready(function () {
 
+         blnEmailStatus = true;
+        blnCNICStatus = true;
+        blnMobileNoStatus = true;
+        blnHouseNo = true;
+
         var now = new Date();
 
         var day = ("0" + now.getDate()).slice(-2);
@@ -383,12 +388,15 @@
             },
             submitHandler: function (form) {
             //  alert(CheckEmailAvailability());
-
+                //alert(blnEmailStatus);
+                //alert(blnCNICStatus);
+                //alert(blnMobileNoStatus);
+               // alert(blnHouseNo);
                 if (blnEmailStatus == true && blnCNICStatus == true && blnMobileNoStatus == true && blnHouseNo==true) {
                     form.submit();
                 }
                 else {
-
+                    
                 }
               //
             }

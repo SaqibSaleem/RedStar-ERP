@@ -37,8 +37,8 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
                 ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
-            DataTable dtMaxCode = objSecZoneGateBL.LoadMaxCode(5);
-            ViewData["PropertyTypeCode"] = dtMaxCode;
+           // DataTable dtMaxCode = objSecZoneGateBL.LoadMaxCode(5);
+           // ViewData["PropertyTypeCode"] = dtMaxCode;
             return View();
         }
         [HttpGet]

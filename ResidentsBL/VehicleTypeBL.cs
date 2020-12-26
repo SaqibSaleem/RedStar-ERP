@@ -34,7 +34,7 @@ namespace ResidentsBL
                         VechileTypeName = dr["VechileTypeName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
-
+                        CodeGen = dr["CodeGen"].ToString(),
                     });
                 }
 
@@ -70,7 +70,7 @@ namespace ResidentsBL
                         VechileTypeName = dr["VechileTypeName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
-
+                        CodeGen = dr["CodeGen"].ToString(),
                     });
                 }
 
@@ -109,6 +109,7 @@ namespace ResidentsBL
                         VechileTypeName = dr["VechileTypeName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
+                        CodeGen = dr["CodeGen"].ToString(),
                     });
                 }
 
