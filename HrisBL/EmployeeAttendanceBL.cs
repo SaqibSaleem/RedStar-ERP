@@ -572,5 +572,17 @@ namespace HrisBL
 
             return lst;
         }
+        public DataSet LoadEmployee()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_payroll_load_employee_allowance_lookup_load";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }

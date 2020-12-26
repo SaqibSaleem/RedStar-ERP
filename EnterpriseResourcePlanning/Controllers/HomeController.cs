@@ -52,6 +52,9 @@ namespace EnterpriseResourcePlanning.Controllers
         {
             ViewBag.Status = id;
             ViewBag.sDate = sDate;
+            EmployeeAttendanceBL objEmployeeAttendanceBL = new EmployeeAttendanceBL();
+            DataSet dsEmployee = objEmployeeAttendanceBL.LoadEmployee();
+            ViewData["EmployeeInfo"] = dsEmployee;
             return View();
         }
     }
