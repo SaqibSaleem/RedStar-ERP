@@ -133,6 +133,10 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             objreligionBL.UpdateVerification(objResidentVehicleInfoBO);
             return RedirectToAction("VehicleVerificationUpdate", "ResidentVehcile");
         }
-
+        public ActionResult SaveUnSyncSaveResidentVehcileEntry(ResidentVechileEntryBO pObjResidentVechileEntryBO)
+        {
+            ResidentVehcileEntryBL objResidentVehcileEntryBL = new ResidentVehcileEntryBL();
+            return Json(objResidentVehcileEntryBL.SaveResidentVehcileEntryAPI(pObjResidentVechileEntryBO), JsonRequestBehavior.AllowGet);
+        }
     }
 }

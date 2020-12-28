@@ -94,7 +94,7 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@TanentAgreement", objResidentRegisterBO.TanentAgreement);
             sqlCmd.Parameters.AddWithValue("@BlockNo", objResidentRegisterBO.BlockNo);
             sqlCmd.Parameters.AddWithValue("@ResidentPropertyTypeName", objResidentRegisterBO.ResidentPropertyTypeName);
-            sqlCmd.Parameters.AddWithValue("@@IsOwner", objResidentRegisterBO.IsOwner);
+            sqlCmd.Parameters.AddWithValue("@IsOwner", objResidentRegisterBO.IsOwner);
             sqlCmd.Parameters.AddWithValue("@type_resident_vehicle", dtResidentVehicle);
             sqlCmd.Parameters.AddWithValue("@type_resident_domestic_staff", dtResidentDomesticStaff);
 
@@ -263,6 +263,21 @@ namespace ResidentsBL
             }
             return lst;
         }
+        public DataTable ResidentRegisterDTOTP(ResidentRegisterBO pObjResidentRegisterBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_load_resident_otp_by_mobileno";
+            sqlCmd.Parameters.AddWithValue("@MobileNumber", pObjResidentRegisterBO.MobileNo);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return dt;
+            
+        }
+
         public List<ResidentRegisterBO> ResidentRegisterOTP(ResidentRegisterBO pObjResidentRegisterBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();

@@ -174,9 +174,9 @@
                         shtml += '<tr>';
                         shtml += '<td>' + item.DeductionCode + '<input type="hidden" name="txtDeductionCode[]" value=' + item.DeductionCode + '>' + '</td>';
                         shtml += '<td>' + item.DeductionName + '<input type="hidden" name="txtDeductionName[]" value=' + item.DeductionName + '>' + '</td>';
-                        shtml += '<td>' + '<input type="number" name="txtDeductionAmount[]" value=' + item.DeductionAmount + '>' + '</td>';
-                        shtml += '<td>' + '<input type="text" name="txtEmployeeDeductionId[]" value=' + item.Id + '>' + '</td>';
-                        shtml += '<td>' +'<input type="Hidden" name="txtEmployeeId[]" value=' + item.EmployeeId + '>' + '</td>';
+                        shtml += '<td>' + '<input class="form-control" type="number" name="txtDeductionAmount[]" value=' + item.DeductionAmount + '>' + '</td>';
+                        shtml += '<input type="Hidden" name="txtEmployeeDeductionId[]" value=' + item.Id + '>' ;
+                        shtml += '<input type="Hidden" name="txtEmployeeId[]" value=' + item.EmployeeId + '>';
                         shtml += '</tr>';
 
                         $('#EmployeeDeductiondetail').html(shtml);

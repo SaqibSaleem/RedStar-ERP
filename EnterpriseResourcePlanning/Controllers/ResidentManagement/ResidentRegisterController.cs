@@ -210,51 +210,56 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             
             ResidentRegisterBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             ResidentRegisterBO.CreatedDate = System.DateTime.Now;
-
-            string[] arrVehicleTypeId = collection["txttbVehicleId[]"].Split(',');
-            string[] arrVehicleTypeName = collection["txttbVehicleName[]"].Split(',');
-            string[] arrVehicleStickerNo = collection["txttbSecurityStickerNbr[]"].Split(',');
-
             DataTable dtResidentVehicle = new DataTable();
-            dtResidentVehicle.Columns.Add("VehicleTypeId",typeof(int));
-            dtResidentVehicle.Columns.Add("VehicleTypeName", typeof(string));
-            dtResidentVehicle.Columns.Add("StickerNo", typeof(string));
-            for (int i = 0; i < arrVehicleTypeId.Length; i++)
+            if (collection["txttbVehicleId[]"] != null)
             {
-                dtResidentVehicle.Rows.Add(Convert.ToInt32(arrVehicleTypeId[i]),
-                    arrVehicleTypeName[i].ToString(),
-                    arrVehicleStickerNo[i].ToString()
-                    );
+                string[] arrVehicleTypeId = collection["txttbVehicleId[]"].Split(',');
+                string[] arrVehicleTypeName = collection["txttbVehicleName[]"].Split(',');
+                string[] arrVehicleStickerNo = collection["txttbSecurityStickerNbr[]"].Split(',');
+
+                
+                dtResidentVehicle.Columns.Add("VehicleTypeId", typeof(int));
+                dtResidentVehicle.Columns.Add("VehicleTypeName", typeof(string));
+                dtResidentVehicle.Columns.Add("StickerNo", typeof(string));
+                for (int i = 0; i < arrVehicleTypeId.Length; i++)
+                {
+                    dtResidentVehicle.Rows.Add(Convert.ToInt32(arrVehicleTypeId[i]),
+                        arrVehicleTypeName[i].ToString(),
+                        arrVehicleStickerNo[i].ToString()
+                        );
+                }
             }
-
-            string[] arrEmploymentTypeId = collection["txttbDomesticStaffTypeId[]"].Split(',');
-            string[] arrEmploymentTypeName = collection["txttbDomesticStaffTypeName[]"].Split(',');
-            string[] arrName = collection["txttbDomesticStaffName[]"].Split(',');
-
-            string[] arrCNIC = collection["txttbDomesticStaffNameCNIC[]"].Split(',');
-            string[] arrSecPassNo = collection["txttbDomesticStaffSecPassNo[]"].Split(',');
-            string[] arrSecExpiryDate = collection["txttbDomesticStaffSecExpiry[]"].Split(',');
-
-
-
-
             DataTable dtDomesticStaff = new DataTable();
-            dtDomesticStaff.Columns.Add("EmploymentTypeId",typeof(int));
-            dtDomesticStaff.Columns.Add("EmploymentTypeName", typeof(string));
-            dtDomesticStaff.Columns.Add("Name", typeof(string));
-            dtDomesticStaff.Columns.Add("CNIC", typeof(string));
-            dtDomesticStaff.Columns.Add("SecurityPassNo", typeof(string));
-            dtDomesticStaff.Columns.Add("SecurityPassExpiry", typeof(DateTime));
+            if (collection["txttbDomesticStaffTypeId[]"]!=null)
+            { 
+                string[] arrEmploymentTypeId = collection["txttbDomesticStaffTypeId[]"].Split(',');
+                string[] arrEmploymentTypeName = collection["txttbDomesticStaffTypeName[]"].Split(',');
+                string[] arrName = collection["txttbDomesticStaffName[]"].Split(',');
 
-            for (int i = 0; i < arrEmploymentTypeId.Length; i++)
-            {
-                dtDomesticStaff.Rows.Add(Convert.ToInt32(arrEmploymentTypeId[i]),
-                    arrEmploymentTypeName[i].ToString(),
-                    arrName[i].ToString(), arrCNIC[i].ToString(), arrSecPassNo[i].ToString(),
-                    Convert.ToDateTime(arrSecExpiryDate[i].ToString())
-                    );
+                string[] arrCNIC = collection["txttbDomesticStaffNameCNIC[]"].Split(',');
+                string[] arrSecPassNo = collection["txttbDomesticStaffSecPassNo[]"].Split(',');
+                string[] arrSecExpiryDate = collection["txttbDomesticStaffSecExpiry[]"].Split(',');
+
+
+
+
+      
+                dtDomesticStaff.Columns.Add("EmploymentTypeId",typeof(int));
+                dtDomesticStaff.Columns.Add("EmploymentTypeName", typeof(string));
+                dtDomesticStaff.Columns.Add("Name", typeof(string));
+                dtDomesticStaff.Columns.Add("CNIC", typeof(string));
+                dtDomesticStaff.Columns.Add("SecurityPassNo", typeof(string));
+                dtDomesticStaff.Columns.Add("SecurityPassExpiry", typeof(DateTime));
+
+                for (int i = 0; i < arrEmploymentTypeId.Length; i++)
+                {
+                    dtDomesticStaff.Rows.Add(Convert.ToInt32(arrEmploymentTypeId[i]),
+                        arrEmploymentTypeName[i].ToString(),
+                        arrName[i].ToString(), arrCNIC[i].ToString(), arrSecPassNo[i].ToString(),
+                        Convert.ToDateTime(arrSecExpiryDate[i].ToString())
+                        );
+                }
             }
-
             ResidentRegisterBL ResidentRegisterBL = new ResidentRegisterBL();
             int Id=ResidentRegisterBL.SaveResidentRegister(ResidentRegisterBO,dtResidentVehicle,dtDomesticStaff);
             return RedirectToAction("Index", "ResidentRegister");//View("~/Employee");

@@ -191,10 +191,10 @@
                         shtml += '<tr>';
                         shtml += '<td>' + item.AllowanceCode + '<input type="hidden" name="txtAllowanceCode[]" value=' + item.AllowanceCode + '>' + '</td>';
                         shtml += '<td>' + item.AllowanceName + '<input type="hidden" name="txtAllowanceName[]" value=' + item.AllowanceName + '>' + '</td>';
-                        shtml += '<td>' + '<input type="number" name="txtAllowanceAmount[]" value=' + item.AllowanceAmount + '>' + '</td>';
-                        shtml += '<td>' + '<input type="hidden" name="txtEmployeeAllowanceId[]" value=' + item.Id + '>' + '</td>';
+                        shtml += '<td>' + '<input class="form-control" type="number" name="txtAllowanceAmount[]" value=' + item.AllowanceAmount + '>' + '</td>';
+                        shtml += '<input type="hidden" name="txtEmployeeAllowanceId[]" value=' + item.Id + '>';
 
-                        shtml += '<td>' +'<input type="Hidden" name="txtEmployeeId[]" value=' + item.EmployeeId + '>' + '</td>';
+                        shtml += '<input type="Hidden" name="txtEmployeeId[]" value=' + item.EmployeeId + '>';
                         shtml += '</tr>';
                         $('#EmployeeAllowancedetail').html(shtml);
 

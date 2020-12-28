@@ -128,7 +128,7 @@ namespace MainWebSite.Controllers
             SmtpClient SmtpServer = new SmtpClient("mail.quanticsol.com");
 
 
-            mail.From = new MailAddress("mail@quanticsol.com");
+            mail.From = new MailAddress("noreply@a5lahore.pk");
 
             mail.To.Add(EmailAddress);
 
@@ -144,14 +144,43 @@ namespace MainWebSite.Controllers
 
             sHtml += "<tr>";
             sHtml += "<td>";
-            sHtml += "Thank you for your request please click below link to activate account";
+            sHtml += "Welcome to Askari V, Lahore Residents eServices Portal.";
             sHtml += "</td>";
           
             sHtml += "</tr>";
+
             sHtml += "<tr>";
             sHtml += "<td>";
-            sHtml+= "<a href='http://95.216.241.20:7070/Resident/ActivateAccount/" + RndNo + "'>Click Here</a>";
+            sHtml += "To complete your registration process please click on the following link URL:";
+            sHtml += "</td>";
+
+            sHtml += "</tr>";
+            
+            sHtml += "<tr>";
+            sHtml += "<td>";
+            sHtml+= "<a href='https://a5lahore.pk/Resident/ActivateAccount/" + RndNo + "'>Click Here</a>";
            
+            sHtml += "</td>";
+
+            sHtml += "</tr>";
+            sHtml += "<tr>";
+            sHtml += "<td>";
+            sHtml += "Thank you.";
+
+            sHtml += "</td>";
+
+            sHtml += "</tr>";
+            sHtml += "<tr>";
+            sHtml += "<td>";
+            sHtml += "REC";
+
+            sHtml += "</td>";
+
+            sHtml += "</tr>";
+            sHtml += "<tr>";
+            sHtml += "<td>";
+            sHtml += "Askari V, Lahore";
+
             sHtml += "</td>";
 
             sHtml += "</tr>";

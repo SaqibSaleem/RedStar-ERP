@@ -766,7 +766,7 @@
             },
             submitHandler: function (form) {
                 //  alert(CheckEmailAvailability());
-
+                
                 if (blnEmailStatus == true && blnCNICStatus == true && blnMobileNoStatus == true && blnHouseNo == true) {
                     form.submit();
                 }
@@ -939,10 +939,17 @@
                     if (item.Id == 0) {
                         $("#msgResidentNo").html("");
                         blnHouseNo = true;
+                         blnEmailStatus = true;
+                         blnCNICStatus = true;
+                         blnMobileNoStatus = true;
+                     
                     }
                     else {
                         $("#msgResidentNo").html("Resident No already exists");
                         blnHouseNo = false;
+                        blnEmailStatus = false;
+                        blnCNICStatus = false;
+                        blnMobileNoStatus = false;
                         //   $("#ResidentNo").focus()
                     }
                     //alert(item.Id);

@@ -286,7 +286,7 @@
                                                                             <input type="hidden" name="VehicleTypeName[]" id="VehicleName" value="@drResidentVehicle["VehicleTypeName"].ToString()" />
 
                                                                         </td>
-                                                                        <td><input type="text" name="txtStickerNo[]" id="txtStickerNo" value="@drResidentVehicle["StickerNo"]" /></td>
+                                                                        <td><input class="form-control"  type="text" name="txtStickerNo[]" id="txtStickerNo" value="@drResidentVehicle["StickerNo"]" /></td>
                                                                         <td>
                                                                             <input type="hidden" name="txtResidentVehicleId[]" id="txtResidentVehicleId" value="@drResidentVehicle["Id"]" />
                                                                         </td>
@@ -423,10 +423,10 @@
                                                                         <input type="hidden" name="txtEmployeementType[]" id="EmployeementTypeName" value="@drResidentStaff["EmployeementType"].ToString()" />
 
                                                                     </td>
-                                                                    <td><input type="text" name="txtStaffName[]" id="txtStaffName" value="@drResidentStaff["FullName"]" /></td>
-                                                                    <td><input type="text" name="txtStaffCnic[]" id="txtStaffCnic" value="@drResidentStaff["CNIC"]" /></td>
-                                                                    <td><input type="text" name="txtStaffCardNo[]" id="txtStaffCardNo" value="@drResidentStaff["SecCardNo"]" /></td>
-                                                                    <td><input type="date" name="txtStaffCardExpiry[]" id="txtStaffCardExpiry" value="@drResidentStaff["CardExpiryDate"]" /></td>
+                                                                    <td><input class="form-control"  type="text" name="txtStaffName[]" id="txtStaffName" value="@drResidentStaff["FullName"]" /></td>
+                                                                    <td><input class="form-control" type="text" name="txtStaffCnic[]" id="txtStaffCnic" value="@drResidentStaff["CNIC"]" /></td>
+                                                                    <td><input class="form-control" type="text" name="txtStaffCardNo[]" id="txtStaffCardNo" value="@drResidentStaff["SecCardNo"]" /></td>
+                                                                    <td><input class="form-control" type="date" name="txtStaffCardExpiry[]" id="txtStaffCardExpiry" value="@drResidentStaff["CardExpiryDate"]" /></td>
                                                                     <td>
                                                                         <input type="hidden" name="txtResidentStaffId[]" id="txtResidentStaffId" value="@drResidentStaff["Id"]" />
                                                                     </td>
@@ -445,7 +445,7 @@
                                     <div class="card-footer">
                                         @if (Session["AddRight"] as String == "True")
                                         {
-                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
                                         }
                                         else
                                         {
@@ -486,7 +486,7 @@
             $("#ProfessionName").val($("#cmbProfession option:selected").text());
         }).change();
         $("#VehicleTypeId").change(function () {
-            alert();
+  //          alert();
             $("#VehicleName").val($("#VehicleTypeId option:selected").text());
         }).change();
         $("#cmbEmployeementType").change(function () {

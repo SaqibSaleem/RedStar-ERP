@@ -81,13 +81,41 @@ namespace MainWebSite.Controllers
         {
             ResidentRegisterBO objResidentRegisterBO = new ResidentRegisterBO();
             objResidentRegisterBO.MobileNo = collection["txtMobileNo"];
-
-          /*  String url = "https://connect.jazzcmt.com/sendsms_url.html?Username=03029500152&Password=Jazz@123&From=Business&To=" + objResidentRegisterBO.MobileNo + "&Message=" + "Your OTP is 123";
-            var client = new System.Net.WebClient();
-            string   response = client.DownloadString(url);*/
+           
             ResidentRegisterBL objResidentRegisterBL = new ResidentRegisterBL();
-           // int iOTP= objResidentRegisterBL.ResidentRegisterOTP(objResidentRegisterBO);
-            return Json(objResidentRegisterBL.ResidentRegisterOTP(objResidentRegisterBO), JsonRequestBehavior.AllowGet);
+          
+            // int iOTP= objResidentRegisterBL.ResidentRegisterOTP(objResidentRegisterBO);
+            DataTable dtResult = objResidentRegisterBL.ResidentRegisterDTOTP(objResidentRegisterBO);
+            List<ResidentRegisterBO> lst = new List<ResidentRegisterBO>();
+            string Msg = "";
+            if (dtResult.Rows.Count > 0)
+            {
+                lst.Add(new ResidentRegisterBO
+                {
+                    Id = Convert.ToInt32(dtResult.Rows[0]["Id"].ToString()),
+                    OTP = Convert.ToInt32(dtResult.Rows[0]["ResOTP"].ToString()),
+                    EmailAddress = dtResult.Rows[0]["EmailAddress"].ToString(),
+                    FirstName = dtResult.Rows[0]["FirstName"].ToString(),
+                    LastName = dtResult.Rows[0]["LastName"].ToString(),
+
+                
+            });
+                Msg = "Your OTP for Portal registration is "+ dtResult.Rows[0]["ResOTP"].ToString() + ". Askari V, Lahore";
+                String url = "https://sms.lrt.com.pk/api/sms-single-or-bulk-api.php?username=FruitOye&password=FruitOye&sender=FruitOye&phone=923244492569&type=English&message=" + Msg;
+
+                /*  String url = "https://connect.jazzcmt.com/sendsms_url.html?Username=03029500152&Password=Jazz@123&From=Business&To=" + objResidentRegisterBO.MobileNo + "&Message=" + "Your OTP is 123";*/
+                var client = new System.Net.WebClient();
+                string response = client.DownloadString(url);
+            }
+            else
+            {
+                lst.Add(new ResidentRegisterBO
+                {
+                    Id = 0,
+                    OTP = 0,
+                });
+            }
+            return Json(lst, JsonRequestBehavior.AllowGet);
            // return RedirectToAction("MemberProfile", "Resident");
         }
         public ActionResult MsgPage()
