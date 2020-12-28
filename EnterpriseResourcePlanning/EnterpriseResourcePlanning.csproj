@@ -195,6 +195,7 @@
     <Compile Include="Controllers\JobStatusManagement\JobStatusController.cs" />
     <Compile Include="Controllers\LeaveTypeManagement\LeaveTypeController.cs" />
     <Compile Include="Controllers\LoanManagement\EmployeeLoanController.cs" />
+    <Compile Include="Controllers\LoanManagement\LoanTypeController.cs" />
     <Compile Include="Controllers\NationalityManagement\NationalityController.cs" />
     <Compile Include="Controllers\PayrollManagement\AllowanceManagement\AllowanceController.cs" />
     <Compile Include="Controllers\PayrollManagement\DeductionManagement\DeductionController.cs" />
@@ -354,7 +355,6 @@
     <Content Include="Views\Item\EditItem.cshtml" />
     <Content Include="Views\EmployeeAttendance\EditProcessAttendance.cshtml" />
     <Content Include="Views\EmployeeAttendance\OverTimeApproval.cshtml" />
-    <Content Include="Views\LoanType\Index.cshtml" />
     <Content Include="Views\StoreRequisition\Index.cshtml" />
     <Content Include="Views\StoreRequisition\AddNewStoreRequisition.cshtml" />
     <Content Include="Views\DiscountType\Index.cshtml" />
@@ -399,6 +399,7 @@
     <Content Include="Views\EmployeeAllowance\EmployeeAllowanceMobile.cshtml" />
     <Content Include="Views\EmployeeAllowance\PayrollMobileView.cshtml" />
     <Content Include="Views\EmployeeDeduction\EmployeeDeductionMobile.cshtml" />
+    <Content Include="Views\LoanType\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

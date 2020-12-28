@@ -17,7 +17,7 @@ namespace LoanBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_loan_load_LoanType";
+            sqlCmd.CommandText = "usp_loan_type_load";
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             List<LoanTypeBO> lst = new List<LoanTypeBO>();
@@ -33,9 +33,8 @@ namespace LoanBL
                         Code = dr["Code"].ToString(),
                         Name = dr["Name"].ToString(),
                         Description = dr["Description"].ToString(),
-
                         sStatus = dr["Status"].ToString(),
-                        // Status = dr["Status"].ToString(),
+                        
                     });
                 }
 
@@ -48,15 +47,13 @@ namespace LoanBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_loan_insert_Type";
+            sqlCmd.CommandText = "usp_loan_type_insert";
             sqlCmd.Parameters.AddWithValue("@Code", objLoanTypeBO.Code);
             sqlCmd.Parameters.AddWithValue("@Name", objLoanTypeBO.Name);
             sqlCmd.Parameters.AddWithValue("@Description", objLoanTypeBO.Description);
             sqlCmd.Parameters.AddWithValue("@Status", objLoanTypeBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objLoanTypeBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objLoanTypeBO.CreatedDate);
-            sqlCmd.Parameters.AddWithValue("@ModifiedBy", objLoanTypeBO.ModifiedBy);
-            sqlCmd.Parameters.AddWithValue("@ModifiedDate", objLoanTypeBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
 
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
@@ -73,9 +70,7 @@ namespace LoanBL
                         Code = dr["Code"].ToString(),
                         Name = dr["Name"].ToString(),
                         Description = dr["Description"].ToString(),
-
                         sStatus = dr["Status"].ToString(),
-                        // Status = dr["Status"].ToString(),
                     });
                 }
 
@@ -88,14 +83,12 @@ namespace LoanBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_inv_update_LoanType";
+            sqlCmd.CommandText = "usp_loan_type_Update";
             sqlCmd.Parameters.AddWithValue("@Id", objItemTypeBO.Id);
             sqlCmd.Parameters.AddWithValue("@Code", objItemTypeBO.Code);
             sqlCmd.Parameters.AddWithValue("@Name", objItemTypeBO.Name);
             sqlCmd.Parameters.AddWithValue("@Description", objItemTypeBO.Description);
             sqlCmd.Parameters.AddWithValue("@Status", objItemTypeBO.Status);
-            sqlCmd.Parameters.AddWithValue("@CreatedBy", objItemTypeBO.CreatedBy);
-            sqlCmd.Parameters.AddWithValue("@CreatedDate", objItemTypeBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objItemTypeBO.ModifiedBy);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objItemTypeBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
@@ -114,7 +107,6 @@ namespace LoanBL
                         Name = dr["Name"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
-                        // Status = dr["Status"].ToString(),
                     });
                 }
 
@@ -127,7 +119,7 @@ namespace LoanBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_inv_delete_Loantype";
+            sqlCmd.CommandText = "usp_loan_type_delete";
             sqlCmd.Parameters.AddWithValue("@Id", objLoanTypeBO.Id);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
@@ -143,7 +135,6 @@ namespace LoanBL
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
 
-                        // Status = dr["Status"].ToString(),
                     });
                 }
 
@@ -156,7 +147,7 @@ namespace LoanBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_inv_load_ItemType_By_Id";
+            sqlCmd.CommandText = "usp_loan_type_load_By_Id";
             sqlCmd.Parameters.AddWithValue("@Id", objLoanTypeBO.Id);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
 
@@ -172,10 +163,8 @@ namespace LoanBL
                         Id = Convert.ToInt32(dr["Id"].ToString()),
                         Code = dr["Code"].ToString(),
                         Name = dr["Name"].ToString(),
-
                         Description = dr["Description"].ToString(),
                         Status = Convert.ToInt32(dr["Status"].ToString())
-                        // Status = dr["Status"].ToString(),
                     });
                 }
 
