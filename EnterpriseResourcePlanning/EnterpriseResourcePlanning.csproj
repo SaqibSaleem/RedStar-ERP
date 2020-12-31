@@ -225,6 +225,7 @@
     <Compile Include="Controllers\Setting\DocumentController.cs" />
     <Compile Include="Controllers\Setting\DocumentTypeController.cs" />
     <Compile Include="Controllers\Setting\FactoryController.cs" />
+    <Compile Include="Controllers\Setting\HeaderFooterController.cs" />
     <Compile Include="Controllers\ShiftManagement\EmployeeShiftController.cs" />
     <Compile Include="Controllers\ShiftManagement\ShiftController.cs" />
     <Compile Include="Controllers\SkillManagement\SkillController.cs" />
@@ -402,6 +403,7 @@
     <Content Include="Views\EmployeeDeduction\EmployeeDeductionMobile.cshtml" />
     <Content Include="Views\LoanType\Index.cshtml" />
     <Content Include="Views\LoanCashEntry\Index.cshtml" />
+    <Content Include="Views\HeaderFooter\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

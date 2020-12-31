@@ -1,6 +1,7 @@
 ﻿@{
     var blnStatus = true;
     var EmployeeCounter = 1;
+    
 }
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
@@ -73,7 +74,7 @@
 
                                                     var base64CNIC = Convert.ToBase64String((byte[])drVehicleLog["CNICImage"]);
                                                     var imgsrcCNIC = string.Format("data:image/jpg;base64,{0}", base64);
-                                                }
+                                                
                                         <tr>
                                             <td>@EmployeeCounter</td>
                                             <td>@drVehicleLog["VehicleNo"]</td>
@@ -87,9 +88,10 @@
                                                 <img src="@imgsrcCNIC" width="75" height="75" />
                                             </td>
                                         </tr>
+                                                }
                                                 EmployeeCounter = EmployeeCounter + 1;
-                                                }
-                                                }
+                                            }
+                                        }
                                             </tbody>
                                 </table>
 
