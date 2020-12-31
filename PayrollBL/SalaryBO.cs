@@ -12,6 +12,6 @@ namespace PayrollBL
         public int MonthNo { set; get; }
         public int FactoryId { set; get; }
         public int DepartmentId { set; get; }
-        
+        public int ManagerWorkerAll { set; get; }
     }
 }

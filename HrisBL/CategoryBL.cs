@@ -174,5 +174,17 @@ namespace HrisBL
             }
             return lst;
         }
+        public DataTable LoadDataTableCategory()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_hr_load_category";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+           
+            return dt;
+        }
     }
 }

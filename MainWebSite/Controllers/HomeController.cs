@@ -100,12 +100,12 @@ namespace MainWebSite.Controllers
 
                 
             });
-                Msg = "Your OTP for Portal registration is "+ dtResult.Rows[0]["ResOTP"].ToString() + ". Askari V, Lahore";
-                String url = "https://sms.lrt.com.pk/api/sms-single-or-bulk-api.php?username=FruitOye&password=FruitOye&sender=FruitOye&phone=923244492569&type=English&message=" + Msg;
+               // Msg = "Your OTP for Portal registration is "+ dtResult.Rows[0]["ResOTP"].ToString() + ". Askari V, Lahore";
+               // String url = "https://sms.lrt.com.pk/api/sms-single-or-bulk-api.php?username=FruitOye&password=FruitOye&sender=FruitOye&phone=923244492569&type=English&message=" + Msg;
 
                 /*  String url = "https://connect.jazzcmt.com/sendsms_url.html?Username=03029500152&Password=Jazz@123&From=Business&To=" + objResidentRegisterBO.MobileNo + "&Message=" + "Your OTP is 123";*/
-                var client = new System.Net.WebClient();
-                string response = client.DownloadString(url);
+              //  var client = new System.Net.WebClient();
+             //   string response = client.DownloadString(url);
             }
             else
             {

@@ -135,10 +135,14 @@ namespace MainWebSite.Controllers
             mail.Subject = "A5 Portal";
             mail.IsBodyHtml = true;
           
-            string sHtml = "<table border='0'>";
+            string sHtml = "<table border='0' width='100%'>";
+            sHtml += "<tr>";
+            sHtml += "<td align='center'><img src='https://a5lahore.pk/images/logo.png' width='75' height='75'><br>";
+            sHtml += "</td>";
+            sHtml += "</tr>";
             sHtml += "<tr>";
                 sHtml += "<td>";
-                    sHtml += "<span style='font:weight:bold'>Dear "+ FullName + ",</span>";
+                    sHtml += "<span style='font:weight:bold'>Dear "+ FullName + ",</span><br>";
                 sHtml += "</td>";
             sHtml += "</tr>";
 
@@ -157,8 +161,8 @@ namespace MainWebSite.Controllers
             sHtml += "</tr>";
             
             sHtml += "<tr>";
-            sHtml += "<td>";
-            sHtml+= "<a href='https://a5lahore.pk/Resident/ActivateAccount/" + RndNo + "'>Click Here</a>";
+            sHtml += "<td><br>";
+            sHtml+= "<a href='https://a5lahore.pk/Resident/ActivateAccount/" + RndNo + "'>Click Here</a><br>";
            
             sHtml += "</td>";
 
@@ -448,7 +452,7 @@ namespace MainWebSite.Controllers
         {
             if(id=="1")
             {
-                ViewData["Msg"] = "Thankyou for your registeration please check your email for verification";
+                ViewData["Msg"] = "Thanks, account activation mail is sent to your email address";
             }
             else if (id == "2")
             {

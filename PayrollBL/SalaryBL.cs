@@ -21,6 +21,8 @@ namespace PayrollBL
             sqlCmd.Parameters.AddWithValue("@YearNo", pObjSalaryBO.YearNo);
             sqlCmd.Parameters.AddWithValue("@FactoryId", pObjSalaryBO.FactoryId);
             sqlCmd.Parameters.AddWithValue("@DepartmentId", pObjSalaryBO.DepartmentId);
+            sqlCmd.Parameters.AddWithValue("@ManagerWorkerAll", pObjSalaryBO.ManagerWorkerAll);
+            
 
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();

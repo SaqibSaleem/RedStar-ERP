@@ -14,79 +14,85 @@
         <div class="shipping-calculator-form with_padding">
             <form id="typeform"  class="shop-register" role="form" action="~/Resident/RegisterProcess" method="post">
                 <div class="row">
-                    <div class="col-sm-2">
+                    <div class="col-sm-2 col-lg-2 col-md-2 col-xs-2">
                     </div>
-                    <div class="col-sm-8">
-                        <div class="form-group validate-required" id="billing_first_name_field">
-                            <label for="txtMobileNumber" class="control-label">
-                                <span class="grey">Mobile Number:</span>
-                                <span class="required">*</span>
-                            </label> <input type="text" class="form-control " name="txtMobileNumber" id="txtMobileNumber" placeholder="Mobile Number">
-                            <label style="color:red" id="lblMsg"></label>
+                    <div class="col-sm-7 col-lg-7 col-xs-7 col-xs-7">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group validate-required" id="billing_first_name_field">
+                                    <label for="txtMobileNumber" class="control-label">
+                                        <span class="grey">Mobile Number:</span>
+                                        <span class="required">*</span>
+                                    </label> 
+                                    <input type="text" class="form-control " name="txtMobileNumber" id="txtMobileNumber" placeholder="Mobile Number">
+                                    <label style="color:red" id="lblMsg"></label>
 
-                            <input type="hidden" id="txthPint" name="txthPint" />
-                            <input type="hidden" id="txtEmailAddress" name="txtEmailAddress" />
-                            <input type="hidden" id="txtFullName" name="txtFullName" />
-                            <input type="hidden" id="txtResId" name="txtResId" />
+                                    <input type="hidden" id="txthPint" name="txthPint" />
+                                    <input type="hidden" id="txtEmailAddress" name="txtEmailAddress" />
+                                    <input type="hidden" id="txtFullName" name="txtFullName" />
+                                    <input type="hidden" id="txtResId" name="txtResId" />
 
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-sm-2">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2">
-                    </div>
-                    <div class="col-sm-8">
-                        <button type="button" id="btnRequestOTP" class="theme_button color1 topmargin_30">Request OTP</button>
-                    </div>
-                    <div class="col-sm-2">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2">
-                    </div>
-                    <div class="col-sm-8">
-                        <div class="form-group validate-required" id="billing_first_name_field">
-                            <label for="txtPassword" class="control-label">
-                                <span class="grey">OTP PIN:</span>
-                                <span class="required">*</span>
-                            </label> <input type="password" class="form-control " name="txtPin" id="txtPin" placeholder="OTP Pin">
-                            <label style="color:red" id="otpMsg"></label>
-                        </div>
-                    </div>
-                    <div class="col-sm-2">
-                    </div>
-                </div>
+                        <div class="row">
 
-                <div class="row">
-                    <div class="col-sm-2">
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="form-group validate-required" id="billing_first_name_field">
-                            <label for="txtPassword" class="control-label">
-                                <!--  <span class="grey">
-                        Terms & Conditions
-                    </span>
-                    <span class="required">*</span>-->
-                            </label>
+                            <div class="col-sm-12">
+                                <button type="button" id="btnRequestOTP" class="theme_button color1 topmargin_30">Request OTP</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group validate-required" id="billing_first_name_field">
+                                    <label for="txtPassword" class="control-label">
+                                        <span class="grey">OTP PIN:</span>
+                                        <span class="required">*</span>
+                                    </label> <input type="password" class="form-control " name="txtPin" id="txtPin" placeholder="OTP Pin">
+                                    <label style="color:red" id="otpMsg"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="form-group validate-required" id="billing_first_name_field">
-                                <input type="checkbox" class="term-condition" name="termCondition" id="termCondition">
-                                <label for="termCondition" class="control-label">
-                                  
+                                <label for="txtPassword" class="control-label">
+                                    <!--  <span class="grey">
+                Terms & Conditions
+            </span>
+            <span class="required">*</span>-->
+                                </label>
+                                <div class="form-group validate-required" id="billing_first_name_field">
+                                    <input type="checkbox" class="term-condition" name="termCondition" id="termCondition">
+                                    <label for="termCondition" class="control-label">
+
                                         Term & Condition
                                     </label>
+                                </div>
+
+
                             </div>
-
-
                         </div>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-3 col-lg-3 col-xs-3  col-xs-3">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <strong>
+                                    Welcome to Askari V, Lahore Portal Registration
+                                    Before you start the resident registration process you would require the following :-
+                                </strong>
+                                <ul>
+                                    <li style="color:red;font-size:14px;">Your mobile phone with number registered with Askari V, Lahore</li>
+                                    <li style="color:red;font-size:14px;">You have already provided us an email address (If not, please visit I.T Office)</li>
+                                    <li style="color:red;font-size:14px;">You have already provided census data (If not, please visit I.T Office)</li>
+                                </ul>
+                            </div>
 
-                    </div>
-                    <div class="col-sm-2">
+                        </div>
+                      
                     </div>
                 </div>
+              
+              
+              
                 <div class="row">
                     <div class="col-sm-2">
                     </div>
@@ -182,7 +188,7 @@
                     $.each(response, function (key, item) {
                         //  alert(item.Password);
                         if (item.Id == 0) {
-                            $("#lblMsg").html("Invalid mobile number");
+                            $("#lblMsg").html("Regret mobile phone number is not on our records. Please try again or visit I.T office for further assistance. Thank you.");
                             $("#txthPint").val("");
                         }
                         else {
@@ -220,6 +226,9 @@
                 //    equalTo: "#Password"
                 //}
 
+            },
+            messages: {
+                txtPin: "Oops - The provided OTP is incorrect. Please try again"
             }
            
         });
