@@ -77,8 +77,6 @@
     <Compile Include="DeviceManipulator.cs" />
     <Compile Include="FactoryBL.cs" />
     <Compile Include="FinancialYearBL.cs" />
-    <Compile Include="HeaderSliderImageBL.cs" />
-    <Compile Include="MessageEmailBL.cs" />
     <Compile Include="NotificationTypeBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="StateBL.cs" />

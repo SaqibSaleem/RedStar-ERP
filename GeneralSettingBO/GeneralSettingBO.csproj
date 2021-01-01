@@ -75,7 +75,6 @@
     <Compile Include="DeviceTimeInfo.cs" />
     <Compile Include="FactoryBO.cs" />
     <Compile Include="FinancialYearBO.cs" />
-    <Compile Include="HeaderSliderImageBO.cs" />
     <Compile Include="MachineInfo.cs" />
     <Compile Include="MessageEmailBO.cs" />
     <Compile Include="NotificationTypeBO.cs" />
