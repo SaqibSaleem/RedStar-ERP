@@ -48,34 +48,45 @@
                                 <!-- form start -->
                                 <form class="form-horizontal" method="post" action="~/EmployeeLoan/UpdateEmployeeLoan">
                                     <div class="card-body">
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Loan Type <span style="color:red" class="required">*</span></label>
-                                            <div class="col-md-8">
-                                                <select name="LoanTypeId" id="LoanTypeId" class="form-control">
-
-                                                    <option value="-1" selected="selected">Select Loan Type</option>
-                                                    @if (dtLoanType.Rows.Count > 0)
-                                                    {
-                                                        foreach (System.Data.DataRow dr in dtLoanType.Rows)
-                                                        {
-                                                            if (dr["Id"].ToString() == dtEmployeeLoan.Rows[0]["LoanTypeId"].ToString())
-                                                            {
-                                                                <option selected value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
-                                                            }
-                                                            else
-                                                            {
-                                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
-                                                            }
-
-                                                        }
-                                                    }
-
-                                                </select>
-                                                <input type="hidden" id="LoanTypeName" name="LoanTypeName" />
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Employee Name</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <input type="text" readonly class="form-control" value="@dtEmployeeLoan.Rows[0]["EmployeeName"].ToString()">
+                                                    </div>
+                                                </div>
                                             </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group row">
+                                                    <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Loan Balance</label>
+                                                    <div class="col-md-5 col-lg-5 col-sm-5">
+                                                        <select name="LoanTypeId" id="LoanTypeId" class="form-control">
 
+                                                            <option value="-1" selected="selected">Select Loan Type</option>
+                                                            @if (dtLoanType.Rows.Count > 0)
+                                                            {
+                                                                foreach (System.Data.DataRow dr in dtLoanType.Rows)
+                                                                {
+                                                                    if (dr["Id"].ToString() == dtEmployeeLoan.Rows[0]["LoanTypeId"].ToString())
+                                                                    {
+                                                                        <option selected value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                    }
+
+                                                                }
+                                                            }
+
+                                                        </select>
+                                                        <input type="hidden" id="LoanTypeName" name="LoanTypeName" />
+
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group row">
@@ -102,7 +113,7 @@
                                                 <div class="form-group row">
                                                     <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">LoanDate</label>
                                                     <div class="col-md-5 col-lg-5 col-sm-5">
-                                                        <input type="date" class="form-control" id="LoanDate" name="LoanDate" value="@dtEmployeeLoan.Rows[0]["LoanDate"].ToString()">
+                                                        <input type="datetime" class="form-control" id="LoanDate" name="LoanDate" value="@Convert.ToDateTime(dtEmployeeLoan.Rows[0]["LoanDate"])">
 
                                                     </div>
                                                 </div>
@@ -230,7 +241,22 @@
                                                     <div class="col-md-5 col-lg-5 col-sm-5">
                                                         <select name="ZakatDeduction" id="ZakatDeduction" class="form-control">
 
-                                                            <option value="@dtEmployeeLoan.Rows[0]["ZakatDeduction"].ToString()" selected="selected">Select Zakat Deduction</option>
+                                                            
+                                                            @if (dtEmployeeLoan.Rows.Count > 0)
+                                                            {
+                                                                foreach (System.Data.DataRow dr in dtEmployeeLoan.Rows)
+                                                                {
+                                                                    if (dr["Id"].ToString() == dtEmployeeLoan.Rows[0]["EmployeeId"].ToString())
+                                                                    {
+                                                                        <option selected value="@dr["Id"].ToString()">@dr["ZakatDeduction"].ToString()</option>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <option value="@dr["Id"].ToString()">@dr["ZakatDeduction"].ToString()</option>
+                                                                    }
+
+                                                                }
+                                                            }
                                                             <option value="YES">YES</option>
                                                             <option value="NO">NO</option>
                                                         </select>

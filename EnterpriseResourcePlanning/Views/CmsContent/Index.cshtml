@@ -170,11 +170,13 @@
     </script>
 <script>
     $(document).ready(function () {
-        $('.textarea').summernote()
+        $('.textarea').summernote();
+        
         $("#CmsTypeId").change(function () {
             $("#CmsName").val($("#CmsTypeId option:selected").text());
         }).change();
         LoadData();
+       
         $body = $("body");
         $(document).on({
             ajaxStart: function () { $body.addClass("loading"); },
@@ -278,7 +280,6 @@
     function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
             $("#hdHeading").text("Edit Type");
-
             $.ajax({
                 type: "GET",
                 url: '/CmsContent/LoadContentById/' + Id,
@@ -289,7 +290,8 @@
                         $("#hdId").val(item.Id);
                         $("#Code").val(item.Code);
                         $("#Name").val(item.Name);
-                        $("#Description").val(item.Description);
+                        $('#Description').summernote('code', item.Description);
+                        //$("#Description").code("SomeThing");
                         $("#CmsName").val(item.CmsName);
                         $("#CmsTypeId").val(item.CmsTypeId);
                         if (item.Status == 1) {

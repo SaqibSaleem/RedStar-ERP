@@ -22,7 +22,7 @@ namespace EnterpriseResourcePlanning.Controllers.LoanManagement
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10081;
+            objSecZoneGateBO.FormId = 60083;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -55,7 +55,8 @@ namespace EnterpriseResourcePlanning.Controllers.LoanManagement
             objEmployeeLoanBO.LoanAmount = Convert.ToDouble(collection["LoanAmount"]);
             objEmployeeLoanBO.LoanBalance = Convert.ToDouble(collection["LoanBalance"]);
             objEmployeeLoanBO.LoanDate = Convert.ToDateTime(collection["LoanDate"]);
-            objEmployeeLoanBO.EmployeeName = collection["FullName"];
+            objEmployeeLoanBO.EmployeeName = collection["txtEmployeeName"];
+            objEmployeeLoanBO.EmployeeId =Convert.ToInt32(collection["cmbEmployee"]);
             if (collection["InstallmentAmount"]=="")
                 {
                 objEmployeeLoanBO.InstallmentAmount = 0;
@@ -187,28 +188,28 @@ namespace EnterpriseResourcePlanning.Controllers.LoanManagement
         }
         public ActionResult AddEmployeeLoan()
         {
-            if (Session["UserId"] == null)
-            {
-                return RedirectToAction("../User");
-            }
-            SecZoneGate objSecZoneGateBO = new SecZoneGate();
-            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10082;
-            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
-            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
-            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
-            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
-            if (dtSecurity.Rows.Count > 0)
-            {
-                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
-                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
-                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
-                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
-                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+            //if (Session["UserId"] == null)
+            //{
+            //    return RedirectToAction("../User");
+            //}
+            //SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            //objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            //objSecZoneGateBO.FormId = 10082;
+            //SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            //DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            //DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            //ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            //if (dtSecurity.Rows.Count > 0)
+            //{
+            //    Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+            //    Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+            //    Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+            //    Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+            //    Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
 
-                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
-                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
-            }
+            //    ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+            //    ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            //}
             EmployeeLoanBL objEmployeeLoanBL = new EmployeeLoanBL();
             DataSet deEmployeeLoan = objEmployeeLoanBL.LoadEmployeeLoanLookup();
             ViewData["EmployeeLoan"] = deEmployeeLoan;

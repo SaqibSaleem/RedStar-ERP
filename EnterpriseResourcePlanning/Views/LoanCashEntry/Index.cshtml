@@ -1,0 +1,532 @@
+﻿@if (ViewData["LoanCashEntryInfo"] != null)
+{
+    System.Data.DataSet dsLoanCashEntryLookup = ViewData["LoanCashEntryInfo"] as System.Data.DataSet;
+    System.Data.DataTable dtHrEmployee = dsLoanCashEntryLookup.Tables[0];
+    System.Data.DataTable dtLoanType = dsLoanCashEntryLookup.Tables[1];
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Loan Cash Entry Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Loan Cash Entry</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Add New Loan Cash Entry</h3>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Loan Cash Entry</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form class="form-horizontal" method="post" id="typeform">
+                                    <div class="card-body">
+                                        <div class="form-group row">
+
+                                            <div class="col-sm-10">
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Employee</label><span style="color:red" class="required">*</span>
+                                                    <select id="EmployeeId" name="EmployeeId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="-1" selected="selected">Select Employee</option>
+                                                        @foreach (System.Data.DataRow drEmployee in (dtHrEmployee as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drEmployee["Id"].ToString()">@drEmployee["FullName"].ToString()</option>
+                                                        }
+                                                    </select>
+                                                    
+                                                    <input type="hidden" name="EmployeeName" id="EmployeeName" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+
+                                                <div class="form-group">
+                                                    <label>Loan Type</label><span style="color:red" class="required">*</span>
+                                                    <select id="LoanId" name="LoanId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                        <option value="-1" selected="selected">Select Loan Type</option>
+
+                                                        @foreach (System.Data.DataRow drLoanType in (dtLoanType as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@drLoanType["Id"].ToString()">@drLoanType["Name"].ToString()</option>
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="LoanName" id="LoanName" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Loan Amount</label><span style="color:red" class="required">*</span>
+                                                    <input type="number" min="1" class="form-control" id="LoanAmount" name="LoanAmount" placeholder="Loan Amount">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Loan Balance</label>
+                                                    <input type="number" min="1" class="form-control" id="LoanBalance" name="LoanBalance" placeholder="Loan Balance">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Cash Amount</label><span style="color:red" class="required">*</span>
+                                                    <input type="number" min="1" class="form-control" id="CashAmount" name="CashAmount" placeholder="Cash Amount">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Installment Amount</label>
+                                                    <input type="number" min="1" class="form-control" id="InstallmentAmount" name="InstallmentAmount" placeholder="Installment Amount">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Loan Markup %</label><span style="color:red" class="required">*</span>
+                                                    <input type="number" min="1" max="100" class="form-control" id="LaonMarkup" name="LaonMarkup" placeholder="Loan Markup">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Loan Date</label>
+                                                    <input type="date" class="form-control" id="LoanDate" name="LoanDate" placeholder="Loan Date">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                            <div class="col-sm-9">
+                                                <input checked type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <div class="card-footer">
+                                        @if (Session["AddRight"] as String == "True")
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                        }
+                                        <button type="button" class="btn btn-default float-right">Cancel</button>
+                                    </div>
+                                    <!-- /.card-footer -->
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        @if (Session["ViewRight"] as String == "True")
+                        {
+                            <div class="card">
+
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="example2" class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Sr #</th>
+                                                <th>Employee Name</th>
+                                                <th>Loan Type</th>
+                                                <th>Loan Balance</th>
+                                                <th>Installement Amount</th>
+                                                <th>Cash Amount</th>
+                                                <th>MarkUp Rate %</th>
+                                                <th>Status</th>
+                                                <th>Manage</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbCmsType"></tbody>
+                                    </table>
+
+                                </div>
+                                <!-- /.card-body -->
+                            </div>
+                            <!-- /.card -->
+                            <!-- /.card -->
+                        }
+                    </div>
+                    <!-- /.col -->
+                </div>
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+}
+    @{
+        Html.RenderPartial("footer");
+    }
+    <script>
+    function LoadData() {
+
+            $.ajax({
+                type: "GET",
+                url: '/LoanCashEntry/LoadLoanCashEntry',
+                data: $(this).serialize(),
+                success: function (response) {
+                    var html = '';
+                    var Counter = 1;
+                    $.each(response, function (key, item) {
+
+                        html += '<tr>';
+                        html += '<td>' + Counter + '</td>';
+                        html += '<td>' + item.EmployeeName + '</td>';
+                        html += '<td>' + item.LoanName + '</td>';
+                        html += '<td>' + item.LoanBalance + '</td>';
+                        html += '<td>' + item.InstallmentAmount + '</td>';
+                        html += '<td>' + item.CashAmount + '</td>';
+                        html += '<td>' + item.LaonMarkup + '</td>';
+                        html += '<td>' + item.sStatus + '</td>';
+                        html += '<td>';
+                       @if (Session["EditRight"] as String == "True")
+                         {
+                              <text>
+                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                </text>
+                        }
+                        @if (Session["DeleteRight"] as String == "True")
+                         {
+                              <text>
+                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                </text>
+                        }
+                        html += '</td>';
+                            Counter++;
+                        });
+
+                    $('#tbCmsType').html(html);
+                    $('#example2').DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'copyHtml5',
+                            'excelHtml5',
+                            'csvHtml5',
+                            'pdfHtml5'
+                        ],
+                        "paging": true,
+                        "lengthChange": true,
+                        "searching": true,
+                        "ordering": true,
+                        "info": true,
+                        "autoWidth": false,
+                        "responsive": true,
+
+                    });
+                }
+            });
+    }
+
+    $(document).ready(function () {
+        $(":input").inputmask();
+        //Initialize Select2 Elements
+        $('.select2').select2()
+
+        //Initialize Select2 Elements
+        $('.select2bs4').select2({
+            theme: 'bootstrap4'
+        })
+
+        $("#EmployeeId").change(function () {
+            $("#EmployeeName").val($("#EmployeeId option:selected").text());
+        }).change();
+        $("#LoanId").change(function () {
+            $("#LoanName").val($("#LoanId option:selected").text());
+        }).change();
+
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        LoadData();
+
+
+        $("#typeform").validate({
+            rules: {
+                LaonMarkup: {
+                    required: true
+                },
+                LoanAmount: {
+                    required: true,
+                    email: false
+                },
+            },
+            messages: {
+                LaonMarkup: {
+                    required: "Please fill this field",
+                },
+                LoanAmount: {
+                    required: "Please fill this field",
+                },
+               
+            },
+           
+        });
+    });
+    $.validator.setDefaults({
+              submitHandler: function (e) {
+            if ($("#btnSaveUpdate").text() == "Save") {
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "POST",
+                    url: '/LoanCashEntry/SaveLoanCashEntry',
+                    data: $("#typeform").serialize(),
+                    success: function (response) {
+                        var html = '';
+                        var Counter = 1;
+                        $.each(response, function (key, item) {
+                            Clearfields();
+                            html += '<tr>';
+                            html += '<td>' + Counter + '</td>';
+                            html += '<td>' + item.EmployeeName + '</td>';
+                            html += '<td>' + item.LoanName + '</td>';
+                            html += '<td>' + item.LoanBalance + '</td>';
+                            html += '<td>' + item.InstallmentAmount + '</td>';
+                            html += '<td>' + item.CashAmount + '</td>';
+                            html += '<td>' + item.LaonMarkup + '</td>';
+                            html += '<td>' + item.sStatus + '</td>';
+                            html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                            @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                            html += '</td>';
+                            Counter++;
+                        });
+
+                        $('#tbCmsType').html(html);
+
+                        $('#example2').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+
+                        });
+                    }
+                });
+            }
+            else if ($("#btnSaveUpdate").text() == "Update") {
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "POST",
+                    url: '/LoanCashEntry/UpdateLoanCashEntry',
+                    data: $("#typeform").serialize(),
+                    success: function (response) {
+                        var html = '';
+                        var Counter = 1;
+                        $.each(response, function (key, item) {
+                            Clearfields();
+                            html += '<tr>';
+                            html += '<td>' + Counter + '</td>';
+                            html += '<td>' + item.EmployeeName + '</td>';
+                            html += '<td>' + item.LoanName + '</td>';
+                            html += '<td>' + item.LoanBalance + '</td>';
+                            html += '<td>' + item.InstallmentAmount + '</td>';
+                            html += '<td>' + item.CashAmount + '</td>';
+                            html += '<td>' + item.LaonMarkup + '</td>';
+                            html += '<td>' + item.sStatus + '</td>';
+                            html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                            @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                            html += '</td>';
+                            Counter++;
+                        });
+
+                        $('#tbCmsType').html(html);
+
+                        $('#example2').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+
+                        });
+                    }
+                });
+            }
+
+
+
+        } // submitHandler
+
+    });
+
+    function EditRecord(Id) {
+            $("#btnSaveUpdate").text("Update");
+            $("#hdHeading").text("Edit Type");
+
+            $.ajax({
+                type: "GET",
+                url: '/LoanCashEntry/LoadLoanCashEntryById/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        $("#hdId").val(item.Id);
+                        $("#EmployeeName").val(item.EmployeeName);
+                        $("#EmployeeId").val(item.EmployeeId);
+                        $("#LoanName").val(item.LoanName);
+                        $("#LoanId").val(item.LoanId);
+                        $("#LoanAmount").val(item.LoanAmount);
+                        $("#LoanBalance").val(item.LoanBalance);
+                        $("#InstallmentAmount").val(item.InstallmentAmount);
+                        $("#CashAmount").val(item.CashAmount);
+                        $("#LaonMarkup").val(item.LaonMarkup);
+                        if (item.Status == 1) {
+                            $("#chkStatus").prop("checked", true);
+                        }
+                        else {
+                            $("#chkStatus").prop("checked", false);
+                        }
+
+                      //  $("#chkStatus").ch
+                    });
+;                }
+            });
+    }
+
+    function DeleteRecord(Id) {
+            var result = confirm("Are you sure want to delete?");
+            if (result) {
+                //Logic to delete the item
+
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "GET",
+                    url: '/LoanCashEntry/DeleteLoanCashEntry/' + Id,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        LoadData();
+                        Clearfields();
+                    }
+                });
+
+            }
+        }
+    function Clearfields() {
+        $('#LoanAmount').val(null);
+        $('#LoanBalance').val(null);
+        $('#InstallmentAmount').val(null);
+        $('#CashAmount').val(null);
+        $('#LaonMarkup').val(null);
+        $("#chkStatus").prop("checked", true);
+        $('#btnSaveUpdate').text('Save');
+        $('#LoanId').val('-1');
+        $('#EmployeeId').val('-1');
+        $('#LoanDate').val(null);
+    }
+
+
+    </script>
+    <style>
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 18px;
+            height: 50px;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>

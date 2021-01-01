@@ -1,0 +1,297 @@
+﻿<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Header Footer Management</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                        <li class="breadcrumb-item active">Header Footer</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["AddRight"] as String == "True")
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Edit Header Footer</h3>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Edit Header Footer</h3>
+                                </div>
+                            }
+                            <!-- /.card-header -->
+                            <!-- form start -->
+                            <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/HeaderFooter/UpdateHeaderFooter">
+                                <div class="card-body">
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Site Title</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="Title" name="Title" placeholder="Site Title">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Sub Title</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="SubTitle" name="SubTitle" placeholder="Sub Title">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">FaceBook Url</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="FaceBookUrl" name="FaceBookUrl" placeholder="FaceBook Url">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Twitter Url</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="TwitterUrl" name="TwitterUrl" placeholder="Twitter Url">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Youtube Url</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="YoutubeUrl" name="YoutubeUrl" placeholder="YoutubeUrl">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Timing</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="OfficeTiming" name="OfficeTiming" placeholder="Office Timing">
+                                            <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Location</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="Location" name="Location" placeholder="Office Location">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">E-Mail Address</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="Email" name="Email" placeholder="Email">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Phone No</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="PhonNo" name="PhonNo" placeholder="Office Number">
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                        <div class="col-sm-9">
+                                            <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!-- /.card-body -->
+                                <div class="card-footer">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    }
+                                    <button type="submit" class="btn btn-default float-right">Cancel</button>
+                                </div>
+                                <!-- /.card-footer -->
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    @if (Session["ViewRight"] as String == "True")
+                    {
+                        <div class="card">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+
+                                <table id="example2" class="table table-bordered table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Sr #</th>
+                                            <th>Title</th>
+                                            <th>Sub Title</th>
+                                            <th>FaceBook</th>
+                                            <th>Twitter</th>
+                                            <th>Youtube</th>
+                                            <th>Timing</th>
+                                            <th>Location</th>
+                                            <th>Email</th>
+                                            <th>Phone No</th>
+                                            <th>Status</th>
+                                            <th>Manage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbCmsType"></tbody>
+                                </table>
+
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                        <!-- /.card -->
+                        <!-- /.card -->
+                    }
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        $body = $("body");
+
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        LoadData();
+        Clearfields();
+    });
+    function LoadData() {
+            $.ajax({
+                type: "GET",
+                url: '/HeaderFooter/LoadHeaderFooter',
+                data: $(this).serialize(),
+                success: function (response) {
+
+                    var html = '';
+                    var Counter = 1;
+                    $.each(response, function (key, item) {
+
+                        html += '<tr>';
+                        html += '<td>' + Counter + '</td>';
+                        html += '<td>' + item.Title + '</td>';
+                        html += '<td>' + item.SubTitle + '</td>';
+                        html += '<td>' + item.FaceBookUrl + '</td>';
+                        html += '<td>' + item.TwitterUrl + '</td>';
+                        html += '<td>' + item.YoutubeUrl + '</td>';
+                        html += '<td>' + item.OfficeTiming + '</td>';
+                        html += '<td>' + item.Location + '</td>';
+                        html += '<td>' + item.Email + '</td>';
+                        html += '<td>' + item.PhonNo + '</td>';
+                        html += '<td>' + item.sStatus + '</td>';
+                        html += '<td>';
+                       @if (Session["EditRight"] as String == "True")
+                         {
+                              <text>
+                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                </text>
+                        }
+                        html += '</td>';
+                            Counter++;
+                        });
+
+                    $('#tbCmsType').html(html);
+                    $('#example2').DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'copyHtml5',
+                            'excelHtml5',
+                            'csvHtml5',
+                            'pdfHtml5'
+                        ],
+                        "paging": true,
+                        "lengthChange": true,
+                        "searching": true,
+                        "ordering": true,
+                        "info": true,
+                        "autoWidth": false,
+                        "responsive": true,
+
+                    });
+                }
+            });
+    }
+    function EditRecord(Id) {
+        $("#btnSaveUpdate").text("Update");
+        $("#hdHeading").text("Edit Type");
+
+        $.ajax({
+            type: "GET",
+            url: '/HeaderFooter/LoadHeaderFooterById/' + Id,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    $("#hdId").val(item.Id);
+                    $("#OfficeTiming").val(item.OfficeTiming);
+                    $("#Location").val(item.Location);
+                    $("#Email").val(item.Email);
+                    $("#FaceBookUrl").val(item.FaceBookUrl);
+                    $("#TwitterUrl").val(item.TwitterUrl);
+                    $("#YoutubeUrl").val(item.YoutubeUrl);
+                    $("#PhonNo").val(item.PhonNo);
+                    $("#Title").val(item.Title);
+                    $("#SubTitle").val(item.SubTitle);
+                    
+                    if (item.Status == 1) {
+                        $("#chkStatus").prop("checked", true);
+                    }
+                    else {
+                        $("#chkStatus").prop("checked", false);
+                    }
+
+                    //  $("#chkStatus").ch
+                });
+                ;
+            }
+        });
+    }
+    function Clearfields() {
+        $('#OfficeTiming').val(null);
+        $('#Location').val(null);
+        $('#Email').val(null);
+        $('#PhonNo').val(null);
+        $("#chkStatus").prop("checked", true);
+        $('#btnSaveUpdate').text('Update');
+        $("#FaceBookUrl").val(null);
+        $("#TwitterUrl").val(null);
+        $("#YoutubeUrl").val(null);
+        $("#Title").val(null);
+        $("#SubTitle").val(null);
+       
+    }
+</script>
