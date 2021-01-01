@@ -30,14 +30,16 @@ namespace GeneralSettingBL
                     lst.Add(new HeaderFooterBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        LinkImage1 = dr["LinkImage1"].ToString(),
-                        LinkImage2 = dr["LinkImage2"].ToString(),
-                        LinkImage3 = dr["LinkImage3"].ToString(),
+                        FaceBookUrl = dr["FaceBookUrl"].ToString(),
+                        TwitterUrl = dr["TwitterUrl"].ToString(),
+                        YoutubeUrl = dr["YoutubeUrl"].ToString(),
                         OfficeTiming = dr["OfficeTiming"].ToString(),
                         Location = dr["Location"].ToString(),
                         Email = dr["Email"].ToString(),
                         PhonNo = dr["PhonNo"].ToString(),
-                        sStatus = dr["Status"].ToString()
+                        sStatus = dr["Status"].ToString(),
+                        Title = dr["Title"].ToString(),
+                        SubTitle = dr["SubTitle"].ToString()
 
 
                     });
@@ -54,9 +56,9 @@ namespace GeneralSettingBL
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_gen_setting_header_footer_update";
             sqlCmd.Parameters.AddWithValue("@Id", objHeaderFooterBO.Id);
-            sqlCmd.Parameters.AddWithValue("@LinkImage1", objHeaderFooterBO.LinkImage1);
-            sqlCmd.Parameters.AddWithValue("@LinkImage2", objHeaderFooterBO.LinkImage2);
-            sqlCmd.Parameters.AddWithValue("@LinkImage3", objHeaderFooterBO.LinkImage3);
+            sqlCmd.Parameters.AddWithValue("@FaceBookUrl", objHeaderFooterBO.FaceBookUrl);
+            sqlCmd.Parameters.AddWithValue("@TwitterUrl", objHeaderFooterBO.TwitterUrl);
+            sqlCmd.Parameters.AddWithValue("@YoutubeUrl", objHeaderFooterBO.YoutubeUrl);
             sqlCmd.Parameters.AddWithValue("@OfficeTiming", objHeaderFooterBO.OfficeTiming);
             sqlCmd.Parameters.AddWithValue("@Location", objHeaderFooterBO.Location);
             sqlCmd.Parameters.AddWithValue("@Email", objHeaderFooterBO.Email);
@@ -64,6 +66,8 @@ namespace GeneralSettingBL
             sqlCmd.Parameters.AddWithValue("@Status", objHeaderFooterBO.Status);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objHeaderFooterBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objHeaderFooterBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@Title", objHeaderFooterBO.Title);
+            sqlCmd.Parameters.AddWithValue("@SubTitle", objHeaderFooterBO.SubTitle);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<HeaderFooterBO> lst = new List<HeaderFooterBO>();
@@ -76,14 +80,16 @@ namespace GeneralSettingBL
                     lst.Add(new HeaderFooterBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        LinkImage1 = dr["LinkImage1"].ToString(),
-                        LinkImage2 = dr["LinkImage2"].ToString(),
-                        LinkImage3 = dr["LinkImage3"].ToString(),
+                        FaceBookUrl = dr["FaceBookUrl"].ToString(),
+                        TwitterUrl = dr["TwitterUrl"].ToString(),
+                        YoutubeUrl = dr["YoutubeUrl"].ToString(),
                         OfficeTiming = dr["OfficeTiming"].ToString(),
                         Location = dr["Location"].ToString(),
                         Email = dr["Email"].ToString(),
                         PhonNo = dr["PhonNo"].ToString(),
-                        sStatus = dr["Status"].ToString()
+                        sStatus = dr["Status"].ToString(),
+                        Title = dr["Title"].ToString(),
+                        SubTitle = dr["SubTitle"].ToString()
 
                     });
                 }
@@ -111,14 +117,16 @@ namespace GeneralSettingBL
                     lst.Add(new HeaderFooterBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        LinkImage1 = dr["LinkImage1"].ToString(),
-                        LinkImage2 = dr["LinkImage2"].ToString(),
-                        LinkImage3 = dr["LinkImage3"].ToString(),
+                        FaceBookUrl = dr["FaceBookUrl"].ToString(),
+                        TwitterUrl = dr["TwitterUrl"].ToString(),
+                        YoutubeUrl = dr["YoutubeUrl"].ToString(),
                         OfficeTiming = dr["OfficeTiming"].ToString(),
                         Location = dr["Location"].ToString(),
                         Email = dr["Email"].ToString(),
                         PhonNo = dr["PhonNo"].ToString(),
-                        Status = Convert.ToInt32(dr["Status"].ToString())
+                        Status =Convert.ToInt32(dr["Status"].ToString()),
+                        Title = dr["Title"].ToString(),
+                        SubTitle = dr["SubTitle"].ToString()
                     });
                 }
 

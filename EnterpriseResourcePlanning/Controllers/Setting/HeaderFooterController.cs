@@ -52,56 +52,11 @@ namespace EnterpriseResourcePlanning.Controllers.Setting
         {
             HeaderFooterBO HeaderFooterBO = new HeaderFooterBO();
             HeaderFooterBO.Id = Convert.ToInt32(collection["hdId"]);
-            HttpFileCollectionBase files = Request.Files;
-            if (files.Count > 0)
-            {
-                HttpPostedFileBase file = files[0];
-                if (file.ContentLength > 0)
-                {
-                    string fname;
-                    fname = file.FileName;
-                    fname = Path.Combine(Server.MapPath("~/HeaderFooterLogos/"), fname);
-                    var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
-                    file.SaveAs(fname);
-                    HeaderFooterBO.LinkImage1 = baseUrl + "HeaderFooterLogos/" + file.FileName;
-                }
-                else
-                {
-                    HeaderFooterBO.LinkImage1 = "NoUpdate";
-                }
-                HttpPostedFileBase fileDocTow = files[1];
-                if (fileDocTow.ContentLength > 0)
-                {
-                    string fnameDocTwo;
-                    fnameDocTwo = fileDocTow.FileName;
-                    fnameDocTwo = Path.Combine(Server.MapPath("~/HeaderFooterLogos/"), fnameDocTwo);
-                    var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
-                    fileDocTow.SaveAs(fnameDocTwo);
-                    HeaderFooterBO.LinkImage2 = baseUrl + "HeaderFooterLogos/" + fileDocTow.FileName;
-                }
-                else
-                {
-                    HeaderFooterBO.LinkImage2 = "NoUpdate";
-                }
-                HttpPostedFileBase fileLinkimg3 = files[2];
-                if (fileLinkimg3.ContentLength > 0)
-                {
-                    string fname;
-                    fname = fileLinkimg3.FileName;
-                    fname = Path.Combine(Server.MapPath("~/HeaderFooterLogos/"), fname);
-                    var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
-                    fileLinkimg3.SaveAs(fname);
-                    HeaderFooterBO.LinkImage3 = baseUrl + "HeaderFooterLogos/" + fileLinkimg3.FileName;
-                }
-                else
-                {
-                    HeaderFooterBO.LinkImage3 = "NoUpdate";
-                }
-            }
-            else
-            {
-                HeaderFooterBO.LinkImage3 = "NoUpdate";
-            }
+            HeaderFooterBO.FaceBookUrl = collection["FaceBookUrl"];
+            HeaderFooterBO.TwitterUrl = collection["TwitterUrl"];
+            HeaderFooterBO.YoutubeUrl = collection["YoutubeUrl"];
+            HeaderFooterBO.Title = collection["Title"];
+            HeaderFooterBO.SubTitle = collection["SubTitle"];
 
             HeaderFooterBO.OfficeTiming = collection["OfficeTiming"];
             HeaderFooterBO.Location = collection["Location"];

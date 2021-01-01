@@ -8,9 +8,9 @@ namespace GeneralSettingBO
     public class HeaderFooterBO
     {
         public int Id { get; set; }
-        public string LinkImage1 { get; set; }
-        public string LinkImage2 { get; set; }
-        public string LinkImage3 { get; set; }
+        public string FaceBookUrl { get; set; }
+        public string TwitterUrl { get; set; }
+        public string YoutubeUrl { get; set; }
         public string OfficeTiming { get; set; }
         public string Location { get; set; }
         public string Email { get; set; }
@@ -21,5 +21,7 @@ namespace GeneralSettingBO
         public DateTime ModifiedDate { get; set; }
         public int ModifiedBy { get; set; }
         public string sStatus { get; set; }
+        public string Title { get; set; }
+        public string SubTitle { get; set; }
     }
 }

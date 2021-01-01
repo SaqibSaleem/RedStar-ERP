@@ -43,33 +43,38 @@
                             <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/HeaderFooter/UpdateHeaderFooter">
                                 <div class="card-body">
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">FaceBook</label>
-                                        <div class="col-sm-8">
-                                            <input type="file" class="form-control" id="LinkImage1" name="LinkImage1">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Site Title</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="Title" name="Title" placeholder="Site Title">
 
-                                        </div>
-                                        <div class="col-sm-2">
-                                            <img id="imgSrc1" src="" width="75" height="75" />
                                         </div>
                                     </div>
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Twitter</label>
-                                        <div class="col-sm-8">
-                                            <input type="file" class="form-control" id="LinkImage2" name="LinkImage2">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Sub Title</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="SubTitle" name="SubTitle" placeholder="Sub Title">
 
-                                        </div>
-                                        <div class="col-sm-2">
-                                            <img id="imgSrc2" src="" width="75" height="75" />
                                         </div>
                                     </div>
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Youtube</label>
-                                        <div class="col-sm-8">
-                                            <input type="file" class="form-control" id="LinkImage3" name="LinkImage3">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">FaceBook Url</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="FaceBookUrl" name="FaceBookUrl" placeholder="FaceBook Url">
 
                                         </div>
-                                        <div class="col-sm-2">
-                                            <img id="imgSrc3" src="" width="75" height="75" />
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Twitter Url</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="TwitterUrl" name="TwitterUrl" placeholder="Twitter Url">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Youtube Url</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="YoutubeUrl" name="YoutubeUrl" placeholder="YoutubeUrl">
+
                                         </div>
                                     </div>
                                     <div class="form-group row">
@@ -140,6 +145,8 @@
                                     <thead>
                                         <tr>
                                             <th>Sr #</th>
+                                            <th>Title</th>
+                                            <th>Sub Title</th>
                                             <th>FaceBook</th>
                                             <th>Twitter</th>
                                             <th>Youtube</th>
@@ -196,9 +203,11 @@
 
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
-                        html += '<td><img src=' + item.LinkImage1 + ' width="75" height="75"></td>';
-                        html += '<td><img src=' + item.LinkImage2 + ' width="75" height="75"></td>';
-                        html += '<td><img src=' + item.LinkImage3 + ' width="75" height="75"></td>';
+                        html += '<td>' + item.Title + '</td>';
+                        html += '<td>' + item.SubTitle + '</td>';
+                        html += '<td>' + item.FaceBookUrl + '</td>';
+                        html += '<td>' + item.TwitterUrl + '</td>';
+                        html += '<td>' + item.YoutubeUrl + '</td>';
                         html += '<td>' + item.OfficeTiming + '</td>';
                         html += '<td>' + item.Location + '</td>';
                         html += '<td>' + item.Email + '</td>';
@@ -251,10 +260,13 @@
                     $("#OfficeTiming").val(item.OfficeTiming);
                     $("#Location").val(item.Location);
                     $("#Email").val(item.Email);
+                    $("#FaceBookUrl").val(item.FaceBookUrl);
+                    $("#TwitterUrl").val(item.TwitterUrl);
+                    $("#YoutubeUrl").val(item.YoutubeUrl);
                     $("#PhonNo").val(item.PhonNo);
-                    $("#imgSrc1").attr("src", item.LinkImage1);
-                    $("#imgSrc2").attr("src", item.LinkImage2);
-                    $("#imgSrc3").attr("src", item.LinkImage3);
+                    $("#Title").val(item.Title);
+                    $("#SubTitle").val(item.SubTitle);
+                    
                     if (item.Status == 1) {
                         $("#chkStatus").prop("checked", true);
                     }
@@ -275,12 +287,11 @@
         $('#PhonNo').val(null);
         $("#chkStatus").prop("checked", true);
         $('#btnSaveUpdate').text('Update');
-        $('#LinkImage1').val("");
-        $("#imgSrc1").attr("src", null);
-        $('#LinkImage2').val("");
-        $("#imgSrc2").attr("src", null);
-        $('#LinkImage3').val("");
-        $("#imgSrc3").attr("src", null);
+        $("#FaceBookUrl").val(null);
+        $("#TwitterUrl").val(null);
+        $("#YoutubeUrl").val(null);
+        $("#Title").val(null);
+        $("#SubTitle").val(null);
        
     }
 </script>
