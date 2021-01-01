@@ -24,7 +24,9 @@ namespace PointOfSale
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-
+            this.Hide();
+            frmMain objfrmMain = new frmMain();
+            objfrmMain.Show();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
