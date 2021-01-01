@@ -56,6 +56,6 @@
 
         #endregion
 
-        private DevExpress.XtraEditors.ButtonEdit buttonEdit1;
+       // private DevExpress.XtraEditors.ButtonEdit buttonEdit1;
     }
 }
