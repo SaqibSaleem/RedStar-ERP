@@ -5,7 +5,7 @@ using System.Web;
 using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
-using 
+using AccountBO;
 
 namespace AccountBL
 {
@@ -17,7 +17,7 @@ namespace AccountBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_billingCategory_load";
+            sqlCmd.CommandText = "usp_acct_expense_load";
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             List<ExpenseBO> lst = new List<ExpenseBO>();
@@ -31,7 +31,7 @@ namespace AccountBL
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
                         Code = dr["Code"].ToString(),
-                        Name = dr["Name"].ToString(),
+                        ExpenseName = dr["ExpenseName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
 
@@ -47,9 +47,9 @@ namespace AccountBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_billingCategory_insert";
+            sqlCmd.CommandText = "usp_acct_expense_insert";
             sqlCmd.Parameters.AddWithValue("@Code", pObjExpenseBO.Code);
-            sqlCmd.Parameters.AddWithValue("@Name", pObjExpenseBO.Name);
+            sqlCmd.Parameters.AddWithValue("@ExpenseName", pObjExpenseBO.ExpenseName);
             sqlCmd.Parameters.AddWithValue("@Description", pObjExpenseBO.Description);
             sqlCmd.Parameters.AddWithValue("@Status", pObjExpenseBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedBy", pObjExpenseBO.CreatedBy);
@@ -67,7 +67,7 @@ namespace AccountBL
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
                         Code = dr["Code"].ToString(),
-                        Name = dr["Name"].ToString(),
+                        ExpenseName = dr["ExpenseName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
 
@@ -83,9 +83,9 @@ namespace AccountBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_billingCategory_Update";
+            sqlCmd.CommandText = "usp_acct_expense_Update";
             sqlCmd.Parameters.AddWithValue("@Id", pObjExpenseBO.Id);
-            sqlCmd.Parameters.AddWithValue("@Name", pObjExpenseBO.Name);
+            sqlCmd.Parameters.AddWithValue("@ExpenseName", pObjExpenseBO.ExpenseName);
             sqlCmd.Parameters.AddWithValue("@Code", pObjExpenseBO.Code);
             sqlCmd.Parameters.AddWithValue("@Description", pObjExpenseBO.Description);
             sqlCmd.Parameters.AddWithValue("@Status", pObjExpenseBO.Status);
@@ -105,7 +105,7 @@ namespace AccountBL
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
                         Code = dr["Code"].ToString(),
-                        Name = dr["Name"].ToString(),
+                        ExpenseName = dr["ExpenseName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
                     });
@@ -120,7 +120,7 @@ namespace AccountBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_billingCategory_delete";
+            sqlCmd.CommandText = "usp_acct_expense_delete";
             sqlCmd.Parameters.AddWithValue("@Id", pObjExpenseBO.Id);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
@@ -149,7 +149,7 @@ namespace AccountBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_billingCategory_load_By_Id";
+            sqlCmd.CommandText = "usp_acct_expense_load_By_Id";
             sqlCmd.Parameters.AddWithValue("@Id", pObjExpenseBO.Id);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
 
@@ -164,7 +164,7 @@ namespace AccountBL
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
                         Code = dr["Code"].ToString(),
-                        Name = dr["Name"].ToString(),
+                        ExpenseName = dr["ExpenseName"].ToString(),
                         Description = dr["Description"].ToString(),
                         Status = Convert.ToInt32(dr["Status"].ToString()),
 
