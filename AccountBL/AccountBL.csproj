@@ -43,6 +43,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="AccountBO">
+      <HintPath>..\AccountBO\bin\AccountBO.dll</HintPath>
+    </Reference>
     <Reference Include="DBConnect">
       <HintPath>..\DBConnect\bin\DBConnect.dll</HintPath>
     </Reference>
