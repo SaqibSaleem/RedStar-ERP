@@ -1,61 +1,61 @@
-﻿namespace PointOfSale.SystemConfiguratoin.ManagerCategory
-{
-    partial class frmCategoryList
-    {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+﻿//namespace PointOfSale.SystemConfiguratoin.ManagerCategory
+//{
+//    partial class frmCategoryList
+//    {
+//        /// <summary>
+//        /// Required designer variable.
+//        /// </summary>
+//        private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
-        }
+//        /// <summary>
+//        /// Clean up any resources being used.
+//        /// </summary>
+//        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+//        protected override void Dispose(bool disposing)
+//        {
+//            if (disposing && (components != null))
+//            {
+//                components.Dispose();
+//            }
+//            base.Dispose(disposing);
+//        }
 
-        #region Windows Form Designer generated code
+//        #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            this.buttonEdit1 = new DevExpress.XtraEditors.ButtonEdit();
-            ((System.ComponentModel.ISupportInitialize)(this.buttonEdit1.Properties)).BeginInit();
-            this.SuspendLayout();
-            // 
-            // buttonEdit1
-            // 
-            this.buttonEdit1.Location = new System.Drawing.Point(214, 223);
-            this.buttonEdit1.Name = "buttonEdit1";
-            this.buttonEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
-            new DevExpress.XtraEditors.Controls.EditorButton()});
-            this.buttonEdit1.Size = new System.Drawing.Size(280, 26);
-            this.buttonEdit1.TabIndex = 0;
-            // 
-            // frmCategoryList
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1261, 665);
-            this.Controls.Add(this.buttonEdit1);
-            this.Name = "frmCategoryList";
-            this.Text = "Category List";
-            ((System.ComponentModel.ISupportInitialize)(this.buttonEdit1.Properties)).EndInit();
-            this.ResumeLayout(false);
+//        /// <summary>
+//        /// Required method for Designer support - do not modify
+//        /// the contents of this method with the code editor.
+//        /// </summary>
+//        private void InitializeComponent()
+//        {
+//            this.buttonEdit1 = new DevExpress.XtraEditors.ButtonEdit();
+//            ((System.ComponentModel.ISupportInitialize)(this.buttonEdit1.Properties)).BeginInit();
+//            this.SuspendLayout();
+//            // 
+//            // buttonEdit1
+//            // 
+//            this.buttonEdit1.Location = new System.Drawing.Point(214, 223);
+//            this.buttonEdit1.Name = "buttonEdit1";
+//            this.buttonEdit1.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] {
+//            new DevExpress.XtraEditors.Controls.EditorButton()});
+//            this.buttonEdit1.Size = new System.Drawing.Size(280, 26);
+//            this.buttonEdit1.TabIndex = 0;
+//            // 
+//            // frmCategoryList
+//            // 
+//            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+//            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+//            this.ClientSize = new System.Drawing.Size(1261, 665);
+//            this.Controls.Add(this.buttonEdit1);
+//            this.Name = "frmCategoryList";
+//            this.Text = "Category List";
+//            ((System.ComponentModel.ISupportInitialize)(this.buttonEdit1.Properties)).EndInit();
+//            this.ResumeLayout(false);
 
-        }
+//        }
 
-        #endregion
+//        #endregion
 
-       // private DevExpress.XtraEditors.ButtonEdit buttonEdit1;
-    }
-}
+//       // private DevExpress.XtraEditors.ButtonEdit buttonEdit1;
+//    }
+//}

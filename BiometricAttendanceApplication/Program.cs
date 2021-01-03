@@ -16,8 +16,8 @@ namespace BiometricAttendanceApplication
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmTestReport());
-            //Application.Run(new frmBioMatericDevice());
+          //  Application.Run(new frmTestReport());
+            Application.Run(new frmBioMatericDevice());
         }
     }
 }

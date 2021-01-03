@@ -14,7 +14,7 @@ namespace PointOfSale.SystemConfiguratoin.ManagerCategory
     {
         public frmCategoryList()
         {
-            InitializeComponent();
+            //InitializeComponent();
         }
     }
 }
