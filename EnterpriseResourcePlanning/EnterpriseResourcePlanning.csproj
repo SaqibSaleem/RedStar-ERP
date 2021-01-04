@@ -429,6 +429,7 @@
     <Content Include="Views\DailyExpense\PrintDailyExpense.cshtml" />
     <Content Include="Views\InvPurchaseOrder\Index.cshtml" />
     <Content Include="Views\InvPurchaseOrder\AddNewPurchaseOrder.cshtml" />
+    <Content Include="Views\InvPurchaseOrder\PrintPurchaseOrderDetails.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

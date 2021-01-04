@@ -92,7 +92,7 @@
 
 
                                         <div class="row">
-                                            <div class="col-md-3">
+                                            @*<div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Year No</label>
                                                     <input type="number" class="form-control" id="YearNo" name="YearNo" placeholder="Year No">
@@ -106,10 +106,10 @@
                                                 </div>
 
                                             </div>
-                                            <!-- /.col -->
-                                            <div class="col-md-3">
-                                                <label>Finanicial Year</label>
-                                                <div class="col-sm-10">
+                                             /.col 
+                                            <div class="col-md-3" hidden>
+                                                <label hidden>Finanicial Year</label>
+                                                <div hidden class="col-sm-10">
                                                     <select class="form-control" name="FinancialYearId" id="FinancialYearId">
                                                         <option value="-1">Select Finanicial Year</option>
                                                         @if (dtFinanicialYear.Rows.Count > 0)
@@ -123,17 +123,17 @@
                                                     </select>
                                                     <input type="hidden" name="FinanicialYearNo" id="FinanicialYearNo" />
                                                 </div>
-                                            </div>
+                                            </div>*@
                                             <div class="col-md-3">
                                                 <div class="form-group">
-                                                    <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
-                                                    <div class="col-sm-9">
-                                                        <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                                    <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
+                                                    <div class="col-sm-8" style="margin-left:30px">
+                                                        <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
                                                     </div>
                                                 </div>
 
                                             </div>
-                                            <!-- /.col -->
+                                             
                                         </div>
 
 
@@ -226,11 +226,11 @@
                                                 <th>Name</th>
                                                 <th>Quantity</th>
                                                 <th>Price</th>
-                                                <th>Total Amount</th>
-                                                <th>Tax Rate</th>
-                                                <th>Tax Value</th>
-                                                <th>Discount</th>
-                                                <th>Net Amount</th>
+                                                <th hidden>Total Amount</th>
+                                                <th hidden>Tax Rate</th>
+                                                <th hidden>Tax Value</th>
+                                                <th hidden>Discount</th>
+                                                <th hidden>Net Amount</th>
                                                 <th></th>
 
                                             </tr>
@@ -255,7 +255,7 @@
                                             <td>Further Tax</td>
                                             <td><input readonly type="text" name="txtFurtherTax" id="txtFurtherTax" /></td>
                                         </tr>
-                                        <tr>
+                                        @*<tr>
                                             <td>Total Bill Discount</td>
                                             <td>
                                                 <select class="form-control" name="DiscountId" id="DiscountId">
@@ -274,7 +274,7 @@
                                                 <input type="text" name="DiscountType" id="DiscountType" />
 
                                             </td>
-                                        </tr>
+                                        </tr>*@
                                         <tr>
                                             <td>Net Amount</td>
                                             <td><input readonly type="text" name="txtNetAmount" id="txtNetAmount" /></td>
@@ -298,7 +298,7 @@
                     <!-- /.row -->
                     @*Item Form Start*@
                     <div class="row">
-                        <div class="col-12">
+                        <div class="col-12" hidden>
 
                             <div class="card card-info">
 
@@ -310,7 +310,7 @@
                                             <div class="form-group">
                                                 <label>Item Code</label>
                                                 <input type="hidden" class="form-control" id="hdId" name="hdId">
-                                                <input type="text" class="form-control" id="Code" name="Code" placeholder="Code">
+                                                <input type="hidden" class="form-control" id="Code" name="Code" placeholder="Code">
                                             </div>
 
                                         </div>
@@ -318,14 +318,14 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Item Name</label>
-                                                <input type="text" class="form-control" id="Name" name="Name" placeholder="Item Name">
+                                                <input type="hidden" class="form-control" id="Name" name="Name" placeholder="Item Name">
                                             </div>
 
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Barcode</label>
-                                                <input type="text" class="form-control" id="BarCode" name="BarCode" placeholder="BarCode">
+                                                <input type="hidden" class="form-control" id="BarCode" name="BarCode" placeholder="BarCode">
                                             </div>
 
 
@@ -339,7 +339,7 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Sale Price</label>
-                                                <input type="number" class="form-control" id="SalePrice" name="SalePrice" placeholder="Sale Price">
+                                                <input type="hidden" class="form-control" id="SalePrice" name="SalePrice" placeholder="Sale Price">
                                             </div>
 
                                         </div>
@@ -347,14 +347,14 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Tax Value</label>
-                                                <input type="number" class="form-control" id="TaxValue" name="TaxValue" placeholder="Tax Value">
+                                                <input type="hidden" class="form-control" id="TaxValue" name="TaxValue" placeholder="Tax Value">
                                             </div>
 
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Purchase Price</label>
-                                                <input type="number" class="form-control" id="PurchasePrice" name="PurchasePrice" placeholder="Purchase Price">
+                                                <input type="hidden" class="form-control" id="PurchasePrice" name="PurchasePrice" placeholder="Purchase Price">
                                             </div>
 
 
@@ -365,7 +365,7 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Net Price</label>
-                                                <input type="number" class="form-control" id="NetPrice" name="NetPrice" placeholder="Net Price">
+                                                <input type="hidden" class="form-control" id="NetPrice" name="NetPrice" placeholder="Net Price">
                                             </div>
 
                                         </div>
@@ -373,14 +373,14 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Tax Rate</label>
-                                                <input type="number" class="form-control" id="TaxRate" name="TaxRate" placeholder="Tax Rate">
+                                                <input type="hidden" class="form-control" id="TaxRate" name="TaxRate" placeholder="Tax Rate">
                                             </div>
 
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Min Stock Value</label>
-                                                <input type="number" class="form-control" id="MinStockValue" name="MinStockValue" placeholder="Min Stock Value">
+                                                <input type="hidden" class="form-control" id="MinStockValue" name="MinStockValue" placeholder="Min Stock Value">
                                             </div>
 
 
@@ -494,15 +494,15 @@
             GrandTotal = GrandTotal + Total;
             DiscountTotal = DiscountTotal + GetDiscount;
             var Html = '<tr id="tr' + RowId + '">';
-            Html += '<td>' + cCode + '<input type="text" name="txtdItemId[]" value=' + ItemId + '></td>';
+            Html += '<td>' + cCode + '<input type="hidden" name="txtdItemId[]" value=' + ItemId + '></td>';
             Html += '<td>' + nName + '<input type="hidden" name="txtName[]" id="txtName" value=' + nName + '></td>';
-            Html += '<td>' + Qty + '<input type="text" name="txtdQty[]" value=' + Qty + '></td>';
-            Html += '<td>' + ItemPrice + '<input type="text" value=' + ItemPrice + ' name="txtItemPrice[]" id="ItemPrice"> </td>';
-            Html += '<td>' + Total + '<input type="text" id="trTxtGrandTotal' + RowId + '" name="txtTotal[]" value=' + Total + '> </td>';
-            Html += '<td>' + TaxRate + '<input type="text" name="txtTaxRate[]" value=' + TaxRate + '> </td>';
-            Html += '<td>' + TaxValue + '<input type="text" name="txtTaxValue[]" value=' + TaxValue + '> </td>';
-            Html += '<td>' + Discount + '<input type="text" id="trTxtdDiscount' + RowId + '" name="TxtDiscount[]" value=' + Discount + '></td>';
-            Html += '<td>' + NetAmount + '<input type="text" name="txtNetAmount[]" value=' + NetAmount + '> </td>';
+            Html += '<td>' + Qty + '<input type="hidden" name="txtdQty[]" value=' + Qty + '></td>';
+            Html += '<td>' + ItemPrice + '<input type="hidden" value=' + ItemPrice + ' name="txtItemPrice[]" id="ItemPrice"> </td>';
+            Html += '<td hidden>' + Total + '<input type="hidden" id="trTxtGrandTotal' + RowId + '" name="txtTotal[]" value=' + Total + '> </td>';
+            Html += '<td hidden>' + TaxRate + '<input type="hidden" name="txtTaxRate[]" value=' + TaxRate + '> </td>';
+            Html += '<td hidden>' + TaxValue + '<input type="hidden" name="txtTaxValue[]" value=' + TaxValue + '> </td>';
+            Html += '<td hidden>' + Discount + '<input type="hidden" id="trTxtdDiscount' + RowId + '" name="TxtDiscount[]" value=' + Discount + '></td>';
+            Html += '<td hidden>' + NetAmount + '<input type="hidden" name="txtNetAmount[]" value=' + NetAmount + '> </td>';
             Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button></td>';
             Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
 
@@ -510,6 +510,7 @@
 
             $("#tbpurchaseorderdetail").append(Html);
             $("#txtGrandTotal").val(GrandTotal);
+            
             $("#txtDiscountTotal").val(DiscountTotal);
             $("#txtTaxValue").val(TaxValue);
             $("#txtFurtherTax").val(TaxRate);

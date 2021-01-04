@@ -146,22 +146,22 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
         public ActionResult SavePurchaseOrderDetail(FormCollection collection)
         {
             PurchaseOrderBO PurchaseOrderBO = new PurchaseOrderBO();
-            PurchaseOrderBO.OrderDate = Convert.ToDateTime(collection["OrderDate"]);
-            PurchaseOrderBO.VendorId = Convert.ToInt32(collection["VendorId"]);
-            PurchaseOrderBO.VendorName = collection["VendorName"];
-            PurchaseOrderBO.BillNo = collection["BillNo"];
-            PurchaseOrderBO.DiscountId = Convert.ToInt32(collection["DiscountId"]);
-            PurchaseOrderBO.DiscountType = collection["DiscountType"];
-            PurchaseOrderBO.DiscountValue = Convert.ToDecimal(collection["DiscountValue"]);
-            PurchaseOrderBO.OrderTotal = Convert.ToDecimal(collection["txtDiscountTotal"]);
-            PurchaseOrderBO.DiscountTotal = Convert.ToDecimal(collection["TxtdDiscount"]);
-            PurchaseOrderBO.SalesTax = Convert.ToDecimal(collection["txtTaxValue"]);
-            PurchaseOrderBO.FurtherTax = Convert.ToDecimal(collection["txtFurtherTax"]);
-            PurchaseOrderBO.NetAmount = Convert.ToDecimal(collection["txtNetAmount"]);
+            PurchaseOrderBO.OrderDate = Convert.ToDateTime(collection["OrderDate"]); //1
+            PurchaseOrderBO.VendorId = Convert.ToInt32(collection["VendorId"]); //2
+            PurchaseOrderBO.VendorName = collection["VendorName"]; //3
+            PurchaseOrderBO.BillNo = collection["BillNo"]; //4
+            //PurchaseOrderBO.DiscountId = Convert.ToInt32(collection["DiscountId"]);
+            //PurchaseOrderBO.DiscountType = collection["DiscountType"];
+            //PurchaseOrderBO.DiscountValue = Convert.ToDecimal(collection["DiscountValue"]);
+            //PurchaseOrderBO.OrderTotal = Convert.ToDecimal(collection["txtDiscountTotal"]);
+            //PurchaseOrderBO.DiscountTotal = Convert.ToDecimal(collection["TxtdDiscount"]);
+            //PurchaseOrderBO.SalesTax = Convert.ToDecimal(collection["txtTaxValue"]);
+            //PurchaseOrderBO.FurtherTax = Convert.ToDecimal(collection["txtFurtherTax"]);
+            //PurchaseOrderBO.NetAmount = Convert.ToDecimal(collection["txtNetAmount"]);
             PurchaseOrderBO.YearNo = Convert.ToInt32(collection["YearNo"]);
             PurchaseOrderBO.MonthNo = Convert.ToInt32(collection["MonthNo"]);
-            PurchaseOrderBO.FinancialYearId = Convert.ToInt32(collection["FinancialYearId"]);
-            PurchaseOrderBO.FinanicialYearNo = Convert.ToInt32(collection["FinanicialYearNo"]);
+            PurchaseOrderBO.FinancialYearId =1;
+            PurchaseOrderBO.FinanicialYearNo = 2021;
 
             if (collection["Status"] == null)
             {
@@ -216,6 +216,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
             DataSet dtPurchaseOrder = purchaseOrderBL.LoadPurchaseOrderLookup();
             ViewData["PurchaseOrderLookUp"] = dtPurchaseOrder;
 
+            return View();
+        }
+        public ActionResult PrintPurchaseOrderDetails(string id)
+        {
+            PurchaseOrderBO objPurchaseOrderBO = new PurchaseOrderBO();
+            objPurchaseOrderBO.Id = Convert.ToInt32(id);
+            PurchaseOrderBL objPurchaseOrderBL = new PurchaseOrderBL();
+            DataSet dsPurchaseOrder = objPurchaseOrderBL.PrintPurchaseOrderDetails(objPurchaseOrderBO);
+            ViewData["PurchaseOrder"] = dsPurchaseOrder;
             return View();
         }
     }
