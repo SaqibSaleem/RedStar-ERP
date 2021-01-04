@@ -201,5 +201,18 @@ namespace AccountBL
             objMSSQLDBHandler.Close();
             return dt;
         }
+        public DataSet PrintDailyExpense(DailyExpenseBO objDailyExpenseBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_acct_daily_expense_Print_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", objDailyExpenseBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }

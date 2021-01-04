@@ -330,6 +330,5 @@ namespace InventoryBL
             }
             return lst;
         }
-
     }
 }

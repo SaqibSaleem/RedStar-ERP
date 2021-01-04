@@ -11,23 +11,20 @@ using InventoryBO;
 
 namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrderManagement
 {
-    public class PurchaseOrderController : Controller
+    public class InvPurchaseOrderController : Controller
     {
-        // GET: PurchaseOrder
-        // GET: PurchaseOrder
+        // GET: InvPurchaseOrder
         public ActionResult Index()
         {
             if (Session["UserId"] == null)
             {
-                return RedirectToAction("../User");
+                return RedirectToAction("../User/Login");
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10086;
+            objSecZoneGateBO.FormId = 60086;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
-            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
-            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
-            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            DataTable dtSecurity = objSecZoneGateBL.LoadSecurityByZoneFormId(objSecZoneGateBO);
             if (dtSecurity.Rows.Count > 0)
             {
                 Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
@@ -35,10 +32,21 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
                 Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
                 Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
                 Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
-
-                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
-                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
+            ViewData["leftmenuDashboard"] = "";
+            ViewData["leftmenuAttendance"] = "";
+            ViewData["leftmenuAttendanceOpen"] = "";
+            ViewData["leftmenuHRIS"] = "active";
+            ViewData["leftmenuHRISOpen"] = "menu-open";
+            ViewData["leftmenuPAYROLL"] = "";
+            ViewData["leftmenuLOAN"] = "";
+            ViewData["leftmenuINVENTORY"] = "";
+            ViewData["leftmenuCosting"] = "";
+            ViewData["leftmenuVisitor"] = "";
+            ViewData["leftmenuSecurity"] = "";
+
+            ViewData["leftmenuHRISDep"] = "active";
+            ViewData["leftmenuAttLeaveType"] = "";
 
             return View();
         }
@@ -201,28 +209,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
         }
         public ActionResult AddNewPurchaseOrder()
         {
-            if (Session["UserId"] == null)
-            {
-                return RedirectToAction("../User");
-            }
-            SecZoneGate objSecZoneGateBO = new SecZoneGate();
-            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10086;
-            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
-            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
-            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
-            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
-            if (dtSecurity.Rows.Count > 0)
-            {
-                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
-                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
-                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
-                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
-                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+            
 
-                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
-                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
-            }
             // Purchase Order LookUp
             PurchaseOrderBL purchaseOrderBL = new PurchaseOrderBL();
             DataSet dtPurchaseOrder = purchaseOrderBL.LoadPurchaseOrderLookup();

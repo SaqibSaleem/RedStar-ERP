@@ -193,6 +193,7 @@
     <Compile Include="Controllers\InventoryManagment\DiscountTypeManagement\DiscountTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemTypeManagement\ItemTypeController.cs" />
+    <Compile Include="Controllers\InventoryManagment\PurchaseOrderManagement\InvPurchaseOrderController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreManagement\StoreController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreRequisitionIssueItemManagement\StoreRequisitionIssueItemController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreRequisitionManagement\StoreRequisitionController.cs" />
@@ -425,10 +426,12 @@
     <Content Include="Views\MessageEmail\Index.cshtml" />
     <Content Include="Views\Expense\Index.cshtml" />
     <Content Include="Views\DailyExpense\Index.cshtml" />
+    <Content Include="Views\DailyExpense\PrintDailyExpense.cshtml" />
+    <Content Include="Views\InvPurchaseOrder\Index.cshtml" />
+    <Content Include="Views\InvPurchaseOrder\AddNewPurchaseOrder.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Controllers\InventoryManagment\PurchaseOrderManagement\" />
     <Folder Include="Models\" />
     <Folder Include="Views\EditType\" />
     <Folder Include="Views\ZkTecho\" />

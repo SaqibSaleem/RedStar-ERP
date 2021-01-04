@@ -132,5 +132,14 @@ namespace EnterpriseResourcePlanning.Controllers.AccountManagement
             DailyExpenseBL DailyExpenseBL = new DailyExpenseBL();
             return Json(DailyExpenseBL.UpdateDailyExpense(DailyExpenseBO), JsonRequestBehavior.AllowGet);
         }
+        public ActionResult PrintDailyExpense(string id)
+        {
+            DailyExpenseBO objDailyExpenseBO = new DailyExpenseBO();
+            objDailyExpenseBO.Id = Convert.ToInt32(id);
+            DailyExpenseBL objDailyExpenseBL = new DailyExpenseBL();
+            DataSet dtDailyExpense = objDailyExpenseBL.PrintDailyExpense(objDailyExpenseBO);
+            ViewData["DailyExpenseInfo"] = dtDailyExpense;
+            return View();
+        }
     }
 }
