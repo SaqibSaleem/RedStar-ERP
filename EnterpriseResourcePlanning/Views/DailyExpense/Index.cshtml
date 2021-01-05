@@ -182,6 +182,7 @@
                         html += '<td>' + item.Quantity + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';
+                        
                        @if (Session["EditRight"] as String == "True")
                          {
                               <text>
@@ -194,6 +195,7 @@
                         html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
                                 </text>
                         }
+                        html += ' <a href="DailyExpense/PrintDailyExpense/' + item.Id + '">Print</a>';
                         html += '</td>';
                             Counter++;
                         });

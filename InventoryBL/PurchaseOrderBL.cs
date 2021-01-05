@@ -30,22 +30,8 @@ namespace InventoryBL
                     lst.Add(new PurchaseOrderBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        OrderDate = Convert.ToDateTime(dr["OrderDate"].ToString()),
-                        VendorId = Convert.ToInt32(dr["VendorId"].ToString()),
                         VendorName = dr["VendorName"].ToString(),
                         BillNo = dr["BillNo"].ToString(),
-                        DiscountId = Convert.ToInt32(dr["DiscountId"].ToString()),
-                        DiscountType = dr["DiscountType"].ToString(),
-                        DiscountValue = Convert.ToDecimal(dr["DiscountValue"].ToString()),
-                        OrderTotal = Convert.ToDecimal(dr["OrderTotal"].ToString()),
-                        DiscountTotal = Convert.ToDecimal(dr["DiscountTotal"].ToString()),
-                        SalesTax = Convert.ToDecimal(dr["SalesTax"].ToString()),
-                        FurtherTax = Convert.ToDecimal(dr["FurtherTax"].ToString()),
-                        NetAmount = Convert.ToDecimal(dr["NetAmount"].ToString()),
-                        YearNo = Convert.ToInt32(dr["YearNo"].ToString()),
-                        MonthNo = Convert.ToInt32(dr["MonthNo"].ToString()),
-                        FinancialYearId = Convert.ToInt32(dr["FinancialYearId"].ToString()),
-                        FinanicialYearNo = Convert.ToInt32(dr["FinanicialYearNo"].ToString()),
                         sStatus = dr["Status"].ToString(),
                     });
                 }
@@ -279,14 +265,14 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@VendorId", objPurchaseOrderBO.VendorId);
             sqlCmd.Parameters.AddWithValue("@VendorName", objPurchaseOrderBO.VendorName);
             sqlCmd.Parameters.AddWithValue("@BillNo", objPurchaseOrderBO.BillNo);
-            sqlCmd.Parameters.AddWithValue("@DiscountId", objPurchaseOrderBO.DiscountId);
-            sqlCmd.Parameters.AddWithValue("@DiscountType", objPurchaseOrderBO.DiscountType);
-            sqlCmd.Parameters.AddWithValue("@DiscountValue", objPurchaseOrderBO.DiscountValue);
-            sqlCmd.Parameters.AddWithValue("@OrderTotal", objPurchaseOrderBO.OrderTotal);
-            sqlCmd.Parameters.AddWithValue("@DiscountTotal", objPurchaseOrderBO.DiscountTotal);
-            sqlCmd.Parameters.AddWithValue("@SalesTax", objPurchaseOrderBO.SalesTax);
-            sqlCmd.Parameters.AddWithValue("@FurtherTax", objPurchaseOrderBO.FurtherTax);
-            sqlCmd.Parameters.AddWithValue("@NetAmount", objPurchaseOrderBO.NetAmount);
+            //sqlCmd.Parameters.AddWithValue("@DiscountId", objPurchaseOrderBO.DiscountId);
+            //sqlCmd.Parameters.AddWithValue("@DiscountType", objPurchaseOrderBO.DiscountType);
+            //sqlCmd.Parameters.AddWithValue("@DiscountValue", objPurchaseOrderBO.DiscountValue);
+            //sqlCmd.Parameters.AddWithValue("@OrderTotal", objPurchaseOrderBO.OrderTotal);
+            //sqlCmd.Parameters.AddWithValue("@DiscountTotal", objPurchaseOrderBO.DiscountTotal);
+            //sqlCmd.Parameters.AddWithValue("@SalesTax", objPurchaseOrderBO.SalesTax);
+            //sqlCmd.Parameters.AddWithValue("@FurtherTax", objPurchaseOrderBO.FurtherTax);
+            //sqlCmd.Parameters.AddWithValue("@NetAmount", objPurchaseOrderBO.NetAmount);
             sqlCmd.Parameters.AddWithValue("@YearNo", objPurchaseOrderBO.YearNo);
             sqlCmd.Parameters.AddWithValue("@MonthNo", objPurchaseOrderBO.MonthNo);
             sqlCmd.Parameters.AddWithValue("@FinancialYearId", objPurchaseOrderBO.FinancialYearId);
@@ -330,6 +316,18 @@ namespace InventoryBL
             }
             return lst;
         }
+        public DataSet PrintPurchaseOrderDetails(PurchaseOrderBO objPurchaseOrderBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_purchase_order_Print_load";
+            sqlCmd.Parameters.AddWithValue("@Id", objPurchaseOrderBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
 
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }

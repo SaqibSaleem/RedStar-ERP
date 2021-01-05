@@ -11,23 +11,20 @@ using InventoryBO;
 
 namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrderManagement
 {
-    public class PurchaseOrderController : Controller
+    public class InvPurchaseOrderController : Controller
     {
-        // GET: PurchaseOrder
-        // GET: PurchaseOrder
+        // GET: InvPurchaseOrder
         public ActionResult Index()
         {
             if (Session["UserId"] == null)
             {
-                return RedirectToAction("../User");
+                return RedirectToAction("../User/Login");
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10086;
+            objSecZoneGateBO.FormId = 60086;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
-            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
-            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
-            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            DataTable dtSecurity = objSecZoneGateBL.LoadSecurityByZoneFormId(objSecZoneGateBO);
             if (dtSecurity.Rows.Count > 0)
             {
                 Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
@@ -35,10 +32,21 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
                 Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
                 Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
                 Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
-
-                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
-                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
+            ViewData["leftmenuDashboard"] = "";
+            ViewData["leftmenuAttendance"] = "";
+            ViewData["leftmenuAttendanceOpen"] = "";
+            ViewData["leftmenuHRIS"] = "active";
+            ViewData["leftmenuHRISOpen"] = "menu-open";
+            ViewData["leftmenuPAYROLL"] = "";
+            ViewData["leftmenuLOAN"] = "";
+            ViewData["leftmenuINVENTORY"] = "";
+            ViewData["leftmenuCosting"] = "";
+            ViewData["leftmenuVisitor"] = "";
+            ViewData["leftmenuSecurity"] = "";
+
+            ViewData["leftmenuHRISDep"] = "active";
+            ViewData["leftmenuAttLeaveType"] = "";
 
             return View();
         }
@@ -138,22 +146,22 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
         public ActionResult SavePurchaseOrderDetail(FormCollection collection)
         {
             PurchaseOrderBO PurchaseOrderBO = new PurchaseOrderBO();
-            PurchaseOrderBO.OrderDate = Convert.ToDateTime(collection["OrderDate"]);
-            PurchaseOrderBO.VendorId = Convert.ToInt32(collection["VendorId"]);
-            PurchaseOrderBO.VendorName = collection["VendorName"];
-            PurchaseOrderBO.BillNo = collection["BillNo"];
-            PurchaseOrderBO.DiscountId = Convert.ToInt32(collection["DiscountId"]);
-            PurchaseOrderBO.DiscountType = collection["DiscountType"];
-            PurchaseOrderBO.DiscountValue = Convert.ToDecimal(collection["DiscountValue"]);
-            PurchaseOrderBO.OrderTotal = Convert.ToDecimal(collection["txtDiscountTotal"]);
-            PurchaseOrderBO.DiscountTotal = Convert.ToDecimal(collection["TxtdDiscount"]);
-            PurchaseOrderBO.SalesTax = Convert.ToDecimal(collection["txtTaxValue"]);
-            PurchaseOrderBO.FurtherTax = Convert.ToDecimal(collection["txtFurtherTax"]);
-            PurchaseOrderBO.NetAmount = Convert.ToDecimal(collection["txtNetAmount"]);
+            PurchaseOrderBO.OrderDate = Convert.ToDateTime(collection["OrderDate"]); //1
+            PurchaseOrderBO.VendorId = Convert.ToInt32(collection["VendorId"]); //2
+            PurchaseOrderBO.VendorName = collection["VendorName"]; //3
+            PurchaseOrderBO.BillNo = collection["BillNo"]; //4
+            //PurchaseOrderBO.DiscountId = Convert.ToInt32(collection["DiscountId"]);
+            //PurchaseOrderBO.DiscountType = collection["DiscountType"];
+            //PurchaseOrderBO.DiscountValue = Convert.ToDecimal(collection["DiscountValue"]);
+            //PurchaseOrderBO.OrderTotal = Convert.ToDecimal(collection["txtDiscountTotal"]);
+            //PurchaseOrderBO.DiscountTotal = Convert.ToDecimal(collection["TxtdDiscount"]);
+            //PurchaseOrderBO.SalesTax = Convert.ToDecimal(collection["txtTaxValue"]);
+            //PurchaseOrderBO.FurtherTax = Convert.ToDecimal(collection["txtFurtherTax"]);
+            //PurchaseOrderBO.NetAmount = Convert.ToDecimal(collection["txtNetAmount"]);
             PurchaseOrderBO.YearNo = Convert.ToInt32(collection["YearNo"]);
             PurchaseOrderBO.MonthNo = Convert.ToInt32(collection["MonthNo"]);
-            PurchaseOrderBO.FinancialYearId = Convert.ToInt32(collection["FinancialYearId"]);
-            PurchaseOrderBO.FinanicialYearNo = Convert.ToInt32(collection["FinanicialYearNo"]);
+            PurchaseOrderBO.FinancialYearId =1;
+            PurchaseOrderBO.FinanicialYearNo = 2021;
 
             if (collection["Status"] == null)
             {
@@ -201,33 +209,22 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
         }
         public ActionResult AddNewPurchaseOrder()
         {
-            if (Session["UserId"] == null)
-            {
-                return RedirectToAction("../User");
-            }
-            SecZoneGate objSecZoneGateBO = new SecZoneGate();
-            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10086;
-            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
-            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
-            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
-            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
-            if (dtSecurity.Rows.Count > 0)
-            {
-                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
-                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
-                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
-                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
-                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+            
 
-                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
-                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
-            }
             // Purchase Order LookUp
             PurchaseOrderBL purchaseOrderBL = new PurchaseOrderBL();
             DataSet dtPurchaseOrder = purchaseOrderBL.LoadPurchaseOrderLookup();
             ViewData["PurchaseOrderLookUp"] = dtPurchaseOrder;
 
+            return View();
+        }
+        public ActionResult PrintPurchaseOrderDetails(string id)
+        {
+            PurchaseOrderBO objPurchaseOrderBO = new PurchaseOrderBO();
+            objPurchaseOrderBO.Id = Convert.ToInt32(id);
+            PurchaseOrderBL objPurchaseOrderBL = new PurchaseOrderBL();
+            DataSet dsPurchaseOrder = objPurchaseOrderBL.PrintPurchaseOrderDetails(objPurchaseOrderBO);
+            ViewData["PurchaseOrder"] = dsPurchaseOrder;
             return View();
         }
     }
