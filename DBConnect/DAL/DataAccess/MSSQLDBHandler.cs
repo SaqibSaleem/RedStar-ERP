@@ -758,14 +758,14 @@ namespace DBConnect.Models.DL.DataAccess
                 
                 objSqlCommand = new SqlCommand(strQuery, objSQLConnection);
                
-                objSqlCommand.Parameters.Add("@MemberPersonalId", pStrMemberPersonalId);
+                /*objSqlCommand.Parameters.Add("@MemberPersonalId", pStrMemberPersonalId);
                 objSqlCommand.Parameters.Add("@MemberPicture", pBtrPictureDate);
                 objSqlCommand.Parameters.Add("@Status", pStrStatus);
                 objSqlCommand.Parameters.Add("@CreatedDate", pStrCreatedDate);
                 objSqlCommand.Parameters.Add("@UserId", pStrUserId);
                 objSqlCommand.Parameters.Add("@RecordStatus", pStrRecordStatus);
                 objSqlCommand.Parameters.Add("@SinkStatus", pStrSinkStatus);
-               
+               */
                 objSqlCommand.Transaction = objSqlTransaction;
                 objSqlCommand.ExecuteNonQuery();
                 DBErrors.LAST_ERROR_NUMBER = this.iLastErrorNumber;

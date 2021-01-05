@@ -43,7 +43,7 @@
                             @if (Session["AddRight"] as String == "True")
                             {
                                 <div class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Add New Resident</h3>
+                                    <h3 class="card-title" id="hdHeading">Edit Resident</h3>
                                 </div>
                             }
                             else
@@ -80,7 +80,15 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Owner as a Resident</label>
-                                                    <input type="checkbox" class="form-control" id="chkOwnerAsResident" name="chkOwnerAsResident">
+                                                    @if (drResidentRegister["IsOwner"].ToString() == "1")
+                                                    {
+                                                        <input type="checkbox" class="form-control" id="chkOwnerAsResident" checked name="chkOwnerAsResident">
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" class="form-control" id="chkOwnerAsResident" name="chkOwnerAsResident">
+                                                    }
+
                                                 </div>
 
                                             </div>
@@ -119,7 +127,7 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Mobile Number<span style="color:red">*</span></label>
-                                                    <input type="number" class="form-control" id="MobileNo" name="MobileNo" value="@drResidentRegister["MobileNo"]">
+                                                    <input type="text" class="form-control" id="MobileNo" name="MobileNo" value="@drResidentRegister["MobileNo"]">
                                                     <span style="color:red" id="msgMobileNo"></span>
                                                 </div>
 
