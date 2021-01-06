@@ -33,7 +33,7 @@ namespace HrisBL
                         SkillName = dr["SkillName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
-
+                        CodeGen = dr["CodeGen"].ToString(),
                     });
                 }
 
@@ -69,7 +69,7 @@ namespace HrisBL
                         SkillName = dr["SkillName"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
-
+                        CodeGen = dr["CodeGen"].ToString(),
                     });
                 }
 

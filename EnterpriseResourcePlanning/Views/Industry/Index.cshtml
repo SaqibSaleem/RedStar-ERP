@@ -252,17 +252,7 @@
                     required: "Please fill this field",
                 },
             },
-            errorElement: "span",
-            errorPlacement: function (error, element) {
-                error.addClass('Invalid-feedback');
-                element.closest('.form-group').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-            }
+            
         });
     });
 
@@ -277,6 +267,7 @@
                     url: '/Industry/SaveIndustry',
                     data: $("#typeform").serialize(),
                     success: function (response) {
+                        Clearfields();
                         var html = '';
                         var Counter = 1;
                         $.each(response, function (key, item) {
@@ -332,6 +323,7 @@
                     url: '/Industry/UpdateIndustry',
                     data: $("#typeform").serialize(),
                     success: function (response) {
+                        Clearfields();
                         var html = '';
                         var Counter = 1;
                         $.each(response, function (key, item) {
@@ -385,7 +377,14 @@
         } // submitHandler
 
     });
+    function Clearfields() {
 
+        $('#IndustryName').val(null);
+        $('#Description').val(null);
+       
+        $("#chkStatus").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+    }
 </script>
 
 

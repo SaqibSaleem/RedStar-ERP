@@ -33,10 +33,11 @@ namespace HrisBL
                         Code = dr["Code"].ToString(),
                         Name = dr["Name"].ToString(),
                         Description = dr["Description"].ToString(),
-                        StartTime = Convert.ToDateTime(dr["StartTime"].ToString()),
-                        EndTime = Convert.ToDateTime(dr["EndTime"].ToString()),
+                        StartTime = Convert.ToDateTime(dr["StartTime"].ToString()),//.ToUniversalTime(),
+                        EndTime = Convert.ToDateTime(dr["EndTime"].ToString()),//.ToUniversalTime(),
                         sStatus = dr["Status"].ToString(),
-                        sTwentyFourHour = dr["TwentyFourHour"].ToString()
+                        sTwentyFourHour = dr["TwentyFourHour"].ToString(),
+                          CodeGen = dr["CodeGen"].ToString(),
                         // Status = dr["Status"].ToString(),
                     });
                 }
@@ -81,6 +82,7 @@ namespace HrisBL
                         EndTime = Convert.ToDateTime(dr["EndTime"].ToString()),
                         sStatus = dr["Status"].ToString(),
                         sTwentyFourHour = dr["TwentyFourHour"].ToString(),
+                        CodeGen = dr["CodeGen"].ToString(),
                         // Status = dr["Status"].ToString(),
                     });
                 }

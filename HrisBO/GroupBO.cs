@@ -19,5 +19,6 @@ namespace HrisBO
         public DateTime ModifiedDate { set; get; }
         public string sStatus { set; get; }
         public  int FactoryId { set; get; }
+        public string CodeGen { set; get; }
     }
 }

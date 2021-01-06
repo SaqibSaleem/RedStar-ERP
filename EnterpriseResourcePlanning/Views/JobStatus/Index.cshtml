@@ -44,7 +44,7 @@
                                 <div class="card-body">
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-2 col-form-label">
-                                            Job Status Name
+                                            Employee Type
                                             <span style="color:red" class="required">*</span>
                                         </label>
                                         <div class="col-sm-9">
@@ -151,17 +151,7 @@
                 },
 
             },
-            errorElement: "span",
-            errorPlacement: function (error, element) {
-                error.addClass('Invalid-feedback');
-                element.closest('.form-group').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-            }
+         
         });
     });
     function LoadData() {
@@ -394,6 +384,11 @@
         } // submitHandler
 
     });
-
+    function Clearfields() {
+        $('#ProfessionName').val(null);
+        $('#Description').val(null);
+        $("#chkStatus").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+    }
 
 </script>

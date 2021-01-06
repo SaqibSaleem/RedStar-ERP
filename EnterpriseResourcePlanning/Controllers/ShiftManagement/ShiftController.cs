@@ -36,7 +36,8 @@ namespace EnterpriseResourcePlanning.Controllers.ShiftManagement
                 ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
-
+            DataTable dtMaxCode = objSecZoneGateBL.LoadMaxCode(10);
+            ViewData["ShiftCode"] = dtMaxCode;
             return View();
         }
         public JsonResult LoadData()

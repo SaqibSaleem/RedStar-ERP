@@ -83,7 +83,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Active/Inactive</label>
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
                                         <div class="col-sm-5">
                                             <input checked type="checkbox" class="form-check-input" id="chkStatus" name="Status">
                                         </div>
@@ -283,6 +283,7 @@
                         url: '/Designation/SaveDesignation',
                         data: $("#typeform").serialize(),
                         success: function (response) {
+                            Clearfields();
                             var html = '';
                             var Counter = 1;
                             $.each(response, function (key, item) {
@@ -309,7 +310,8 @@
                                     html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
                                             </text>
                                     }
-                                    html += '</td>';
+                                html += '</td>';
+                                $('#Code').val(item.CodeGen);
                                 Counter++;
                             });
 
@@ -351,6 +353,7 @@
                         url: '/Designation/UpdateDesignation',
                         data: $("#typeform").serialize(),
                         success: function (response) {
+                            Clearfields();
                             var html = '';
                             var Counter = 1;
                             $.each(response, function (key, item) {
@@ -424,8 +427,8 @@
         $('#typeform').validate({
             rules: {
                 Code: {
-                    required: true,
-                    email: false,
+                    required: true
+                   
                 },
                 DesgnationName: {
                     required: true,
@@ -442,6 +445,7 @@
                 },
 
             },
+            /*
             errorElement: 'span',
             errorPlacement: function (error, element) {
                 error.addClass('invalid-feedback');
@@ -452,12 +456,20 @@
             },
             unhighlight: function (element, errorClass, validClass) {
                 $(element).removeClass('is-invalid');
-            }
+            }*/
         });
 
 
     });
+    function Clearfields() {
 
+        $('#Code').val(null);
+        $('#DesgnationName').val(null);
+        $('#Description').val(null);
+        $("#SalDeduction").prop("checked", false);
+        $("#chkStatus").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+    }
 
 
 </script>

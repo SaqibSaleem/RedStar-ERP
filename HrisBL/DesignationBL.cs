@@ -36,7 +36,7 @@ namespace HrisBL
                         sSalDeduction = dr["SalDeduction"].ToString(),
                         sStatus = dr["Status"].ToString(),
                         OrderDes = Convert.ToInt32(dr["OrderDes"].ToString()),
-
+                        CodeGen = dr["CodeGen"].ToString(),
                     });
                 }
 
@@ -85,6 +85,7 @@ namespace HrisBL
                         ModifiedDate = Convert.ToDateTime(dr["ModifiedDate"].ToString()),
                         CreatedDate = Convert.ToDateTime(dr["CreatedDate"].ToString()),
                         OrderDes = Convert.ToInt32(dr["OrderDes"].ToString()),
+                        CodeGen = dr["CodeGen"].ToString(),
                         // Status = dr["Status"].ToString(),
                     });
                 }
