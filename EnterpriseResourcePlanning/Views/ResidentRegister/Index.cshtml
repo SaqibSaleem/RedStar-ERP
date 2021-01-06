@@ -68,7 +68,7 @@
                                             <th>Resident</th>
                                             <th>Profession</th>
                                             <th>Status</th>
-                                            <th>Picture</th>
+                                          
                                             <th>Manage</th>
                                         </tr>
                                     </thead>
@@ -165,7 +165,7 @@
                                 html += '<td>' + item.ResidentNo + '</td>';
                                 html += '<td>' + item.ProfessionName + '</td>';
                                 html += '<td>' + item.sStatus + '</td>';
-                                html += '<td><img src=' + item.ProfilePicture + ' width="75" height="75"></td>';
+                              //  html += '<td><img src=' + item.ProfilePicture + ' width="75" height="75"></td>';
 
 
 
@@ -334,7 +334,7 @@
                         html += '<td>' + item.ResidentPropertyBlock + '</td>';
                         html += '<td>' + item.ProfessionName + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
-                        html += '<td><img src=' + item.ProfilePicture + ' width="75" height="75"></td>';
+                  //      html += '<td><img src=' + item.ProfilePicture + ' width="75" height="75"></td>';
                         html += '<td>';
                        @if (Session["EditRight"] as String == "True")
                          {
@@ -342,18 +342,7 @@
                         html += '<a  href="ResidentRegister/EditResidentRegister/?id=' + item.Id + '">Edit</a>';
                                 </text>
                         }
-                        @if (Session["DeleteRight"] as String == "True")
-                         {
-                              <text>
-                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                </text>
-                        }
-                        @if (Session["AddRight"] as String == "True")
-                         {
-                              <text>
-                        html += ' <a href="ResidentVehicle/Index/?id=' + item.Id + '&resNo=' + item.ResidentNo + '&resId=' + item.ResidentId + '" >Add Vehicle</a>';
-                                </text>
-                        }
+                       
                         html += '</td>';
                             Counter++;
                         });

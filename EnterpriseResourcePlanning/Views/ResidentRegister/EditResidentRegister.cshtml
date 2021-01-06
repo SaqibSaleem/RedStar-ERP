@@ -8,6 +8,7 @@
     System.Data.DataTable dtProfession = dsResidentInfo.Tables[0];
     System.Data.DataTable dtResidentRegiter = dsResidentInfo.Tables[1];
     System.Data.DataTable dtVehicleType = dsResidentInfo.Tables[2];
+    System.Data.DataTable dtVehcileTypeNew = dtVehicleType;
     System.Data.DataTable dtVehicleRegister = dsResidentInfo.Tables[3];
     System.Data.DataTable dtDomesticStaff = dsResidentInfo.Tables[4];
     System.Data.DataTable dtEmployeementType = dsResidentInfo.Tables[5];
@@ -43,7 +44,7 @@
                             @if (Session["AddRight"] as String == "True")
                             {
                                 <div class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Add New Resident</h3>
+                                    <h3 class="card-title" id="hdHeading">Edit Resident</h3>
                                 </div>
                             }
                             else
@@ -80,7 +81,15 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Owner as a Resident</label>
-                                                    <input type="checkbox" class="form-control" id="chkOwnerAsResident" name="chkOwnerAsResident">
+                                                    @if (drResidentRegister["IsOwner"].ToString() == "1")
+                                                    {
+                                                        <input type="checkbox" class="form-control" id="chkOwnerAsResident" checked name="chkOwnerAsResident">
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="checkbox" class="form-control" id="chkOwnerAsResident" name="chkOwnerAsResident">
+                                                    }
+
                                                 </div>
 
                                             </div>
@@ -119,7 +128,7 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Mobile Number<span style="color:red">*</span></label>
-                                                    <input type="number" class="form-control" id="MobileNo" name="MobileNo" value="@drResidentRegister["MobileNo"]">
+                                                    <input type="text" class="form-control" id="MobileNo" name="MobileNo" value="@drResidentRegister["MobileNo"]">
                                                     <span style="color:red" id="msgMobileNo"></span>
                                                 </div>
 
@@ -177,15 +186,15 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label for="inputEmail3" class="col-form-label">Active/Inactive</label>
+                                                    <label for="inputEmail3" class="col-form-label">Active</label>
                                                     <div class="col-sm-8">
                                                         @if (drResidentRegister["Status"].ToString() == "1")
                                                         {
-                                                            <input checked type="checkbox" id="chkEOBI" name="chkEOBI">
+                                                            <input checked type="checkbox" id="Status" name="Status">
                                                         }
                                                         else
                                                         {
-                                                            <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                                            <input type="checkbox" class="form-check-input" id="Status" name="Status">
                                                         }
 
 
@@ -203,44 +212,42 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        @*<div class="row">
-                                                                   <div class="col-md-4">
-                                                                        <label>Vehicle Type</label>
-                                                                        <div class="col-sm-10">
-                                                                            <select class="form-control" name="cmbVehicleTypeMain" id="cmbVehicleTypeMain">
-                                                                                <option value="-1">Select Vehicle Type</option>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
 
-                                                                                @foreach (System.Data.DataRow drVehicleType in (dtVehicleType as System.Data.DataTable).Rows)
-                                            {
-                                                if (dtVehicleRegister.Rows[0]["VehcileTypeId"].ToString() == drVehicleType["Id"].ToString())
-                                                {
-                                                    <option selected value="@drVehicleType["Id"].ToString()">@drVehicleType["VechileTypeName"].ToString()</option>
-                                                }
-                                                else
-                                                {
-                                                    <option value="@drVehicleType["Id"].ToString()">@drVehicleType["VechileTypeName"].ToString()</option>
-                                                }
-                                            }
+                                                    <label>Vehicle Type</label>
 
-                                                                            </select>
-                                                                            <input type="hidden" name="VehicleTypeNameMain" id="VehicleTypeNameMain " />
-                                                                        </div>
-                                                                    </div>
+                                                    <select class="form-control" name="cmbVehicleTypeMain" id="cmbVehicleTypeMain">
+                                                        <option value="-1">Select Vehicle Type</option>
+                                                        @if (dtVehcileTypeNew.Rows.Count > 0)
+                                                        {
+                                                            foreach (System.Data.DataRow drNew in dtVehcileTypeNew.Rows)
+                                                            {
+                                                                <option value="@drNew["Id"].ToString()">@drNew["VechileTypeName"].ToString()</option>
+                                                            }
+                                                        }
 
-                                                                    <div class="col-md-4">
-                                                                        <div class="form-group">
-                                                                            <label>Security Sticker Number</label>
-                                                                            <input type="number" class="form-control" id="SecurityStickerNbr" name="SecurityStickerNbr" placeholder="Security Sticker Nbr">*
-                                                                            <span id="msgSecurityStickerNo" style="color:red"></span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-md-4">
-                                                                        <div class="form-group">
-                                                                            <label>&nbsp;</label>
-                                                                            <button type="button" class="form-control btn btn-primary" id="btnAddVehcileType">Add </button>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>*@
+                                                    </select>
+                                                    <span id="msgVehicleType" style="color:red"></span>
+                                                    <input type="hidden" name="VehicleTextTypeNameMain" id="VehicleTextTypeNameMain" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Security Sticker Number</label>
+                                                    <input type="number" class="form-control" id="SecurityStickerNbr" name="SecurityStickerNbr" placeholder="Security Sticker Nbr">
+                                                    <span id="msgSecurityStickerNo" style="color:red"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>&nbsp;</label>
+                                                    <button type="button" class="form-control btn btn-primary" id="btnAddVehcileType">Add </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
                                         <div class="row">
                                             <div class="col-12">
                                                 <div class="card">
@@ -262,7 +269,8 @@
                                                             <tbody id="tbvehicleinfodetail">
                                                                 @foreach (System.Data.DataRow drResidentVehicle in (dtVehicleRegister as System.Data.DataTable).Rows)
                                                                 {
-                                                                    <tr>
+                                                                    var trIds = "tr" + VehicleCounter;
+                                                                    <tr id=@trIds>
                                                                         <td>@VehicleCounter</td>
 
 
@@ -272,7 +280,7 @@
 
                                                                                 @foreach (System.Data.DataRow drVehicleType in (dtVehicleType as System.Data.DataTable).Rows)
                                                                                 {
-                                                                                    if (dtVehicleRegister.Rows[0]["VehcileTypeId"].ToString() == drVehicleType["Id"].ToString())
+                                                                                    if (drVehicleType["Id"].ToString() == drResidentVehicle["VehcileTypeId"].ToString())
                                                                                     {
                                                                                         <option selected value="@drVehicleType["Id"].ToString()">@drVehicleType["VechileTypeName"].ToString()</option>
                                                                                     }
@@ -283,11 +291,13 @@
                                                                                 }
 
                                                                             </select>
+                                                                            <input type="hidden" name="txttbVehicleId[]" value="@drResidentVehicle["VehcileTypeId"].ToString()">
                                                                             <input type="hidden" name="VehicleTypeName[]" id="VehicleName" value="@drResidentVehicle["VehicleTypeName"].ToString()" />
 
                                                                         </td>
-                                                                        <td><input class="form-control"  type="text" name="txtStickerNo[]" id="txtStickerNo" value="@drResidentVehicle["StickerNo"]" /></td>
+                                                                        <td><input class="form-control" type="text" name="txtStickerNo[]" id="txtStickerNo" value="@drResidentVehicle["StickerNo"]" /></td>
                                                                         <td>
+                                                                            <button id="btnRemoveVehcileType" type="button" class="btn  btn-danger" onclick="RemoveVehcileRow(@VehicleCounter)">Remove</button>
                                                                             <input type="hidden" name="txtResidentVehicleId[]" id="txtResidentVehicleId" value="@drResidentVehicle["Id"]" />
                                                                         </td>
                                                                     </tr>
@@ -314,64 +324,64 @@
                                         </div>
 
                                         <!--<div class="row">
-                                            <div class="col-md-3">
-                                                <label>Employeement Type</label>
-                                                <div class="col-sm-10">
-                                                    <select class="form-control" name="cmbEmployeementType" id="cmbEmployeementType">
-                                                        <option value="-1">Select Employeement Type</option>-->
+        <div class="col-md-3">
+            <label>Employeement Type</label>
+            <div class="col-sm-10">
+                <select class="form-control" name="cmbEmployeementType" id="cmbEmployeementType">
+                    <option value="-1">Select Employeement Type</option>-->
                                         @*@foreach (System.Data.DataRow drStaff in (dtEmployeementType as System.Data.DataTable).Rows)
-                                            {
-                                                if (dtDomesticStaff.Rows[0]["EmployeementTypeId"].ToString() == drStaff["Id"].ToString())
-                                                {
-                                                    <option selected value="@drStaff["Id"].ToString()">@drStaff["Name"].ToString()</option>
-                                                }
-                                                else
-                                                {
-                                                    <option value="@drStaff["Id"].ToString()">@drStaff["Name"].ToString()</option>
-                                                }
-                                            }*@
+        {
+            if (dtDomesticStaff.Rows[0]["EmployeementTypeId"].ToString() == drStaff["Id"].ToString())
+            {
+                <option selected value="@drStaff["Id"].ToString()">@drStaff["Name"].ToString()</option>
+            }
+            else
+            {
+                <option value="@drStaff["Id"].ToString()">@drStaff["Name"].ToString()</option>
+            }
+        }*@
 
                                         <!--</select>
-                                                    <input type="hidden" name="EmployeementTypeName" id="EmployeementTypeName" />
-                                                </div>
-                                            </div>
+                <input type="hidden" name="EmployeementTypeName" id="EmployeementTypeName" />
+            </div>
+        </div>
 
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label>Name</label>
-                                                    <input type="text" class="form-control" id="txtDomesticStaffName" name="txtDomesticStaffName" placeholder="Name">
-                                                    <span style="color:red" id="msgName"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label>CNIC</label>
-                                                    <input type="text" class="form-control" id="txtDomesticStaffNameCNIC" name="txtDomesticStaffNameCNIC" placeholder="CNIC" data-inputmask="'mask': '99999-9999999-9'">
-                                                    <span style="color:red" id="msgCNIC"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label>Security Pass Number</label>
-                                                    <input type="text" class="form-control" id="txtDomesticStaffSecPassNo" name="txtDomesticStaffSecPassNo" placeholder="Security Pass No">
-                                                    <span style="color:red" id="msgSecPassNo"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label>Security Pass Expiry</label>
-                                                    <input type="date" class="form-control" id="txtDomesticStaffSecExpiry" name="txtDomesticStaffSecExpiry" placeholder="Security Pass No">
-                                                    <span style="color:red" id="msgPassExpDate"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label>&nbsp;</label>
-                                                    <button type="button" class="form-control btn btn-primary" id="btnAddDomesticStaff">Add </button>
-                                                </div>
-                                            </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" class="form-control" id="txtDomesticStaffName" name="txtDomesticStaffName" placeholder="Name">
+                <span style="color:red" id="msgName"></span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label>CNIC</label>
+                <input type="text" class="form-control" id="txtDomesticStaffNameCNIC" name="txtDomesticStaffNameCNIC" placeholder="CNIC" data-inputmask="'mask': '99999-9999999-9'">
+                <span style="color:red" id="msgCNIC"></span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label>Security Pass Number</label>
+                <input type="text" class="form-control" id="txtDomesticStaffSecPassNo" name="txtDomesticStaffSecPassNo" placeholder="Security Pass No">
+                <span style="color:red" id="msgSecPassNo"></span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label>Security Pass Expiry</label>
+                <input type="date" class="form-control" id="txtDomesticStaffSecExpiry" name="txtDomesticStaffSecExpiry" placeholder="Security Pass No">
+                <span style="color:red" id="msgPassExpDate"></span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                <label>&nbsp;</label>
+                <button type="button" class="form-control btn btn-primary" id="btnAddDomesticStaff">Add </button>
+            </div>
+        </div>
 
-                                        </div>-->
+    </div>-->
                                     </div>
                                     <div class="row">
                                         <div class="col-12">
@@ -472,10 +482,10 @@
     Html.RenderPartial("footer");
 }
 <script>
-    var blnEmailStatus = false;
-    var blnCNICStatus = false;
-    var blnMobileNoStatus = false;
-    var blnHouseNo = false;
+    var blnEmailStatus = true;
+    var blnCNICStatus = true;
+    var blnMobileNoStatus = true;
+    var blnHouseNo = true;
     var blnVehicleStatus = false;
     var blnDomesticCNICStatus = false;
     var blnDomesticSecPassStatus = false;
@@ -505,15 +515,15 @@
         $(":input").inputmask();
         $("#cmbResidentNo").change(function () {
             $("#ResidentNo").val($("#cmbResidentNo option:selected").text());
-            CheckHouseNo();
+         //  CheckHouseNo();
         }).change();
 
         $("#cmbInterest").change(function () {
             $("#InterestName").val($("#cmbInterest option:selected").text());
         }).change();
-        //$("#cmbVehicleType").change(function () {
-        //    $("#VehicleTypeName").val($("#cmbVehicleType option:selected").text());
-        //}).change();
+        $("#cmbVehicleTypeMain").change(function () {
+            $("#VehicleTextTypeNameMain").val($("#cmbVehicleTypeMain option:selected").text());
+        }).change();
 
 
         $("#chkOwnerAsResident").click(function () {
@@ -564,6 +574,7 @@
         var VechileTypeCounter = 1;
         $("#btnAddVehcileType").click(function () {
 
+        
             if ($("#cmbVehicleTypeMain").val() == -1) {
 
                 $('#msgVehicleType').html("Select Vehicle Type");
@@ -597,13 +608,15 @@
                 $("#msgSecurityStickerNo").html("Security pass number greater than 99 and less than 10000 ");
                 return false;
             }*/
+          
             if (blnVehicleStatus == true) {
+               
                 var sVehcTypeHtml = '<tr id="tr' + RowVehicleId + '">';
                 sVehcTypeHtml += '<td>' + VechileTypeCounter + '</td>';
-                sVehcTypeHtml += '<td><input type="hidden" name="txttbVehicleId[]" value=' + $("#cmbVehicleTypeMain").val() + '><input type="hidden" name="txttbVehicleNameMain[]" value=' + $("#VehicleTypeNameMain").val() + '>' + $("#VehicleTypeNameMain").val() + '</td>';
-                sVehcTypeHtml += '<td><input type="hidden" name="txttbSecurityStickerNbr[]" value=' + $("#SecurityStickerNbr").val() + '>' + $("#SecurityStickerNbr").val() + '</td>';
+                sVehcTypeHtml += '<td> <input type="hidden" value="0" name="txtResidentVehicleId[]" id="txtResidentVehicleId"><input type="hidden" name="txttbVehicleId[]" value=' + $("#cmbVehicleTypeMain").val() + '><input type="hidden" name="VehicleTypeName[]" value=' + $("#VehicleTypeNameMain").val() + '>' + $("#VehicleTextTypeNameMain").val() + '</td>';
+                sVehcTypeHtml += '<td><input type="hidden" name="txtStickerNo[]" value=' + $("#SecurityStickerNbr").val() + '>' + $("#SecurityStickerNbr").val() + '</td>';
                 sVehcTypeHtml += '<td><button id="btnRemoveVehcileType" type="button" class="btn  btn-danger"  onclick="RemoveVehcileRow(' + RowVehicleId + ')">Remove</button></td>';
-
+               
                 sVehcTypeHtml += '</tr>';
                 $("#tbvehicleinfodetail").append(sVehcTypeHtml);
                 VechileTypeCounter = VechileTypeCounter + 1;
@@ -1003,37 +1016,43 @@
 
     }
 
-    //function CheckHouseNo() {
+    function CheckHouseNo() {
 
-    //    var HouseNo = $("#cmbResidentNo").val();
+        var HouseNo = $("#cmbResidentNo").val();
 
-    //    // var BlockNo = $("#BlockNo").val();
-    //    $.ajax({
-    //        type: 'post',
-    //        async: false,
-    //        url: '/ResidentRegister/CheckResidentEmailCNICMobileNo',
-    //        data: {
-    //            EmailAddress: HouseNo, Status: 4
-    //        },
-    //        success: function (response) {
-    //            $.each(response, function (key, item) {
-    //                if (item.Id == 0) {
-    //                    $("#msgResidentNo").html("");
-    //                    blnHouseNo = true;
-    //                }
-    //                else {
-    //                    $("#msgResidentNo").html("Resident No already exists");
-    //                    blnHouseNo = false;
-    //                    //   $("#ResidentNo").focus()
-    //                }
-    //                //alert(item.Id);
-    //            });
+        // var BlockNo = $("#BlockNo").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/ResidentRegister/CheckResidentEmailCNICMobileNo',
+            data: {
+                EmailAddress: HouseNo, Status: 4
+            },
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgResidentNo").html("");
+                        blnHouseNo = true;
+                        blnEmailStatus = true;
+                        blnCNICStatus = true;
+                        blnMobileNoStatus = true;
 
-    //        }
-    //    });
+                    }
+                    else {
+                        $("#msgResidentNo").html("Resident No already exists");
+                        blnHouseNo = false;
+                        blnEmailStatus = false;
+                        blnCNICStatus = false;
+                        blnMobileNoStatus = false;
+                        //   $("#ResidentNo").focus()
+                    }
+                    //alert(item.Id);
+                });
 
-    //}
+            }
+        });
 
+    }
 
 
     function ValidateExpiryBackDate(value, params) {
