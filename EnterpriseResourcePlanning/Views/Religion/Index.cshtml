@@ -233,9 +233,8 @@
     }
 
     $(document).ready(function () {
-        $(window).on('load', function () {
-            LoadData();
-        });
+        alert();
+        LoadData();
         $body = $("body");
         $(document).on({
             ajaxStart: function () { $body.addClass("loading"); },

@@ -74,6 +74,7 @@
     <Compile Include="BrandBL.cs" />
     <Compile Include="CategoryBL.cs" />
     <Compile Include="DiscountTypeBL.cs" />
+    <Compile Include="GatePassBL.cs" />
     <Compile Include="GRNOrderBL.cs" />
     <Compile Include="ItemBL.cs" />
     <Compile Include="ItemTypeBL.cs" />

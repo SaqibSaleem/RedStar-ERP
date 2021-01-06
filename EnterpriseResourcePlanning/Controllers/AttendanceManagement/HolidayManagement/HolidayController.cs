@@ -53,8 +53,24 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.HolidayMan
             objHolidayBO.Code = collection["Code"];
             objHolidayBO.Name = collection["Name"];
             objHolidayBO.Description = collection["Description"];
-            objHolidayBO.StartDate = Convert.ToDateTime(collection["txtStartDate"]);
-            objHolidayBO.EndDate = Convert.ToDateTime(collection["txtEndDate"]);
+            if (collection["txtStartDate"] == "")
+            {
+                objHolidayBO.StartDate = System.DateTime.Now;
+            }
+            else
+            {
+                objHolidayBO.StartDate = Convert.ToDateTime(collection["txtStartDate"]);
+            }
+            if (collection["txtEndDate"] == "")
+            {
+                objHolidayBO.EndDate = System.DateTime.Now;
+            }
+            else
+            {
+                objHolidayBO.EndDate = Convert.ToDateTime(collection["txtEndDate"]);
+            }
+            
+            
             if (collection["Status"] == null)
             {
                 objHolidayBO.Status = 0;
