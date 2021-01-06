@@ -191,6 +191,8 @@
     <Compile Include="Controllers\InventoryManagment\BrandManagement\BrandController.cs" />
     <Compile Include="Controllers\InventoryManagment\CategoryManagement\InvCategoryController.cs" />
     <Compile Include="Controllers\InventoryManagment\DiscountTypeManagement\DiscountTypeController.cs" />
+    <Compile Include="Controllers\InventoryManagment\GatePassManagement\GatePassController.cs" />
+    <Compile Include="Controllers\InventoryManagment\GatePassManagement\InvVehicleController.cs" />
     <Compile Include="Controllers\InventoryManagment\GRNOrderManagement\GRNOrderController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemTypeManagement\ItemTypeController.cs" />
@@ -434,6 +436,10 @@
     <Content Include="Views\GRNOrder\Index.cshtml" />
     <Content Include="Views\GRNOrder\AddNewGRNOrder.cshtml" />
     <Content Include="Views\GRNOrder\PrintGRNOrderDetails.cshtml" />
+    <Content Include="Views\InvVehicle\Index.cshtml" />
+    <Content Include="Views\GatePass\Index.cshtml" />
+    <Content Include="Views\GatePass\AddNewGatePass.cshtml" />
+    <Content Include="Views\GatePass\PrintGatePassDetails.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

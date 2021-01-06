@@ -1,8 +1,4 @@
-﻿@{
-    var blnStatus = true;
-
-}
-<div class="content-wrapper">
+﻿<div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
         <div class="container-fluid">
@@ -47,7 +43,7 @@
                             <form class="form-horizontal" method="post" id="typeform">
                                 <div class="card-body">
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Code</label>
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Code<span style="color:red">*</span></label>
                                         <div class="col-sm-10">
                                             <input type="hidden" class="form-control" id="hdId" name="hdId">
                                             <input type="text" class="form-control" id="txtCode" name="Code" placeholder="Leave Type Code">
@@ -55,7 +51,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Name</label>
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Name<span style="color:red">*</span></label>
                                         <div class="col-sm-10">
                                             <input type="text" class="form-control" id="txtTypeName" name="Name" placeholder="Leave Type Name">
 
@@ -72,7 +68,7 @@
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
                                         <div class="col-sm-9">
-                                            <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                            <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
                                         </div>
                                     </div>
 
@@ -87,7 +83,7 @@
                                     {
                                         <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
                                     }
-                                    <a href="~/Reports/ReportViewerForm.aspx" target="_blank">Report</a>
+                                    @*<a href="~/Reports/ReportViewerForm.aspx" target="_blank">Report</a>*@
                                     <button type="submit" class="btn btn-default float-right">Cancel</button>
                                 </div>
                                 <!-- /.card-footer -->
@@ -162,13 +158,13 @@
                         html += '<td>';
                        @if (Session["EditRight"] as String == "True")
                          {
-                              <text> 
+                              <text>
                         html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
                                 </text>
                         }
                         @if (Session["DeleteRight"] as String == "True")
                          {
-                              <text> 
+                              <text>
                         html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
                                 </text>
                         }
@@ -211,6 +207,7 @@
                     dataType: "json",
                     success: function (response) {
                         LoadData();
+                        Clearfields();
                     }
                 });
 
@@ -249,131 +246,170 @@
 ;                }
             });
         }
-        $(document).ready(function () {
-            LoadData();
-          /*  $("p").click(function () {
-            }*/
-            $('#typeform').submit(function (e) {
-              //  alert($("#btnSaveUpdate").text());
-                if ($("#btnSaveUpdate").text() == "Save") {
-                    $('#example2').dataTable().fnClearTable();
-                    $('#example2').dataTable().fnDestroy();
-                    // alert($(this).serialize());
-                    //   $('#example2').ajax.reload(null, false);
-                    e.preventDefault();
-                    $.ajax({
-                        type: "POST",
-                        url: '/LeaveType/SaveLeaveType',
-                        data: $(this).serialize(),
-                        success: function (response) {
-                            var html = '';
-                            var Counter = 1;
-                            $.each(response, function (key, item) {
-                                html += '<tr>';
-                                html += '<td>' + Counter + '</td>';
-                                html += '<td>' + item.Code + '</td>';
-                                html += '<td>' + item.Name + '</td>';
-                                html += '<td>' + item.Description + '</td>';
-                                html += '<td>' + item.SalDedShow + '</td>';
-                                html += '<td>' + item.sStatus + '</td>';
-                                  html += '<td>';
-                                   @if (Session["EditRight"] as String == "True")
-                                     {
-                                          <text> 
-                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
-                                            </text>
-                                    }
-                                    @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text> 
-                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
-                                    html += '</td>';
-                                Counter++;
-                            });
+        function Clearfields() {
+        $('#txtTypeName').val(null);
+        $('#txtCode').val(null);
+        $('#txtDescription').val(null);
+        $("#chkStatus").prop("checked", true);
+        $('#btnSaveUpdate').text('Save');
+    }
 
-                            $('#tbCmsType').html(html);
-
-                            $('#example2').DataTable({
-                                dom: 'Bfrtip',
-                                buttons: [
-                                    'copyHtml5',
-                                    'excelHtml5',
-                                    'csvHtml5',
-                                    'pdfHtml5'
-                                ],
-                                "paging": true,
-                                "lengthChange": true,
-                                "searching": true,
-                                "ordering": true,
-                                "info": true,
-                                "autoWidth": false,
-                                "responsive": true,
-
-                            });
-                        }
-                    });
-                }
-                else if ($("#btnSaveUpdate").text() == "Update") {
-                    $('#example2').dataTable().fnClearTable();
-                    $('#example2').dataTable().fnDestroy();
-                    e.preventDefault();
-                    $.ajax({
-                        type: "POST",
-                        url: '/LeaveType/UpdateLeaveType',
-                        data: $(this).serialize(),
-                        success: function (response) {
-                            var html = '';
-                            var Counter = 1;
-                            $.each(response, function (key, item) {
-                                html += '<tr>';
-                                html += '<td>' + Counter + '</td>';
-                                html += '<td>' + item.Code + '</td>';
-                                html += '<td>' + item.Name + '</td>';
-                                html += '<td>' + item.Description + '</td>';
-                                html += '<td>' + item.SalDedShow + '</td>';
-                                html += '<td>' + item.sStatus + '</td>';
-                                  html += '<td>';
-                                   @if (Session["EditRight"] as String == "True")
-                                     {
-                                          <text> 
-                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
-                                            </text>
-                                    }
-                                    @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text> 
-                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
-                                    html += '</td>';
-                                Counter++;
-                            });
-
-                            $('#tbCmsType').html(html);
-
-                            $('#example2').DataTable({
-                                dom: 'Bfrtip',
-                                buttons: [
-                                    'copyHtml5',
-                                    'excelHtml5',
-                                    'csvHtml5',
-                                    'pdfHtml5'
-                                ],
-                                "paging": true,
-                                "lengthChange": true,
-                                "searching": true,
-                                "ordering": true,
-                                "info": true,
-                                "autoWidth": false,
-                                "responsive": true,
-
-                            });
-                        }
-                    });
-                }
-            });
+    $(document).ready(function () {
+        LoadData();
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
         });
+        $("#typeform").validate({
+            rules: {
+                Code: {
+                    required: true
+                },
+                Name: {
+                    required: true,
+                    email: false
+                },
+            },
+            messages: {
+                Code: {
+                    required: "Please fill this field",
+                },
+                Name: {
+                    required: "Please fill this field",
+                },
+            },
+            
+        });
+    });
+
+
+
+    $.validator.setDefaults({
+
+              submitHandler: function (e) {
+            if ($("#btnSaveUpdate").text() == "Save") {
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "POST",
+                    url: '/LeaveType/SaveLeaveType',
+                    data: $("#typeform").serialize(),
+                    success: function (response) {
+                        Clearfields();
+                        var html = '';
+                        var Counter = 1;
+                        $.each(response, function (key, item) {
+                            html += '<tr>';
+                            html += '<td>' + Counter + '</td>';
+                            html += '<td>' + item.Code + '</td>';
+                            html += '<td>' + item.Name + '</td>';
+                            html += '<td>' + item.Description + '</td>';
+                            html += '<td>' + item.SalDedShow + '</td>';
+                            html += '<td>' + item.sStatus + '</td>';
+                            html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                            @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                            html += '</td>';
+                            Counter++;
+                        });
+
+                        $('#tbCmsType').html(html);
+
+                        $('#example2').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+
+                        });
+                    }
+                });
+            }
+            else if ($("#btnSaveUpdate").text() == "Update") {
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "POST",
+                    url: '/LeaveType/UpdateLeaveType',
+                    data: $("#typeform").serialize(),
+                    success: function (response) {
+                        Clearfields();
+                        var html = '';
+                        var Counter = 1;
+                        $.each(response, function (key, item) {
+                            html += '<tr>';
+                            html += '<td>' + Counter + '</td>';
+                            html += '<td>' + item.Code + '</td>';
+                            html += '<td>' + item.Name + '</td>';
+                            html += '<td>' + item.Description + '</td>';
+                            html += '<td>' + item.SalDedShow + '</td>';
+                            html += '<td>' + item.sStatus + '</td>';
+                            html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                            @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                            html += '</td>';
+                            Counter++;
+                        });
+
+                        $('#tbCmsType').html(html);
+
+                        $('#example2').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+
+                        });
+                    }
+                });
+            }
+
+
+
+        } // submitHandler
+
+    });
+
 
 </script>

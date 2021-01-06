@@ -74,6 +74,7 @@
     <Compile Include="BrandBO.cs" />
     <Compile Include="CategoryBO.cs" />
     <Compile Include="DiscountTypeBO.cs" />
+    <Compile Include="GatePassBO.cs" />
     <Compile Include="GRNOrderBO.cs" />
     <Compile Include="ItemBO.cs" />
     <Compile Include="ItemTypeBO.cs" />
@@ -84,6 +85,7 @@
     <Compile Include="StoreRequisitionDetailBO.cs" />
     <Compile Include="StoreRequisitionIssueItemBO.cs" />
     <Compile Include="UnitBO.cs" />
+    <Compile Include="VehicleBO.cs" />
     <Compile Include="VendorBO.cs" />
     <Compile Include="WarehouseBO.cs" />
   </ItemGroup>
