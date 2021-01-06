@@ -18,11 +18,11 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
         {
             if (Session["UserId"] == null)
             {
-                return RedirectToAction("../User/Login");
+                return RedirectToAction("../User");
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 60086;
+            objSecZoneGateBO.FormId = 10086;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataTable dtSecurity = objSecZoneGateBL.LoadSecurityByZoneFormId(objSecZoneGateBO);
             if (dtSecurity.Rows.Count > 0)
