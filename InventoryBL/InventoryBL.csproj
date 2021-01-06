@@ -83,6 +83,7 @@
     <Compile Include="StoreRequisitionBL.cs" />
     <Compile Include="StoreRequisitionIssueItemBL.cs" />
     <Compile Include="UnitBL.cs" />
+    <Compile Include="VehicleBL.cs" />
     <Compile Include="VendorBL.cs" />
   </ItemGroup>
   <ItemGroup>
