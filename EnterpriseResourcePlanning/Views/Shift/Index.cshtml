@@ -1,5 +1,6 @@
 ﻿@{
     var blnStatus = true;
+    System.Data.DataTable dtMaxCode = ViewData["ShiftCode"] as System.Data.DataTable;
 
 }
 <div class="content-wrapper">
@@ -50,7 +51,7 @@
                                         <label for="inputEmail3" class="col-sm-2 col-form-label">Code</label>
                                         <div class="col-sm-10">
                                             <input type="hidden" class="form-control" id="hdId" name="hdId">
-                                            <input type="text" class="form-control" id="txtCode" name="Code" placeholder="Shift Code">
+                                            <input type="text" class="form-control" id="txtCode" name="Code" placeholder="Shift Code" value="@dtMaxCode.Rows[0]["HasCode"].ToString()" readonly>
 
                                         </div>
                                     </div>
@@ -64,29 +65,30 @@
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-2 col-form-label">Start Time</label>
                                         <div class="col-sm-10">
-                                            <input type="time" class="form-control" id="txtStartTime" name="txtStartTime" placeholder="Shift Start Time">
+                                          
+                                        <input type="time" class="form-control" id="txtStartTime" name="txtStartTime" placeholder="Shift Start Time">
 
-                                        </div>
                                     </div>
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">End Time</label>
-                                        <div class="col-sm-10">
-                                            <input type="time" class="form-control" id="txtEndTime" name="txtEndTime" placeholder="Shift End Time">
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">End Time</label>
+                                    <div class="col-sm-10">
+                                        <input type="time" class="form-control" id="txtEndTime" name="txtEndTime" placeholder="Shift End Time">
 
-                                        </div>
                                     </div>
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Description</label>
-                                        <div class="col-sm-10">
-                                            <textarea name="Description" class="form-control" id="txtDescription"></textarea>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">Description</label>
+                                    <div class="col-sm-10">
+                                        <textarea name="Description" class="form-control" id="txtDescription"></textarea>
 
-                                        </div>
                                     </div>
+                                </div>
 
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
                                         <div class="col-sm-9 icheck-primary">
-                                            <input checked type="checkbox" id="chkStatus" name="Status">
+                                            <input type="checkbox" id="chkStatus" name="Status">
                                             <label for="chkStatus">
                                             </label>
                                             
@@ -182,7 +184,9 @@
                         html += '<td>' + item.Name + '</td>';
                         html += '<td>' + item.Description + '</td>';
                         var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
-
+                        //alert(completedStartDate);
+                        //completedStartDate = new Date(completedStartDate);
+                       // alert(completedStartDate);
                         var comStartMin = "0";
                         if (completedStartDate.getMinutes() < 10) {
                             comStartMin = "0" + completedStartDate.getMinutes();
@@ -346,66 +350,42 @@
     }
 
         $(document).ready(function () {
-        LoadData();
-        $body = $("body");
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
-        });
-        $("#typeform").validate({
-            rules: {
-                Name: {
-                    required: true
-                },
-                Code: {
-                    required: true,
-                    email: false
-                },
-            },
-            messages: {
-                Name: {
-                    required: "Please fill this field",
-                },
-                Code: {
-                    required: "Please fill this field",
-                },
-            },
-
-        });
-        });
-
-    $.validator.setDefaults({
-
-              submitHandler: function (e) {
-            if ($("#btnSaveUpdate").text() == "Save") {
-                $('#example2').dataTable().fnClearTable();
-                $('#example2').dataTable().fnDestroy();
-                $.ajax({
-                    type: "POST",
-                    url: '/Shift/SaveShift',
-                    data: $("#typeform").serialize(),
-                    success: function (response) {
-                        Clearfields();
-                        var html = '';
-                        var Counter = 1;
-                        $.each(response, function (key, item) {
-                            html += '<tr>';
-                            html += '<td>' + Counter + '</td>';
-                            html += '<td>' + item.Code + '</td>';
-                            html += '<td>' + item.Name + '</td>';
-                            html += '<td>' + item.Description + '</td>';
-                            var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
-                            var comStartMin = "0";
-                            if (completedStartDate.getMinutes() < 10) {
-                                comStartMin = "0" + completedStartDate.getMinutes();
-                            }
-                            var comStartSec = "0";
-                            if (completedStartDate.getSeconds() < 10) {
-                                comStartSec = "0" + completedStartDate.getSeconds();
-                            }
-                            //      alert(comStartSec);
-                            html += '<td>' + completedStartDate.getHours() + ' : ' + comStartMin + ' : ' + comStartSec + '</td>';
-                            var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
+            LoadData();
+          /*  $("p").click(function () {
+            }*/
+            $('#typeform').submit(function (e) {
+              //  alert($("#btnSaveUpdate").text());
+                if ($("#btnSaveUpdate").text() == "Save") {
+                    $('#example2').dataTable().fnClearTable();
+                    $('#example2').dataTable().fnDestroy();
+                    // alert($(this).serialize());
+                    //   $('#example2').ajax.reload(null, false);
+                    e.preventDefault();
+                    $.ajax({
+                        type: "POST",
+                        url: '/Shift/SaveShift',
+                        data: $(this).serialize(),
+                        success: function (response) {
+                            var html = '';
+                            var Counter = 1;
+                            $.each(response, function (key, item) {
+                                html += '<tr>';
+                                html += '<td>' + Counter + '</td>';
+                                html += '<td>' + item.Code + '</td>';
+                                html += '<td>' + item.Name + '</td>';
+                                html += '<td>' + item.Description + '</td>';
+                                var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
+                                var comStartMin = "0";
+                                if (completedStartDate.getMinutes() < 10) {
+                                    comStartMin = "0" + completedStartDate.getMinutes();
+                                }
+                                var comStartSec = "0";
+                                if (completedStartDate.getSeconds() < 10) {
+                                    comStartSec = "0" + completedStartDate.getSeconds();
+                                }
+                          //      alert(comStartSec);
+                                html += '<td>' + completedStartDate.getHours() + ' : ' + comStartMin + ' : ' + comStartSec + '</td>';
+                                var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
 
                             html += '<td>' + completedEndDate.getHours() + ' : ' + completedEndDate.getMinutes() + ' : ' + completedEndDate.getSeconds() + '</td>';
 
@@ -424,9 +404,9 @@
                             html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
                                             </text>
                                     }
-                            html += '</td>';
-                            Counter++;
-                        });
+                                    html += '</td>';
+                                Counter++;
+                            });
 
                         $('#tbCmsType').html(html);
 
@@ -446,33 +426,33 @@
                             "autoWidth": false,
                             "responsive": true,
 
-                        });
-                    }
-                });
-            }
-            else if ($("#btnSaveUpdate").text() == "Update") {
-                $('#example2').dataTable().fnClearTable();
-                $('#example2').dataTable().fnDestroy();
-                $.ajax({
-                    type: "POST",
-                    url: '/Shift/UpdateShift',
-                    data: $("#typeform").serialize(),
-                    success: function (response) {
-                        Clearfields();
-                        var html = '';
-                        var Counter = 1;
-                        $.each(response, function (key, item) {
-                            html += '<tr>';
-                            html += '<td>' + Counter + '</td>';
-                            html += '<td>' + item.Code + '</td>';
-                            html += '<td>' + item.Name + '</td>';
-                            html += '<td>' + item.Description + '</td>';
-                            var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
+                            });
+                        }
+                    });
+                }
+                else if ($("#btnSaveUpdate").text() == "Update") {
+                    $('#example2').dataTable().fnClearTable();
+                    $('#example2').dataTable().fnDestroy();
+                    e.preventDefault();
+                    $.ajax({
+                        type: "POST",
+                        url: '/Shift/UpdateShift',
+                        data: $(this).serialize(),
+                        success: function (response) {
+                            var html = '';
+                            var Counter = 1;
+                            $.each(response, function (key, item) {
+                                html += '<tr>';
+                                html += '<td>' + Counter + '</td>';
+                                html += '<td>' + item.Code + '</td>';
+                                html += '<td>' + item.Name + '</td>';
+                                html += '<td>' + item.Description + '</td>';
+                                var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
 
-                            html += '<td>' + completedStartDate.getHours() + ' : ' + completedStartDate.getMinutes() + ' : ' + completedStartDate.getSeconds() + '</td>';
-                            var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
-
-                            html += '<td>' + completedEndDate.getHours() + ' : ' + completedEndDate.getMinutes() + ' : ' + completedEndDate.getSeconds() + '</td>';
+                                html += '<td>' + completedStartDate.getHours() + ' : ' + completedStartDate.getMinutes() + ' : ' + completedStartDate.getSeconds() + '</td>';
+                                var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
+                                
+                                html += '<td>' + completedEndDate.getHours() + ' : ' + completedEndDate.getMinutes() + ' : ' + completedEndDate.getSeconds() + '</td>';
 
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>' + item.sTwentyFourHour + '</td>';
@@ -521,13 +501,5 @@
         } // submitHandler
 
     });
-
-
-
-
-
-
-
-  
 
 </script>

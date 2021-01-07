@@ -21,5 +21,6 @@ namespace HrisBO
         public int CreatedBy { set; get; }
         public string sSalDeduction { set; get; }
         public string sStatus { set; get; }
+        public string CodeGen { set; get; }
     }
 }

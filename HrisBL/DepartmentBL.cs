@@ -35,7 +35,8 @@ namespace HrisBL
                         sStatus = dr["Status"].ToString(),
                         Area = dr["Area"].ToString(),
                         GroupName= dr["GroupName"].ToString(),
-                        GroupId = Convert.ToInt32(dr["GroupId"].ToString())
+                        GroupId = Convert.ToInt32(dr["GroupId"].ToString()),
+                        CodeGen = dr["CodeGen"].ToString(),
                         // Status = dr["Status"].ToString(),
                     });
                 }
@@ -81,7 +82,9 @@ namespace HrisBL
                         sStatus = dr["Status"].ToString(),
                         Area = dr["Area"].ToString(),
                         GroupName = dr["GroupName"].ToString(),
-                        GroupId = Convert.ToInt32(dr["GroupId"].ToString())
+                        GroupId = Convert.ToInt32(dr["GroupId"].ToString()),
+                        CodeGen = dr["CodeGen"].ToString(),
+
                         // Status = dr["Status"].ToString(),
                     });
                 }

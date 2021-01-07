@@ -21,5 +21,6 @@ namespace HrisBO
         public string sStatus { set; get; }
         public int TwentyFourHour { set; get; }
         public string sTwentyFourHour { set; get; }
+        public string CodeGen { set; get; }
     }
 }

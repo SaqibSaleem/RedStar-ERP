@@ -33,6 +33,8 @@ namespace HrisBL
                         Type = dr["Type"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
+                        SalaryFrom = Convert.ToDecimal(dr["SalaryFrom"].ToString()),
+                        salaryTo = Convert.ToDecimal(dr["salaryTo"].ToString()),
                     });
 
                 }

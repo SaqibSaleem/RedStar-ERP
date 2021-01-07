@@ -20,5 +20,6 @@ namespace HrisBO
         public string sStatus { set; get; }
         public string Area { set; get; }
         public string GroupName { set; get; }
+        public string CodeGen { set; get; }
     }
 }

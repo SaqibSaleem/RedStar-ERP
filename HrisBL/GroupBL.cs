@@ -33,6 +33,7 @@ namespace HrisBL
                         Name = dr["Name"].ToString(),
                         Description = dr["Description"].ToString(),
                         sStatus = dr["Status"].ToString(),
+                        CodeGen = dr["CodeGen"].ToString(),
                         // Status = dr["Status"].ToString(),
                     });
                 }
@@ -103,6 +104,7 @@ namespace HrisBL
                         Description = dr["Description"].ToString(),
                       
                         sStatus = dr["Status"].ToString(),
+                        CodeGen = dr["CodeGen"].ToString(),
                         // Status = dr["Status"].ToString(),
                     });
                 }
