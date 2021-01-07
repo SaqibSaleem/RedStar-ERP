@@ -94,7 +94,7 @@
                                         
                                         <div class="col-sm-9">
                                             <select class="form-control" name="cmbGroup" id="cmbGroup">
-                                                <option>Select Group</option>
+                                                <option value="">Select Group</option>
                                                 @if (ViewData["GroupInfo"] != null)
                                                 {
                                                     System.Data.DataTable dtGroupInfo = ViewData["GroupInfo"] as System.Data.DataTable;
@@ -111,7 +111,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Active/Inactive</label>
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
                                         <div class="col-sm-9">
                                             <input checked type="checkbox" class="form-check-input" id="chkStatus" name="Status">
                                         </div>
@@ -258,7 +258,7 @@
         }
         function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
+            $("#hdHeading").text("Edit Department");
 
             $.ajax({
                 type: "GET",
@@ -299,22 +299,52 @@
             ajaxStart: function () { $body.addClass("loading"); },
             ajaxStop: function () { $body.removeClass("loading"); }
         });
-            LoadData();
+        LoadData();
+
+        $("#typeform").validate({
+            rules: {
+                Code: {
+                    required: true
+                },
+                Name: {
+                    required: true
+                },
+                cmbGroup: {
+                    required:true
+                }
+            },
+            messages: {
+                Code: {
+                    required: "Please fill this field",
+                },
+                Name: {
+                    required: "Please fill this field",
+                },
+                cmbGroup: {
+                    required:"Please fill this field"    
+                }
+            }
+        });
           /*  $("p").click(function () {
             }*/
-            $('#typeform').submit(function (e) {
-              //  alert($("#btnSaveUpdate").text());
-                if ($("#btnSaveUpdate").text() == "Save") {
+          
+        });
+
+    $.validator.setDefaults({
+
+        submitHandler: function (e) {
+             if ($("#btnSaveUpdate").text() == "Save") {
                     $('#example2').dataTable().fnClearTable();
                     $('#example2').dataTable().fnDestroy();
                     // alert($(this).serialize());
                     //   $('#example2').ajax.reload(null, false);
-                    e.preventDefault();
+                    //e.preventDefault();
                     $.ajax({
                         type: "POST",
                         url: '/Department/SaveDepartment',
-                        data: $(this).serialize(),
+                        data: $("#typeform").serialize(),
                         success: function (response) {
+                            Clearfields();
                             var html = '';
                             var Counter = 1;
                             $.each(response, function (key, item) {
@@ -339,7 +369,8 @@
                                     html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
                                             </text>
                                     }
-                                    html += '</td>';
+                                html += '</td>';
+                                $('#txtCode').val(item.CodeGen);
                                 Counter++;
                             });
 
@@ -372,8 +403,9 @@
                     $.ajax({
                         type: "POST",
                         url: '/Department/UpdateDepartment',
-                        data: $(this).serialize(),
+                        data: $("#typeform").serialize(),
                         success: function (response) {
+                            Clearfields();
                             var html = '';
                             var Counter = 1;
                             $.each(response, function (key, item) {
@@ -424,7 +456,18 @@
                         }
                     });
                 }
-            });
-        });
+        }
+    });
+    function Clearfields() {
+
+        $('#Code').val(null);
+        $('#txtTypeName').val(null);
+        $('#txtAreaName').val(null);
+
+      
+        $('#txtDescription').val(null);
+        $("#cmbGroup").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+    }
 
 </script>

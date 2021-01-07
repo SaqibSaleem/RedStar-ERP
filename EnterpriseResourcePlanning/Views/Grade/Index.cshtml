@@ -150,7 +150,7 @@
                                         <tr>
                                             <th>Sr #</th>
                                             <th>Grade Name</th>
-                                            <th>Grade Scale</th>
+                                       
                                             <th>Salary From</th>
                                             <th>Salary To</th>
                                             <th>Status</th>
@@ -194,7 +194,7 @@
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
                         html += '<td>' + item.GradeName + '</td>';
-                        html += '<td>' + item.GradeScale + '</td>';
+                    //    html += '<td>' + item.GradeScale + '</td>';
                         html += '<td>' + item.SalaryFrom + '</td>';
                         html += '<td>' + item.salaryTo + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
@@ -303,28 +303,27 @@
             ajaxStart: function () { $body.addClass("loading"); },
             ajaxStop: function () { $body.removeClass("loading"); }
         });
+        
         $("#typeform").validate({
             rules: {
                 GradeName: {
                     required: true
                 },
+                SalaryFrom: {
+                    min: 0
+                },
+                salaryTo: {
+                    greaterThan:'#SalaryFrom',
+                    min:0
+                }
+
             },
             messages: {
                 GradeName: {
                     required: "Please fill this field",
                 },
             },
-            errorElement: "span",
-            errorPlacement: function (error, element) {
-                error.addClass('Invalid-feedback');
-                element.closest('.form-group').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-            }
+          
         });
     });
 
@@ -346,7 +345,7 @@
                             html += '<tr>';
                             html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.GradeName + '</td>';
-                            html += '<td>' + item.GradeScale + '</td>';
+                          //  html += '<td>' + item.GradeScale + '</td>';
                             html += '<td>' + item.SalaryFrom + '</td>';
                             html += '<td>' + item.salaryTo + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
@@ -404,7 +403,7 @@
                             html += '<tr>';
                             html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.GradeName + '</td>';
-                            html += '<td>' + item.GradeScale + '</td>';
+                       //     html += '<td>' + item.GradeScale + '</td>';
                             html += '<td>' + item.SalaryFrom + '</td>';
                             html += '<td>' + item.salaryTo + '</td>';
                             html += '<td>' + item.sStatus + '</td>';

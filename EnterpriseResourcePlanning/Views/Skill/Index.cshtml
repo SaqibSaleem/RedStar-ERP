@@ -207,6 +207,7 @@
                                 </text>
                         }
                         html += '</td>';
+                       
                             Counter++;
                         });
 
@@ -240,7 +241,7 @@
     }
     function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
+            $("#hdHeading").text("Edit Skill");
 
             $.ajax({
                 type: "GET",
@@ -322,6 +323,7 @@
                                             </text>
                                     }
                             html += '</td>';
+                            $('#SkillCode').val(item.CodeGen);
                             Counter++;
                         });
 
@@ -411,5 +413,5 @@
 
     });
 
-
+  
 </script>

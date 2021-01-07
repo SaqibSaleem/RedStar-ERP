@@ -221,7 +221,7 @@
         }
         function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
+            $("#hdHeading").text("Edit Group");
 
             $.ajax({
                 type: "GET",
@@ -249,21 +249,44 @@
         }
         $(document).ready(function () {
             LoadData();
+            $("#typeform").validate({
+                rules: {
+                    Code: {
+                        required: true
+                    },
+                    Name: {
+                        required: true
+                    },
+                },
+                messages: {
+                    Code: {
+                        required: "Please fill this field",
+                    },
+                    Name: {
+                        required: "Please fill this field",
+                    },
+                }
+            });
           /*  $("p").click(function () {
             }*/
-            $('#typeform').submit(function (e) {
-              //  alert($("#btnSaveUpdate").text());
-                if ($("#btnSaveUpdate").text() == "Save") {
+         
+        });
+        $.validator.setDefaults({
+
+              submitHandler: function (e) {
+                  if ($("#btnSaveUpdate").text() == "Save") {
+                   
                     $('#example2').dataTable().fnClearTable();
                     $('#example2').dataTable().fnDestroy();
                     // alert($(this).serialize());
                     //   $('#example2').ajax.reload(null, false);
-                    e.preventDefault();
+                  //  e.preventDefault();
                     $.ajax({
                         type: "POST",
                         url: '/Group/SaveGroup',
-                        data: $(this).serialize(),
+                        data: $("#typeform").serialize(),
                         success: function (response) {
+                            Clearfields();
                             var html = '';
                             var Counter = 1;
                             $.each(response, function (key, item) {
@@ -287,7 +310,8 @@
                                     html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
                                             </text>
                                     }
-                                    html += '</td>';
+                                html += '</td>';
+                                $('#txtCode').val(item.CodeGen);
                                 Counter++;
                             });
 
@@ -316,12 +340,13 @@
                 else if ($("#btnSaveUpdate").text() == "Update") {
                     $('#example2').dataTable().fnClearTable();
                     $('#example2').dataTable().fnDestroy();
-                    e.preventDefault();
+                  
                     $.ajax({
                         type: "POST",
                         url: '/Group/UpdateGroup',
-                        data: $(this).serialize(),
+                        data: $("#typeform").serialize(),
                         success: function (response) {
+                            Clearfields();
                             var html = '';
                             var Counter = 1;
                             $.each(response, function (key, item) {
@@ -376,7 +401,18 @@
                     $("#btnSaveUpdate").text("Save");
 
                 }
-            });
-        });
 
+
+
+        } // submitHandler
+
+    });
+    function Clearfields() {
+
+        $('#txtCode').val(null);
+        $('#txtTypeName').val(null);
+        $('#txtDescription').val(null);
+        $("#chkStatus").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+    }
 </script>
