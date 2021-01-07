@@ -440,6 +440,8 @@
     <Content Include="Views\GatePass\Index.cshtml" />
     <Content Include="Views\GatePass\AddNewGatePass.cshtml" />
     <Content Include="Views\GatePass\PrintGatePassDetails.cshtml" />
+    <Content Include="Views\EmployeeLeaveApplication\EditEmployeeLeaveApplication.cshtml" />
+    <Content Include="Views\EmployeeLeaveApplication\AddEmployeeLeaveApplication.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

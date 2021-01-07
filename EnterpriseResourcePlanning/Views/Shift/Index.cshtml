@@ -86,7 +86,7 @@
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
                                         <div class="col-sm-9 icheck-primary">
-                                            <input type="checkbox" id="chkStatus" name="Status">
+                                            <input checked type="checkbox" id="chkStatus" name="Status">
                                             <label for="chkStatus">
                                             </label>
                                             
@@ -191,7 +191,7 @@
                         if (completedStartDate.getSeconds() < 10) {
                             comStartSec = "0" + completedStartDate.getSeconds();
                         }
-                       
+
                         html += '<td>' + completedStartDate.getHours() + ':' + comStartMin + ':' + comStartSec + '</td>';
                         var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
                         var comEndMin = "0";
@@ -204,7 +204,7 @@
                         }
                         html += '<td>' + completedEndDate.getHours() + ':' + comEndMin + ':' + comEndSec + '</td>';
 
-                     
+
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>' + item.sTwentyFourHour + '</td>';
                         html += '<td>';
@@ -259,6 +259,7 @@
                     dataType: "json",
                     success: function (response) {
                         LoadData();
+                        Clearfields();
                     }
                 });
 
@@ -278,7 +279,7 @@
                         $("#txtCode").val(item.Code);
                         $("#txtTypeName").val(item.Name);
                         $("#txtDescription").html(item.Description);
-                    
+
                         var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
                         var comStartMin = "";
                         var comStartHour = "";
@@ -331,155 +332,202 @@
                     ;
                 }
             });
-           
+
         }
+        function Clearfields() {
+        $('#ExpenseName').val(null);
+        $('#Code').val(null);
+        $('#txtStartTime').val(null);
+        $('#txtEndTime').val(null);
+        $('#Description').val(null);
+        $("#chkStatus").prop("checked", true);
+        $("#chkTwentyFour").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+    }
+
         $(document).ready(function () {
-            LoadData();
-          /*  $("p").click(function () {
-            }*/
-            $('#typeform').submit(function (e) {
-              //  alert($("#btnSaveUpdate").text());
-                if ($("#btnSaveUpdate").text() == "Save") {
-                    $('#example2').dataTable().fnClearTable();
-                    $('#example2').dataTable().fnDestroy();
-                    // alert($(this).serialize());
-                    //   $('#example2').ajax.reload(null, false);
-                    e.preventDefault();
-                    $.ajax({
-                        type: "POST",
-                        url: '/Shift/SaveShift',
-                        data: $(this).serialize(),
-                        success: function (response) {
-                            var html = '';
-                            var Counter = 1;
-                            $.each(response, function (key, item) {
-                                html += '<tr>';
-                                html += '<td>' + Counter + '</td>';
-                                html += '<td>' + item.Code + '</td>';
-                                html += '<td>' + item.Name + '</td>';
-                                html += '<td>' + item.Description + '</td>';
-                                var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
-                                var comStartMin = "0";
-                                if (completedStartDate.getMinutes() < 10) {
-                                    comStartMin = "0" + completedStartDate.getMinutes();
-                                }
-                                var comStartSec = "0";
-                                if (completedStartDate.getSeconds() < 10) {
-                                    comStartSec = "0" + completedStartDate.getSeconds();
-                                }
-                          //      alert(comStartSec);
-                                html += '<td>' + completedStartDate.getHours() + ' : ' + comStartMin + ' : ' + comStartSec + '</td>';
-                                var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
-
-                                html += '<td>' + completedEndDate.getHours() + ' : ' + completedEndDate.getMinutes() + ' : ' + completedEndDate.getSeconds() + '</td>';
-
-                                html += '<td>' + item.sStatus + '</td>';
-                                html += '<td>' + item.sTwentyFourHour + '</td>';
-                                html += '<td>';
-                                   @if (Session["EditRight"] as String == "True")
-                                     {
-                                          <text>
-                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
-                                            </text>
-                                    }
-                                    @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
-                                    html += '</td>';
-                                Counter++;
-                            });
-
-                            $('#tbCmsType').html(html);
-
-                            $('#example2').DataTable({
-                                dom: 'Bfrtip',
-                                buttons: [
-                                    'copyHtml5',
-                                    'excelHtml5',
-                                    'csvHtml5',
-                                    'pdfHtml5'
-                                ],
-                                "paging": true,
-                                "lengthChange": true,
-                                "searching": true,
-                                "ordering": true,
-                                "info": true,
-                                "autoWidth": false,
-                                "responsive": true,
-
-                            });
-                        }
-                    });
-                }
-                else if ($("#btnSaveUpdate").text() == "Update") {
-                    $('#example2').dataTable().fnClearTable();
-                    $('#example2').dataTable().fnDestroy();
-                    e.preventDefault();
-                    $.ajax({
-                        type: "POST",
-                        url: '/Shift/UpdateShift',
-                        data: $(this).serialize(),
-                        success: function (response) {
-                            var html = '';
-                            var Counter = 1;
-                            $.each(response, function (key, item) {
-                                html += '<tr>';
-                                html += '<td>' + Counter + '</td>';
-                                html += '<td>' + item.Code + '</td>';
-                                html += '<td>' + item.Name + '</td>';
-                                html += '<td>' + item.Description + '</td>';
-                                var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
-
-                                html += '<td>' + completedStartDate.getHours() + ' : ' + completedStartDate.getMinutes() + ' : ' + completedStartDate.getSeconds() + '</td>';
-                                var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
-                                
-                                html += '<td>' + completedEndDate.getHours() + ' : ' + completedEndDate.getMinutes() + ' : ' + completedEndDate.getSeconds() + '</td>';
-
-                                html += '<td>' + item.sStatus + '</td>';
-                                html += '<td>' + item.sTwentyFourHour + '</td>';
-                                  html += '<td>';
-                                   @if (Session["EditRight"] as String == "True")
-                                     {
-                                          <text>
-                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
-                                            </text>
-                                    }
-                                    @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                                    html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
-                                    html += '</td>';
-                                Counter++;
-                            });
-
-                            $('#tbCmsType').html(html);
-
-                            $('#example2').DataTable({
-                                dom: 'Bfrtip',
-                                buttons: [
-                                    'copyHtml5',
-                                    'excelHtml5',
-                                    'csvHtml5',
-                                    'pdfHtml5'
-                                ],
-                                "paging": true,
-                                "lengthChange": true,
-                                "searching": true,
-                                "ordering": true,
-                                "info": true,
-                                "autoWidth": false,
-                                "responsive": true,
-
-                            });
-                        }
-                    });
-                }
-            });
+        LoadData();
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
         });
+        $("#typeform").validate({
+            rules: {
+                Name: {
+                    required: true
+                },
+                Code: {
+                    required: true,
+                    email: false
+                },
+            },
+            messages: {
+                Name: {
+                    required: "Please fill this field",
+                },
+                Code: {
+                    required: "Please fill this field",
+                },
+            },
+
+        });
+        });
+
+    $.validator.setDefaults({
+
+              submitHandler: function (e) {
+            if ($("#btnSaveUpdate").text() == "Save") {
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "POST",
+                    url: '/Shift/SaveShift',
+                    data: $("#typeform").serialize(),
+                    success: function (response) {
+                        Clearfields();
+                        var html = '';
+                        var Counter = 1;
+                        $.each(response, function (key, item) {
+                            html += '<tr>';
+                            html += '<td>' + Counter + '</td>';
+                            html += '<td>' + item.Code + '</td>';
+                            html += '<td>' + item.Name + '</td>';
+                            html += '<td>' + item.Description + '</td>';
+                            var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
+                            var comStartMin = "0";
+                            if (completedStartDate.getMinutes() < 10) {
+                                comStartMin = "0" + completedStartDate.getMinutes();
+                            }
+                            var comStartSec = "0";
+                            if (completedStartDate.getSeconds() < 10) {
+                                comStartSec = "0" + completedStartDate.getSeconds();
+                            }
+                            //      alert(comStartSec);
+                            html += '<td>' + completedStartDate.getHours() + ' : ' + comStartMin + ' : ' + comStartSec + '</td>';
+                            var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
+
+                            html += '<td>' + completedEndDate.getHours() + ' : ' + completedEndDate.getMinutes() + ' : ' + completedEndDate.getSeconds() + '</td>';
+
+                            html += '<td>' + item.sStatus + '</td>';
+                            html += '<td>' + item.sTwentyFourHour + '</td>';
+                            html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                            @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                            html += '</td>';
+                            Counter++;
+                        });
+
+                        $('#tbCmsType').html(html);
+
+                        $('#example2').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+
+                        });
+                    }
+                });
+            }
+            else if ($("#btnSaveUpdate").text() == "Update") {
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "POST",
+                    url: '/Shift/UpdateShift',
+                    data: $("#typeform").serialize(),
+                    success: function (response) {
+                        Clearfields();
+                        var html = '';
+                        var Counter = 1;
+                        $.each(response, function (key, item) {
+                            html += '<tr>';
+                            html += '<td>' + Counter + '</td>';
+                            html += '<td>' + item.Code + '</td>';
+                            html += '<td>' + item.Name + '</td>';
+                            html += '<td>' + item.Description + '</td>';
+                            var completedStartDate = new Date(parseInt(item.StartTime.replace("/Date(", "").replace(")/")));
+
+                            html += '<td>' + completedStartDate.getHours() + ' : ' + completedStartDate.getMinutes() + ' : ' + completedStartDate.getSeconds() + '</td>';
+                            var completedEndDate = new Date(parseInt(item.EndTime.replace("/Date(", "").replace(")/")));
+
+                            html += '<td>' + completedEndDate.getHours() + ' : ' + completedEndDate.getMinutes() + ' : ' + completedEndDate.getSeconds() + '</td>';
+
+                            html += '<td>' + item.sStatus + '</td>';
+                            html += '<td>' + item.sTwentyFourHour + '</td>';
+                            html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                            @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                            html += '</td>';
+                            Counter++;
+                        });
+
+                        $('#tbCmsType').html(html);
+
+                        $('#example2').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+
+                        });
+                    }
+                });
+            }
+
+
+
+        } // submitHandler
+
+    });
+
+
+
+
+
+
+
+  
 
 </script>
