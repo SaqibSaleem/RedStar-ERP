@@ -82,6 +82,7 @@
     <Compile Include="ItemTypeBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PurchaseOrderBL.cs" />
+    <Compile Include="SaleOrderBL.cs" />
     <Compile Include="StoreBL.cs" />
     <Compile Include="StoreRequisitionBL.cs" />
     <Compile Include="StoreRequisitionIssueItemBL.cs" />
