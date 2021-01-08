@@ -73,6 +73,8 @@
     <Compile Include="AttributeBO.cs" />
     <Compile Include="BrandBO.cs" />
     <Compile Include="CategoryBO.cs" />
+    <Compile Include="CustomerBO.cs" />
+    <Compile Include="CustomerTypeBO.cs" />
     <Compile Include="DiscountTypeBO.cs" />
     <Compile Include="GatePassBO.cs" />
     <Compile Include="GRNOrderBO.cs" />

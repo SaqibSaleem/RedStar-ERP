@@ -190,6 +190,8 @@
     <Compile Include="Controllers\InventoryManagment\AttributeManagement\AttributeController.cs" />
     <Compile Include="Controllers\InventoryManagment\BrandManagement\BrandController.cs" />
     <Compile Include="Controllers\InventoryManagment\CategoryManagement\InvCategoryController.cs" />
+    <Compile Include="Controllers\InventoryManagment\CustomerManagement\CustomerController.cs" />
+    <Compile Include="Controllers\InventoryManagment\CustomerManagement\CustomerTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\DiscountTypeManagement\DiscountTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\GatePassManagement\GatePassController.cs" />
     <Compile Include="Controllers\InventoryManagment\GatePassManagement\InvVehicleController.cs" />
@@ -442,6 +444,8 @@
     <Content Include="Views\GatePass\PrintGatePassDetails.cshtml" />
     <Content Include="Views\EmployeeLeaveApplication\EditEmployeeLeaveApplication.cshtml" />
     <Content Include="Views\EmployeeLeaveApplication\AddEmployeeLeaveApplication.cshtml" />
+    <Content Include="Views\CustomerType\Index.cshtml" />
+    <Content Include="Views\Customer\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

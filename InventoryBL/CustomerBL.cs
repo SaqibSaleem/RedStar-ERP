@@ -1,0 +1,224 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using DBConnect.Models.DL.DataAccess;
+using System.Data.SqlClient;
+using System.Data;
+using InventoryBO;
+
+namespace InventoryBL
+{
+    public class CustomerBL
+    {
+        public List<CustomerBO> LoadCustomer()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_customer_load";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<CustomerBO> lst = new List<CustomerBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CustomerBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        CustomerName = dr["CustomerName"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        CustomerTypeName = dr["CustomerTypeName"].ToString(),
+                        CustomerTypeId = Convert.ToInt32(dr["CustomerTypeId"].ToString()),
+                        MobileNo = dr["MobileNo"].ToString(),
+                        PhoneNo = dr["PhoneNo"].ToString(),
+                        EmailAddress = dr["EmailAddress"].ToString(),
+                        TempAddress = dr["TempAddress"].ToString(),
+                        PermanentAddress = dr["PermanentAddress"].ToString(),
+                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<CustomerBO> SaveCustomer(CustomerBO objCustomerBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_customer_insert";
+
+            sqlCmd.Parameters.AddWithValue("@CustomerTypeId", objCustomerBO.CustomerTypeId);
+            sqlCmd.Parameters.AddWithValue("@CustomerTypeName", objCustomerBO.CustomerTypeName);
+            sqlCmd.Parameters.AddWithValue("@CustomerName", objCustomerBO.CustomerName);
+            sqlCmd.Parameters.AddWithValue("@MobileNo", objCustomerBO.MobileNo);
+            sqlCmd.Parameters.AddWithValue("@PhoneNo", objCustomerBO.PhoneNo);
+            sqlCmd.Parameters.AddWithValue("@EmailAddress", objCustomerBO.EmailAddress);
+            sqlCmd.Parameters.AddWithValue("@TempAddress", objCustomerBO.TempAddress);
+            sqlCmd.Parameters.AddWithValue("@PermanentAddress", objCustomerBO.PermanentAddress);
+            sqlCmd.Parameters.AddWithValue("@OpeningBalance", objCustomerBO.OpeningBalance);
+            sqlCmd.Parameters.AddWithValue("@Status", objCustomerBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", objCustomerBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", objCustomerBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<CustomerBO> lst = new List<CustomerBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CustomerBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        CustomerName = dr["CustomerName"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        CustomerTypeName = dr["CustomerTypeName"].ToString(),
+                        CustomerTypeId = Convert.ToInt32(dr["CustomerTypeId"].ToString()),
+                        MobileNo = dr["MobileNo"].ToString(),
+                        PhoneNo = dr["PhoneNo"].ToString(),
+                        EmailAddress = dr["EmailAddress"].ToString(),
+                        TempAddress = dr["TempAddress"].ToString(),
+                        PermanentAddress = dr["PermanentAddress"].ToString(),
+                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<CustomerBO> UpdateCustomer(CustomerBO objCustomerBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_customer_Update";
+            sqlCmd.Parameters.AddWithValue("@Id", objCustomerBO.Id);
+            sqlCmd.Parameters.AddWithValue("@CustomerTypeId", objCustomerBO.CustomerTypeId);
+            sqlCmd.Parameters.AddWithValue("@CustomerTypeName", objCustomerBO.CustomerTypeName);
+            sqlCmd.Parameters.AddWithValue("@CustomerName", objCustomerBO.CustomerName);
+            sqlCmd.Parameters.AddWithValue("@MobileNo", objCustomerBO.MobileNo);
+            sqlCmd.Parameters.AddWithValue("@PhoneNo", objCustomerBO.PhoneNo);
+            sqlCmd.Parameters.AddWithValue("@EmailAddress", objCustomerBO.EmailAddress);
+            sqlCmd.Parameters.AddWithValue("@TempAddress", objCustomerBO.TempAddress);
+            sqlCmd.Parameters.AddWithValue("@PermanentAddress", objCustomerBO.PermanentAddress);
+            sqlCmd.Parameters.AddWithValue("@OpeningBalance", objCustomerBO.OpeningBalance);
+            sqlCmd.Parameters.AddWithValue("@Status", objCustomerBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", objCustomerBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", objCustomerBO.ModifiedDate);
+
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<CustomerBO> lst = new List<CustomerBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CustomerBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        CustomerName = dr["CustomerName"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        CustomerTypeName = dr["CustomerTypeName"].ToString(),
+                        CustomerTypeId = Convert.ToInt32(dr["CustomerTypeId"].ToString()),
+                        MobileNo = dr["MobileNo"].ToString(),
+                        PhoneNo = dr["PhoneNo"].ToString(),
+                        EmailAddress = dr["EmailAddress"].ToString(),
+                        TempAddress = dr["TempAddress"].ToString(),
+                        PermanentAddress = dr["PermanentAddress"].ToString(),
+                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<CustomerBO> DeleteCustomer(CustomerBO objCustomerBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_customer_delete";
+            sqlCmd.Parameters.AddWithValue("@Id", objCustomerBO.Id);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<CustomerBO> lst = new List<CustomerBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CustomerBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                        // Status = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<CustomerBO> LoadCustomerById(CustomerBO objCustomerBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_customer_load_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", objCustomerBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            List<CustomerBO> lst = new List<CustomerBO>();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CustomerBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        CustomerName = dr["CustomerName"].ToString(),
+                        Status =Convert.ToInt32(dr["Status"].ToString()),
+                        CustomerTypeName = dr["CustomerTypeName"].ToString(),
+                        CustomerTypeId = Convert.ToInt32(dr["CustomerTypeId"].ToString()),
+                        MobileNo = dr["MobileNo"].ToString(),
+                        PhoneNo = dr["PhoneNo"].ToString(),
+                        EmailAddress = dr["EmailAddress"].ToString(),
+                        TempAddress = dr["TempAddress"].ToString(),
+                        PermanentAddress = dr["PermanentAddress"].ToString(),
+                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataTable LoadActiveCustomer()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_customer_lookup";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
+       
+    }
+}
