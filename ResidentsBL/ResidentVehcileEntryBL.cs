@@ -95,7 +95,8 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@VehicleImage", pObjResidentVechileEntryBO.VechileImage);
             sqlCmd.Parameters.AddWithValue("@CNICImage", pObjResidentVechileEntryBO.CNICImage);
             sqlCmd.Parameters.AddWithValue("@RemoteId", pObjResidentVechileEntryBO.Id);
-            
+            sqlCmd.Parameters.AddWithValue("@VehicleTypeId", pObjResidentVechileEntryBO.VehicleTypeId);
+            sqlCmd.Parameters.AddWithValue("@VehicleTypeName", pObjResidentVechileEntryBO.VehicleTypeName);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             List<ResidentVechileEntryBO> lst = new List<ResidentVechileEntryBO>();

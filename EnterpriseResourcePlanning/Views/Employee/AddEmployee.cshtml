@@ -180,7 +180,7 @@
                                             </div>
                                         </div>
                                         <div class="col-md-3">
-                                         
+
                                         </div>
                                         <!-- /.col -->
                                     </div>
@@ -189,7 +189,7 @@
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label>CNIC</label><span style="color:red" class="required">*</span>
-                                                <input type="text" class="form-control" id="txtCNIC" name="txtCNIC"  placeholder="CNIC"  type="text" data-inputmask="'mask': '99999-9999999-9'">
+                                                <input type="text" class="form-control" id="txtCNIC" name="txtCNIC" placeholder="CNIC" type="text" data-inputmask="'mask': '99999-9999999-9'">
                                             </div>
 
 
@@ -217,6 +217,65 @@
 
                                         </div>
 
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Current Address</label><span style="color:red" class="required">*</span>
+                                                <textarea class="form-control" id="txtTempAddress" name="txtTempAddress"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Permanent Address</label><span style="color:red" class="required">*</span>
+                                                <textarea class="form-control" id="txtPerAddress" name="txtPerAddress"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Nationality</label><span style="color:red" class="required">*</span>
+                                                <select id="" name="cmbNationality" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                    <option value="-1" selected="selected">Select Nationality</option>
+                                                    @foreach (System.Data.DataRow drNationality in (dtHrNationality as System.Data.DataTable).Rows)
+                                                    {
+                                                        <option value="@drNationality["Id"].ToString()">@drNationality["Nationality"].ToString()</option>
+                                                    }
+                                                </select>
+                                                <input type="hidden" name="txtNationality" id="txtNationality" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+
+                                            <div class="form-group">
+                                                <label>Religion</label><span style="color:red" class="required">*</span>
+                                                <select id="cmbReligion" name="cmbReligion" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="-1" selected="selected">Select Religion</option>
+
+                                                    @foreach (System.Data.DataRow drReligious in (dtHrReligious as System.Data.DataTable).Rows)
+                                                    {
+                                                        <option value="@drReligious["Id"].ToString()">@drReligious["ReligionName"].ToString()</option>
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="txtRegligion" id="txtRegligion" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Martial Status</label><span style="color:red" class="required">*</span>
+                                                <select id="cmbMartialStatus" name="cmbMartialStatus" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                    <option value="-1" selected="selected">Select Martial Status</option>
+                                                    <option value="Signle">Single</option>
+                                                    <option value="Married">Married</option>
+                                                    <option value="Divorce">Divorce</option>
+
+                                                </select>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-2">
@@ -319,86 +378,19 @@
 
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label>Current Address</label><span style="color:red" class="required">*</span>
-                                                <textarea class="form-control" id="txtTempAddress" name="txtTempAddress"></textarea>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label>Permanent Address</label><span style="color:red" class="required">*</span>
-                                                <textarea class="form-control" id="txtPerAddress" name="txtPerAddress"></textarea>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label>Nationality</label><span style="color:red" class="required">*</span>
-                                                <select id="" name="cmbNationality" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
 
-                                                    <option value="-1" selected="selected">Select Nationality</option>
-                                                    @foreach (System.Data.DataRow drNationality in (dtHrNationality as System.Data.DataTable).Rows)
-                                                    {
-                                                        <option value="@drNationality["Id"].ToString()">@drNationality["Nationality"].ToString()</option>
-                                                    }
-                                                </select>
-                                                <input type="hidden" name="txtNationality" id="txtNationality" />
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-
-                                            <div class="form-group">
-                                                <label>Religion</label><span style="color:red" class="required">*</span>
-                                                <select id="cmbReligion" name="cmbReligion" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                    <option value="-1" selected="selected">Select Religion</option>
-
-                                                    @foreach (System.Data.DataRow drReligious in (dtHrReligious as System.Data.DataTable).Rows)
-                                                    {
-                                                        <option value="@drReligious["Id"].ToString()">@drReligious["ReligionName"].ToString()</option>
-                                                    }
-
-                                                </select>
-                                                <input type="hidden" name="txtRegligion" id="txtRegligion" />
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                <label>Martial Status</label><span style="color:red" class="required">*</span>
-                                                <select id="cmbMartialStatus" name="cmbMartialStatus" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-
-                                                    <option value="-1" selected="selected">Select Martial Status</option>
-                                                    <option value="Signle">Single</option>
-                                                    <option value="Married">Married</option>
-                                                    <option value="Divorce">Divorce</option>
-
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
                                     <div class="row">
                                         <div class="col-md-4">
 
                                             <div class="form-group">
-                                                <label>Employee Type</label><span style="color:red" class="required">*</span>
-                                                <select id="cmbJobStatus" name="cmbJobStatus" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                    <option value="-1" selected="selected">Select Type</option>
 
-                                                    @foreach (System.Data.DataRow drEmployeeType in (dtEmployeeType as System.Data.DataTable).Rows)
-                                                    {
-                                                        <option value="@drEmployeeType["Id"].ToString()">@drEmployeeType["Name"].ToString()</option>
-                                                    }
-
-                                                </select>
                                                 <input type="hidden" name="txtRegligion" id="txtRegligion" />
                                             </div>
                                         </div>
 
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <label>Active/Inactive</label><span style="color:red" class="required">*</span>
+                                                <label>Active</label><span style="color:red" class="required">*</span>
 
                                                 <div class="icheck-primary">
                                                     <input type="checkbox" checked id="chkEmployeeStatus" name="chkEmployeeStatus">
@@ -584,6 +576,20 @@
                                                                     </div>
 
                                                                 </div>
+                                                                <div class="col-md-4">
+                                                                    <div class="form-group">
+                                                                        <label>Employee Type</label><span style="color:red" class="required">*</span>
+                                                                        <select id="cmbJobStatus" name="cmbJobStatus" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                                            <option value="-1" selected="selected">Select Type</option>
+
+                                                                            @foreach (System.Data.DataRow drEmployeeType in (dtEmployeeType as System.Data.DataTable).Rows)
+                                                                            {
+                                                                                <option value="@drEmployeeType["Id"].ToString()">@drEmployeeType["Name"].ToString()</option>
+                                                                            }
+
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                         <div class="tab-pane fade" id="customjobinfo" role="tabpanel" aria-labelledby="education">
@@ -631,8 +637,9 @@
                                                             <div class="row">
                                                                 <div class="col-md-6">
                                                                     <div class="form-group row">
-                                                                        <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Completion Year
-                                                                            
+                                                                        <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">
+                                                                            Completion Year
+
                                                                         </label>
                                                                         <div class="col-md-5 col-lg-5 col-sm-5">
                                                                             <input type="number" class="form-control" id="txtCompletionYear" name="txtCompletionYear" placeholder="Completion Year">
@@ -642,8 +649,9 @@
                                                                 </div>
                                                                 <div class="col-md-6">
                                                                     <div class="form-group row">
-                                                                        <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Degree Level
-                                                                           
+                                                                        <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">
+                                                                            Degree Level
+
                                                                         </label>
                                                                         <div class="col-md-5 col-lg-5 col-sm-5">
                                                                             <input type="text" class="form-control" id="txtDegreeLevel" name="txtDegreeLevel" placeholder="Degree Level">
@@ -919,7 +927,7 @@
                                                                 </div>
                                                                 <div class="col-md-6">
                                                                     <div class="form-group">
-                                                                       
+
                                                                         <select id="cmbSkills" name="cmbSkills" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
 
                                                                             <option value="" selected="selected">Select Skills</option>
@@ -942,7 +950,7 @@
                                                                 </div>
                                                                 <div class="col-md-2">
                                                                     <div class="form-group">
-                                                                    
+
                                                                         <button type="button" name="btnAddSkills" id="btnAddSkills" class="btn btn-primary">Add</button>
                                                                     </div>
                                                                 </div>
@@ -956,15 +964,13 @@
                                                                                 <th>Sr</th>
                                                                                 <th>Skills</th>
                                                                                 <th></th>
-                                                                                
+
 
                                                                             </tr>
 
 
                                                                         </thead>
-                                                                        <tbody  id="tbskills">
-                                                                            
-                                                                        </tbody>
+                                                                        <tbody id="tbskills"></tbody>
                                                                     </table>
 
                                                                 </div>

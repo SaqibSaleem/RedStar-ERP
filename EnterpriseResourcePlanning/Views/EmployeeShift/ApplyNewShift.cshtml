@@ -108,13 +108,13 @@
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Start Time</label>
-                                                    <input class="form-control" type="time" name="txtStartTime" id="txtStartTime" />
+                                                    <input class="form-control" type="time" name="txtStartTime" id="txtStartTime" readonly />
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>End Time</label>
-                                                    <input class="form-control" type="time" name="txtEndTime" id="txtEndTime" />
+                                                    <input class="form-control" type="time" name="txtEndTime" id="txtEndTime" readonly />
 
                                                 </div>
                                             </div>
@@ -210,7 +210,7 @@
             var vEndDate = $("#txtEndDate").val();
           //  alert(vStartDate);
             if (FactoryId == -1) {
-                alert("Please Select Factory");
+                alert("Please Select Company");
                 return;
             }
             if (GrroupId == -1) {
@@ -337,8 +337,7 @@
             $("#txtGroup").val('');
             $('#cmbGroup')
                 .empty()
-                .append('<option selected="selected" value="-1">Select Group</option>')
-                ;
+                .append('<option selected="selected" value="-1">Select Group</option>');
             var FactoryId = $("#cmbFactory").val();
          
              $.ajax({
@@ -451,6 +450,22 @@
        /* $("#cmbShiftEmp").change(function () {
             alert("test");
         });*/
+        $("#typeform").validate({
+            rules: {
+                
+                txtRelationTime: {
+                  
+                    min: 0
+                },
+                txtEndDate: {
+                    greaterThan:"#txtStartDate"
+                }
+            },
+            messages: {
+               
+            },
+
+        });
     });
     function LoadShiftById(CounterId) {
         var sControlId = "cmbShiftEmp" + CounterId

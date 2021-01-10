@@ -21,5 +21,7 @@ namespace ResidentbBO
         public int ModifedBy { set; get; }
         public string EntryInOut { set; get; }
         public byte[] CNICImage { set; get; }
+        public int VehicleTypeId { set; get; }
+        public string VehicleTypeName { set; get; }
     }
 }
