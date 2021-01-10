@@ -1,7 +1,4 @@
-﻿@{
-    var blnStatus = true;
-
-}
+﻿
 <div class="content-wrapper">
     @if (ViewData["LeaveApplicationLookup"] != null)
     {
@@ -40,7 +37,7 @@
                                 @if (Session["AddRight"] as String == "True")
                                 {
                                     <div class="card-header">
-                                        <h3 class="card-title" id="hdHeading">Add New Leave Application</h3>
+                                        <a href="~/EmployeeLeaveApplication/AddEmployeeLeaveApplication">  <h3 class="card-title" id="hdHeading">Add New Application</h3></a>
                                     </div>
                                 }
                                 else
@@ -51,7 +48,7 @@
                                 }
                                 <!-- /.card-header -->
                                 <!-- form start -->
-                                <form class="form-horizontal" method="post" id="typeform">
+                                <!--<form class="form-horizontal" method="post" id="typeform">
                                     <div class="card-body">
                                         <div class="row">
                                             <div class="col-md-6">
@@ -74,7 +71,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Employee Name</label>
-                                                    <select id="cmbEmployee" name="cmbEmployee" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select disabled id="cmbEmployee" name="cmbEmployee" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
 
                                                         <option value="-1" selected="selected">Select Employee</option>
                                                         @foreach (System.Data.DataRow drEmployee in (dtHrEmployee as System.Data.DataTable).Rows)
@@ -111,7 +108,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>From Date</label>
-
+                                                    <input type="hidden" class="form-control" id="hdId" name="hdId">
                                                     <input type="date" name="txtFromDate" id="txtFromDate" class="form-control" />
 
                                                 </div>
@@ -171,9 +168,9 @@
 
                                             </div>
                                         </div>
-                                    </div>
+                                    </div>-->
                                     <!-- /.card-body -->
-                                    <div class="card-footer">
+                                    <!--<div class="card-footer">
                                         @if (Session["AddRight"] as String == "True")
                                         {
                                             <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
@@ -183,9 +180,9 @@
                                             <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
                                         }
                                         <button type="submit" class="btn btn-default float-right">Cancel</button>
-                                    </div>
+                                    </div>-->
                                     <!-- /.card-footer -->
-                                </form>
+                                <!--</form>-->
                             </div>
                         }
                     </div>
@@ -212,6 +209,7 @@
                                                 <th>First/Second</th>
                                                 <th>Leave Status</th>
                                                 <th>Total Leaves</th>
+                                                <th>Status</th>
                                                 <th>Manage</th>
                                             </tr>
                                         </thead>
@@ -262,11 +260,12 @@
                                 html += '<td>' + item.FirstSecondHalf + '</td>'
                                 html += '<td>' + item.FirstSecondHalf + '</td>';
                                 html += '<td>' + item.TotalLeaves + '</td>';
+                                html += '<td>' + item.sStatus + '</td>';
                                   html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
                                      {
                                           <text>
-                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                html += ' <a href="EmployeeLeaveApplication/EditEmployeeLeaveApplication/' + item.Id + '">Edit</a>';
                                             </text>
                                     }
                                     @if (Session["DeleteRight"] as String == "True")
@@ -301,9 +300,47 @@
                         }
                     });
     }
-    function EditRecord() {
+    //function EditRecord(Id) {
+    //    $("#btnSaveUpdate").text("Update");
+    //    $("#hdHeading").text("Edit Type");
 
-    }
+    //    $.ajax({
+    //        type: "GET",
+    //        url: '/EmployeeLeaveApplication/LoadEmployeeLeaveApplicationById/' + Id,
+    //        contentType: "application/json;charset=utf-8",
+    //        dataType: "json",
+    //        success: function (response) {
+    //            $.each(response, function (key, item) {
+    //                $("#hdId").val(item.Id);
+    //                //$("#cmbControlNumber").val(item.EmployeeId);
+    //                //alert($("#cmbControlNumber").val());
+    //                $("#txtControlNo").val(item.EmployeeCode);
+    //                $("#txtEmployeeName").val(item.EmployeeName);
+    //                alert($("#txtEmployeeName").val());
+    //                //("#cmbLeaveType").val(item.LeaveTypeId);
+    //                //alert($("#cmbLeaveType").val());
+    //                //$("#txtLeaveType").val(item.LeaveTypeName);
+    //                //alert($("#txtLeaveType").val());
+    //                //$("#txtFromDate").val(item.FromDate);
+    //                //alert($("#txtFromDate").val());
+    //                //$("#txtToDate").val(item.ToDate);
+    //                //alert($("#txtToDate").val());
+    //                //$("#cmbLeaveFullHalf").val(item.LeaveStatus);
+    //                //alert($("#cmbLeaveFullHalf").val());
+    //                //$("#cmbLeaveFirstSecond").val(item.FirstSecondHalf);
+    //                //alert($("#cmbLeaveFirstSecond").val());
+    //                //$("#cmbLeaveStatus").val(item.sStatus);
+    //                //alert($("#cmbLeaveStatus").val());
+    //                //$("#txtRemarks").val(item.Remarks);
+    //                //alert($("#txtRemarks").val());
+    //                //  $("#chkStatus").ch
+                    
+    //            });
+    //            ;
+    //        }
+    //    });
+    //}
+
     $(document).ready(function () {
         LoadData();
         $('.select2').select2()
@@ -370,6 +407,7 @@
                                 html += '<td>' + item.FirstSecondHalf + '</td>'
                                 html += '<td>' + item.FirstSecondHalf + '</td>';
                                 html += '<td>' + item.TotalLeaves + '</td>';
+                                html += '<td>' + item.sStatus + '</td>';
                                   html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
                                      {
@@ -414,7 +452,27 @@
         });
 
 
-        });
+    });
+    function DeleteRecord(Id) {
+        var result = confirm("Are you sure want to delete?");
+        if (result) {
+            //Logic to delete the item
+
+            $('#example2').dataTable().fnClearTable();
+            $('#example2').dataTable().fnDestroy();
+            $.ajax({
+                type: "GET",
+                url: '/EmployeeLeaveApplication/DeleteEmployeeLeaveApplication/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    LoadData();
+                    Clearfields();
+                }
+            });
+
+        }
+    }
 
 </script>
 <style>

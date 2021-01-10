@@ -201,6 +201,8 @@
     <Compile Include="Controllers\InventoryManagment\AttributeManagement\AttributeController.cs" />
     <Compile Include="Controllers\InventoryManagment\BrandManagement\BrandController.cs" />
     <Compile Include="Controllers\InventoryManagment\CategoryManagement\InvCategoryController.cs" />
+    <Compile Include="Controllers\InventoryManagment\CustomerManagement\CustomerController.cs" />
+    <Compile Include="Controllers\InventoryManagment\CustomerManagement\CustomerTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\DiscountTypeManagement\DiscountTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\GatePassManagement\GatePassController.cs" />
     <Compile Include="Controllers\InventoryManagment\GatePassManagement\InvVehicleController.cs" />
@@ -208,6 +210,7 @@
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemTypeManagement\ItemTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\PurchaseOrderManagement\InvPurchaseOrderController.cs" />
+    <Compile Include="Controllers\InventoryManagment\SaleOrder Management\SaleOrderController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreManagement\StoreController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreRequisitionIssueItemManagement\StoreRequisitionIssueItemController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreRequisitionManagement\StoreRequisitionController.cs" />
@@ -452,6 +455,13 @@
     <Content Include="Views\GatePass\Index.cshtml" />
     <Content Include="Views\GatePass\AddNewGatePass.cshtml" />
     <Content Include="Views\GatePass\PrintGatePassDetails.cshtml" />
+    <Content Include="Views\EmployeeLeaveApplication\EditEmployeeLeaveApplication.cshtml" />
+    <Content Include="Views\EmployeeLeaveApplication\AddEmployeeLeaveApplication.cshtml" />
+    <Content Include="Views\CustomerType\Index.cshtml" />
+    <Content Include="Views\Customer\Index.cshtml" />
+    <Content Include="Views\SaleOrder\Index.cshtml" />
+    <Content Include="Views\SaleOrder\AddNewSaleOrder.cshtml" />
+    <Content Include="Views\SaleOrder\PrintSaleOrderDetails.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

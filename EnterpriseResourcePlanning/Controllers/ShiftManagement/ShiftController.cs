@@ -52,8 +52,23 @@ namespace EnterpriseResourcePlanning.Controllers.ShiftManagement
             shift.Code = collection["Code"];
             shift.Name = collection["Name"];
             shift.Description = collection["Description"];
-            shift.StartTime =Convert.ToDateTime(collection["txtStartTime"]);
-            shift.EndTime = Convert.ToDateTime(collection["txtEndTime"]);
+            if (collection["txtStartTime"].ToString()== "")
+            {
+                shift.StartTime = System.DateTime.Now;
+            }
+            else
+            {
+                shift.StartTime = Convert.ToDateTime(collection["txtStartTime"]);
+            }
+            if (collection["txtEndTime"].ToString() == "")
+            {
+                shift.EndTime = System.DateTime.Now;
+            }
+            else
+            {
+                shift.EndTime = Convert.ToDateTime(collection["txtEndTime"]);
+            }
+            
 
             if (collection["Status"] == null)
             {

@@ -73,6 +73,8 @@
     <Compile Include="AttributeBO.cs" />
     <Compile Include="BrandBO.cs" />
     <Compile Include="CategoryBO.cs" />
+    <Compile Include="CustomerBO.cs" />
+    <Compile Include="CustomerTypeBO.cs" />
     <Compile Include="DiscountTypeBO.cs" />
     <Compile Include="GatePassBO.cs" />
     <Compile Include="GRNOrderBO.cs" />
@@ -80,6 +82,7 @@
     <Compile Include="ItemTypeBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PurchaseOrderBO.cs" />
+    <Compile Include="SaleOrderBO.cs" />
     <Compile Include="StoreBO.cs" />
     <Compile Include="StoreRequisitionBO.cs" />
     <Compile Include="StoreRequisitionDetailBO.cs" />

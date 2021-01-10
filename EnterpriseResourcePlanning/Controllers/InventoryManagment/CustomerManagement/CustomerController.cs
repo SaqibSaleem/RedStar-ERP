@@ -1,0 +1,142 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using SecurityBO;
+using SecurityBL;
+using System.Data;
+using InventoryBL;
+using InventoryBO;
+
+namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerManagement
+{
+    public class CustomerController : Controller
+    {
+        // GET: Customer
+        public ActionResult Index()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 90084;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+
+
+            CustomerBL objCustomerBL = new CustomerBL();
+            DataTable dt = objCustomerBL.LoadActiveCustomer();
+            ViewData["Customer"] = dt;
+
+            ViewData["leftmenuDashboard"] = "";
+            ViewData["leftmenuAttendance"] = "";
+            ViewData["leftmenuAttendanceOpen"] = "";
+            ViewData["leftmenuHRIS"] = "active";
+            ViewData["leftmenuHRISOpen"] = "menu-open";
+            ViewData["leftmenuPAYROLL"] = "";
+            ViewData["leftmenuLOAN"] = "";
+            ViewData["leftmenuINVENTORY"] = "";
+            ViewData["leftmenuCosting"] = "";
+            ViewData["leftmenuVisitor"] = "";
+            ViewData["leftmenuSecurity"] = "";
+
+            ViewData["leftmenuHRISDep"] = "active";
+            ViewData["leftmenuAttLeaveType"] = "";
+            return View();
+        }
+        [HttpGet]
+        public ActionResult LoadCustomer()
+        {
+            CustomerBL CustomerBL = new CustomerBL();
+            return Json(CustomerBL.LoadCustomer(), JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult SaveCustomer(FormCollection collection)
+        {
+            CustomerBO CustomerBO = new CustomerBO();
+            CustomerBO.OpeningBalance = Convert.ToDouble(collection["OpeningBalance"]);
+            if (collection["Status"] == null)
+            {
+                CustomerBO.Status = 0;
+            }
+            else if (collection["Status"].ToString() == "on")
+            {
+                CustomerBO.Status = 1;
+            }
+            CustomerBO.CustomerTypeId = Convert.ToInt32(collection["CustomerTypeId"]);
+            CustomerBO.CustomerTypeName = collection["CustomerTypeName"];
+            CustomerBO.CustomerName = collection["CustomerName"];
+            CustomerBO.MobileNo = collection["MobileNo"];
+            CustomerBO.PhoneNo = collection["PhoneNo"];
+            CustomerBO.EmailAddress = collection["EmailAddress"];
+            CustomerBO.TempAddress = collection["TempAddress"];
+            CustomerBO.PermanentAddress = collection["PermanentAddress"];
+            CustomerBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            CustomerBO.CreatedDate = System.DateTime.Now;
+            CustomerBL CustomerBL = new CustomerBL();
+            return Json(CustomerBL.SaveCustomer(CustomerBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpGet]
+        public ActionResult LoadCustomerById(string id)
+        {
+            CustomerBO CustomerBO = new CustomerBO();
+            CustomerBO.Id = Convert.ToInt32(id);
+
+            CustomerBL CustomerBL = new CustomerBL();
+            return Json(CustomerBL.LoadCustomerById(CustomerBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpGet]
+        public ActionResult DeleteCustomer(string id)
+        {
+            CustomerBO CustomerBO = new CustomerBO();
+            CustomerBO.Id = Convert.ToInt32(id);
+
+            CustomerBL CustomerBL = new CustomerBL();
+            return Json(CustomerBL.DeleteCustomer(CustomerBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult UpdateCustomer(FormCollection collection)
+        {
+            CustomerBO CustomerBO = new CustomerBO();
+            CustomerBO.Id = Convert.ToInt32(collection["hdId"]);
+            CustomerBO.OpeningBalance = Convert.ToDouble(collection["OpeningBalance"]);
+            if (collection["Status"] == null)
+            {
+                CustomerBO.Status = 0;
+            }
+            else if (collection["Status"].ToString() == "on")
+            {
+                CustomerBO.Status = 1;
+            }
+            CustomerBO.CustomerTypeId = Convert.ToInt32(collection["CustomerTypeId"]);
+            CustomerBO.CustomerTypeName = collection["CustomerTypeName"];
+            CustomerBO.CustomerName = collection["CustomerName"];
+            CustomerBO.MobileNo = collection["MobileNo"];
+            CustomerBO.PhoneNo = collection["PhoneNo"];
+            CustomerBO.EmailAddress = collection["EmailAddress"];
+            CustomerBO.TempAddress = collection["TempAddress"];
+            CustomerBO.PermanentAddress = collection["PermanentAddress"];
+            CustomerBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
+            CustomerBO.ModifiedDate = System.DateTime.Now;
+
+            CustomerBL CustomerBL = new CustomerBL();
+            return Json(CustomerBL.UpdateCustomer(CustomerBO), JsonRequestBehavior.AllowGet);
+        }
+    }
+}
