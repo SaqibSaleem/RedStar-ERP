@@ -258,6 +258,7 @@
     <Compile Include="Controllers\Setting\FactoryController.cs" />
     <Compile Include="Controllers\Setting\HeaderSliderImageController.cs" />
     <Compile Include="Controllers\Setting\MessageEmailController.cs" />
+    <Compile Include="Controllers\Setting\PaymentTypeController.cs" />
     <Compile Include="Controllers\ShiftManagement\EmployeeShiftController.cs" />
     <Compile Include="Controllers\ShiftManagement\ShiftController.cs" />
     <Compile Include="Controllers\SkillManagement\SkillController.cs" />
@@ -478,6 +479,7 @@
     <Content Include="Views\EmployeeAttendance\AttendanceStatusReport.cshtml" />
     <Content Include="Views\EmployeeAttendance\AttendanceReport.cshtml" />
     <Content Include="Views\EmployeeAttendance\AttendanceRegister.cshtml" />
+    <Content Include="Views\PaymentType\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

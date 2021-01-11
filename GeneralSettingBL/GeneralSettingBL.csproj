@@ -80,6 +80,7 @@
     <Compile Include="HeaderSliderImageBL.cs" />
     <Compile Include="MessageEmailBL.cs" />
     <Compile Include="NotificationTypeBL.cs" />
+    <Compile Include="PaymentTypeBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="StateBL.cs" />
     <Compile Include="UniversalStatic.cs" />

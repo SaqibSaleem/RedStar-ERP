@@ -79,6 +79,7 @@
     <Compile Include="MachineInfo.cs" />
     <Compile Include="MessageEmailBO.cs" />
     <Compile Include="NotificationTypeBO.cs" />
+    <Compile Include="PaymentTypeBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="StateBO.cs" />
     <Compile Include="UserIDInfo.cs" />
