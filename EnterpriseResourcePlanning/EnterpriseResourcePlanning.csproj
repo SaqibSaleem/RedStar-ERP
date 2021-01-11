@@ -220,6 +220,7 @@
     <Compile Include="Controllers\InventoryManagment\StoreRequisitionManagement\StoreRequisitionController.cs" />
     <Compile Include="Controllers\InventoryManagment\UnitManagement\UnitController.cs" />
     <Compile Include="Controllers\InventoryManagment\VendorManagement\VendorController.cs" />
+    <Compile Include="Controllers\InventoryManagment\VendorManagement\VendorPaymentController.cs" />
     <Compile Include="Controllers\JobManagement\CareerLevelController.cs" />
     <Compile Include="Controllers\JobManagement\JobCategoryController.cs" />
     <Compile Include="Controllers\JobManagement\JobTypeController.cs" />
@@ -480,6 +481,7 @@
     <Content Include="Views\EmployeeAttendance\AttendanceReport.cshtml" />
     <Content Include="Views\EmployeeAttendance\AttendanceRegister.cshtml" />
     <Content Include="Views\PaymentType\Index.cshtml" />
+    <Content Include="Views\VendorPayment\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -89,6 +89,7 @@
     <Compile Include="UnitBL.cs" />
     <Compile Include="VehicleBL.cs" />
     <Compile Include="VendorBL.cs" />
+    <Compile Include="VendorPaymentBL.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
