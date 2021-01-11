@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -46,8 +45,10 @@ namespace EnterpriseResourcePlanning.Reports
             objEmployeeAttendanceBO.FactoryId = 1;
             objEmployeeAttendanceBO.DepartmentId = 1;
             objEmployeeAttendanceBO.GroupId = 1;
-            string dtDate = "2021-01-08";
-            int iStatus = 1;
+            string dtDate = Request.QueryString["sDate"];
+            int iStatus =Convert.ToInt32(Request.QueryString["id"]);
+           // string dtDate = "2021-01-08";
+           // int iStatus = 1;
             objEmployeeAttendanceBO.AttendanceDate = Convert.ToDateTime(dtDate); 
             if (iStatus == 1)
             {
@@ -69,6 +70,10 @@ namespace EnterpriseResourcePlanning.Reports
             {
                 objEmployeeAttendanceBO.Status = 5; // Late Sitting
             }
+            else if (iStatus == 6)
+            {
+                objEmployeeAttendanceBO.Status = 6; // Late Sitting
+            }
             DataTable dtAttendance = objEmployeeAttendanceBL.LoadEmployeeAttendanceByIds(objEmployeeAttendanceBO);
             DataTable dtCompany = new DataTable();
             dtCompany = objCompanyBL.LoadCompany();
@@ -79,8 +84,13 @@ namespace EnterpriseResourcePlanning.Reports
             CrystalReportViewer1.ReportSource = objReportDocument;
             CrystalReportViewer1.RefreshReport();
 
-            objReportDocument.PrintOptions.PrinterName = "LC";
-            objReportDocument.PrintToPrinter(1, false, 0, 0);// PrintToPrinter(1, false, 0, 0);
+           // objReportDocument.PrintOptions.PrinterName = "LC";
+           // objReportDocument.PrintToPrinter(1, false, 0, 0);// PrintToPrinter(1, false, 0, 0);
+
+        }
+
+        protected void CrystalReportViewer1_Init(object sender, EventArgs e)
+        {
 
         }
     }

@@ -719,6 +719,25 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.EmployeeAt
             return Json(objEmployeeAttendance.LoadEmployeeAttendanceStatusByDate(pObjEmployeeAttendanceBO), JsonRequestBehavior.AllowGet);
 
         }
-        
+        public ActionResult AttendanceStatusReport()
+        {
+            return View();
+        }
+        public ActionResult AttendanceReport()
+        {
+            return View();
+        }
+        public ActionResult AttendanceStatusDetail(string id, string sDate)
+        {
+            ViewBag.Status = id;
+            ViewBag.sDate = sDate;
+            EmployeeAttendanceBL objEmployeeAttendanceBL = new EmployeeAttendanceBL();
+            DataSet dsEmployee = objEmployeeAttendanceBL.LoadEmployee();
+            ViewData["EmployeeInfo"] = dsEmployee;
+            return View();
+        }
+        public ActionResult AttendanceRegister() {
+            return View();
+        }
     }
 }

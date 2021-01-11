@@ -1,0 +1,141 @@
+﻿
+@{
+    ViewBag.Title = "AttendanceReport";
+
+}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-12 col-12 col-md-12 col-lg-12 text-center">
+                    <h1 class="m-0 text-dark text-center">Attendance Register</h1>
+                </div>
+                <div class="col-sm-12 col-12 col-md-12 col-lg-12 text-right">
+                    <a style="color:white" href="Index" class="btn btn-danger">Back</a>
+                </div><!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 col-6 col-lg-6 col-sm-6">
+                <div class="form-group">
+                    <label class="text-center">Year No</label>
+                    <select class="form-control" name="cmbYearNo" id="cmbYearNo">
+                        <option value="">Select Year</option>
+                        <option value="2020">2020</option>
+                        <option value="2021">2021</option>
+                        <option value="2022">2022</option>
+                    </select>
+                    
+                </div>
+            </div>
+            <div class="col-md-6 col-6 col-lg-6 col-sm-6">
+                <div class="form-group">
+                    <label class="text-center">Months No</label>
+                    <select class="form-control" name="cmbMonth" id="cmbMonth">
+                        <option value="">Select Month</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                    </select>
+
+                </div>
+            </div>
+            <!-- /.col -->
+            <!-- /.col -->
+        </div>
+        <div class="row">
+            <div class="col-6 col-sm-6 col-md-3">
+                <div class="form-group">
+                    <label class="text-center">&nbsp;</label>
+                    <button id="btnadd" class="form-control btn btn-primary" name="btnadd">Show Data</button>
+                </div>
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <div class="col-6 col-sm-6 col-md-3">
+              
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+            <!-- fix for small devices only -->
+            <div class="clearfix hidden-md-up"></div>
+
+            <div class="col-6 col-sm-6 col-md-3">
+                
+                <!-- /.info-box -->
+            </div>
+
+            <!-- /.col -->
+            <div class="col-6 col-sm-6 col-md-3">
+               
+                <!-- /.info-box -->
+            </div>
+            <!-- /.col -->
+        </div>
+    
+
+    </div>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+@{ Html.RenderPartial("footer"); }
+<script>
+    function ShowReport(iRptStatus) {
+
+        var getDate = $("#txtDate").val();
+        if (getDate == "") {
+            getDate = today;
+        }
+        window.location = "http://95.216.241.20:1234/Reports/ReportViewerForm.aspx/?id=6&sDate=" + getDate;
+    }
+    $(document).ready(function () {
+        $body = $("body");
+
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        var today = new Date();
+        var dd = String(today.getDate()).padStart(2, '0');
+        var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var yyyy = today.getFullYear();
+
+        today = yyyy + '-' + mm + '-' + dd;
+       
+        $body = $("body");
+
+        $("#btnadd").click(function () {
+            var YearNo = $("#cmbYearNo").val();
+            var MonthNo = $("#cmbMonth").val();
+
+            var sUrl = "http://95.216.241.20:1234/Reports/AttendanceRegisterViewer.aspx/?YearNo=" + YearNo + "&MonthNo=" + MonthNo;
+            alert(sUrl);
+            window.open(
+                sUrl,
+                '_blank' // <- This is what makes it open in a new window.
+            );
+
+            
+        });
+       
+    });
+
+   
+</script>

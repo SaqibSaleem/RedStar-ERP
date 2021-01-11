@@ -25,7 +25,9 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
             objSecZoneGateBO.FormId = 10088;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
-            DataTable dtSecurity = objSecZoneGateBL.LoadSecurityByZoneFormId(objSecZoneGateBO);
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
             if (dtSecurity.Rows.Count > 0)
             {
                 Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
@@ -33,21 +35,11 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
                 Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
                 Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
                 Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
-            ViewData["leftmenuDashboard"] = "";
-            ViewData["leftmenuAttendance"] = "";
-            ViewData["leftmenuAttendanceOpen"] = "";
-            ViewData["leftmenuHRIS"] = "active";
-            ViewData["leftmenuHRISOpen"] = "menu-open";
-            ViewData["leftmenuPAYROLL"] = "";
-            ViewData["leftmenuLOAN"] = "";
-            ViewData["leftmenuINVENTORY"] = "";
-            ViewData["leftmenuCosting"] = "";
-            ViewData["leftmenuVisitor"] = "";
-            ViewData["leftmenuSecurity"] = "";
 
-            ViewData["leftmenuHRISDep"] = "active";
-            ViewData["leftmenuAttLeaveType"] = "";
+
 
             return View();
         }
@@ -59,6 +51,28 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
         }
         public ActionResult AddNewGRNOrder()
         {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10088;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+
             // GRN Order LookUp
             GRNOrderBL objGRNOrderBL = new GRNOrderBL();
             DataSet dsGRNOrder = objGRNOrderBL.LoadGRNOrderLookup();
@@ -108,6 +122,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             string[] arrNetAmount = collection["txtNetAmount[]"].Split(',');
             for (int i = 0; i < arrItemId.Length; i++)
             {
+                double dDiscount = 0;
+                if (arrDiscount[i].ToString() == "")
+                {
+                    dDiscount = 0;
+                }
+                else
+                {
+                    dDiscount = Convert.ToDouble(arrDiscount[i].ToString());
+                }
                 dtGRNOrderDetail.Rows.Add(
 
                     Convert.ToInt32(arrItemId[i].ToString()),
