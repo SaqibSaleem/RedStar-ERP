@@ -30,7 +30,6 @@ namespace ResidentsBL
                     lst.Add(new ResidentVehicleInfoBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        Picture = dr["Picture"].ToString(),
                         VehcileTypeId = Convert.ToInt32(dr["VehcileTypeId"].ToString()),
                         VehicleTypeName = dr["VehicleTypeName"].ToString(),
                         Brand = dr["Brand"].ToString(),
@@ -49,7 +48,7 @@ namespace ResidentsBL
             }
             return lst;
         }
-        public List<ResidentVehicleInfoBO> SaveResidentVehicleInfo(ResidentVehicleInfoBO objResidentVehicleInfoBO)
+        public DataTable SaveResidentVehicleInfo(ResidentVehicleInfoBO objResidentVehicleInfoBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -77,32 +76,8 @@ namespace ResidentsBL
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
             objMSSQLDBHandler.Close();
-            if (dt.Rows.Count > 0)
-            {
-
-                foreach (DataRow dr in dt.Rows)
-                {
-                    lst.Add(new ResidentVehicleInfoBO
-                    {
-                        Id = Convert.ToInt32(dr["Id"].ToString()),
-                        Picture = dr["Picture"].ToString(),
-                        VehcileTypeId = Convert.ToInt32(dr["VehcileTypeId"].ToString()),
-                        VehicleTypeName = dr["VehicleTypeName"].ToString(),
-                        Brand = dr["Brand"].ToString(),
-                        Model = dr["Model"].ToString(),
-                        sStatus = dr["Status"].ToString(),
-                        Color = dr["Color"].ToString(),
-                        ManufactureYear = Convert.ToDateTime(dr["ManufactureYear"].ToString()),
-                        VehicleNumber = dr["VehicleNumber"].ToString(),
-                        ValidTill = Convert.ToDateTime(dr["ValidTill"].ToString()),
-                        DriverNo = Convert.ToInt32(dr["DriverNo"].ToString()),
-                        //ResidentId = Convert.ToInt32(dr["ResidentId"].ToString()),
-                        //ResidentNo = dr["ResidentNo"].ToString(),
-                    });
-                }
-
-            }
-            return lst;
+            
+            return dt;
         }
         public List<ResidentVehicleInfoBO> UpdateResidentVehicleInfo(ResidentVehicleInfoBO objResidentVehicleInfoBO)
         {
@@ -115,7 +90,7 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@VehcileTypeId", objResidentVehicleInfoBO.VehcileTypeId);
             sqlCmd.Parameters.AddWithValue("@VehicleTypeName", objResidentVehicleInfoBO.VehicleTypeName);
             sqlCmd.Parameters.AddWithValue("@Brand", objResidentVehicleInfoBO.Brand);
-            sqlCmd.Parameters.AddWithValue("@Picture", objResidentVehicleInfoBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@VehicleDocument", objResidentVehicleInfoBO.Picture);
             sqlCmd.Parameters.AddWithValue("@Model", objResidentVehicleInfoBO.Model);
             sqlCmd.Parameters.AddWithValue("@Color", objResidentVehicleInfoBO.Color);
             sqlCmd.Parameters.AddWithValue("@ManufactureYear", objResidentVehicleInfoBO.ManufactureYear);
@@ -140,7 +115,6 @@ namespace ResidentsBL
                     lst.Add(new ResidentVehicleInfoBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        Picture = dr["Picture"].ToString(),
                         VehcileTypeId = Convert.ToInt32(dr["VehcileTypeId"].ToString()),
                         VehicleTypeName = dr["VehicleTypeName"].ToString(),
                         Brand = dr["Brand"].ToString(),
@@ -209,7 +183,6 @@ namespace ResidentsBL
                     lst.Add(new ResidentVehicleInfoBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        Picture = dr["Picture"].ToString(),
                         VehcileTypeId = Convert.ToInt32(dr["VehcileTypeId"].ToString()),
                         VehicleTypeName = dr["VehicleTypeName"].ToString(),
                         Brand = dr["Brand"].ToString(),
@@ -261,7 +234,6 @@ namespace ResidentsBL
                     lst.Add(new ResidentVehicleInfoBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        Picture = dr["Picture"].ToString(),
                         VehcileTypeId = Convert.ToInt32(dr["VehcileTypeId"].ToString()),
                         VehicleTypeName = dr["VehicleTypeName"].ToString(),
                         Brand = dr["Brand"].ToString(),

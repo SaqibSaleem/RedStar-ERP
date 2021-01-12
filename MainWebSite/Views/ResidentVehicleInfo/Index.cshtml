@@ -6,7 +6,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-sm-12 text-center">
-                    <h2>Resident Vehicle Form</h2>
+                    <h2>Resident Vehicle</h2>
 
                 </div>
             </div>
@@ -16,7 +16,7 @@
     <section class="ls section_padding_top_100 section_padding_bottom_100">
         <div class="container">
             <div class="shipping-calculator-form with_padding">
-                <form class="shop-register" method="post" id="typeform" enctype="multipart/form-data" action="ResidentVehicleInfo/SaveResidentVehicleInfo">
+                <form class="shop-register" method="post" id="typeform" enctype="multipart/form-data" action="~/ResidentVehicleInfo/SaveResidentVehicleInfo">
 
                     <div class="form-group row">
 
@@ -95,6 +95,7 @@
                         <label for="inputEmail3" class="col-sm-2 col-form-label">Vehicle Number</label>
                         <div class="col-sm-10">
                             <input type="text" class="form-control" id="VehicleNumber" name="VehicleNumber" placeholder="Vehicle Number">
+                            <span id="Number" style="color:red"></span>
 
                         </div>
                     </div>
@@ -148,6 +149,18 @@
             $("#VehicleTypeName").val($("#VehcileTypeId option:selected").text());
         }).change();
         $body = $("body");
+
+    });
+    $("#btnSaveUpdate").click(function (e) {
+        var vNum = $("#VehicleNumber").val();
+        if (vNum == "") {
+            $("#Number").html("Please Type Vehicle Number");
+            e.preventDefault();
+        }
+        else
+        {
+            $("#Number").html("");
+        }
 
     });
 </script>

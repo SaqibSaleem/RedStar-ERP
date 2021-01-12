@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Web;
@@ -83,8 +84,15 @@ namespace MainWebSite.Controllers
             //ResidentVehicleInfoBO.ResidentNo = collection["ResidentNo"];
 
             ResidentVehicleInfoBL ResidentVehicleInfoBL = new ResidentVehicleInfoBL();
-            ResidentVehicleInfoBL.SaveResidentVehicleInfo(ResidentVehicleInfoBO);
-            return Redirect("Index");
+            DataTable dt = ResidentVehicleInfoBL.SaveResidentVehicleInfo(ResidentVehicleInfoBO);
+            if (dt.Rows.Count > 0)
+            {
+                return RedirectToAction("MsgPage/2", "Resident");
+            }
+            else
+            {
+                return RedirectToAction("MsgPage/3", "Resident");
+            }
 
         }
         [HttpPost]
