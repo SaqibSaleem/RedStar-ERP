@@ -553,7 +553,7 @@
         $('#Amount').val(null);
         $("#chkStatus").prop("checked", true);
         $('#btnSaveUpdate').text('Save');
-        $("#PurchaseOrderId").val('-1');
+        $('#PurchaseOrderId').val('-1');
         $("#VendorId").val('-1');
         $("#PaymentTypeId").val('-1');
         $("#BankId").val(-1);
@@ -563,6 +563,7 @@
         $("#ChkDate").val(null);
         $("#ChkCashDate").val(null);
         $("#PaymentDate").val(null);
+        $("#VendorId option[value='-1']").attr("selected", "selected"); 
     }
 
 
