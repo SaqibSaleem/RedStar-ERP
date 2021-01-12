@@ -1,0 +1,38 @@
+﻿@{
+    System.Data.DataTable dtPageContent = ViewData["PageContent"] as System.Data.DataTable;
+
+}
+    <section class="page_breadcrumbs ds background_cover section_padding_top_65 section_padding_bottom_65">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-12 text-center">
+                    <h2>@dtPageContent.Rows[0]["Name"].ToString()</h2>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="blog" class="ls section_padding_top_90 section_padding_bottom_110">
+        <div class="container">
+            <div class="row flex-wrap v-center">
+
+                <div class="col-sm-12 topmargin_30">
+                    <div class="loop-colors">
+                        <article class="post format-small-image to_animate" data-animation="fadeInRight">
+                            <div class="side-item side-md content-padding big-padding with_border bottom_color_border left">
+                                <div class="row">
+                                    @Html.Raw(dtPageContent.Rows[0]["Description"].ToString())
+                                </div>
+                                @*   @Html.Raw(@dtHomePageContent.Rows[1]["Description"].ToString())*@
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    @{
+        Html.RenderPartial("footer");
+    }

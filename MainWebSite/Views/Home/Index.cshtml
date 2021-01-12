@@ -1,4 +1,4 @@
-﻿@{ 
+﻿﻿@{
     System.Data.DataTable dtHomePageContent = ViewData["HomePageContent"] as System.Data.DataTable;
 
 }
@@ -82,7 +82,7 @@
 
             </div>
             @Html.Raw(@dtHomePageContent.Rows[0]["Description"].ToString())
-         
+
             <div class="col-md-1 col-lg-1 col-sm-12 col-xs-12 small-banner-mobile" style="padding:0px;">
                 <img src="images/ads/banner-half-1.jpg" class="img-responsive" />
                 <img src="images/ads/banner-half-1.jpg" class="img-responsive" style="margin-top:30px;" />
