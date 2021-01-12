@@ -90,6 +90,7 @@
     <Compile Include="UnitBO.cs" />
     <Compile Include="VehicleBO.cs" />
     <Compile Include="VendorBO.cs" />
+    <Compile Include="VendorPaymentBO.cs" />
     <Compile Include="WarehouseBO.cs" />
   </ItemGroup>
   <ItemGroup>

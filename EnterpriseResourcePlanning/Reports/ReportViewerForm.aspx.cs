@@ -81,8 +81,8 @@ namespace EnterpriseResourcePlanning.Reports
             objReportDocument.Database.Tables[0].SetDataSource(dtCompany);
             objReportDocument.Database.Tables[1].SetDataSource(dtAttendance);
 
-            CrystalReportViewer1.ReportSource = objReportDocument;
-            CrystalReportViewer1.RefreshReport();
+            //CrystalReportViewer1.ReportSource = objReportDocument;
+            //CrystalReportViewer1.RefreshReport();
 
            // objReportDocument.PrintOptions.PrinterName = "LC";
            // objReportDocument.PrintToPrinter(1, false, 0, 0);// PrintToPrinter(1, false, 0, 0);

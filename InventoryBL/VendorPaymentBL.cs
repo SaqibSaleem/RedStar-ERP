@@ -1,0 +1,229 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using DBConnect.Models.DL.DataAccess;
+using System.Data.SqlClient;
+using System.Data;
+using InventoryBO;
+
+namespace InventoryBL
+{
+    public class VendorPaymentBL
+    {
+        public List<VendorPaymentBO> LoadVendorPayment()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_vendor_payment_load";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<VendorPaymentBO> lst = new List<VendorPaymentBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new VendorPaymentBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Amount = Convert.ToDouble(dr["Amount"].ToString()),
+                        sStatus = dr["Status"].ToString(),
+                        PurchaseOrderNo = dr["PurchaseOrderNo"].ToString(),
+                        VendorName = dr["VendorName"].ToString(),
+                        BankName = dr["BankName"].ToString(),
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<VendorPaymentBO> SaveVendorPayment(VendorPaymentBO objVendorPaymentBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_vendor_payment_insert";
+
+            sqlCmd.Parameters.AddWithValue("@PurchaseOrderId", objVendorPaymentBO.PurchaseOrderId);
+            sqlCmd.Parameters.AddWithValue("@PurchaseOrderNo", objVendorPaymentBO.PurchaseOrderNo);
+            sqlCmd.Parameters.AddWithValue("@VendorId", objVendorPaymentBO.VendorId);
+            sqlCmd.Parameters.AddWithValue("@VendorName", objVendorPaymentBO.VendorName);
+            sqlCmd.Parameters.AddWithValue("@PaymentTypeId", objVendorPaymentBO.PaymentTypeId);
+            sqlCmd.Parameters.AddWithValue("@PaymentTypeName", objVendorPaymentBO.PaymentTypeName);
+            sqlCmd.Parameters.AddWithValue("@BankId", objVendorPaymentBO.BankId);
+            sqlCmd.Parameters.AddWithValue("@BankName", objVendorPaymentBO.BankName);
+            sqlCmd.Parameters.AddWithValue("@BankBranch", objVendorPaymentBO.BankBranch);
+            sqlCmd.Parameters.AddWithValue("@ChkNo", objVendorPaymentBO.ChkNo);
+            sqlCmd.Parameters.AddWithValue("@ChkDate", objVendorPaymentBO.ChkDate);
+            sqlCmd.Parameters.AddWithValue("@ChkCashDate", objVendorPaymentBO.ChkCashDate);
+            sqlCmd.Parameters.AddWithValue("@PaymentDate", objVendorPaymentBO.PaymentDate);
+            sqlCmd.Parameters.AddWithValue("@Amount", objVendorPaymentBO.Amount);
+            sqlCmd.Parameters.AddWithValue("@PaymentNote", objVendorPaymentBO.PaymentNote);
+            sqlCmd.Parameters.AddWithValue("@Status", objVendorPaymentBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", objVendorPaymentBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", objVendorPaymentBO.CreatedDate);
+           
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<VendorPaymentBO> lst = new List<VendorPaymentBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new VendorPaymentBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Amount = Convert.ToDouble(dr["Amount"].ToString()),
+                        sStatus = dr["Status"].ToString(),
+                        PurchaseOrderNo = dr["PurchaseOrderNo"].ToString(),
+                        VendorName = dr["VendorName"].ToString(),
+                        BankName = dr["BankName"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<VendorPaymentBO> UpdateVendorPayment(VendorPaymentBO objVendorPaymentBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_vendor_payment_Update";
+            sqlCmd.Parameters.AddWithValue("@Id", objVendorPaymentBO.Id);
+            sqlCmd.Parameters.AddWithValue("@PurchaseOrderId", objVendorPaymentBO.PurchaseOrderId);
+            sqlCmd.Parameters.AddWithValue("@PurchaseOrderNo", objVendorPaymentBO.PurchaseOrderNo);
+            sqlCmd.Parameters.AddWithValue("@VendorId", objVendorPaymentBO.VendorId);
+            sqlCmd.Parameters.AddWithValue("@VendorName", objVendorPaymentBO.VendorName);
+            sqlCmd.Parameters.AddWithValue("@PaymentTypeId", objVendorPaymentBO.PaymentTypeId);
+            sqlCmd.Parameters.AddWithValue("@PaymentTypeName", objVendorPaymentBO.PaymentTypeName);
+            sqlCmd.Parameters.AddWithValue("@BankId", objVendorPaymentBO.BankId);
+            sqlCmd.Parameters.AddWithValue("@BankName", objVendorPaymentBO.BankName);
+            sqlCmd.Parameters.AddWithValue("@BankBranch", objVendorPaymentBO.BankBranch);
+            sqlCmd.Parameters.AddWithValue("@ChkNo", objVendorPaymentBO.ChkNo);
+            sqlCmd.Parameters.AddWithValue("@ChkDate", objVendorPaymentBO.ChkDate);
+            sqlCmd.Parameters.AddWithValue("@ChkCashDate", objVendorPaymentBO.ChkCashDate);
+            sqlCmd.Parameters.AddWithValue("@PaymentDate", objVendorPaymentBO.PaymentDate);
+            sqlCmd.Parameters.AddWithValue("@Amount", objVendorPaymentBO.Amount);
+            sqlCmd.Parameters.AddWithValue("@PaymentNote", objVendorPaymentBO.PaymentNote);
+            sqlCmd.Parameters.AddWithValue("@Status", objVendorPaymentBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", objVendorPaymentBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", objVendorPaymentBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<VendorPaymentBO> lst = new List<VendorPaymentBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new VendorPaymentBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Amount = Convert.ToDouble(dr["Amount"].ToString()),
+                        sStatus = dr["Status"].ToString(),
+                        PurchaseOrderNo = dr["PurchaseOrderNo"].ToString(),
+                        VendorName = dr["VendorName"].ToString(),
+                        BankName = dr["BankName"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<VendorPaymentBO> DeleteVendorPayment(VendorPaymentBO objVendorPaymentBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_vendor_payment_delete";
+            sqlCmd.Parameters.AddWithValue("@Id", objVendorPaymentBO.Id);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<VendorPaymentBO> lst = new List<VendorPaymentBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new VendorPaymentBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                        // Status = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<VendorPaymentBO> LoadVendorPaymentById(VendorPaymentBO objVendorPaymentBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_vendor_payment_load_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", objVendorPaymentBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            List<VendorPaymentBO> lst = new List<VendorPaymentBO>();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new VendorPaymentBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Amount = Convert.ToDouble(dr["Amount"].ToString()),
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                        PurchaseOrderNo = dr["PurchaseOrderNo"].ToString(),
+                        PurchaseOrderId = Convert.ToInt32(dr["PurchaseOrderId"].ToString()),
+                        VendorName = dr["VendorName"].ToString(),
+                        VendorId = Convert.ToInt32(dr["VendorId"].ToString()),
+                        PaymentTypeName = dr["PaymentTypeName"].ToString(),
+                        PaymentTypeId = Convert.ToInt32(dr["PaymentTypeId"].ToString()),
+                        BankId = Convert.ToInt32(dr["BankId"].ToString()),
+                        BankName = dr["BankName"].ToString(),
+                        BankBranch = dr["BankBranch"].ToString(),
+                        ChkNo = dr["ChkNo"].ToString(),
+                        PaymentNote = dr["PaymentNote"].ToString(),
+                        ChkDate = Convert.ToDateTime(dr["ChkDate"].ToString()),
+                        ChkCashDate = Convert.ToDateTime(dr["ChkCashDate"].ToString()),
+                        PaymentDate = Convert.ToDateTime(dr["PaymentDate"].ToString()),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataSet LoadActiveVendorPayment()
+        {
+            DataSet ds = new DataSet();
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_vendor_payment_lookup";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+        
+    }
+}

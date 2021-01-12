@@ -15,6 +15,7 @@ namespace MainWebSite.Controllers
         // GET: Resident
         public ActionResult Index()
         {
+            
             return View();
         }
         public ActionResult Dashboard()
@@ -28,6 +29,7 @@ namespace MainWebSite.Controllers
             objResidentRegisterBO.Id = Convert.ToInt32(Session["ResidentId"]);
             System.Data.DataSet dsResidentDashboard = objResidentRegisterBL.LoadResidentDashboardLookup(objResidentRegisterBO);
             ViewData["dsResidentDashboard"] = dsResidentDashboard;
+            ViewData["CurrentDate"] = System.DateTime.Now;
             return View();
         }
         public ActionResult ActivateAccount(string id)

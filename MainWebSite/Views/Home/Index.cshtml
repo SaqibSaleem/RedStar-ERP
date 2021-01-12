@@ -1,76 +1,9 @@
-﻿﻿@{
+﻿@{ 
     System.Data.DataTable dtHomePageContent = ViewData["HomePageContent"] as System.Data.DataTable;
 
 }
 <section class="intro_section page_mainslider ds all-scr-cover bottom-overlap-teasers">
-    <div class="flexslider" data-dots="true" data-nav="true">
-        <ul class="slides">
-            <li>
-                <div class="slide-image-wrap">
-                    <img height="500" src="images/slider1.jpg" alt="" />
-                </div>
-                <div class="container">
-                    <div class="row">
-                        <div class="col-sm-12 text-center">
-                            <div class="slide_description_wrapper">
-
-                                <!-- eof .slide_description -->
-                            </div>
-                            <!-- eof .slide_description_wrapper -->
-                        </div>
-                        <!-- eof .col-* -->
-                    </div>
-                    <!-- eof .row -->
-                </div>
-                <!-- eof .container -->
-            </li>
-            <li>
-                <div class="slide-image-wrap">
-                    <img height="500" src="images/slider2.jpg" alt="" />
-                </div>
-                <div class="container">
-                    <div class="row">
-                        <div class="col-sm-12 text-center">
-
-                            <!-- eof .slide_description_wrapper -->
-                        </div>
-                        <!-- eof .col-* -->
-                    </div>
-                    <!-- eof .row -->
-                </div>
-                <!-- eof .container -->
-            </li>
-            <li>
-                <div class="slide-image-wrap"> <img src="images/slider3.jpg" alt="" /> </div>
-                <div class="container">
-                    <div class="row">
-                        <div class="col-sm-12 text-center">
-                            <div class="slide_description_wrapper">
-                                <div class="slide_description">
-                                    <div class="intro-layer" data-animation="fadeInRight">  </div>
-                                    <div class="intro-layer" data-animation="fadeInLeft">
-                                        <h2> <span class="highlight3"></span></h2>
-                                    </div>
-                                    <div class="intro-layer" data-animation="fadeInRight">
-                                        <p class="thin"><em></em></p>
-                                    </div>
-                                    <div class="intro-layer" data-animation="fadeInUp">
-                                        <div class="slide_buttons"> </div>
-                                    </div>
-                                </div>
-                                <!-- eof .slide_description -->
-                            </div>
-                            <!-- eof .slide_description_wrapper -->
-                        </div>
-                        <!-- eof .col-* -->
-                    </div>
-                    <!-- eof .row -->
-                </div>
-                <!-- eof .container -->
-            </li>
-        </ul>
-    </div>
-    <!-- eof flexslider -->
+    <img  src="images/slider1.jpg" alt="" />
 </section>
 
 <section id="about" class="ls">
@@ -81,8 +14,8 @@
                 <img src="images/ads/Advertise-here-Banner.png" class="xs-show">
 
             </div>
-            @Html.Raw(@dtHomePageContent.Rows[0]["Description"].ToString())
-
+            @*@Html.Raw(@dtHomePageContent.Rows[0]["Description"].ToString())*@
+         
             <div class="col-md-1 col-lg-1 col-sm-12 col-xs-12 small-banner-mobile" style="padding:0px;">
                 <img src="images/ads/banner-half-1.jpg" class="img-responsive" />
                 <img src="images/ads/banner-half-1.jpg" class="img-responsive" style="margin-top:30px;" />
@@ -184,17 +117,17 @@
                 <div class="loop-colors">
                     <article class="post format-small-image to_animate" data-animation="fadeInRight">
                         <div class="side-item side-md content-padding big-padding with_border bottom_color_border left">
-                            @Html.Raw(@dtHomePageContent.Rows[1]["Description"].ToString())
+                            @*@Html.Raw(@dtHomePageContent.Rows[1]["Description"].ToString())*@
                         </div>
                     </article>
                     <article class="post format-small-image topmargin_30 to_animate" data-animation="fadeInLeft">
                         <div class="side-item side-md content-padding big-padding with_border bottom_color_border right">
-                            @Html.Raw(@dtHomePageContent.Rows[2]["Description"].ToString())
+                            @*@Html.Raw(@dtHomePageContent.Rows[2]["Description"].ToString())*@
                         </div>
                     </article>
                     <article class="post format-small-image topmargin_30 to_animate" data-animation="fadeInRight">
                         <div class="side-item side-md content-padding big-padding with_border bottom_color_border left">
-                            @Html.Raw(@dtHomePageContent.Rows[3]["Description"].ToString())
+                            @*@Html.Raw(@dtHomePageContent.Rows[3]["Description"].ToString())*@
                         </div>
                     </article>
                 </div>

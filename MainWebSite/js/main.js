@@ -114,12 +114,12 @@ function affixSidebarInit() {
 			var offsetTop = $affixAside.offset().top - jQuery('.page_header').height();
 			var offsetBottom = jQuery('.page_footer').outerHeight(true) + jQuery('.page_copyright').outerHeight(true);
 			
-			$affixAside.affix({
-				offset: {
-					top: offsetTop,
-					bottom: offsetBottom
-				},
-			});
+			//$affixAside.affix({
+			//	offset: {
+			//		top: offsetTop,
+			//		bottom: offsetBottom
+			//	},
+			//});
 
 			jQuery(window).on('resize', function() {
 				$affixAside.css({"width": "", "left": ""});
@@ -140,7 +140,7 @@ function affixSidebarInit() {
 				$affixAside.data('bs.affix').options.offset.top = offsetTop;
 				$affixAside.data('bs.affix').options.offset.bottom = offsetBottom;
 				
-				$affixAside.affix('checkPosition');
+				//$affixAside.affix('checkPosition');
 
 			});
 
@@ -367,15 +367,15 @@ function windowLoadInit() {
 	var navHeight = jQuery('.page_header').outerHeight(true);
 	//if sidebar nav exists - binding to it. Else - to main horizontal nav
 	if (jQuery('.mainmenu_side_wrapper').length) {
-		$body.scrollspy({
-			target: '.mainmenu_side_wrapper',
-			offset: navHeight + 10
-		});
+		//$body.scrollspy({
+		//	target: '.mainmenu_side_wrapper',
+		//	offset: navHeight + 10
+		//});
 	} else if (jQuery('.mainmenu_wrapper').length) {
-		$body.scrollspy({
-			target: '.mainmenu_wrapper',
-			offset: navHeight + 10
-		})
+		//$body.scrollspy({
+		//	target: '.mainmenu_wrapper',
+		//	offset: navHeight + 10
+		//})
 	}
 	if (jQuery().localScroll) {
 		jQuery('.mainmenu_wrapper > ul, .mainmenu_side_wrapper > ul, #land, .scroll_button_wrap, .intro-layer').localScroll({
@@ -590,9 +590,9 @@ function windowLoadInit() {
 
 	//adding CSS classes for elements that needs different styles depending on they widht width
 	//see 'plugins.js' file
-	jQuery('#mainteasers .col-lg-4').addWidthClass({
-		breakpoints: [500, 600]
-	});
+	//jQuery('#mainteasers .col-lg-4').addWidthClass({
+	//	breakpoints: [500, 600]
+	//});
 
 	// init timetable
 	var $timetable = jQuery('#timetable');
@@ -889,12 +889,12 @@ function windowLoadInit() {
 			// $headerWrapper.css({height: $header.outerHeight()});
 		});
 
-		jQuery($header).affix({
-			offset: {
-				top: headerOffset,
-				bottom: 0
-			}
-		});
+		//jQuery($header).affix({
+		//	offset: {
+		//		top: headerOffset,
+		//		bottom: 0
+		//	}
+		//});
 
 	}
 
@@ -1034,7 +1034,7 @@ function windowLoadInit() {
 	//aside affix
 	affixSidebarInit();
 
-	$body.scrollspy('refresh');
+	//$body.scrollspy('refresh');
 
 	//appear plugin is used to elements animation, counter, pieChart, bootstrap progressbar
 	if (jQuery().appear) {
@@ -1427,7 +1427,7 @@ $window.ready(windowReadyInit);
 
 $window.on('resize', function(){
 
-	$body.scrollspy('refresh');
+	//$body.scrollspy('refresh');
 	windowResizeInit();
 
 	//header processing

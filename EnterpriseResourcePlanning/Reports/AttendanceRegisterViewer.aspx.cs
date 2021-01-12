@@ -78,8 +78,8 @@ namespace EnterpriseResourcePlanning.Reports
                 objReportDocument.Database.Tables[2].SetDataSource(dtCompany);
                 
                 
-                CrystalReportViewer1.ReportSource = objReportDocument;
-                CrystalReportViewer1.RefreshReport();
+                //CrystalReportViewer1.ReportSource = objReportDocument;
+                //CrystalReportViewer1.RefreshReport();
             }
 
            

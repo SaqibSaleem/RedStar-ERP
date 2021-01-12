@@ -220,6 +220,7 @@
     <Compile Include="Controllers\InventoryManagment\StoreRequisitionManagement\StoreRequisitionController.cs" />
     <Compile Include="Controllers\InventoryManagment\UnitManagement\UnitController.cs" />
     <Compile Include="Controllers\InventoryManagment\VendorManagement\VendorController.cs" />
+    <Compile Include="Controllers\InventoryManagment\VendorManagement\VendorPaymentController.cs" />
     <Compile Include="Controllers\JobManagement\CareerLevelController.cs" />
     <Compile Include="Controllers\JobManagement\JobCategoryController.cs" />
     <Compile Include="Controllers\JobManagement\JobTypeController.cs" />
@@ -258,6 +259,7 @@
     <Compile Include="Controllers\Setting\FactoryController.cs" />
     <Compile Include="Controllers\Setting\HeaderSliderImageController.cs" />
     <Compile Include="Controllers\Setting\MessageEmailController.cs" />
+    <Compile Include="Controllers\Setting\PaymentTypeController.cs" />
     <Compile Include="Controllers\ShiftManagement\EmployeeShiftController.cs" />
     <Compile Include="Controllers\ShiftManagement\ShiftController.cs" />
     <Compile Include="Controllers\SkillManagement\SkillController.cs" />
@@ -478,6 +480,8 @@
     <Content Include="Views\EmployeeAttendance\AttendanceStatusReport.cshtml" />
     <Content Include="Views\EmployeeAttendance\AttendanceReport.cshtml" />
     <Content Include="Views\EmployeeAttendance\AttendanceRegister.cshtml" />
+    <Content Include="Views\PaymentType\Index.cshtml" />
+    <Content Include="Views\VendorPayment\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
