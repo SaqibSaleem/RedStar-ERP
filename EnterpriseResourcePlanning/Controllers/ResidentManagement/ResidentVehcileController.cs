@@ -131,7 +131,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             objResidentVehicleInfoBO.ModifiedDate = System.DateTime.Now;
             ResidentVehicleInfoBL objreligionBL = new ResidentVehicleInfoBL();
             objreligionBL.UpdateVerification(objResidentVehicleInfoBO);
-            return RedirectToAction("VehicleVerificationUpdate", "ResidentVehcile");
+            return RedirectToAction("Index", "ResidentVehcile");
         }
         public ActionResult SaveUnSyncSaveResidentVehcileEntry(ResidentVechileEntryBO pObjResidentVechileEntryBO)
         {
