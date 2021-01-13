@@ -1,15 +1,11 @@
 ﻿@if (ViewData["ResidentUpdateLookup"] != null)
 {
     System.Data.DataSet dsResidentUpdateLookUp = ViewData["ResidentUpdateLookup"] as System.Data.DataSet;
-    System.Data.DataTable dtResidentDomesticStaff = dsResidentUpdateLookUp.Tables[0];
-    System.Data.DataTable dtResidentVehicleRegister = dsResidentUpdateLookUp.Tables[1];
-    System.Data.DataTable dtResidentInterest = dsResidentUpdateLookUp.Tables[2];
-    System.Data.DataTable dtResidentSportsClub = dsResidentUpdateLookUp.Tables[3];
-    System.Data.DataTable dtHrInterest = dsResidentUpdateLookUp.Tables[4];
-    System.Data.DataTable dtSports = dsResidentUpdateLookUp.Tables[5];
-    System.Data.DataTable dtResidentInfo = dsResidentUpdateLookUp.Tables[6];
-    System.Data.DataTable dtProfession = dsResidentUpdateLookUp.Tables[7];
-    System.Data.DataTable dtInterest = dsResidentUpdateLookUp.Tables[8];
+    System.Data.DataTable dtProfession = dsResidentUpdateLookUp.Tables[0];
+    System.Data.DataTable dtInterest = dsResidentUpdateLookUp.Tables[1];
+    System.Data.DataTable dtResidentInfo = dsResidentUpdateLookUp.Tables[2];
+   
+
 
     <section class="ls section_padding_top_100 section_padding_bottom_100">
         <div class="container">
@@ -201,7 +197,7 @@
         $("#InterestId").change(function () {
             $("#InterestName").val($("#InterestId option:selected").text());
         }).change();
-        alert();
+      
             jQuery.validator.addMethod("alphanumeric", function (value, element) {
 
                 var re = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,}/;

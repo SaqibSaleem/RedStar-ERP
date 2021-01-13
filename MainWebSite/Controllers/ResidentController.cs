@@ -483,7 +483,7 @@ namespace MainWebSite.Controllers
             ResidentRegisterBO objResidentRegisterBO = new ResidentRegisterBO();
             objResidentRegisterBO.Id = Convert.ToInt32(Session["ResidentId"]);
             ResidentRegisterBL residentRegisterBL = new ResidentRegisterBL();
-            System.Data.DataSet dtResident = residentRegisterBL.LoadResidentRegistrationLookup(objResidentRegisterBO);
+            System.Data.DataSet dtResident = residentRegisterBL.LoadResidentRegistrationLookupFromClient(objResidentRegisterBO);
             ViewData["ResidentUpdateLookup"] = dtResident;
             return View();
         }

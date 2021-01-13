@@ -453,6 +453,19 @@ namespace ResidentsBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public DataSet LoadResidentRegistrationLookupFromClient(ResidentRegisterBO objResidentRegisterBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_register_lookup_Update_FromClient";
+            sqlCmd.Parameters.AddWithValue("@Id", objResidentRegisterBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
         public DataTable UpdateResidentRndNo(ResidentRegisterBO objresidentRegisterBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();

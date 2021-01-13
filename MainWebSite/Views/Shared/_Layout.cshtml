@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
 <!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
 <!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
@@ -23,12 +23,7 @@
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.22/css/jquery.dataTables.min.css">
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/3.1.60/inputmask/jquery.inputmask.js"></script>
-
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-    @*Date Of Birth*@
-    
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
     <!-- Bootstrap 4 -->
     <!-- Bootstrap 4 -->
 
@@ -237,12 +232,13 @@
                                 <div class="header_right_buttons display_table_cell text-right xs-hide mobile-page-menu">
                                     <span href="#" class="">
                                         @Session["ResidentName"] <i class="fa fa-caret-down" aria-hidden="true"></i>
-                                        <ul class="profile-list">
-                                            <li><a href="#">My Profile</a></li>
-                                            <li><a href="#">Help & Support</a></li>
-                                            <li><a href="#">Inbox</a></li>
-                                            <li><a href="~/Home/Logout">Logout</a></li>
-                                        </ul>
+                                                                 <ul class="profile-list">
+                                                                     <li><a href="~/Resident/MemberProfileUpdate">My Profile</a></li>
+                                                                     <li><a href="~/Resident/Dashboard">Dashboard</a></li>
+                                                                     <li><a href="#">Help & Support</a></li>
+                                                                     <li><a href="#">Inbox</a></li>
+                                                                     <li><a href="~/Home/Logout">Logout</a></li>
+                                                                 </ul>
                                     </span>
                                 </div>
                                 <div class="header-right-mobile2 inline-block mobile-page-menu">
@@ -297,13 +293,13 @@
                 display: block;
             }
         </style>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.0/jquery.validate.min.js"></script>
-        <script src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
-        
+
+        <script src="~/js/compressed.js"></script>
         <script src="~/js/selectize.min.js"></script>
         <script src="~/js/main.js"></script>
 
-
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.0/jquery.validate.min.js"></script>
+        <script src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
 </body>
 </html>
 
