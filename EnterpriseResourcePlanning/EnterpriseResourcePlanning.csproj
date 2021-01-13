@@ -176,6 +176,7 @@
     <Compile Include="Controllers\BillingManagement\BillingAmountController.cs" />
     <Compile Include="Controllers\BillingManagement\BillingCategoryController.cs" />
     <Compile Include="Controllers\BusinessTypeManagement\BusinessTypeController.cs" />
+    <Compile Include="Controllers\CMSManagement\FaqController.cs" />
     <Compile Include="Controllers\ComplaintManagement\CategoryController.cs" />
     <Compile Include="Controllers\ComplaintManagement\CmsCategoryController.cs" />
     <Compile Include="Controllers\ComplaintManagement\CmsComplaintCategoryController.cs" />
@@ -482,6 +483,7 @@
     <Content Include="Views\EmployeeAttendance\AttendanceRegister.cshtml" />
     <Content Include="Views\PaymentType\Index.cshtml" />
     <Content Include="Views\VendorPayment\Index.cshtml" />
+    <Content Include="Views\Faq\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
