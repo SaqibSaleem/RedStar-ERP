@@ -74,6 +74,7 @@
     <Compile Include="ContentBO.cs" />
     <Compile Include="DocumentBO.cs" />
     <Compile Include="DocumentTypeBO.cs" />
+    <Compile Include="FaqBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

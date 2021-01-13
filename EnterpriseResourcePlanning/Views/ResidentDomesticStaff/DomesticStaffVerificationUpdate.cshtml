@@ -69,8 +69,8 @@
                                             <!-- /.col -->
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label>CNIC</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["CNIC"]">
+                                                    <label>Father Name</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["FatherName"]">
                                                 </div>
 
                                             </div>
@@ -87,45 +87,147 @@
                                             <!-- /.col -->
                                             <div class="col-md-6">
                                                 <div class="form-group">
+                                                    <label>CNIC</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["CNIC"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Date Of Birth</label>
+                                                    <input type="date" readonly class="form-control" value="@Convert.ToDateTime(hrvarification["DOB"]).ToString("yyyy-MM-dd")">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Next Of Kin</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["NextOfKin"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Address</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["Address"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>InHouse/PartTime</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["InHousePartTime"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Alternate Contact No</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["AlternateContactNo"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Blood Group</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["BloodGroup"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Gender</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["Gender"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
                                                     <label>Employeement Type</label>
                                                     <input type="text" readonly class="form-control" value="@hrvarification["EmployeementType"]">
                                                 </div>
 
                                             </div>
                                             <div class="col-md-6">
+                                               
+                                            </div>
+
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label>Varification</label>
+                                                    <label>Security Card No</label><span style="color:red">*</span>
+                                                    <input type="text" id="SecCardNo" name="SecCardNo" class="form-control" value="@hrvarification["SecCardNo"]" placeholder="Security Card No">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Varification</label><span style="color:red">*</span>
                                                     <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        @if (hrvarification["Status"].ToString() == "1")
-                                                        {
-                                                            <option value="-1">Rejected</option>
-                                                            <option value="0">Pending</option>
-                                                            <option value="1" selected>Approved</option>
-                                                        }
-                                                        else if (hrvarification["Status"].ToString() == "0")
-                                                        {
-                                                            <option value="-1">Rejected</option>
-                                                            <option value="0" selected>Pending</option>
-                                                            <option value="1">Approved</option>
-                                                        }
-                                                        else if (hrvarification["Status"].ToString() == "-1")
-                                                        {
-                                                            <option value="-1" selected>Rejected</option>
-                                                            <option value="0">Pending</option>
-                                                            <option value="1">Approved</option>
-                                                        }
-                                                        else
-                                                        {
-                                                            <option value="-1">Rejected</option>
-                                                            <option value="0" selected>Pending</option>
-                                                            <option value="1">Approved</option>
-                                                        }
+
+                                                        <option value="">Select Option</option>
+                                                        <option value="-1">Rejected</option>
+                                                        <option value="0">Pending</option>
+                                                        <option value="1">Approved</option>
                                                     </select>
 
                                                 </div>
                                             </div>
 
+
                                         </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>CNIC Front</label>
+                                                    <img style="margin-left:30px" src="@hrvarification["CNICFront"]" width="75" height="75" />
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>CNIC Back</label>
+                                                    <img style="margin-left:30px" src="@hrvarification["CNICBack"]" width="75" height="75" />
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Picture</label>
+                                                    <img style="margin-left:30px" src="@hrvarification["Picture"]" width="75" height="75" />
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Police Noc</label>
+                                                    <img style="margin-left:30px" src="@hrvarification["PoliceNOC"]" width="75" height="75" />
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
 
 
 
@@ -152,3 +254,35 @@
         }
     }
 </div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        $("#typeform").validate({
+            rules: {
+                SecCardNo: {
+                    required: true
+                },
+                Status: {
+                    required: true,
+                    email: false
+                },
+            },
+            messages: {
+                SecCardNo: {
+                    required: "Please fill this field",
+                },
+                Status: {
+                    required: "Please Select Option",
+                },
+            },
+
+        });
+    });
+</script>

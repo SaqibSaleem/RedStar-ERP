@@ -334,24 +334,24 @@ namespace ResidentsBL
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_resident_register_client_update";
             sqlCmd.Parameters.AddWithValue("@Id", objResidentRegisterBO.Id);
-           // sqlCmd.Parameters.AddWithValue("@FirstName", objResidentRegisterBO.FirstName);
-            /*sqlCmd.Parameters.AddWithValue("@MiddleName", objResidentRegisterBO.MiddleName);
+            //sqlCmd.Parameters.AddWithValue("@FirstName", objResidentRegisterBO.FirstName);
+            sqlCmd.Parameters.AddWithValue("@MiddleName", objResidentRegisterBO.MiddleName);
             sqlCmd.Parameters.AddWithValue("@LastName", objResidentRegisterBO.LastName);
             sqlCmd.Parameters.AddWithValue("@Gender", objResidentRegisterBO.Gender);
             sqlCmd.Parameters.AddWithValue("@DateOfBirth", objResidentRegisterBO.DateOfBirth);
             sqlCmd.Parameters.AddWithValue("@AboutMe", objResidentRegisterBO.AboutMe);
-            sqlCmd.Parameters.AddWithValue("@Address", objResidentRegisterBO.Address);*/
-            sqlCmd.Parameters.AddWithValue("@Password", objResidentRegisterBO.Password);
-/*            sqlCmd.Parameters.AddWithValue("@LandLineNo", objResidentRegisterBO.LandLineNo);
+            sqlCmd.Parameters.AddWithValue("@Address", objResidentRegisterBO.Address);
+            //sqlCmd.Parameters.AddWithValue("@Password", objResidentRegisterBO.Password);
+            sqlCmd.Parameters.AddWithValue("@LandLineNo", objResidentRegisterBO.LandLineNo);
             sqlCmd.Parameters.AddWithValue("@ProfessionId", objResidentRegisterBO.ProfessionId);
             sqlCmd.Parameters.AddWithValue("@ProfessionName", objResidentRegisterBO.ProfessionName);
             sqlCmd.Parameters.AddWithValue("@InterestId", objResidentRegisterBO.InterestId);
-            sqlCmd.Parameters.AddWithValue("@InterestName", objResidentRegisterBO.InterestName);*/
+            sqlCmd.Parameters.AddWithValue("@InterestName", objResidentRegisterBO.InterestName);
             sqlCmd.Parameters.AddWithValue("@Status", objResidentRegisterBO.Status);
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objResidentRegisterBO.ModifiedBy);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objResidentRegisterBO.ModifiedDate);
-  //          sqlCmd.Parameters.AddWithValue("@BloodGroup", objResidentRegisterBO.BloodGroup);
-   //         sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@BloodGroup", objResidentRegisterBO.BloodGroup);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ResidentRegisterBO> lst = new List<ResidentRegisterBO>();
             objMSSQLDBHandler.Close();
