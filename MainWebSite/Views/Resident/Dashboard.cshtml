@@ -749,6 +749,7 @@
 
                     <!--.col-*-->
                 </div>
+                @*Staff*@
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
 
@@ -785,6 +786,7 @@
                                                             <th>CNIC</th>
                                                             <th>Security Pass</th>
                                                             <th>Expiry Date</th>
+                                                            <th>Status</th>
                                                             <th>Action</th>
                                                         </tr>
                                                     </thead>
@@ -799,8 +801,20 @@
                                                                     <td>@dr["FullName"]</td>
                                                                     <td>@dr["EmployeementType"]</td>
                                                                     <td>@dr["CNIC"]</td>
-                                                                    <td>@dr["CardExpiryDate"]</td>
                                                                     <td>@dr["SecCardNo"]</td>
+                                                                    <td>@dr["CardExpiryDate"]</td>
+                                                                    @if (dr["Status"].ToString() == "1")
+                                                                    {
+                                                                        <td>Approved</td>
+                                                                    }
+                                                                    @if (dr["Status"].ToString() == "-1")
+                                                                    {
+                                                                        <td>Rejected</td>
+                                                                    }
+                                                                    @if (dr["Status"].ToString() == "0")
+                                                                    {
+                                                                        <td>Pending</td>
+                                                                    }
                                                                     <td class="text-center">
                                                                         <a href="#">
                                                                             <i class="rt-icon2-edit"></i>
@@ -831,14 +845,14 @@
                     <!--.col-*-->
                 </div>
                 <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-12 text-center">
-                        <a href="~/ResidentVehicleInfo">
+            <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+                <a href="~/ResidentVehicleInfo">
 
-                            Add New Vehicle Pass
-                        </a>
-                    </div>
+                    Add New Vehicle Pass
+                </a>
+            </div>
 
-                </div>
+        </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
 
@@ -853,34 +867,116 @@
                                 </div>
                                 <div id="collapse2" class="panel-collapse collapse in">
                                     <div class="panel-body">
-                                        <table class="table table-striped" id="tbVehcilePass">
+                                       
+                                        <table class="table table-striped"  id="tbVehcilePass">
+                                    <thead>
+                                        <tr class="f">
+                                            <th>#</th>
+                                            <th>Type</th>
+                                            <th>Vehicle No</th>
+                                            <th>Stauts</th>
+                                            <th>Action</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (dtResidentVehicleRegister.Rows.Count > 0)
+                                        {
+
+                                            foreach (System.Data.DataRow dr in dtResidentVehicleRegister.Rows)
+                                            {
+                                        <tr>
+                                            <td>@CounterResVehicle</td>
+                                            <td>@dr["VehicleTypeName"] </td>
+                                            <td>@dr["VehichleNo"]</td>
+                                            @if (dr["Status"].ToString() == "1")
+                                            {
+                                                <td>Approved</td>
+                                            }
+                                            @if (dr["Status"].ToString() == "-1")
+                                            {
+                                                <td>Rejected</td>
+                                            }
+                                            @if (dr["Status"].ToString() == "0")
+                                            {
+                                                <td>Pending</td>
+                                            }
+                                            <td class="text-center">
+                                                <a href="#">
+                                                    <i class="rt-icon2-edit"></i>
+                                                </a>
+                                                <a href="#">
+                                                    <i class="rt-icon2-tick"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                                CounterResVehicle = CounterResVehicle + 1;
+
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion1">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                            Interest
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse1" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <form class="shop-register" method="post" action="SaveResidentInterest">
+                                                <div class="col-sm-6">
+                                                    <div class="form-group">
+                                                        <label for="billing_state" class="control-label">
+                                                            <span class="grey">Interest:</span>
+                                                            <span class="required">*</span>
+                                                        </label>
+                                                        <select @*class="form-control"*@ name="InterestId" id="InterestId">
+                                                            @*<option value="-1">Select Vehcile Type</option>*@
+                                                            @if (dtHrInterest.Rows.Count > 0)
+                                                            {
+                                                                foreach (System.Data.DataRow dr in dtHrInterest.Rows)
+                                                                {
+                                                                    <option value="@dr["Id"].ToString()">@dr["InterestName"].ToString()</option>
+                                                                }
+                                                            }
+                                                        </select>
+                                                        <input type="hidden" name="InterestName" id="InterestName" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <button type="button" id="InterestAdd" class="theme_button color1 topmargin_30">Add</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <table class="table table-striped" @*id="example2"*@>
                                             <thead>
                                                 <tr class="f">
                                                     <th>#</th>
-                                                    <th>Type</th>
-                                                    <th>Vehicle No</th>
+                                                    <th>Interest Name</th>
 
                                                 </tr>
                                             </thead>
-                                            <tbody>
-                                                @if (dtResidentVehicleRegister.Rows.Count > 0)
-                                                {
-
-                                                    foreach (System.Data.DataRow dr in dtResidentVehicleRegister.Rows)
-                                                    {
-                                                        <tr>
-                                                            <td>@CounterResVehicle</td>
-                                                            <td>@dr["VehicleTypeName"] </td>
-                                                            <td>@dr["VehichleNo"]</td>
-
-                                                        </tr>
-                                                        CounterResVehicle = CounterResVehicle + 1;
-
-                                                    }
-                                                }
-                                            </tbody>
+                                            <tbody id="InterestTable"></tbody>
                                         </table>
-
                                     </div>
                                 </div>
                             </div>

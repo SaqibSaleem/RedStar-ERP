@@ -96,6 +96,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
         {
             ResidentDomesticStaffBO objResidentDomesticStaffBO = new ResidentDomesticStaffBO();
             objResidentDomesticStaffBO.Id = Convert.ToInt32(collection["hdId"]);
+            objResidentDomesticStaffBO.SecCardNo = collection["SecCardNo"];
             objResidentDomesticStaffBO.Status = Convert.ToInt32(collection["Status"]);
             objResidentDomesticStaffBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             objResidentDomesticStaffBO.ModifiedDate = System.DateTime.Now;

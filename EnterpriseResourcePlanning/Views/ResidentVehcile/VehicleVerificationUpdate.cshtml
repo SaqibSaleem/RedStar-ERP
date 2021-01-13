@@ -87,23 +87,73 @@
                                             <!-- /.col -->
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label>Sticker No</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["StickerNo"]">
+                                                    <label>Maker</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["Brand"]">
                                                 </div>
 
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label>Varification</label>
+                                                    <label>Model</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["Model"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Color</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["Color"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Driver's No</label>
+                                                    <input type="text" readonly class="form-control" value="@hrvarification["DriverNo"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Sticker No</label><span style="color:red">*</span>
+                                                    <input type="text" placeholder="Sticker No" class="form-control" id="StickerNo" name="StickerNo" value="@hrvarification["StickerNo"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Varification</label><span style="color:red">*</span>
                                                     <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
 
-                                                        <option value="">Choose Option</option>
+                                                        <option value="">Select Option</option>
                                                         <option value="-1">Rejected</option>
                                                         <option value="0">Pending</option>
                                                         <option value="1">Approved</option>
                                                     </select>
 
                                                 </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Vehicle Document</label>
+                                                    <img style="margin-left:30px" src="@hrvarification["VehicleDocument"]" width="75" height="75" />
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                
                                             </div>
 
                                         </div>
@@ -133,3 +183,35 @@
         }
     }
 </div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        $("#typeform").validate({
+            rules: {
+                StickerNo: {
+                    required: true
+                },
+                Status: {
+                    required: true,
+                    email: false
+                },
+            },
+            messages: {
+                StickerNo: {
+                    required: "Please fill this field",
+                },
+                Status: {
+                    required: "Please Select Option",
+                },
+            },
+           
+        });
+    });
+</script>

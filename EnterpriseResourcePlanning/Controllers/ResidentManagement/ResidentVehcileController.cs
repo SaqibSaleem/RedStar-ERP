@@ -127,11 +127,12 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             ResidentVehicleInfoBO objResidentVehicleInfoBO = new ResidentVehicleInfoBO();
             objResidentVehicleInfoBO.Id = Convert.ToInt32(collection["hdId"]);
             objResidentVehicleInfoBO.Status = Convert.ToInt32(collection["Status"]);
+            objResidentVehicleInfoBO.StickerNo = collection["StickerNo"];
             objResidentVehicleInfoBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             objResidentVehicleInfoBO.ModifiedDate = System.DateTime.Now;
             ResidentVehicleInfoBL objreligionBL = new ResidentVehicleInfoBL();
             objreligionBL.UpdateVerification(objResidentVehicleInfoBO);
-            return RedirectToAction("Index", "ResidentVehcile");
+            return RedirectToAction("VehicleVerification", "ResidentVehcile");
         }
         public ActionResult SaveUnSyncSaveResidentVehcileEntry(ResidentVechileEntryBO pObjResidentVechileEntryBO)
         {

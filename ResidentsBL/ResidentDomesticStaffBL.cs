@@ -224,6 +224,7 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@Status", pObjResidentDomesticStaffBO.Status);
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", pObjResidentDomesticStaffBO.ModifiedBy);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", pObjResidentDomesticStaffBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@SecCardNo", pObjResidentDomesticStaffBO.SecCardNo);
 
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
