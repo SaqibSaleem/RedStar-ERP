@@ -501,7 +501,14 @@ namespace MainWebSite.Controllers
             ResidentRegisterBO.BloodGroup = collection["BloodGroup"];
             ResidentRegisterBO.Address = collection["Address"];
             ResidentRegisterBO.LandLineNo = collection["LandLineNo"];
-            ResidentRegisterBO.DateOfBirth = Convert.ToDateTime(collection["DateOfBirth"]);
+            if (collection["DateOfBirth"] == "")
+            {
+                ResidentRegisterBO.DateOfBirth = System.DateTime.Now;
+            }
+            else
+            {
+                ResidentRegisterBO.DateOfBirth = Convert.ToDateTime(collection["DateOfBirth"]);
+            }
             ResidentRegisterBO.ProfessionId = Convert.ToInt32(collection["ProfessionId"]);
             ResidentRegisterBO.ProfessionName = collection["ProfessionName"];
             ResidentRegisterBO.InterestId = Convert.ToInt32(collection["InterestId"]);
@@ -520,7 +527,7 @@ namespace MainWebSite.Controllers
 
             ResidentRegisterBL residentRegisterBL = new ResidentRegisterBL();
             residentRegisterBL.UpdateResidentRegisterClient(ResidentRegisterBO);
-            return RedirectToAction("Login", "Home");
+            return RedirectToAction("MemberProfileUpdate", "Resident");
 
         }
     }
