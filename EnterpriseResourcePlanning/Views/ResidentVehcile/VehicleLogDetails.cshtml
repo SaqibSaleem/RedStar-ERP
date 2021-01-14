@@ -1,0 +1,159 @@
+﻿<div class="content-wrapper">
+
+    @if (ViewData["VehicleLog"] != null)
+    {
+        System.Data.DataSet dsVehicleLog = ViewData["VehicleLog"] as System.Data.DataSet;
+        System.Data.DataTable dtVehicleLog = dsVehicleLog.Tables[0];
+
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Vehicle Log Detail Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Vehicle Log Detail</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+        foreach (System.Data.DataRow hrVehicleLog in (dtVehicleLog as System.Data.DataTable).Rows)
+        {
+
+
+            <section class="content">
+                <div class="container-fluid">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["EditRight"] as String == "True")
+                            {
+
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Vehicle Log Detail</h3>
+                                </div>
+                            }
+                            <!-- /.card-header -->
+                            <!-- form start -->
+                            <form class="form-horizontal" method="post" id="typeform">
+                                <div class="card card-default">
+
+                                    <!-- /.card-header -->
+                                    <div class="card-body">
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Resident No</label>
+                                                    <input type="text" readonly class="form-control" value="@hrVehicleLog["ResidentNo"]">
+                                                    <input type="hidden" class="form-control" id="hdId" name="hdId" value="@hrVehicleLog["Id"]">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Vehicle No</label>
+                                                    <input type="text" readonly class="form-control" value="@hrVehicleLog["VehicleNo"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Entry Date</label>
+                                                    <input type="text" readonly class="form-control" value="@hrVehicleLog["EntryDateTime"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>BarCode No</label>
+                                                    <input type="text" readonly class="form-control" value="@hrVehicleLog["BarCodeNo"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>In/Out</label>
+                                                    <input type="text" readonly class="form-control" value="@hrVehicleLog["EntryInOut"]">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Vehicle Type</label>
+                                                    <input type="text" readonly class="form-control" value="@hrVehicleLog["VehicleTypeName"]">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        @if (hrVehicleLog["VechileImage"] != null)
+                                        {
+                                            var base64 = Convert.ToBase64String((byte[])hrVehicleLog["VechileImage"]);
+                                            var imgsrc = string.Format("data:image/jpg;base64,{0}", base64);
+
+                                            var base64CNIC = Convert.ToBase64String((byte[])hrVehicleLog["CNICImage"]);
+                                            var imgsrcCNIC = string.Format("data:image/jpg;base64,{0}", base64);
+                                            <div class="row">
+                                                <!-- /.col -->
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Vehicle Image</label>
+                                                        <img style="margin-left:30px" src="@imgsrc" width="150" height="150" />
+                                                    </div>
+
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>CNIC Image</label>
+                                                        <img style="margin-left:30px" src="@imgsrcCNIC" width="150" height="150" />
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        }
+
+
+
+
+                                        @*<div class="card-footer">
+
+            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+
+            <button type="button" class="btn btn-default float-right">Cancel</button>
+        </div>*@
+
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    }
+
+
+                    <!-- /.row -->
+                </div>
+                <!-- /.container-fluid -->
+            </section>
+
+        }
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+

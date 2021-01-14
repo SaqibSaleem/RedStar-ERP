@@ -377,5 +377,18 @@ namespace ResidentsBL
             }
             return lst;
         }
+        public DataSet VehicleLogDetails(ResidentVehicleInfoBO objResidentVehicleInfoBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_vehicle_Log_Details_lookup";
+            sqlCmd.Parameters.AddWithValue("@Id", objResidentVehicleInfoBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }
