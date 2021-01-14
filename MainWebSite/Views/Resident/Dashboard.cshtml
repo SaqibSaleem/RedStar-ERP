@@ -30,18 +30,14 @@
     <div class="col-md-10 col-lg-10 col-xs-12">
 
         <div class="row table-bordered" style="background-color:#13813e;color:#ffffff">
-            <div class="col-1 col-md-1 col-sm-1 col-xs-1">
+            <div class="col-2 col-md-2 col-sm-2 col-xs-2">
                 @dtResidentInfo.Rows[0]["FirstName"].ToString()
                
             </div>
-            <div class="col-11 col-md-11 col-sm-11 col-xs-11 text-right">
+            <div class="col-10 col-md-10 col-sm-10 col-xs-10 text-right">
 
-                @dtResidentInfo.Rows[0]["ResidentTypeName"].ToString()
-                -
-                @dtResidentInfo.Rows[0]["ResidentNo"].ToString()
-
-                -
-                @*@dtResidentInfo.Rows[0]["BlockNo"].ToString()*@
+                @dtResidentInfo.Rows[0]["ResidentPropertyTypeName"].ToString()
+               
             </div>
         </div>
         <br />
@@ -787,7 +783,7 @@
                                                             <th>Security Pass</th>
                                                             <th>Expiry Date</th>
                                                             <th>Status</th>
-                                                            <th>Action</th>
+                                                          
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -802,7 +798,12 @@
                                                                     <td>@dr["EmployeementType"]</td>
                                                                     <td>@dr["CNIC"]</td>
                                                                     <td>@dr["SecCardNo"]</td>
-                                                                    <td>@dr["CardExpiryDate"]</td>
+                                                                    <td>
+                                                                    @if (dr["CardExpiryDate"].ToString() != "")
+                                                                    {
+                                                                        @Convert.ToDateTime(dr["CardExpiryDate"]).ToString("dd-MM-yyyy")
+                                                                    }
+                                                                    </td>
                                                                     @if (dr["Status"].ToString() == "1")
                                                                     {
                                                                         <td>Approved</td>
@@ -815,15 +816,7 @@
                                                                     {
                                                                         <td>Pending</td>
                                                                     }
-                                                                    <td class="text-center">
-                                                                        <a href="#">
-                                                                            <i class="rt-icon2-edit"></i>
-                                                                        </a>
-                                                                        <a href="#">
-                                                                            <i class="rt-icon2-tick"></i>
-                                                                        </a>
-                                                                    </td>
-                                                                </tr>
+                                                                                                                          </tr>
                                                                 CounterResDomStaff = CounterResDomStaff + 1;
                                                             }
                                                         }
@@ -874,8 +867,10 @@
                                             <th>#</th>
                                             <th>Type</th>
                                             <th>Vehicle No</th>
+                                            <th>Sticker No</th>
+                                            <th>Expiry Date</th>
                                             <th>Stauts</th>
-                                            <th>Action</th>
+
 
                                         </tr>
                                     </thead>
@@ -889,6 +884,14 @@
                                             <td>@CounterResVehicle</td>
                                             <td>@dr["VehicleTypeName"] </td>
                                             <td>@dr["VehichleNo"]</td>
+                                            <td>@dr["StickerNo"].ToString()</td>
+                                            <td>
+                                                @if (dr["ExpiryDate"].ToString() != "")
+                                                {
+                                                    @Convert.ToDateTime(dr["ExpiryDate"]).ToString("dd-MM-yyyy")
+                                                }
+
+                                            </td>
                                             @if (dr["Status"].ToString() == "1")
                                             {
                                                 <td>Approved</td>
@@ -901,14 +904,7 @@
                                             {
                                                 <td>Pending</td>
                                             }
-                                            <td class="text-center">
-                                                <a href="#">
-                                                    <i class="rt-icon2-edit"></i>
-                                                </a>
-                                                <a href="#">
-                                                    <i class="rt-icon2-tick"></i>
-                                                </a>
-                                            </td>
+                                         
                                         </tr>
                                                 CounterResVehicle = CounterResVehicle + 1;
 
@@ -987,68 +983,7 @@
 
                     <!--.col-*-->
                 </div>
-                <div class="row">
-                    <div class="col-sm-12 col-md-12 col-lg-12">
-
-                        <div class="panel-group color4" id="accordion1">
-                            <div class="panel panel-default">
-                                <div class="panel-heading">
-                                    <h4 class="panel-title">
-                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
-                                            Interest
-                                        </a>
-                                    </h4>
-                                </div>
-                                <div id="collapse1" class="panel-collapse collapse in">
-                                    <div class="panel-body">
-                                        <div class="row">
-                                            <form class="shop-register" method="post" action="SaveResidentInterest">
-                                                <div class="col-sm-6">
-                                                    <div class="form-group">
-                                                        <label for="billing_state" class="control-label">
-                                                            <span class="grey">Interest:</span>
-                                                            <span class="required">*</span>
-                                                        </label>
-                                                        <select @*class="form-control"*@ name="InterestId" id="InterestId">
-                                                            @*<option value="-1">Select Vehcile Type</option>*@
-                                                            @if (dtHrInterest.Rows.Count > 0)
-                                                            {
-                                                                foreach (System.Data.DataRow dr in dtHrInterest.Rows)
-                                                                {
-                                                                    <option value="@dr["Id"].ToString()">@dr["InterestName"].ToString()</option>
-                                                                }
-                                                            }
-                                                        </select>
-                                                        <input type="hidden" name="InterestName" id="InterestName" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-6">
-                                                    <button type="button" id="InterestAdd" class="theme_button color1 topmargin_30">Add</button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                        <table class="table table-striped" @*id="example2"*@>
-                                            <thead>
-                                                <tr class="f">
-                                                    <th>#</th>
-                                                    <th>Interest Name</th>
-
-                                                </tr>
-                                            </thead>
-                                            <tbody id="InterestTable"></tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-
-
-                        </div>
-                    </div>
-
-                    <!--.col-*-->
-                </div>
-
-
+                
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
 

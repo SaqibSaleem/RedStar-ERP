@@ -356,7 +356,8 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", pObjReligionBO.ModifiedBy);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", pObjReligionBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@StickerNo", pObjReligionBO.StickerNo);
-
+            sqlCmd.Parameters.AddWithValue("@ExpiryDate", pObjReligionBO.CardExpiryDate);
+            
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();

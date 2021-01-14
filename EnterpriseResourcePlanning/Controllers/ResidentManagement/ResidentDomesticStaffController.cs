@@ -36,7 +36,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10075;
+            objSecZoneGateBO.FormId = 10093;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -68,7 +68,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10075;
+            objSecZoneGateBO.FormId = 10093;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -87,8 +87,8 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             ResidentDomesticStaffBO objResidentDomesticStaffBO = new ResidentDomesticStaffBO();
             objResidentDomesticStaffBO.Id = Convert.ToInt32(id);
             ResidentDomesticStaffBL objResidentDomesticStaffBL = new ResidentDomesticStaffBL();
-            DataSet dsResidentDomesticStaffInfo = objResidentDomesticStaffBL.LoadResidenDomesticStaffUpdateLookup(objResidentDomesticStaffBO);
-            ViewData["ResidentDomesticStaffVerify"] = dsResidentDomesticStaffInfo;
+            DataTable dtResidentDomesticStaffInfo = objResidentDomesticStaffBL.LoadResidenDomesticStaffUpdateLookupDT(objResidentDomesticStaffBO);
+            ViewData["ResidentDomesticStaffVerify"] = dtResidentDomesticStaffInfo;
             return View();
         }
         [HttpPost]
@@ -96,6 +96,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
         {
             ResidentDomesticStaffBO objResidentDomesticStaffBO = new ResidentDomesticStaffBO();
             objResidentDomesticStaffBO.Id = Convert.ToInt32(collection["hdId"]);
+            objResidentDomesticStaffBO.CardExpiryDate = Convert.ToDateTime(collection["txtDomesticStaffSecExpiry"]);
             objResidentDomesticStaffBO.SecCardNo = collection["SecCardNo"];
             objResidentDomesticStaffBO.Status = Convert.ToInt32(collection["Status"]);
             objResidentDomesticStaffBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);

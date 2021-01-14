@@ -11,12 +11,12 @@
 
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>Manage Vahicle Request</h1>
+                    <h1>Manage Vehicle Request</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="~/">Home</a></li>
-                        <li class="breadcrumb-item active">Manage Vahicle Request</li>
+                        <li class="breadcrumb-item active">Manage Vehicle Request</li>
                     </ol>
                 </div>
             </div>
@@ -127,12 +127,7 @@
                         html += '<a  href="~/ResidentVehcile/VehicleVerificationUpdate/' + item.Id + '">Edit</a>';
                                 </text>
                         }
-                        @if (Session["DeleteRight"] as String == "True")
-                         {
-                              <text>
-                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                </text>
-                        }
+                       
                         html += '</td>';
                             Counter++;
                         });

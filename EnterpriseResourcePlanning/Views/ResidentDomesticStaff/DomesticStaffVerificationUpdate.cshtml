@@ -2,8 +2,8 @@
 
     @if (ViewData["ResidentDomesticStaffVerify"] != null)
     {
-        System.Data.DataSet dsEmployeeLookup = ViewData["ResidentDomesticStaffVerify"] as System.Data.DataSet;
-        System.Data.DataTable dtStaffVarification = dsEmployeeLookup.Tables[0];
+        System.Data.DataTable dtStaffVarification = ViewData["ResidentDomesticStaffVerify"] as System.Data.DataTable;
+
 
         <section class="content-header">
             <div class="container-fluid">
@@ -21,23 +21,20 @@
                 </div>
             </div><!-- /.container-fluid -->
         </section>
-        foreach (System.Data.DataRow hrvarification in (dtStaffVarification as System.Data.DataTable).Rows)
-        {
+
 
 
             <section class="content">
                 <div class="container-fluid">
 
-                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
-                    {
+                   
                         <div class="card card-info">
-                            @if (Session["EditRight"] as String == "True")
-                            {
+                           
 
                                 <div class="card-header">
                                     <h3 class="card-title" id="hdHeading">Domestic Staff Request</h3>
                                 </div>
-                            }
+                           
                             <!-- /.card-header -->
                             <!-- form start -->
                             <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/ResidentDomesticStaff/UpdateResidentDomesticStaffVarification">
@@ -50,8 +47,8 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Resident No</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["ResidentNo"]">
-                                                    <input type="hidden" class="form-control" id="hdId" name="hdId" value="@hrvarification["Id"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["ResidentNo"]">
+                                                    <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtStaffVarification.Rows[0]["Id"]">
                                                 </div>
 
                                             </div>
@@ -59,7 +56,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>FullName</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["FullName"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["FullName"]">
                                                 </div>
 
                                             </div>
@@ -70,14 +67,14 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Father Name</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["FatherName"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["FatherName"]">
                                                 </div>
 
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Mobile No</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["MobileNo"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["MobileNo"]">
                                                 </div>
 
                                             </div>
@@ -88,14 +85,14 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>CNIC</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["CNIC"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["CNIC"]">
                                                 </div>
 
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Date Of Birth</label>
-                                                    <input type="date" readonly class="form-control" value="@Convert.ToDateTime(hrvarification["DOB"]).ToString("yyyy-MM-dd")">
+                                                    <input type="date" readonly class="form-control" value="@Convert.ToDateTime(dtStaffVarification.Rows[0]["DOB"]).ToString("yyyy-MM-dd")">
                                                 </div>
 
                                             </div>
@@ -106,14 +103,14 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Next Of Kin</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["NextOfKin"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["NextOfKin"]">
                                                 </div>
 
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Address</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["Address"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["Address"]">
                                                 </div>
 
                                             </div>
@@ -124,14 +121,14 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>InHouse/PartTime</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["InHousePartTime"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["InHousePartTime"]">
                                                 </div>
 
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Alternate Contact No</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["AlternateContactNo"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["AlternateContactNo"]">
                                                 </div>
 
                                             </div>
@@ -142,14 +139,14 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Blood Group</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["BloodGroup"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["BloodGroup"]">
                                                 </div>
 
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Gender</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["Gender"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["Gender"]">
                                                 </div>
 
                                             </div>
@@ -160,12 +157,14 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Employeement Type</label>
-                                                    <input type="text" readonly class="form-control" value="@hrvarification["EmployeementType"]">
+                                                    <input type="text" readonly class="form-control" value="@dtStaffVarification.Rows[0]["EmployeementType"]">
                                                 </div>
 
                                             </div>
                                             <div class="col-md-6">
-                                               
+                                                <label>Security Pass Expiry</label>
+                                                <input type="date" class="form-control" id="txtDomesticStaffSecExpiry" name="txtDomesticStaffSecExpiry" placeholder="Card Expiry Date" value="@Convert.ToDateTime(dtStaffVarification.Rows[0]["CardExpiryDate"]).ToString("yyyy-MM-dd")">
+                                                <input type="date" class="form-control" id="CurrentDate" name="CurrentDate">
                                             </div>
 
 
@@ -175,20 +174,37 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Security Card No</label><span style="color:red">*</span>
-                                                    <input type="text" id="SecCardNo" name="SecCardNo" class="form-control" value="@hrvarification["SecCardNo"]" placeholder="Security Card No">
+                                                    <input type="text" id="SecCardNo" name="SecCardNo" class="form-control" value="@dtStaffVarification.Rows[0]["SecCardNo"]" placeholder="Security Card No">
+                                                    <input type="hidden" id="fminVal" name="fminVal" value="100" />
+                                                    <input type="hidden" id="fmaxVal" name="fmaxVal" value="9999" />
                                                 </div>
 
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label>Varification</label><span style="color:red">*</span>
-                                                    <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <label>Status</label><span style="color:red">*</span>
+                                                                         <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
 
-                                                        <option value="">Select Option</option>
-                                                        <option value="-1">Rejected</option>
-                                                        <option value="0">Pending</option>
-                                                        <option value="1">Approved</option>
-                                                    </select>
+                                                                             <option value="">Select Option</option>
+                                                                             @if (dtStaffVarification.Rows[0]["Status"].ToString() == "1")
+                                                                             {
+                                                                                 <option value="-1">Rejected</option>
+                                                                                 <option value="0">Pending</option>
+                                                                                 <option selected value="1">Approved</option>
+                                                                             }
+                                                                             else if (dtStaffVarification.Rows[0]["Status"].ToString() == "-1")
+                                                                             {
+                                                                                 <option selected value="-1">Rejected</option>
+                                                                                 <option value="0">Pending</option>
+                                                                                 <option value="1">Approved</option>
+                                                                             }
+                                                                             else if (dtStaffVarification.Rows[0]["Status"].ToString() == "0")
+                                                                             {
+                                                                                 <option value="-1">Rejected</option>
+                                                                                 <option selected value="0">Pending</option>
+                                                                                 <option value="1">Approved</option>
+                                                                             }
+                                                                         </select>
 
                                                 </div>
                                             </div>
@@ -200,28 +216,28 @@
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>CNIC Front</label>
-                                                    <img style="margin-left:30px" src="@hrvarification["CNICFront"]" width="75" height="75" />
+                                                    <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["CNICFront"]" width="75" height="75" />
                                                 </div>
 
                                             </div>
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>CNIC Back</label>
-                                                    <img style="margin-left:30px" src="@hrvarification["CNICBack"]" width="75" height="75" />
+                                                    <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["CNICBack"]" width="75" height="75" />
                                                 </div>
 
                                             </div>
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Picture</label>
-                                                    <img style="margin-left:30px" src="@hrvarification["Picture"]" width="75" height="75" />
+                                                    <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["Picture"]" width="75" height="75" />
                                                 </div>
 
                                             </div>
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Police Noc</label>
-                                                    <img style="margin-left:30px" src="@hrvarification["PoliceNOC"]" width="75" height="75" />
+                                                    <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["PoliceNOC"]" width="75" height="75" />
                                                 </div>
 
                                             </div>
@@ -243,7 +259,7 @@
                                 </div>
                             </form>
                         </div>
-                    }
+                    
 
 
                     <!-- /.row -->
@@ -251,7 +267,7 @@
                 <!-- /.container-fluid -->
             </section>
 
-        }
+        
     }
 </div>
 @{
@@ -259,19 +275,41 @@
 }
 <script>
     $(document).ready(function () {
+
+        var now = new Date();
+
+        var day = ("0" + now.getDate()).slice(-2);
+        var month = ("0" + (now.getMonth() + 1)).slice(-2);
+
+        var today = now.getFullYear() + "-" + (month) + "-" + (day);
+
+        $('#CurrentDate').val(today);
+        $('#CurrentDate').hide();
         $body = $("body");
         $(document).on({
             ajaxStart: function () { $body.addClass("loading"); },
             ajaxStop: function () { $body.removeClass("loading"); }
         });
+        
         $("#typeform").validate({
             rules: {
                 SecCardNo: {
-                    required: true
+                    required: true,
+                    min: function () {
+                        return parseInt($('#fminVal').val());
+                    },
+                    max: function () {
+                        return parseInt($('#fmaxVal').val());
+                    }
+                },
+                txtDomesticStaffSecExpiry: {
+                    required: true,
+                  
+                   
                 },
                 Status: {
                     required: true,
-                    email: false
+                   
                 },
             },
             messages: {

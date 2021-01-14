@@ -28,5 +28,6 @@ namespace ResidentbBO
         public int ResidentId { get; set; }
         public string StickerNo { set; get; }
         public string ResidentNo { get; set; }
+        public DateTime CardExpiryDate { set; get; }
     }
 }

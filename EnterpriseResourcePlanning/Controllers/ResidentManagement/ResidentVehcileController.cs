@@ -98,7 +98,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10075;
+            objSecZoneGateBO.FormId = 10083;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -128,6 +128,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             objResidentVehicleInfoBO.Id = Convert.ToInt32(collection["hdId"]);
             objResidentVehicleInfoBO.Status = Convert.ToInt32(collection["Status"]);
             objResidentVehicleInfoBO.StickerNo = collection["StickerNo"];
+            objResidentVehicleInfoBO.CardExpiryDate =Convert.ToDateTime(collection["txtDomesticStaffSecExpiry"]);
             objResidentVehicleInfoBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             objResidentVehicleInfoBO.ModifiedDate = System.DateTime.Now;
             ResidentVehicleInfoBL objreligionBL = new ResidentVehicleInfoBL();

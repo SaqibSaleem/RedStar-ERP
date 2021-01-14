@@ -35,7 +35,7 @@
                             {
 
                                 <div class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Varify Vehicle</h3>
+                                    <h3 class="card-title" id="hdHeading">Verify Vehicle</h3>
                                 </div>
                             }
                             <!-- /.card-header -->
@@ -125,19 +125,36 @@
                                                 <div class="form-group">
                                                     <label>Sticker No</label><span style="color:red">*</span>
                                                     <input type="text" placeholder="Sticker No" class="form-control" id="StickerNo" name="StickerNo" value="@hrvarification["StickerNo"]">
+                                                    <input type="hidden" id="fminVal" name="fminVal" value="100" />
+                                                    <input type="hidden" id="fmaxVal" name="fmaxVal" value="9999" />
                                                 </div>
 
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
-                                                    <label>Varification</label><span style="color:red">*</span>
-                                                    <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <label>Status</label><span style="color:red">*</span>
+                                                                         <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
 
-                                                        <option value="">Select Option</option>
-                                                        <option value="-1">Rejected</option>
-                                                        <option value="0">Pending</option>
-                                                        <option value="1">Approved</option>
-                                                    </select>
+                                                                             <option value="">Select Option</option>
+                                                                             @if (hrvarification["Status"].ToString() == "1")
+                                                                             {
+                                                                                 <option value="-1">Rejected</option>
+                                                                                 <option value="0">Pending</option>
+                                                                                 <option selected value="1">Approved</option>
+                                                                             }
+                                                                             else if (hrvarification["Status"].ToString() == "-1")
+                                                                             {
+                                                                                 <option selected value="-1">Rejected</option>
+                                                                                 <option value="0">Pending</option>
+                                                                                 <option value="1">Approved</option>
+                                                                             }
+                                                                             else if (hrvarification["Status"].ToString() == "0")
+                                                                             {
+                                                                                 <option value="-1">Rejected</option>
+                                                                                 <option selected value="0">Pending</option>
+                                                                                 <option value="1">Approved</option>
+                                                                             }
+                                                                         </select>
 
                                                 </div>
                                             </div>
@@ -153,7 +170,11 @@
 
                                             </div>
                                             <div class="col-md-6">
-                                                
+                                                <div class="col-md-6">
+                                                    <label>Vehicle Pass Expiry</label>
+                                                    <input type="date" class="form-control" id="txtDomesticStaffSecExpiry" name="txtDomesticStaffSecExpiry" placeholder="Card Expiry Date" value="@Convert.ToDateTime(hrvarification["ExpiryDate"]).ToString("yyyy-MM-dd")">
+                                                    <input type="date" class="form-control" id="CurrentDate" name="CurrentDate">
+                                                </div>
                                             </div>
 
                                         </div>
@@ -188,6 +209,15 @@
 }
 <script>
     $(document).ready(function () {
+        var now = new Date();
+
+        var day = ("0" + now.getDate()).slice(-2);
+        var month = ("0" + (now.getMonth() + 1)).slice(-2);
+
+        var today = now.getFullYear() + "-" + (month) + "-" + (day);
+
+        $('#CurrentDate').val(today);
+        $('#CurrentDate').hide();
         $body = $("body");
         $(document).on({
             ajaxStart: function () { $body.addClass("loading"); },
@@ -196,7 +226,13 @@
         $("#typeform").validate({
             rules: {
                 StickerNo: {
-                    required: true
+                    required: true,
+                    min: function () {
+                        return parseInt($('#fminVal').val());
+                    },
+                    max: function () {
+                        return parseInt($('#fmaxVal').val());
+                    }
                 },
                 Status: {
                     required: true,

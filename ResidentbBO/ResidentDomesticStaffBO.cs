@@ -34,5 +34,6 @@ namespace ResidentbBO
         public string SecCardNo { set; get; }
         public string Gender { set; get; }
         public string InHousePartTime { set; get; }
+        public DateTime CardExpiryDate { set; get; }
     }
 }
