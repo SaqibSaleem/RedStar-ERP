@@ -19,7 +19,7 @@ namespace PayrollBL
             sqlCmd.CommandText = "RPT_unavialed_employee_sl_cl";
             sqlCmd.Parameters.AddWithValue("@MonthNo", pObjUnAvailedCLSLBO.MonthNo);
             sqlCmd.Parameters.AddWithValue("@YearNo", pObjUnAvailedCLSLBO.YearNo);
-          
+            sqlCmd.Parameters.AddWithValue("@Status", pObjUnAvailedCLSLBO.Status);
 
 
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);

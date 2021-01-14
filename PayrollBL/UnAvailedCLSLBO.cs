@@ -9,5 +9,6 @@ namespace PayrollBL
     {
         public int YearNo { set; get; }
         public int MonthNo { set; get; }
+        public int Status { set; get; }
     }
 }
