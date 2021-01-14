@@ -8,6 +8,8 @@ using SecurityBL;
 using System.Data;
 using HrisBL;
 using HrisBO;
+using System.IO;
+
 namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
 {
     public class EmployeeController : Controller
@@ -109,6 +111,29 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
             #region EmployeeInformation
 
             EmployeeBO objEmployeeBO = new EmployeeBO();
+            HttpFileCollectionBase files = Request.Files;
+            if (files.Count > 0)
+            {
+                HttpPostedFileBase file = files[0];
+                if (file.ContentLength > 0)
+                {
+                    string fname;
+                    fname = file.FileName;
+                    fname = Path.Combine(Server.MapPath("~/EmployeePicture/"), fname);
+                    var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
+                    file.SaveAs(fname);
+                    objEmployeeBO.Picture = baseUrl + "EmployeePicture/" + file.FileName;
+                }
+                else
+                {
+                    objEmployeeBO.Picture = "NoUpdate";
+                }
+               
+            }
+            else
+            {
+                objEmployeeBO.Picture = "NoUpdate";
+            }
             objEmployeeBO.FirstName = collection["txtFirstName"];
             objEmployeeBO.SecondName = collection["txtSecondName"];
             objEmployeeBO.BloodGroup = collection["BloodGroup"];
@@ -116,6 +141,8 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
             objEmployeeBO.EmergencyPhone = collection["txtEmergencyNumber"];
             objEmployeeBO.SecutityCardNo = collection["txtSecurityCard"];
             objEmployeeBO.NextOfKin = collection["txtKin"];
+            objEmployeeBO.NextOfKinId =Convert.ToInt32(collection["KinId"]);
+            objEmployeeBO.KinName =collection["KinName"];
 
             objEmployeeBO.ControlNumber = collection["txtControlNo"];
             objEmployeeBO.FatherName = collection["txtFatherName"];
@@ -654,6 +681,30 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
                 return RedirectToAction("Index", "Employee");//View("~/Employee");
            // }
            // return View();
+        }
+        // Check Email
+        [HttpPost]
+        public ActionResult CheckEmployeeEmail(FormCollection collection)
+        {
+            EmployeeBO EmployeeBO = new EmployeeBO();
+            EmployeeBO.EmailAddress = collection["EmailAddress"];
+            EmployeeBL objResidentBL = new EmployeeBL();
+            EmployeeBO.Status = Convert.ToInt32(collection["Status"]);
+            return Json(objResidentBL.CheckEmployeeControlMachineCNICNo(EmployeeBO, EmployeeBO.EmailAddress), JsonRequestBehavior.AllowGet);
+
+
+        }
+        // Check CNIC
+        [HttpPost]
+        public ActionResult CheckEmployeeCNIC(FormCollection collection)
+        {
+            EmployeeBO EmployeeBO = new EmployeeBO();
+            EmployeeBO.CNic = collection["CNic"];
+            EmployeeBL objResidentBL = new EmployeeBL();
+            EmployeeBO.Status = Convert.ToInt32(collection["Status"]);
+            return Json(objResidentBL.CheckEmployeeControlMachineCNICNo(EmployeeBO, EmployeeBO.CNic), JsonRequestBehavior.AllowGet);
+
+
         }
     }
 }

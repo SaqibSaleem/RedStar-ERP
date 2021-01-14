@@ -24,9 +24,12 @@ namespace HrisBL
             sqlCmd.Parameters.AddWithValue("@BloodGroup", pObjEmployeeBO.BloodGroup);
             sqlCmd.Parameters.AddWithValue("@FamilyName", pObjEmployeeBO.FamilyName);
             sqlCmd.Parameters.AddWithValue("@NextOfKin", pObjEmployeeBO.NextOfKin);
+            sqlCmd.Parameters.AddWithValue("@NextOfKinId", pObjEmployeeBO.NextOfKinId);
+            sqlCmd.Parameters.AddWithValue("@KinName", pObjEmployeeBO.KinName);
             sqlCmd.Parameters.AddWithValue("@SecutityCardNo", pObjEmployeeBO.SecutityCardNo);
             sqlCmd.Parameters.AddWithValue("@EmergencyPhone", pObjEmployeeBO.EmergencyPhone);
             sqlCmd.Parameters.AddWithValue("@AttendanceMachineNo", pObjEmployeeBO.AttendanceMachineNumber);
+            sqlCmd.Parameters.AddWithValue("@Picture", pObjEmployeeBO.Picture);
             
             sqlCmd.Parameters.AddWithValue("@ControlNumber", pObjEmployeeBO.ControlNumber);
             sqlCmd.Parameters.AddWithValue("@PFNumber", pObjEmployeeBO.PFNumber);
@@ -329,6 +332,39 @@ namespace HrisBL
                     });
                 }
 
+            }
+            return lst;
+        }
+        // Check Availability of Control No, Machine No and CNIC No.
+        public List<EmployeeBO> CheckEmployeeControlMachineCNICNo(EmployeeBO pObjEmployeeBO, string sFieldValue)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_employee_register_check_controlno_cnic_machineNo";
+            sqlCmd.Parameters.AddWithValue("@FieldName", sFieldValue);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjEmployeeBO.Status);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<EmployeeBO> lst = new List<EmployeeBO>();
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new EmployeeBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                    });
+                }
+            }
+            else
+            {
+                lst.Add(new EmployeeBO
+                {
+                    Id = 0,
+                });
             }
             return lst;
         }

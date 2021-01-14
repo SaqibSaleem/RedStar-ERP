@@ -58,6 +58,8 @@ namespace HrisBO
         public string BloodGroup { get; set; }
         public string FamilyName { get; set; }
         public string NextOfKin { get; set; }
+        public int NextOfKinId { get; set; }
+        public string KinName { get; set; }
         public string SecutityCardNo { get; set; }
         public string EmergencyPhone { get; set; }
         public string FirstName { set; get; }

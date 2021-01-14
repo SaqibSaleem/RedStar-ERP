@@ -24,6 +24,7 @@
         System.Data.DataTable dtPayrollPayType = dsEmployeeLookup.Tables[16];
         System.Data.DataTable dtEmployeeType = dsEmployeeLookup.Tables[17];
         System.Data.DataTable dtSkills = dsEmployeeLookup.Tables[18];
+        System.Data.DataTable dtRelation = dsEmployeeLookup.Tables[19];
 
 
         <section class="content-header">
@@ -87,14 +88,14 @@
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label>Last Name</label><span style="color:red" class="required">*</span>
+                                                <label>Last Name</label>
                                                 <input type="text" class="form-control" id="txtFamilyName" name="txtFamilyName" placeholder="Last Name">
                                             </div>
 
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label>Father Name</label><span style="color:red" class="required">*</span>
+                                                <label>Father Name</label>
                                                 <input type="text" class="form-control" id="txtFatherName" name="txtFatherName" placeholder="Father Name">
                                             </div>
 
@@ -104,17 +105,26 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-md-3">
+
                                             <div class="form-group">
                                                 <label>Next Of Kin</label><span style="color:red" class="required">*</span>
-                                                <input type="text" class="form-control" id="txtKin" name="txtKin" placeholder="Next Of Kin">
-                                            </div>
+                                                <select id="KinId" name="KinId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="" selected="selected">Select Relation</option>
 
+                                                    @foreach (System.Data.DataRow drRelation in (dtRelation as System.Data.DataTable).Rows)
+                                                    {
+                                                        <option value="@drRelation["Id"].ToString()">@drRelation["RelationName"].ToString()</option>
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="txtKin" id="txtKin" />
+                                            </div>
                                         </div>
                                         <!-- /.col -->
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label>Security Card No.</label><span style="color:red" class="required">*</span>
-                                                <input type="text" class="form-control" id="txtSecurityCard" name="txtSecurityCard" placeholder="Security Card Number">
+                                                <label>Next Of Kin Name</label><span style="color:red" class="required">*</span>
+                                                <input type="text" class="form-control" id="KinName" name="KinName" placeholder="Next Of Kin Name">
                                             </div>
 
                                         </div>
@@ -122,16 +132,16 @@
                                             <div class="form-group">
                                                 <label>Employee Number</label><span style="color:red" class="required">*</span>
                                                 <input type="text" class="form-control" id="txtControlNo" name="txtControlNo" placeholder="Employee Number">
+                                                <span id="msgControlNo" style="color:red"></span>
                                             </div>
 
 
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group">
-                                                <label>Attendance Mach. Number</label><span style="color:red" class="required">*</span>
-                                                <input type="text" class="form-control" id="txtAttMachineNo" name="txtAttMachineNo" placeholder="Attendance Machine Number">
+                                                <label>Security Card No.</label><span style="color:red" class="required">*</span>
+                                                <input type="text" class="form-control" id="txtSecurityCard" name="txtSecurityCard" placeholder="Security Card Number">
                                             </div>
-
 
                                         </div>
                                         <!-- /.col -->
@@ -157,6 +167,7 @@
                                             <div class="form-group">
                                                 <label>Email Address</label><span style="color:red" class="required">*</span>
                                                 <input type="email" class="form-control" id="txtEmailAddress" name="txtEmailAddress" placeholder="Email Address">
+                                                <span id="msgEmailAddress" style="color:red"></span>
                                             </div>
 
                                         </div>
@@ -180,6 +191,12 @@
                                             </div>
                                         </div>
                                         <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>Attendance Mach. Number</label><span style="color:red" class="required">*</span>
+                                                <input type="text" class="form-control" id="txtAttMachineNo" name="txtAttMachineNo" placeholder="Attendance Machine Number">
+                                                <span id="msgMachineNo" style="color:red"></span>
+                                            </div>
+
 
                                         </div>
                                         <!-- /.col -->
@@ -189,7 +206,8 @@
                                         <div class="col-md-3">
                                             <div class="form-group">
                                                 <label>CNIC</label><span style="color:red" class="required">*</span>
-                                                <input type="text" class="form-control" id="txtCNIC" name="txtCNIC" placeholder="CNIC" type="text" data-inputmask="'mask': '99999-9999999-9'">
+                                                <input type="text" class="form-control" id="txtCNIC" name="txtCNIC" placeholder="CNIC" data-inputmask="'mask': '99999-9999999-9'">
+                                                <span style="color:red" id="msgCNICNo"></span>
                                             </div>
 
 
@@ -401,11 +419,11 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <label for="exampleInputFile">Picture</label><span style="color:red" class="required">*</span>
+                                                <label for="exampleInputFile">Picture</label>
                                                 <div class="input-group">
                                                     <div class="custom-file">
-                                                        <input type="file" class="custom-file-input" id="exampleInputFile">
-                                                        <label class="custom-file-label" for="exampleInputFile">Choose file</label>
+                                                        <input type="file" @*class="custom-file-input"*@ id="Picture" name="Picture">
+                                                        @*<label class="custom-file-label" for="exampleInputFile">Choose file</label>*@
                                                     </div>
 
                                                 </div>
@@ -1175,6 +1193,8 @@
     Html.RenderPartial("footer");
 }
 <script>
+    var blnCNICStatus = false;
+    var blnEmailStatus = false;
     var skillCounter = 1;
     $(document).ready(function () {
         $(":input").inputmask();
@@ -1267,6 +1287,9 @@
         }).change();
         $("#cmbSkills").change(function () {
             $("#txtSkills").val($("#cmbSkills option:selected").text());
+        }).change();
+        $("#KinId").change(function () {
+            $("#txtKin").val($("#KinId option:selected").text());
         }).change();
         var RowId = 1;
         var RowIdR = 1;
@@ -1409,7 +1432,11 @@
                 },
                 cmbSalaryPayMethod: {
                     required: true
-                }
+                        },
+                KinId: {
+                    required: true
+                        }
+
             },
             messages: {
                 txtFullName: {
@@ -1423,6 +1450,9 @@
                 },
                 txtDateOfBirth: {
                     required: "Date of Birth is required.",
+                },
+                KinId: {
+                    required: "Please Select Option.",
                 },
 
             },
@@ -1439,6 +1469,127 @@
             }
         });
     });
+    //CNIC
+    $('#txtCNIC').change(function () {
+
+        CheckCNCIAvailability();
+    });
+    function CheckCNCIAvailability() {
+        var CNIC = $("#txtCNIC").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Employee/CheckEmployeeCNIC',
+            data: {
+                CNic: CNIC, Status: 2
+            },
+            success: function (response) {
+
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgCNICNo").html("");
+                        blnCNICStatus = true;
+                    }
+                    else {
+                        $("#msgCNICNo").html("CNIC number already exists");
+                        blnCNICStatus = false;
+                    }
+                });
+
+            }
+        });
+
+    }
+    //Email
+    $('#txtEmailAddress').change(function () {
+        CheckEmailAvailability();
+    });
+    function CheckEmailAvailability() {
+        var email = $("#txtEmailAddress").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Employee/CheckEmployeeEmail',
+            data: {
+                EmailAddress: email, Status: 4
+            },
+            success: function (response) {
+               
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgEmailAddress").html("");
+                        blnEmailStatus = true;
+                    }
+                    else {
+                        $("#msgEmailAddress").html("Email address already exists");
+                        blnEmailStatus = false;
+                    }
+                });
+
+            }
+        });
+
+    }
+    //Employee Number
+    $('#txtControlNo').change(function () {
+        CheckControlNoAvailability();
+    });
+    function CheckControlNoAvailability() {
+        var email = $("#txtControlNo").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Employee/CheckEmployeeEmail',
+            data: {
+                EmailAddress: email, Status: 1
+            },
+            success: function (response) {
+
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgControlNo").html("");
+                        blnEmailStatus = true;
+                    }
+                    else {
+                        $("#msgControlNo").html("Control No already exists");
+                        blnEmailStatus = false;
+                    }
+                });
+
+            }
+        });
+
+    }
+    // Attendence Machine No
+    $('#txtAttMachineNo').change(function () {
+        CheckAttMachineNoAvailability();
+    });
+    function CheckAttMachineNoAvailability() {
+        var email = $("#txtAttMachineNo").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Employee/CheckEmployeeEmail',
+            data: {
+                EmailAddress: email, Status: 3
+            },
+            success: function (response) {
+
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgMachineNo").html("");
+                        blnEmailStatus = true;
+                    }
+                    else {
+                        $("#msgMachineNo").html("Attendence No already exists");
+                        blnEmailStatus = false;
+                    }
+                });
+
+            }
+        });
+
+    }
 </script>
 <style>
 
