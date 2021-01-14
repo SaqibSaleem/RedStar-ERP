@@ -49,12 +49,20 @@ namespace MainWebSite.Controllers
             if (files.Count > 0)
             {
                 HttpPostedFileBase file = files[0];
-                string fname;
-                fname = file.FileName;
-                fname = Path.Combine(Server.MapPath("~/VehiclePicture/"), fname);
-                var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
-                file.SaveAs(fname);
-                ResidentVehicleInfoBO.Picture = baseUrl + "VehiclePicture/" + file.FileName;
+                if (file.ContentLength > 0)
+                {
+                    string fname;
+                    fname = file.FileName;
+                    fname = Path.Combine(Server.MapPath("~/VehiclePicture/"), fname);
+                    var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
+                    file.SaveAs(fname);
+                    ResidentVehicleInfoBO.Picture = baseUrl + "VehiclePicture/" + file.FileName;
+                }
+                else
+                {
+                    ResidentVehicleInfoBO.Picture = "NoUpdate";
+                }
+               
             }
             else
             {

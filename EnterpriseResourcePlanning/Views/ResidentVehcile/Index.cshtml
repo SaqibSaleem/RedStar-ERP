@@ -57,8 +57,7 @@
                                             <th>Resident No</th>
                                             <th>Date Time</th>
                                             <th>In/Out</th>
-                                            <th>Vehicle Img</th>
-                                            <th>CNIC Img</th>
+                                           
                                             <th>Manage</th>
                                         </tr>
                                     </thead>
@@ -68,13 +67,7 @@
                                             System.Data.DataTable dtVehicleLog = ViewData["VehicleLog"] as System.Data.DataTable;
                                             foreach (System.Data.DataRow drVehicleLog in (dtVehicleLog as System.Data.DataTable).Rows)
                                             {
-                                                if (drVehicleLog["VechileImage"] != null)
-                                                {
-                                                    var base64 = Convert.ToBase64String((byte[])drVehicleLog["VechileImage"]);
-                                                    var imgsrc = string.Format("data:image/jpg;base64,{0}", base64);
-
-                                                    var base64CNIC = Convert.ToBase64String((byte[])drVehicleLog["CNICImage"]);
-                                                    var imgsrcCNIC = string.Format("data:image/jpg;base64,{0}", base64CNIC);
+                                               
                                                 
                                         <tr>
                                             <td>@EmployeeCounter</td>
@@ -82,15 +75,10 @@
                                             <td>@drVehicleLog["ResidentNo"]</td>
                                             <td>@drVehicleLog["EntryDateTime"]</td>
                                             <td>@drVehicleLog["EntryInOut"]</td>
-                                            <td>
-                                                <img src="@imgsrc" width="75" height="75" />
-                                            </td>
-                                            <td>
-                                                <img src="@imgsrcCNIC" width="75" height="75" />
-                                            </td>
+                                           
                                             <td><a href="ResidentVehcile/VehicleLogDetails/@drVehicleLog["Id"]">Details</a></td>
                                         </tr>
-                                                }
+                                               
                                                 EmployeeCounter = EmployeeCounter + 1;
                                             }
                                         }
