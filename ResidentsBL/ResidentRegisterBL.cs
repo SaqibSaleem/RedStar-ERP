@@ -617,5 +617,28 @@ namespace ResidentsBL
             }
             return 0;
         }
+        //public DataSet LoadSecondaryResidentRegistrationLookup()
+        //{
+        //    SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+        //    DBHandler objDBHandler = new DBHandler();
+        //    DataSet ds = new DataSet();
+        //    SqlCommand sqlCmd = new SqlCommand();
+        //    sqlCmd.CommandText = "usp_resident_secondary_register_lookup";
+        //    ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+        //    objMSSQLDBHandler.Close();
+        //    return ds;
+        //}
+        public DataTable LoadSecondaryResidentRegistrationLookup()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_secondary_register_lookup";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
     }
 }

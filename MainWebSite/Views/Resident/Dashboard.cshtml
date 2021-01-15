@@ -7,8 +7,10 @@
     System.Data.DataTable dtHrInterest = dsResidentInterestLookUp.Tables[4];
     System.Data.DataTable dtSports = dsResidentInterestLookUp.Tables[5];
     System.Data.DataTable dtResidentInfo = dsResidentInterestLookUp.Tables[6];
+    System.Data.DataTable dtRelativeInfo = dsResidentInterestLookUp.Tables[9];
     var CounterResDomStaff = 1;
     var CounterResVehicle = 1;
+    var CounterRelative = 1;
 }
 <section class="page_breadcrumbs ds background_cover section_padding_top_65 section_padding_bottom_65">
     <div class="container">
@@ -609,7 +611,7 @@
                                                     <span class="colorLabel"> Date of Birth</span>
                                                 </div>
                                                 <div class="col-lg-3">
-                                                    @drResident["DateOfBirth"]
+                                                    @Convert.ToDateTime(drResident["DateOfBirth"]).ToString("dd-MM-yyyy")
                                                 </div>
                                                 <div class="col-lg-3">
                                                     <span class="colorLabel">Blood Group</span>
@@ -621,13 +623,13 @@
                                             <div class="row">
 
                                                 <div class="col-lg-3">
-                                                    <span class="colorLabel">Phone 1</span>
+                                                    <span class="colorLabel">Mobile No</span>
                                                 </div>
                                                 <div class="col-lg-3">
                                                     @drResident["MobileNo"]
                                                 </div>
                                                 <div class="col-lg-3">
-                                                    <span class="colorLabel"> Phone 2</span>
+                                                    <span class="colorLabel">Landline No</span>
                                                 </div>
                                                 <div class="col-lg-3">
                                                     @drResident["LandLineNo"]
@@ -642,13 +644,14 @@
                                                     @drResident["CNICNo"]
                                                 </div>
                                                 <div class="col-lg-3">
-                                                    <span class="colorLabel">Inerests</span>
+                                                    <span class="colorLabel">Interest</span>
                                                 </div>
+                                                
                                                 @foreach (System.Data.DataRow ResidentInterestInfo in (dtResidentInterest as System.Data.DataTable).Rows)
                                                 {
-                                                    <div class="col-lg-3">
-                                                        @ResidentInterestInfo["InterestName"]
-                                                    </div>
+                                                
+                                                        @ResidentInterestInfo["InterestName"]<span>,</span>
+                                                    
                                                 }
                                             </div>
                                             <div class="row">
@@ -664,9 +667,8 @@
                                                 </div>
                                                 @foreach (System.Data.DataRow ResidentSportsInfo in (dtResidentSportsClub as System.Data.DataTable).Rows)
                                                 {
-                                                    <div class="col-lg-3">
-                                                        @ResidentSportsInfo["SportsName"]
-                                                    </div>
+                                                   
+                                                        @ResidentSportsInfo["SportsName"]<span>,</span>
                                                 }
                                             </div>
                                             <div class="row">
@@ -699,47 +701,80 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+                                <a href="~/Resident/AddSecondaryResident">
 
-                        <div class="panel-group color4" id="accordion2">
-                            <div class="panel panel-default">
-                                <div class="panel-heading">
+                                    Add New Relative
+                                </a>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
 
-                                    <h4 class="panel-title">
-                                        <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
-                                            Related Relations
-                                        </a>
-                                    </h4>
-                                </div>
-                                <div id="collapse1" class="panel-collapse collapse in">
-                                    <div class="panel-body">
+                                <div class="panel-group color4" id="accordion1">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
 
-                                        <div class="row">
+                                            <h4 class="panel-title">
+                                                <a data-toggle="collapse" data-parent="#accordion1" href="#collapse1">
+                                                    Related Relations
+                                                </a>
+                                            </h4>
+                                        </div>
+                                        <div id="collapse1">
+                                            <div class="panel-body">
 
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel">
-                                                    <img src="~/images/faces/04.jpg" class="img-circle" width="75" height="75" />
+                                                <table class="table table-striped" id="myTable">
+                                                    <thead>
+                                                        <tr class="f">
+                                                            <th>#</th>
+                                                            <th>Resident No</th>
+                                                            <th>Relation Name</th>
+                                                            <th>Mobile No</th>
+                                                            <th>Status</th>
 
-                                                </span>
-                                            </div>
-                                            <div class="col-lg-3">
-                                                Saqib Naeem
-                                            </div>
-                                            <div class="col-lg-3">
-                                                <span class="colorLabel">
-                                                    0432-3434322
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @if (dtRelativeInfo.Rows.Count > 0)
+                                                        {
 
-                                                </span>
-                                            </div>
-                                            <div class="col-lg-3">
-                                                0432-3434322
+                                                            foreach (System.Data.DataRow dr in dtRelativeInfo.Rows)
+                                                            {
+                                                                <tr>
+                                                                    <td>@CounterRelative</td>
+                                                                    <td>@dr["ResidentNo"]</td>
+                                                                    <td>@dr["RelationName"]</td>
+                                                                    <td>@dr["MobileNo"]</td>
+                                                                    @if (dr["Status"].ToString() == "1")
+                                                                    {
+                                                                        <td>Approved</td>
+                                                                    }
+                                                                    @if (dr["Status"].ToString() == "-1")
+                                                                    {
+                                                                        <td>Rejected</td>
+                                                                    }
+                                                                    @if (dr["Status"].ToString() == "0")
+                                                                    {
+                                                                        <td>Pending</td>
+                                                                    }
+                                                                </tr>
+                                                                CounterRelative = CounterRelative + 1;
+                                                            }
+                                                        }
+
+                                                    </tbody>
+                                                </table>
                                             </div>
                                         </div>
-
                                     </div>
+
+
                                 </div>
                             </div>
 
-
+                            <!--.col-*-->
                         </div>
                     </div>
 
@@ -1398,7 +1433,7 @@
 
     });
     $("#InterestAdd").click(function () {
-        alert();
+        
         var InterestID = $("#InterestId").val();
         var InterestNAME = $("#InterestName").val();
         $.ajax({

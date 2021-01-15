@@ -246,6 +246,7 @@
     <Compile Include="Controllers\ResidentManagement\ResidentRegisterController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentTypeController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentVehcileController.cs" />
+    <Compile Include="Controllers\ResidentManagement\SecResidentController.cs" />
     <Compile Include="Controllers\ResidentManagement\SportClubController.cs" />
     <Compile Include="Controllers\ResidentManagement\VehicleTypeController.cs" />
     <Compile Include="Controllers\SecurityManagement\AddUserController.cs" />
@@ -485,6 +486,8 @@
     <Content Include="Views\VendorPayment\Index.cshtml" />
     <Content Include="Views\Faq\Index.cshtml" />
     <Content Include="Views\ResidentVehcile\VehicleLogDetails.cshtml" />
+    <Content Include="Views\SecResident\SecResidentVerification.cshtml" />
+    <Content Include="Views\SecResident\SecResidentVerificationUpdate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

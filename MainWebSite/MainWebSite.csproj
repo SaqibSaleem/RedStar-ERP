@@ -185,6 +185,7 @@
     <Content Include="Views\Shared\footer.cshtml" />
     <Content Include="Views\Resident\MemberProfileUpdate.cshtml" />
     <Content Include="Views\Home\PageContent.cshtml" />
+    <Content Include="Views\Resident\AddSecondaryResident.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

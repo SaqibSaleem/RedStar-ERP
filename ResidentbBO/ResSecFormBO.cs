@@ -19,5 +19,7 @@ namespace ResidentbBO
         public string MobileNo { get; set; }
         public string CnicFront { get; set; }
         public string CnicBack { get; set; }
+        public int Status { get; set; }
+        public string sStatus { get; set; }
     }
 }
