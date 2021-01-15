@@ -1,0 +1,47 @@
+﻿<section class="ls section_padding_top_100 section_padding_bottom_100">
+    <div class="container">
+        <div class="row">
+
+            <h3 style="text-align:center">Frequently Asked Questions</h3>
+            <section class="ls section_padding_top_100 section_padding_bottom_100">
+                <div class="container">
+                    <div class="row">
+                        
+                        <form class="shop-register" method="post" id="typeform" enctype="multipart/form-data" action="">
+                            @if (ViewData["FAQ"] != null)
+                            {
+                                System.Data.DataTable dtFAQ = ViewData["FAQ"] as System.Data.DataTable;
+                                if (dtFAQ.Rows.Count > 0)
+                                {
+                                    foreach (System.Data.DataRow dr in dtFAQ.Rows)
+                                    {
+                                        <div class="col-sm-12">
+                                            <div class="form-group address-field validate-required" id="billing_address_fields">
+                                                <label for="billing_address_1" class="control-label">
+                                                    <span class="grey">Question:</span>
+                                                </label> <input readonly type="text" class="form-control" value="@dr["Question"].ToString()" name="Question" id="Question">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="form-group address-field validate-required" id="billing_address_fields">
+                                                <label for="billing_address_1" class="control-label">
+                                                    <span class="grey">Answer:</span>
+                                                </label> <input readonly type="text" class="form-control " name="Answer" id="Answer" value="@dr["QuestionAnswer"].ToString()">
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            }
+                                       
+
+
+                                    </form>
+
+
+                                </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</section>

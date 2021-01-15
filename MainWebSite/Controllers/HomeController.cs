@@ -133,5 +133,13 @@ namespace MainWebSite.Controllers
             ViewData["PageContent"] = dtContent;
             return View();
         }
+        // FAQ
+        public ActionResult FAQ()
+        {
+            FaqBL objFaqBL = new FaqBL();
+            DataTable dt = objFaqBL.LoadFAQLookup();
+            ViewData["FAQ"] = dt;
+            return View();
+        }
     }
 }
