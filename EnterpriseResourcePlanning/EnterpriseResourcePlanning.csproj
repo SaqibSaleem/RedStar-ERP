@@ -239,6 +239,7 @@
     <Compile Include="Controllers\ProfressionManagement\ProfessionController.cs" />
     <Compile Include="Controllers\RelationManagement\RelationController.cs" />
     <Compile Include="Controllers\ReligionManagement\ReligionController.cs" />
+    <Compile Include="Controllers\ResidentManagement\BloodDonationController.cs" />
     <Compile Include="Controllers\ResidentManagement\EmployementTypeController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentDomesticStaffController.cs" />
@@ -488,6 +489,8 @@
     <Content Include="Views\ResidentVehcile\VehicleLogDetails.cshtml" />
     <Content Include="Views\SecResident\SecResidentVerification.cshtml" />
     <Content Include="Views\SecResident\SecResidentVerificationUpdate.cshtml" />
+    <Content Include="Views\BloodDonation\Index.cshtml" />
+    <Content Include="Views\BloodDonation\BloodDonationVerificationUpdate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
