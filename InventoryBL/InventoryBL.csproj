@@ -79,13 +79,17 @@
     <Compile Include="GatePassBL.cs" />
     <Compile Include="GRNOrderBL.cs" />
     <Compile Include="ItemBL.cs" />
+    <Compile Include="ItemSpecificationBL.cs" />
+    <Compile Include="ItemTagBL.cs" />
     <Compile Include="ItemTypeBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PurchaseOrderBL.cs" />
     <Compile Include="SaleOrderBL.cs" />
+    <Compile Include="SpecificationBL.cs" />
     <Compile Include="StoreBL.cs" />
     <Compile Include="StoreRequisitionBL.cs" />
     <Compile Include="StoreRequisitionIssueItemBL.cs" />
+    <Compile Include="TagBL.cs" />
     <Compile Include="UnitBL.cs" />
     <Compile Include="VehicleBL.cs" />
     <Compile Include="VendorBL.cs" />

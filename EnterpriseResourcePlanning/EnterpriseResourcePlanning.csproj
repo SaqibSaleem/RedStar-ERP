@@ -216,9 +216,13 @@
     <Compile Include="Controllers\InventoryManagment\ItemTypeManagement\ItemTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\PurchaseOrderManagement\InvPurchaseOrderController.cs" />
     <Compile Include="Controllers\InventoryManagment\SaleOrder Management\SaleOrderController.cs" />
+    <Compile Include="Controllers\InventoryManagment\SpecificationManagement\ItemSpecificationController.cs" />
+    <Compile Include="Controllers\InventoryManagment\SpecificationManagement\SpecificationController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreManagement\StoreController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreRequisitionIssueItemManagement\StoreRequisitionIssueItemController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreRequisitionManagement\StoreRequisitionController.cs" />
+    <Compile Include="Controllers\InventoryManagment\TagManagement\ItemTagController.cs" />
+    <Compile Include="Controllers\InventoryManagment\TagManagement\TagController.cs" />
     <Compile Include="Controllers\InventoryManagment\UnitManagement\UnitController.cs" />
     <Compile Include="Controllers\InventoryManagment\VendorManagement\VendorController.cs" />
     <Compile Include="Controllers\InventoryManagment\VendorManagement\VendorPaymentController.cs" />
@@ -491,6 +495,10 @@
     <Content Include="Views\SecResident\SecResidentVerificationUpdate.cshtml" />
     <Content Include="Views\BloodDonation\Index.cshtml" />
     <Content Include="Views\BloodDonation\BloodDonationVerificationUpdate.cshtml" />
+    <Content Include="Views\Specification\Index.cshtml" />
+    <Content Include="Views\Tag\Index.cshtml" />
+    <Content Include="Views\ItemSpecification\Index.cshtml" />
+    <Content Include="Views\ItemTag\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
