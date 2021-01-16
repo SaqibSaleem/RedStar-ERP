@@ -208,8 +208,15 @@ namespace MainWebSite.Controllers
             bloodDonationBO.CreatedBy = Convert.ToInt32(Session["ResidentId"]);
             bloodDonationBO.CreatedDate = System.DateTime.Now;
             BloodDonationBL bloodDonationBL = new BloodDonationBL();
-            bloodDonationBL.SaveBloodDonationResident(bloodDonationBO);
-            return RedirectToAction("Index", "Resident");
+            DataTable dt = bloodDonationBL.SaveBloodDonationResident(bloodDonationBO);
+            if (dt.Rows.Count > 0)
+            {
+                return RedirectToAction("MsgPage/2", "Resident");
+            }
+            else
+            {
+                return RedirectToAction("MsgPage/3", "Resident");
+            }
         }
         [HttpGet]
         public ActionResult LoadBloodDonationResidentById()

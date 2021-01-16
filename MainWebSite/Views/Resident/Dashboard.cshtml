@@ -8,9 +8,11 @@
     System.Data.DataTable dtSports = dsResidentInterestLookUp.Tables[5];
     System.Data.DataTable dtResidentInfo = dsResidentInterestLookUp.Tables[6];
     System.Data.DataTable dtRelativeInfo = dsResidentInterestLookUp.Tables[9];
+    System.Data.DataTable dtBloodInfo = dsResidentInterestLookUp.Tables[10];
     var CounterResDomStaff = 1;
     var CounterResVehicle = 1;
     var CounterRelative = 1;
+    var BloodCounter = 1;
 }
 <section class="page_breadcrumbs ds background_cover section_padding_top_65 section_padding_bottom_65">
     <div class="container">
@@ -66,7 +68,7 @@
             </li>
             <li class="nav-item">
 
-                <a class="nav-link" data-toggle="tab" href="#BloodBank1">
+                <a class="nav-link" data-toggle="tab" href=".BloodBank1">
                     <i class="rt-icon2-book"></i>
                     Blood Bank
                 </a>
@@ -205,8 +207,8 @@
                                                         <div class="col-lg-9">
                                                             @drResident["EmailAddress"]
                                                         </div>
-                                                        
-                                                       
+
+
                                                     </div>
                                                 </div>
                                             </div>
@@ -646,12 +648,12 @@
                                                 <div class="col-lg-3">
                                                     <span class="colorLabel">Interest</span>
                                                 </div>
-                                                
+
                                                 @foreach (System.Data.DataRow ResidentInterestInfo in (dtResidentInterest as System.Data.DataTable).Rows)
                                                 {
-                                                
-                                                        @ResidentInterestInfo["InterestName"]<span>,</span>
-                                                    
+
+                                                    @ResidentInterestInfo["InterestName"]<span>,</span>
+
                                                 }
                                             </div>
                                             <div class="row">
@@ -667,8 +669,8 @@
                                                 </div>
                                                 @foreach (System.Data.DataRow ResidentSportsInfo in (dtResidentSportsClub as System.Data.DataTable).Rows)
                                                 {
-                                                   
-                                                        @ResidentSportsInfo["SportsName"]<span>,</span>
+
+                                                    @ResidentSportsInfo["SportsName"]<span>,</span>
                                                 }
                                             </div>
                                             <div class="row">
@@ -818,7 +820,7 @@
                                                             <th>Security Pass</th>
                                                             <th>Expiry Date</th>
                                                             <th>Status</th>
-                                                          
+
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -834,10 +836,10 @@
                                                                     <td>@dr["CNIC"]</td>
                                                                     <td>@dr["SecCardNo"]</td>
                                                                     <td>
-                                                                    @if (dr["CardExpiryDate"].ToString() != "")
-                                                                    {
-                                                                        @Convert.ToDateTime(dr["CardExpiryDate"]).ToString("dd-MM-yyyy")
-                                                                    }
+                                                                        @if (dr["CardExpiryDate"].ToString() != "")
+                                                                        {
+                                                                            @Convert.ToDateTime(dr["CardExpiryDate"]).ToString("dd-MM-yyyy")
+                                                                        }
                                                                     </td>
                                                                     @if (dr["Status"].ToString() == "1")
                                                                     {
@@ -851,7 +853,7 @@
                                                                     {
                                                                         <td>Pending</td>
                                                                     }
-                                                                                                                          </tr>
+                                                                </tr>
                                                                 CounterResDomStaff = CounterResDomStaff + 1;
                                                             }
                                                         }
@@ -873,14 +875,14 @@
                     <!--.col-*-->
                 </div>
                 <div class="row">
-            <div class="col-sm-12 col-md-12 col-lg-12 text-center">
-                <a href="~/ResidentVehicleInfo">
+                    <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+                        <a href="~/ResidentVehicleInfo">
 
-                    Add New Vehicle Pass
-                </a>
-            </div>
+                            Add New Vehicle Pass
+                        </a>
+                    </div>
 
-        </div>
+                </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
 
@@ -895,58 +897,58 @@
                                 </div>
                                 <div id="collapse2" class="panel-collapse collapse in">
                                     <div class="panel-body">
-                                       
-                                        <table class="table table-striped"  id="tbVehcilePass">
-                                    <thead>
-                                        <tr class="f">
-                                            <th>#</th>
-                                            <th>Type</th>
-                                            <th>Vehicle No</th>
-                                            <th>Sticker No</th>
-                                            <th>Expiry Date</th>
-                                            <th>Stauts</th>
+
+                                        <table class="table table-striped" id="tbVehcilePass">
+                                            <thead>
+                                                <tr class="f">
+                                                    <th>#</th>
+                                                    <th>Type</th>
+                                                    <th>Vehicle No</th>
+                                                    <th>Sticker No</th>
+                                                    <th>Expiry Date</th>
+                                                    <th>Stauts</th>
 
 
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @if (dtResidentVehicleRegister.Rows.Count > 0)
-                                        {
-
-                                            foreach (System.Data.DataRow dr in dtResidentVehicleRegister.Rows)
-                                            {
-                                        <tr>
-                                            <td>@CounterResVehicle</td>
-                                            <td>@dr["VehicleTypeName"] </td>
-                                            <td>@dr["VehichleNo"]</td>
-                                            <td>@dr["StickerNo"].ToString()</td>
-                                            <td>
-                                                @if (dr["ExpiryDate"].ToString() != "")
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (dtResidentVehicleRegister.Rows.Count > 0)
                                                 {
-                                                    @Convert.ToDateTime(dr["ExpiryDate"]).ToString("dd-MM-yyyy")
+
+                                                    foreach (System.Data.DataRow dr in dtResidentVehicleRegister.Rows)
+                                                    {
+                                                        <tr>
+                                                            <td>@CounterResVehicle</td>
+                                                            <td>@dr["VehicleTypeName"] </td>
+                                                            <td>@dr["VehichleNo"]</td>
+                                                            <td>@dr["StickerNo"].ToString()</td>
+                                                            <td>
+                                                                @if (dr["ExpiryDate"].ToString() != "")
+                                                                {
+                                                                    @Convert.ToDateTime(dr["ExpiryDate"]).ToString("dd-MM-yyyy")
+                                                                }
+
+                                                            </td>
+                                                            @if (dr["Status"].ToString() == "1")
+                                                            {
+                                                                <td>Approved</td>
+                                                            }
+                                                            @if (dr["Status"].ToString() == "-1")
+                                                            {
+                                                                <td>Rejected</td>
+                                                            }
+                                                            @if (dr["Status"].ToString() == "0")
+                                                            {
+                                                                <td>Pending</td>
+                                                            }
+
+                                                        </tr>
+                                                        CounterResVehicle = CounterResVehicle + 1;
+
+                                                    }
                                                 }
-
-                                            </td>
-                                            @if (dr["Status"].ToString() == "1")
-                                            {
-                                                <td>Approved</td>
-                                            }
-                                            @if (dr["Status"].ToString() == "-1")
-                                            {
-                                                <td>Rejected</td>
-                                            }
-                                            @if (dr["Status"].ToString() == "0")
-                                            {
-                                                <td>Pending</td>
-                                            }
-                                         
-                                        </tr>
-                                                CounterResVehicle = CounterResVehicle + 1;
-
-                                            }
-                                        }
-                                    </tbody>
-                                </table>
+                                            </tbody>
+                                        </table>
 
                                     </div>
                                 </div>
@@ -1018,7 +1020,7 @@
 
                     <!--.col-*-->
                 </div>
-                
+
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
 
@@ -1081,7 +1083,7 @@
                 </div>
 
             </div>
-            <div id="BloodBank1" class="container tab-pane fade">
+            <div id="BloodBank1" class="container tab-pane fade BloodBank1">
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12">
 
@@ -1099,7 +1101,7 @@
                                         <section class="ls section_padding_top_100 section_padding_bottom_100">
                                             <div class="container">
                                                 <div class="row">
-                                                    <form class="form-horizontal" method="post" action="SaveBloodDonationResident">
+                                                    <form class="form-horizontal" id="Bloodform" method="post" action="~/Resident/SaveBloodDonationResident">
 
                                                         <div class="row">
                                                             <div class="col-md-5">
@@ -1107,6 +1109,7 @@
                                                                     <label>Blood Group</label>
                                                                     <div class="col-sm-10">
                                                                         <select name="BloodGroup" id="BloodGroup">
+                                                                            <option value="-1" selected="selected">Select Blood Group</option>
                                                                             <option value="O-">O-</option>
                                                                             <option value="O+">O+</option>
                                                                             <option value="A-">A-</option>
@@ -1117,6 +1120,7 @@
                                                                             <option value="AB+">AB+</option>
 
                                                                         </select>
+                                                                        <span id="GError" style="color:red"></span>
                                                                     </div>
 
                                                                 </div>
@@ -1129,6 +1133,7 @@
                                                                 <div class="form-group">
                                                                     <label>Required Date</label>
                                                                     <input type="date" class="form-control" id="RequiredDate" name="RequiredDate">
+                                                                    <span id="DateError" style="color:red"></span>
                                                                     <input type="hidden" id="ResidentId" name="ResidentId" value="@Session["ResidentId"]" />
                                                                 </div>
 
@@ -1149,29 +1154,79 @@
                                                             <div class="col-md-2">
                                                                 <div class="form-group">
 
-                                                                    <button type="submit" class="theme_button">Save</button>
+                                                                    <button type="submit" id="btnSaveUpdate" class="theme_button">Save</button>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </form>
                                                 </div>
+                                                
+                                            </div>
+                                        </section>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <!--.col-*-->
+                </div>
+
+            </div>
+            <div id="BloodBank1" class="container tab-pane fade BloodBank1">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+
+                        <div class="panel-group color4" id="accordion10">
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a data-toggle="collapse" data-parent="#accordion10" href="#collapse10">
+                                            Blood Request List
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse10" class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <section class="ls section_padding_top_100 section_padding_bottom_100">
+                                            <div class="container">
                                                 <div class="row">
                                                     <div class="col-12">
-
                                                         <div class="card">
-
                                                             <!-- /.card-header -->
                                                             <div class="card-body">
 
-                                                                <table id="example2" class="table table-striped">
+                                                                <table id="BloodTable" class="table table-striped">
                                                                     <thead>
                                                                         <tr>
                                                                             <th>Sr #</th>
                                                                             <th>Blood Group</th>
                                                                             <th>Required Date</th>
+                                                                            <th>Status</th>
                                                                         </tr>
                                                                     </thead>
-                                                                    <tbody id="tbCmsType"></tbody>
+                                                                    <tbody>
+                                                                        @if (dtBloodInfo.Rows.Count > 0)
+                                                                        {
+
+                                                                            foreach (System.Data.DataRow dr in dtBloodInfo.Rows)
+                                                                            {
+                                                                                <tr>
+                                                                                    <td>@BloodCounter</td>
+                                                                                    <td>@dr["BloodGroup"] </td>
+                                                                                    <td>@Convert.ToDateTime(dr["RequiredDate"]).ToString("dd-MM-yyyy")</td>
+                                                                                    <td>@dr["Status"].ToString()</td>
+
+
+                                                                                </tr>
+                                                                                BloodCounter = BloodCounter + 1;
+
+                                                                            }
+                                                                        }
+                                                                    </tbody>
                                                                 </table>
 
                                                             </div>
@@ -1304,10 +1359,70 @@
 </script>
 
 <script>
+    $("#btnSaveUpdate").click(function (e) {
+        var Group = $("#BloodGroup").val();
+        if (Group == -1) {
+            $("#GError").html("Please Select Blood Group");
+            e.preventDefault();
+        }
+        else {
+            $("#GError").html("");
+        }
 
+    });
+    
+    $("#RequiredDate").change(function (e) {
+        var d = new Date();
+
+        var month = d.getMonth() + 1;
+        var day = d.getDate();
+
+        var output = d.getFullYear() + '/' +
+            (month < 10 ? '0' : '') + month + '/' +
+            (day < 10 ? '0' : '') + day;
+        var DateOfBirth = $("#RequiredDate").val();
+
+        if (Date.parse(DateOfBirth) <= Date.parse(output)) {
+            $("#DateError").html("Please Select Valid Date");
+            $("#btnSaveUpdate").attr("disabled", true);
+            //$("#btnSaveUpdate").click(function (e) {
+            //    e.preventDefault();
+            //});
+
+        }
+        else {
+            $("#DateError").html("");
+            $("#btnSaveUpdate").attr("disabled", false);
+        }
+
+    })
 
     var ResId = $("#ResidentId").val();
     $(document).ready(function () {
+        $("#Bloodform").validate({
+            rules: {
+                BloodGroup: {
+                    required: true
+
+                },
+                RequiredDate:
+                {
+                    required: true,
+
+                }
+
+            },
+            messages: {
+                BloodGroup: {
+                    required: "Please Select Blood Group",
+                },
+                RequiredDate: {
+                    required: "Please Select Date",
+
+                }
+
+            }
+        });
 
         // alert("test");
         $("#InterestId").change(function () {
@@ -1317,28 +1432,28 @@
         $("#SportsId").change(function () {
             $("#SportsName").val($("#SportsId option:selected").text());
         }).change();
-        $.ajax({
-            type: "GET",
-            url: '/Resident/LoadBloodDonationResidentById',
-            data: $(this).serialize(),
-            success: function (response) {
-                var html = '';
-                var Counter = 1;
-                $.each(response, function (key, item) {
-                    html += '<tr>';
-                    html += '<td>' + Counter + '</td>';
-                    html += '<td>' + item.BloodGroup + '</td>';
-                    var BloodRequiredDate = new Date(parseInt(item.RequiredDate.replace("/Date(", "").replace(")/")));
+        //$.ajax({
+        //    type: "GET",
+        //    url: '/Resident/LoadBloodDonationResidentById',
+        //    data: $(this).serialize(),
+        //    success: function (response) {
+        //        var html = '';
+        //        var Counter = 1;
+        //        $.each(response, function (key, item) {
+        //            html += '<tr>';
+        //            html += '<td>' + Counter + '</td>';
+        //            html += '<td>' + item.BloodGroup + '</td>';
+        //            var BloodRequiredDate = new Date(parseInt(item.RequiredDate.replace("/Date(", "").replace(")/")));
 
-                    html += '<td>' + BloodRequiredDate.getDate() + '/' + BloodRequiredDate.getMonth() + '/' + BloodRequiredDate.getFullYear() + '</td>';
-                    //html += '<td>' + item.RequiredDate + '</td>';
-                    Counter++;
-                });
+        //            html += '<td>' + BloodRequiredDate.getDate() + '/' + BloodRequiredDate.getMonth() + '/' + BloodRequiredDate.getFullYear() + '</td>';
+        //            //html += '<td>' + item.RequiredDate + '</td>';
+        //            Counter++;
+        //        });
 
-                $('#tbCmsType').html(html);
+        //        $('#tbCmsType').html(html);
 
-            }
-        });
+        //    }
+        //});
         $.ajax({
             type: "GET",
             url: '/ResidentVehicleInfo/LoadResidentVehicleInfoByResident',
@@ -1487,6 +1602,8 @@
     $(document).ready(function () {
         $('#myTable').DataTable();
         $('#tbVehcilePass').DataTable();
+        $('#BloodTable').DataTable();
+
     });
 </script>
 

@@ -197,7 +197,7 @@ namespace ResidentsBL
             }
             return lst;
         }
-        public List<BloodDonationBO> SaveBloodDonationResident(BloodDonationBO pObjBloodDonationBO)
+        public DataTable SaveBloodDonationResident(BloodDonationBO pObjBloodDonationBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -210,26 +210,12 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@ResidentId", pObjBloodDonationBO.ResidentId);
             sqlCmd.Parameters.AddWithValue("@RequiredDate", pObjBloodDonationBO.RequiredDate);
             sqlCmd.Parameters.AddWithValue("@Detail", pObjBloodDonationBO.Detail);
-
+            sqlCmd.Parameters.AddWithValue("@Status", 0);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<BloodDonationBO> lst = new List<BloodDonationBO>();
             objMSSQLDBHandler.Close();
-            if (dt.Rows.Count > 0)
-            {
-
-                foreach (DataRow dr in dt.Rows)
-                {
-                    lst.Add(new BloodDonationBO
-                    {
-                        Id = Convert.ToInt32(dr["Id"].ToString()),
-
-
-                    });
-                }
-
-            }
-            return lst;
+            return dt;
         }
         public List<BloodDonationBO> LoadBloodDonationResidentById(BloodDonationBO pObjBloodDonationBO)
         {
