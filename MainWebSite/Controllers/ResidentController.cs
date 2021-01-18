@@ -8,6 +8,8 @@ using ResidentbBO;
 using ResidentsBL;
 using System.Data;
 using System.IO;
+using ComplaintBL;
+using ComplaintBO;
 namespace MainWebSite.Controllers
 {
     public class ResidentController : Controller
@@ -573,27 +575,34 @@ namespace MainWebSite.Controllers
         // Resdent Complaint Section
         public ActionResult SaveResidentComplaintRegister(FormCollection collection)
         {
-            //residentc resSecFormBO = new ResSecFormBO();
+            ResidentComplaintRegisterBO objResidentComplaintRegisterBO = new ResidentComplaintRegisterBO();
 
-            //resSecFormBO.MobileNo = collection["MobileNo"];
-            //resSecFormBO.ResidentId = Convert.ToInt32(Session["ResidentId"]);
-            //resSecFormBO.ResidentNo = Session["ResidentNo"].ToString();
-            //resSecFormBO.RelationId = Convert.ToInt32(collection["RelationId"]);
-            //resSecFormBO.RelationName = collection["RelationName"];
-            //resSecFormBO.CreatedBy = Convert.ToInt32(Session["ResidentId"]);
-            //resSecFormBO.CreatedDate = System.DateTime.Now;
-            //resSecFormBO.CreatedDate = System.DateTime.Now;
-            //ResSecFormBL resSecFormBL = new ResSecFormBL();
-            //DataTable dt = resSecFormBL.SaveResidentComplaintRegister(resSecFormBO);
-            //if (dt.Rows.Count > 0)
-            //{
-            //    return RedirectToAction("MsgPage/2", "Resident");
-            //}
-            //else
-            //{
-            //    return RedirectToAction("MsgPage/3", "Resident");
-            //}
-            return View();
+            objResidentComplaintRegisterBO.ComplaintDate =Convert.ToDateTime(collection["ComplaintDate"]);
+            objResidentComplaintRegisterBO.ResidentId = Convert.ToInt32(Session["ResidentId"]);
+            objResidentComplaintRegisterBO.ResidentNo = Session["ResidentNo"].ToString();
+            objResidentComplaintRegisterBO.ComplaintTypeId = Convert.ToInt32(collection["ComplaintTypeId"]);
+            objResidentComplaintRegisterBO.ComplaintTypeName = collection["ComplaintTypeName"];
+            objResidentComplaintRegisterBO.DepartmentId = Convert.ToInt32(collection["DepartmentId"]);
+            objResidentComplaintRegisterBO.DepartmentName = collection["DepartmentName"];
+            objResidentComplaintRegisterBO.CategoryId = Convert.ToInt32(collection["CategoryId"]);
+            objResidentComplaintRegisterBO.CategoryName = collection["CategoryName"];
+            objResidentComplaintRegisterBO.NatureId = Convert.ToInt32(collection["NatureId"]);
+            objResidentComplaintRegisterBO.NatureName = collection["NatureName"];
+            objResidentComplaintRegisterBO.SubCategoryId = Convert.ToInt32(collection["SubCategoryId"]);
+            objResidentComplaintRegisterBO.SubCategoryName = collection["SubCategoryName"];
+            objResidentComplaintRegisterBO.CreatedBy = Convert.ToInt32(Session["ResidentId"]);
+            objResidentComplaintRegisterBO.CreatedDate = System.DateTime.Now;
+            objResidentComplaintRegisterBO.Description = collection["Description"].ToString();
+            ResidentComplaintRegisterBL objResidentComplaintRegisterBL = new ResidentComplaintRegisterBL();
+            DataTable dt = objResidentComplaintRegisterBL.SaveResidentComplaintRegister(objResidentComplaintRegisterBO);
+            if (dt.Rows.Count > 0)
+            {
+                return RedirectToAction("MsgPage/2", "Resident");
+            }
+            else
+            {
+                return RedirectToAction("MsgPage/3", "Resident");
+            }
         }
 
     }
