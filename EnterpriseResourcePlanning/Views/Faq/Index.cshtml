@@ -5,12 +5,12 @@
 
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>FAQ Management</h1>
+                    <h1>FAQs Management</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="~/">Home</a></li>
-                        <li class="breadcrumb-item active">FAQ</li>
+                        <li class="breadcrumb-item active">FAQs</li>
                     </ol>
                 </div>
             </div>
@@ -60,7 +60,7 @@
                                    
 
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
                                         <div class="col-sm-9">
                                             <input checked type="checkbox" class="form-check-input" id="chkStatus" name="Status">
                                         </div>
@@ -216,7 +216,7 @@
     }
     function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
+            $("#hdHeading").text("Edit FAQs");
 
             $.ajax({
                 type: "GET",

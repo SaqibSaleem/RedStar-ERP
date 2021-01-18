@@ -27,10 +27,10 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="inputEmail3">Employeement Type</label>
+                                <label for="inputEmail3">Employeement Type <span style="color:red">*</span></label>
 
                                 <select @*class="form-control" *@ name="EmployeementTypeId" id="EmployeementTypeId">
-                                    <option value="">Select Type</option>
+                                    <option value="">Select Type </option>
                                     @if (dtResidentDomesticStaff.Rows.Count > 0)
                                     {
 
@@ -47,7 +47,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Full Name</label>
+                                <label>Full Name <span style="color:red">*</span></label>
                                 <input type="text" class="form-control" id="FullName" name="FullName" placeholder="Full Name">
                             </div>
 
@@ -65,7 +65,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>CNIC</label>
+                                <label>CNIC <span style="color:red">*</span></label>
                                 <input type="text" class="form-control" id="CNIC" name="CNIC" data-inputmask="'mask': '99999-9999999-9'">
                                 <span id="cnicError" style="color:red"></span>
                             </div>
@@ -78,7 +78,7 @@
                         <!-- /.col -->
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Date of Birth</label>
+                                <label>Date of Birth <span style="color:red">*</span></label>
                                 <input type="date" class="form-control" id="DOB" name="DOB" placeholder="DOB">
                                 <span id="DateError" style="color:red"></span>
                             </div>
@@ -96,17 +96,17 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Address</label>
+                                <label>Address <span style="color:red">*</span></label>
                                 <input type="text" class="form-control" id="Address" name="Address" placeholder="Address">
                             </div>
 
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>In House/Part Time</label>
+                                <label>In House/Part Time <span style="color:red">*</span></label>
 
                                 <select name="InHousePartTime" id="InHousePartTime">
-                                    <option selected value="-1">Select Inhouse/Part Time</option>
+                                    <option selected value="">Select Inhouse/Part Time</option>
                                     <option value="In House">In House</option>
                                     <option value="Part time">Part Time</option>
 
@@ -119,7 +119,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Mobile No</label>
+                                <label>Mobile No <span style="color:red">*</span></label>
                                 <input type="number" class="form-control" id="MobileNo" name="MobileNo" placeholder="Mobile No">
                                 <span id="MError" style="color:red"></span>
                             </div>
@@ -168,7 +168,7 @@
                                 <div class="form-group">
 
                                     <select name="Gender" id="Gender">
-                                        <option value="-1">Select Gender</option>
+                                        <option value="">Select Gender</option>
                                         <option value="Male" selected>Male</option>
                                         <option value="Female">Female</option>
 
@@ -183,7 +183,7 @@
                     </div>
 
                     <div class="form-group row">
-                        <label for="inputEmail3" class="col-sm-2 col-form-label">CNIC Front</label>
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">CNIC Front <span style="color:red">*</span></label>
                         <div class="col-sm-10">
                             <input type="file" class="form-control" id="CNICFront" name="CNICFront">
 
@@ -191,7 +191,7 @@
 
                     </div>
                     <div class="form-group row">
-                        <label for="inputEmail3" class="col-sm-2 col-form-label">CNIC Back</label>
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">CNIC Back <span style="color:red">*</span></label>
                         <div class="col-sm-10">
                             <input type="file" class="form-control" id="CNICBack" name="CNICBack">
 
@@ -199,7 +199,7 @@
 
                     </div>
                     <div class="form-group row">
-                        <label for="inputEmail3" class="col-sm-2 col-form-label">Picture</label>
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">Picture <span style="color:red">*</span></label>
                         <div class="col-sm-10">
                             <input type="file" class="form-control" id="Picture" name="Picture">
 
@@ -207,7 +207,7 @@
 
                     </div>
                     <div class="form-group row">
-                        <label for="inputEmail3" class="col-sm-2 col-form-label">Police NOC</label>
+                        <label for="inputEmail3" class="col-sm-2 col-form-label">Police NOC <span style="color:red">*</span></label>
                         <div class="col-sm-10">
                             <input type="file" class="form-control" id="PoliceNOC" name="PoliceNOC">
 
@@ -250,7 +250,41 @@
         $("#EmployeementTypeId").change(function () {
             $("#EmployeementType").val($("#EmployeementTypeId option:selected").text());
         }).change();
-        $body = $("body");
+        $("#typeform").validate({
+            rules: {
+                FullName: {
+                    required: true
+
+                },
+                CNIC: {
+                    required: true
+                },
+                MobileNo: {
+                    required: true
+                },
+                CNICFront: {
+                    required:true
+                },
+                CNICBack: {
+                    required: true
+                },
+                Picture: {
+                    required: true
+                },
+                PoliceNOC: {
+                    required: true
+                }
+            },
+           /* messages: {
+                Password: {
+                    required: "Please fill this field",
+                },
+                ConfirmPassword: {
+                    required: "Please fill this field",
+                }
+
+            }*/
+        });
 
     });
     $("#DOB").change(function (e) {
@@ -278,7 +312,7 @@
         }
         
     })
-    $("#btnSaveUpdate").click(function (e) {
+  /*  $("#btnSaveUpdate").click(function (e) {
         var dob = $("#DOB").val();
         var Group = $("#BloodGroup").val();
         var cnic = $("#CNIC").val();
@@ -308,5 +342,5 @@
             $("#cnicError").html("");
         }
     });
-
+    */
 </script>

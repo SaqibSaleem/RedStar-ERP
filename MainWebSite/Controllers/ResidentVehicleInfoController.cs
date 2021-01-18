@@ -14,6 +14,10 @@ namespace MainWebSite.Controllers
         // GET: ResidentVehicleInfo
         public ActionResult Index()
         {
+            if (Session["ResidentId"] == null)
+            {
+                return RedirectToAction("Login", "Home");
+            }
             // Get Resident Vehicle LookUp
             ResidentVehicleInfoBL residentVehicleInfoBL = new ResidentVehicleInfoBL();
             System.Data.DataSet dtResidentVehicleInfo = residentVehicleInfoBL.LoadResidentVehicleInfoLookup();

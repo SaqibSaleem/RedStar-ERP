@@ -430,10 +430,10 @@ namespace MainWebSite.Controllers
         }
         public ActionResult DomesticStaff()
         {
-            /* if (Session["ResidentId"] == null)
+            if (Session["ResidentId"] == null)
              {
                  return RedirectToAction("Login", "Home");
-             }*/
+             }
             ResidentDomesticStaffBL residentDomesticStaffBL = new ResidentDomesticStaffBL();
             System.Data.DataSet dtResidentDomesticStaff = residentDomesticStaffBL.LoadResidentRegistrationLookup();
             ViewData["ResidentDomesticStaff"] = dtResidentDomesticStaff;
@@ -494,6 +494,10 @@ namespace MainWebSite.Controllers
         // Secondary Resident Form
         public ActionResult AddSecondaryResident()
         {
+            if (Session["ResidentId"] == null)
+            {
+                return RedirectToAction("Login", "Home");
+            }
             ResidentRegisterBL residentRegisterBL = new ResidentRegisterBL();
             DataTable dtResident = residentRegisterBL.LoadSecondaryResidentRegistrationLookup();
             ViewData["SecondaryResident"] = dtResident;

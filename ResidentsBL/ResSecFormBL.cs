@@ -55,18 +55,15 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@ResidentNo", objResSecFormBO.ResidentNo);
             sqlCmd.Parameters.AddWithValue("@RelationId", objResSecFormBO.RelationId);
             sqlCmd.Parameters.AddWithValue("@RelationName", objResSecFormBO.RelationName);
-            sqlCmd.Parameters.AddWithValue("@CreatedBy", objResSecFormBO.CreatedBy);
-            sqlCmd.Parameters.AddWithValue("@CreatedDate", objResSecFormBO.CreatedDate);
-            sqlCmd.Parameters.AddWithValue("@MobileNo", objResSecFormBO.MobileNo);
             sqlCmd.Parameters.AddWithValue("@CnicFront", objResSecFormBO.CnicFront);
             sqlCmd.Parameters.AddWithValue("@CnicBack", objResSecFormBO.CnicBack);
-            sqlCmd.Parameters.AddWithValue("@Status",0);
-
+            sqlCmd.Parameters.AddWithValue("@MobileNo", objResSecFormBO.MobileNo);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", objResSecFormBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", objResSecFormBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ResSecFormBO> lst = new List<ResSecFormBO>();
             objMSSQLDBHandler.Close();
-            
             return dt;
         }
         public List<ResSecFormBO> UpdateResSecForm(ResSecFormBO objResSecFormBO)
