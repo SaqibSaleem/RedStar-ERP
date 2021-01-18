@@ -280,15 +280,13 @@
     })
     $("#btnSaveUpdate").click(function (e) {
         var dob = $("#DOB").val();
-        var mobile = $("#MobileNo").val();
-        var alternative = $("#AlternateContactNo").val();
+        var Group = $("#BloodGroup").val();
         var cnic = $("#CNIC").val();
         if (dob == "") {
             $("#DateError").html("Please Enter Date Of Birth");
             e.preventDefault();
         }
         if (mobile.length != 11) {
-            alert("Save");
             $("#MError").html("Please Enter Valid Mobile No");
             e.preventDefault();
         }

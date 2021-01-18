@@ -1,0 +1,151 @@
+﻿
+
+
+    <section class="ls section_padding_top_100 section_padding_bottom_100">
+        <div class="container">
+            <div class="row">
+
+                <h3>Secondory Portal Registeration</h3>
+                <section class="ls section_padding_top_100 section_padding_bottom_100">
+                    <div class="container">
+                        <div class="row">
+                            
+                            <form class="shop-register" method="post" id="typeform" enctype="multipart/form-data" action="~/Resident/SaveResSecForm" >
+                                <div class="col-sm-12">
+                                    <div class="form-group address-field validate-required" id="billing_address_fields">
+                                        <label for="billing_address_1" class="control-label">
+                                            <span class="grey">CNIC Front:</span>
+                                        </label> <input type="file" class="form-control " name="billing_address_1" id="billing_address_1">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-group address-field validate-required" id="billing_address_fields">
+                                        <label for="billing_address_1" class="control-label">
+                                            <span class="grey">CNIC Back:</span>
+                                        </label> <input type="file" class="form-control " name="billing_address_1" id="billing_address_1" placeholder="" value="">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-group address-field validate-required" id="billing_address_fields">
+                                        <label for="billing_address_1" class="control-label">
+                                            <span class="grey">Mobile Number:</span><span class="required">*</span>
+                                        </label> <input type="number" class="form-control " name="MobileNo" id="MobileNo" placeholder="Mobile Number">
+                                        <span id="MError" style="color:red"></span>
+                                    </div>
+                                </div>
+                                
+                                    <div class="col-sm-12">
+                                        <div class="form-group address-field validate-required" id="billing_address_fields">
+                                            <label for="billing_address_1" class="control-label">
+                                                <span class="grey">Relation:</span>
+                                                <span class="required">*</span>
+                                            </label>
+                                            <select name="RelationId" id="RelationId">
+                                                <option selected value="">Select Relation</option>
+                                                @if (ViewData["SecondaryResident"] != null)
+                                                {
+                                                    System.Data.DataTable dtSecondaryResident = ViewData["SecondaryResident"] as System.Data.DataTable;
+                                                    if (dtSecondaryResident.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtSecondaryResident.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["RelationName"].ToString()</option>
+                                                        }
+                                                    }
+                                                }
+                                            </select><span id="RError" style="color:red"></span>
+                                            <input type="hidden" name="RelationName" id="RelationName" />
+                                            
+                                        </div>
+                                       
+                                    </div>
+
+                                
+                                    <div class="col-sm-12"> <button id="btnSaveUpdate" type="submit" class="theme_button color1 topmargin_30">Submit Request</button> <button type="reset" class="theme_button">Clear Form</button> </div>
+                                </form>
+                            
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+    </section>
+<script>
+    $(document).ready(function () {
+        $("#RelationId").change(function () {
+            $("#RelationName").val($("#RelationId option:selected").text());
+        }).change();
+
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        LoadData();
+
+
+        $("#typeform").validate({
+            rules: {
+                MobileNo: {
+                    required: true
+                },
+                RelationId: {
+                    required: true
+                },
+
+            },
+            messages: {
+                MobileNo: {
+                    required: "Please fill this field",
+                },
+                RelationId: {
+                    required: "Please Select Relation",
+                },
+
+            },
+
+        });
+    });
+    $("#MobileNo").change(function (e) {
+        var mobile = $("#MobileNo").val();
+        if (mobile.length != 11) {
+            $("#MError").html("Please Enter Valid Mobile No");
+            e.preventDefault();
+        }
+        else {
+            $("#MError").html("");
+        }
+    });
+    $("#RelationId").change(function (e) {
+        var Relation = $("#RelationId").val();
+        if (Relation == "") {
+            $("#RError").html("Please Select Relation");
+            e.preventDefault();
+        }
+        else
+        {
+            $("#RError").html("");
+        }
+    });
+    $("#btnSaveUpdate").click(function (e) {
+        var mobile = $("#MobileNo").val();
+        var Relation = $("#RelationId").val();
+        if (mobile.length != 11) {
+            $("#MError").html("Please Enter Valid Mobile No");
+            e.preventDefault();
+        }
+        else {
+            $("#MError").html("");
+        }
+        if (Relation == "") {
+            $("#RError").html("Please Select Relation");
+            e.preventDefault();
+        }
+        else {
+            $("#RError").html("");
+        }
+    });
+</script>

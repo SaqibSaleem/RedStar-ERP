@@ -198,52 +198,6 @@ namespace MainWebSite.Controllers
             SmtpServer.Send(mail);
             return RedirectToAction("MsgPage/1", "Resident");
         }
-
-        [HttpPost]
-        public ActionResult SaveResSecForm(FormCollection collection)
-        {
-            ResSecFormBO resSecFormBO = new ResSecFormBO();
-            HttpFileCollectionBase files = Request.Files;
-            if (files.Count > 0)
-            {
-                HttpPostedFileBase file = files[0];
-                string fname;
-                fname = file.FileName;
-                fname = Path.Combine(Server.MapPath("~/ResidentCnic/"), fname);
-                var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
-                file.SaveAs(fname);
-                resSecFormBO.CnicFront = baseUrl + "ResidentCnic/" + file.FileName;
-            }
-            else
-            {
-                resSecFormBO.CnicFront = "NoUpdate";
-            }
-            resSecFormBO.MobileNo = collection["MobileNo"];
-            resSecFormBO.ResidentId = Convert.ToInt32(Session["ResidentId"]);
-            resSecFormBO.ResidentNo = Session["ResidentNo"].ToString();
-            resSecFormBO.RelationId = Convert.ToInt32(collection["RelationId"]);
-            resSecFormBO.RelationName = collection["RelationName"];
-            resSecFormBO.CreatedBy = Convert.ToInt32(Session["ResidentId"]);
-            resSecFormBO.CreatedDate = System.DateTime.Now;
-            HttpFileCollectionBase backfiles = Request.Files;
-            if (backfiles.Count > 0)
-            {
-                HttpPostedFileBase file = backfiles[1];
-                string fname;
-                fname = file.FileName;
-                fname = Path.Combine(Server.MapPath("~/ResidentCnicBack/"), fname);
-                var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
-                file.SaveAs(fname);
-                resSecFormBO.CnicBack = baseUrl + "ResidentCnicBack/" + file.FileName;
-            }
-            else
-            {
-                resSecFormBO.CnicBack = "NoUpdate";
-            }
-            ResSecFormBL resSecFormBL = new ResSecFormBL();
-            resSecFormBL.SaveResSecForm(resSecFormBO);
-            return RedirectToAction("Index", "Resident");
-        }
         public ActionResult SaveBloodDonationResident(FormCollection collection)
         {
             BloodDonationBO bloodDonationBO = new BloodDonationBO();
@@ -254,8 +208,15 @@ namespace MainWebSite.Controllers
             bloodDonationBO.CreatedBy = Convert.ToInt32(Session["ResidentId"]);
             bloodDonationBO.CreatedDate = System.DateTime.Now;
             BloodDonationBL bloodDonationBL = new BloodDonationBL();
-            bloodDonationBL.SaveBloodDonationResident(bloodDonationBO);
-            return RedirectToAction("Index", "Resident");
+            DataTable dt = bloodDonationBL.SaveBloodDonationResident(bloodDonationBO);
+            if (dt.Rows.Count > 0)
+            {
+                return RedirectToAction("MsgPage/2", "Resident");
+            }
+            else
+            {
+                return RedirectToAction("MsgPage/3", "Resident");
+            }
         }
         [HttpGet]
         public ActionResult LoadBloodDonationResidentById()
@@ -529,6 +490,81 @@ namespace MainWebSite.Controllers
             residentRegisterBL.UpdateResidentRegisterClient(ResidentRegisterBO);
             return RedirectToAction("MemberProfileUpdate", "Resident");
 
+        }
+        // Secondary Resident Form
+        public ActionResult AddSecondaryResident()
+        {
+            ResidentRegisterBL residentRegisterBL = new ResidentRegisterBL();
+            DataTable dtResident = residentRegisterBL.LoadSecondaryResidentRegistrationLookup();
+            ViewData["SecondaryResident"] = dtResident;
+            return View();
+        }
+        [HttpPost]
+        public ActionResult SaveResSecForm(FormCollection collection)
+        {
+            ResSecFormBO resSecFormBO = new ResSecFormBO();
+            HttpFileCollectionBase files = Request.Files;
+            if (files.Count > 0)
+            {
+                HttpPostedFileBase file = files[0];
+                if (file.ContentLength > 0)
+                {
+                string fname;
+                fname = file.FileName;
+                fname = Path.Combine(Server.MapPath("~/ResidentCnic/"), fname);
+                var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
+                file.SaveAs(fname);
+                resSecFormBO.CnicFront = baseUrl + "ResidentCnic/" + file.FileName;
+                }
+                else
+                {
+                    resSecFormBO.CnicFront = "NoUpdate";
+                }
+            }
+            else
+            {
+                resSecFormBO.CnicFront = "NoUpdate";
+            }
+            resSecFormBO.MobileNo = collection["MobileNo"];
+            resSecFormBO.ResidentId = Convert.ToInt32(Session["ResidentId"]);
+            resSecFormBO.ResidentNo = Session["ResidentNo"].ToString();
+            resSecFormBO.RelationId = Convert.ToInt32(collection["RelationId"]);
+            resSecFormBO.RelationName = collection["RelationName"];
+            resSecFormBO.CreatedBy = Convert.ToInt32(Session["ResidentId"]);
+            resSecFormBO.CreatedDate = System.DateTime.Now;
+            resSecFormBO.CreatedDate = System.DateTime.Now;
+            HttpFileCollectionBase backfiles = Request.Files;
+            if (backfiles.Count > 0)
+            {
+                HttpPostedFileBase file = backfiles[1];
+                if (file.ContentLength > 0)
+                {
+                    string fname;
+                fname = file.FileName;
+                fname = Path.Combine(Server.MapPath("~/ResidentCnic/"), fname);
+                var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
+                file.SaveAs(fname);
+                resSecFormBO.CnicBack = baseUrl + "ResidentCnic/" + file.FileName;
+                }
+                else
+                {
+                    resSecFormBO.CnicBack = "NoUpdate";
+                }
+            }
+            else
+            {
+                resSecFormBO.CnicBack = "NoUpdate";
+            }
+            ResSecFormBL resSecFormBL = new ResSecFormBL();
+            DataTable dt = resSecFormBL.SaveResSecForm(resSecFormBO);
+            if (dt.Rows.Count > 0)
+            {
+                return RedirectToAction("MsgPage/2", "Resident");
+            }
+            else
+            {
+                return RedirectToAction("MsgPage/3", "Resident");
+            }
         }
     }
 }

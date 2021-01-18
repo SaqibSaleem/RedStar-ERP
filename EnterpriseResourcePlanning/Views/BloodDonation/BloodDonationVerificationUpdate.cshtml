@@ -1,0 +1,159 @@
+﻿<div class="content-wrapper">
+
+    @if (ViewData["BloodDonation"] != null)
+    {
+        System.Data.DataTable dtBloodDonation = ViewData["BloodDonation"] as System.Data.DataTable;
+
+
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Blood Donation Request</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Blood Donation Request</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+
+
+        <section class="content">
+            <div class="container-fluid">
+
+
+                <div class="card card-info">
+
+
+                    <div class="card-header">
+                        <h3 class="card-title" id="hdHeading">Blood Donation Request</h3>
+                    </div>
+
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/BloodDonation/UpdateBloodDonationVarification">
+                        <div class="card card-default">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Resident No</label>
+                                            <input type="text" readonly class="form-control" value="@dtBloodDonation.Rows[0]["ResidentId"]">
+                                            <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtBloodDonation.Rows[0]["Id"]">
+                                        </div>
+
+                                    </div>
+                                    <!-- /.col -->
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Required Date</label>
+                                            <input type="text" readonly class="form-control" value="@Convert.ToDateTime(dtBloodDonation.Rows[0]["RequiredDate"]).ToString("dd-MM-yyyy")">
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <!-- /.col -->
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Detail</label>
+                                            <input type="text" readonly class="form-control" value="@dtBloodDonation.Rows[0]["Detail"]"/>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Status</label><span style="color:red">*</span>
+                                            <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                <option value="">Select Option</option>
+                                                @if (dtBloodDonation.Rows[0]["Status"].ToString() == "1")
+                                                {
+                                                    <option value="-1">Rejected</option>
+                                                    <option value="0">Pending</option>
+                                                    <option selected value="1">Approved</option>
+                                                }
+                                                else if (dtBloodDonation.Rows[0]["Status"].ToString() == "-1")
+                                                {
+                                                    <option selected value="-1">Rejected</option>
+                                                    <option value="0">Pending</option>
+                                                    <option value="1">Approved</option>
+                                                }
+                                                else if (dtBloodDonation.Rows[0]["Status"].ToString() == "0")
+                                                {
+                                                    <option value="-1">Rejected</option>
+                                                    <option selected value="0">Pending</option>
+                                                    <option value="1">Approved</option>
+                                                }
+                                            </select>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                               
+                                
+
+
+
+
+
+                                <div class="card-footer">
+
+                                    <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+
+                                    <button type="button" class="btn btn-default float-right">Cancel</button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+
+
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+
+
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+
+        $("#typeform").validate({
+            rules: {
+                Status: {
+                    required: true,
+
+                },
+            },
+            messages: {
+                Status: {
+                    required: "Please Select Option",
+                },
+            },
+
+        });
+    });
+</script>

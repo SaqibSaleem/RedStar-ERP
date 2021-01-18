@@ -43,7 +43,7 @@ namespace ResidentsBL
             }
             return lst;
         }
-        public List<ResSecFormBO> SaveResSecForm(ResSecFormBO objResSecFormBO)
+        public DataTable SaveResSecForm(ResSecFormBO objResSecFormBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -60,31 +60,14 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@MobileNo", objResSecFormBO.MobileNo);
             sqlCmd.Parameters.AddWithValue("@CnicFront", objResSecFormBO.CnicFront);
             sqlCmd.Parameters.AddWithValue("@CnicBack", objResSecFormBO.CnicBack);
+            sqlCmd.Parameters.AddWithValue("@Status",0);
 
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ResSecFormBO> lst = new List<ResSecFormBO>();
             objMSSQLDBHandler.Close();
-            if (dt.Rows.Count > 0)
-            {
-
-                foreach (DataRow dr in dt.Rows)
-                {
-                    lst.Add(new ResSecFormBO
-                    {
-                        Id = Convert.ToInt32(dr["Id"].ToString()),
-                        MobileNo = dr["MobileNo"].ToString(),
-                        ResidentNo = dr["ResidentNo"].ToString(),
-                        ResidentId = Convert.ToInt32(dr["ResidentId"].ToString()),
-                        RelationName = dr["RelationName"].ToString(),
-                        RelationId = Convert.ToInt32(dr["RelationId"].ToString()),
-                        CnicFront = dr["CnicFront"].ToString(),
-                        CnicBack = dr["CnicBack"].ToString()
-                    });
-                }
-
-            }
-            return lst;
+            
+            return dt;
         }
         public List<ResSecFormBO> UpdateResSecForm(ResSecFormBO objResSecFormBO)
         {
@@ -178,6 +161,79 @@ namespace ResidentsBL
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
 
+                    });
+                }
+
+            }
+            return lst;
+        }
+        // For Verification
+        public List<ResSecFormBO> LoadResSecFormRequest()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_secondary_verification_lookup_load";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<ResSecFormBO> lst = new List<ResSecFormBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResSecFormBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        ResidentNo = dr["ResidentNo"].ToString(),
+                        RelationName = dr["RelationName"].ToString(),
+                        MobileNo = dr["MobileNo"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataTable LoadResSecFormUpdateLookup(ResSecFormBO objResSecFormBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_secondary_varification_update_lookup";
+            sqlCmd.Parameters.AddWithValue("@Id", objResSecFormBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
+        public List<ResSecFormBO> UpdateResSecFormRequest(ResSecFormBO pObjResSecFormBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_secondary_verify";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjResSecFormBO.Id);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjResSecFormBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", pObjResSecFormBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", pObjResSecFormBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<ResSecFormBO> lst = new List<ResSecFormBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResSecFormBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        sStatus = dr["Status"].ToString(),
                     });
                 }
 
