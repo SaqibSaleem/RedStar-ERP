@@ -14,10 +14,12 @@
     System.Data.DataTable dtCategory = dsResidentInterestLookUp.Tables[13];
     System.Data.DataTable dtSubCategory = dsResidentInterestLookUp.Tables[14];
     System.Data.DataTable dtNature = dsResidentInterestLookUp.Tables[15];
+    System.Data.DataTable dtComplaintList = dsResidentInterestLookUp.Tables[16];
     var CounterResDomStaff = 1;
     var CounterResVehicle = 1;
     var CounterRelative = 1;
     var BloodCounter = 1;
+    var ComplaintCounter = 1;
 }
 <section class="page_breadcrumbs ds background_cover section_padding_top_65 section_padding_bottom_65">
     <div class="container">
@@ -252,116 +254,39 @@
                                 <div id="collapse1" class="panel-collapse collapse in">
                                     <div class="panel-body">
 
-                                        <table class="table table-striped">
+                                        <table id="ComplaintTable" class="table table-striped">
                                             <thead>
                                                 <tr class="f">
                                                     <th>Sr #</th>
-                                                    <th>ID</th>
-                                                    <th>UTN</th>
+                                                    <th>Complaint Name</th>
                                                     <th>Department</th>
-                                                    <th>Date</th>
-                                                    <th>Nature</th>
+                                                    <th>Complaint Category</th>
+                                                    <th>Complaint Nature</th>
+                                                    <th>Complaint Date</th>
                                                     <th>Status</th>
-                                                    <th>Action</th>
-                                                    <th>Cancel</th>
-                                                    <th>History</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
+                                                @if (dtComplaintList.Rows.Count > 0)
+                                                {
+
+                                                    foreach (System.Data.DataRow dr in dtComplaintList.Rows)
+                                                    {
                                                 <tr>
-                                                    <td>1</td>
-                                                    <td>Comp8</td>
-                                                    <td>HR</td>
-                                                    <td>25-May-2020</td>
-                                                    <td>No Water in Block</td>
-                                                    <td>Status</td>
-                                                    <td class="text-center">
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
-                                                    </td>
-                                                    <td>
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
+                                                    <td>@ComplaintCounter</td>
+                                                    <td>@dr["ComplaintTypeName"] </td>
+                                                    <td>@dr["DepartmentName"] </td>
+                                                    <td>@dr["CategoryName"] </td>
+                                                    <td>@dr["NatureName"] </td>
+                                                    <td>@Convert.ToDateTime(dr["ComplaintDate"]).ToString("dd-MM-yyyy")</td>
+                                                    <td>@dr["Status"].ToString()</td>
 
-                                                    </td>
-                                                    <td>
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
 
-                                                    </td>
-                                                    <td>
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
-
-                                                    </td>
                                                 </tr>
-                                                <tr>
-                                                    <td>2</td>
-                                                    <td>Comp9</td>
-                                                    <td>HR</td>
-                                                    <td>25-May-2020</td>
-                                                    <td>No Water in Block</td>
-                                                    <td>Status</td>
-                                                    <td class="text-center">
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
-                                                    </td>
-                                                    <td>
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
+                                                        ComplaintCounter = ComplaintCounter + 1;
 
-                                                    </td>
-                                                    <td>
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
-
-                                                    </td>
-                                                    <td>
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
-
-                                                    </td>
-                                                </tr>
-
-                                                <tr>
-                                                    <td>3</td>
-                                                    <td>Comp10</td>
-                                                    <td>HR</td>
-                                                    <td>25-May-2020</td>
-                                                    <td>No Water in Block</td>
-                                                    <td>Status</td>
-                                                    <td class="text-center">
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
-                                                    </td>
-                                                    <td>
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
-
-                                                    </td>
-                                                    <td>
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
-
-                                                    </td>
-                                                    <td>
-                                                        <a href="#">
-                                                            <i class="rt-icon2-download-outline"></i>
-                                                        </a>
-
-                                                    </td>
-                                                </tr>
+                                                    }
+                                                }
 
                                             </tbody>
                                         </table>
@@ -386,7 +311,7 @@
                                             <section class="ls section_padding_top_100 section_padding_bottom_100">
                                                 <div class="container">
                                                     <div class="row">
-                                                        <form class="form-horizontal" method="post" id="ComplaintForm" enctype="multipart/form-data" action="SaveEmployee">
+                                                        <form class="form-horizontal" method="post" id="ComplaintForm" enctype="multipart/form-data" action="~/Resident/SaveResidentComplaintRegister">
 
                                                             <div class="row">
                                                                 <div class="col-md-5">
@@ -1477,15 +1402,7 @@
                     required: true
                 },
             },
-            /* messages: {
-                 Password: {
-                     required: "Please fill this field",
-                 },
-                 ConfirmPassword: {
-                     required: "Please fill this field",
-                 }
- 
-             }*/
+           
         });
 
         // alert("test");
@@ -1495,6 +1412,21 @@
 
         $("#SportsId").change(function () {
             $("#SportsName").val($("#SportsId option:selected").text());
+        }).change();
+        $("#ComplaintTypeId").change(function () {
+            $("#ComplaintTypeName").val($("#ComplaintTypeId option:selected").text());
+        }).change();
+        $("#DepartmentId").change(function () {
+            $("#DepartmentName").val($("#DepartmentId option:selected").text());
+        }).change();
+        $("#CategoryId").change(function () {
+            $("#CategoryName").val($("#CategoryId option:selected").text());
+        }).change();
+        $("#SubCategoryId").change(function () {
+            $("#SubCategoryName").val($("#SubCategoryId option:selected").text());
+        }).change();
+        $("#NatureId").change(function () {
+            $("#NatureName").val($("#NatureId option:selected").text());
         }).change();
         
         $.ajax({
@@ -1671,6 +1603,8 @@
         $('#myTable').DataTable();
         $('#tbVehcilePass').DataTable();
         $('#BloodTable').DataTable();
+        $('#ComplaintTable').DataTable();
+        
 
     });
 </script>

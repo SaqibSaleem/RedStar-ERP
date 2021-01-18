@@ -247,6 +247,7 @@
     <Compile Include="Controllers\ReligionManagement\ReligionController.cs" />
     <Compile Include="Controllers\ResidentManagement\BloodDonationController.cs" />
     <Compile Include="Controllers\ResidentManagement\EmployementTypeController.cs" />
+    <Compile Include="Controllers\ResidentManagement\ResidentComplainController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentDomesticStaffController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentPropertyTypeController.cs" />
@@ -501,6 +502,8 @@
     <Content Include="Views\Tag\Index.cshtml" />
     <Content Include="Views\ItemSpecification\Index.cshtml" />
     <Content Include="Views\ItemTag\Index.cshtml" />
+    <Content Include="Views\ResidentComplain\Index.cshtml" />
+    <Content Include="Views\ResidentComplain\ResidentComplainVerificationUpdate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

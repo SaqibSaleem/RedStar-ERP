@@ -1,0 +1,200 @@
+﻿<div class="content-wrapper">
+
+    @if (ViewData["ResidentComplaint"] != null)
+    {
+        System.Data.DataTable dtResidentComplaint = ViewData["ResidentComplaint"] as System.Data.DataTable;
+
+
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Secondary Resident Request</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Resident Complain Request</li>
+                        </ol>
+                    </div>
+                </div>
+            </div> @*/.container-fluid*@ 
+        </section>
+
+
+
+        <section class="content">
+            <div class="container-fluid">
+
+
+                <div class="card card-info">
+
+
+                    <div class="card-header">
+                        <h3 class="card-title" id="hdHeading">Resident Complain Request</h3>
+                    </div>
+
+                     @*/.card-header 
+                     form start*@ 
+                    <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/ResidentComplain/UpdateResidentComplainVarification">
+                        <div class="card card-default">
+
+                             @*/.card-header*@ 
+                            <div class="card-body">
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Resident No</label>
+                                            <input type="text" readonly class="form-control" value="@dtResidentComplaint.Rows[0]["ResidentNo"]">
+                                            <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtResidentComplaint.Rows[0]["Id"]">
+                                        </div>
+
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Complaint Type Name</label>
+                                            <input type="text" readonly class="form-control" value="@dtResidentComplaint.Rows[0]["ComplaintTypeName"]">
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Department Name</label>
+                                            <input type="text" readonly class="form-control" value="@dtResidentComplaint.Rows[0]["DepartmentName"]">
+                                        </div>
+
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Category Name</label>
+                                            <input type="text" readonly class="form-control" value="@dtResidentComplaint.Rows[0]["CategoryName"]">
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>SubCategory Name</label>
+                                            <input type="text" readonly class="form-control" value="@dtResidentComplaint.Rows[0]["SubCategoryName"]">
+                                        </div>
+
+                                    </div>
+                                    @*/.col*@
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Nature Name</label>
+                                            <input type="text" readonly class="form-control" value="@dtResidentComplaint.Rows[0]["NatureName"]">
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Complaint Date</label>
+                                            <input type="text" readonly class="form-control" value="@Convert.ToDateTime(dtResidentComplaint.Rows[0]["ComplaintDate"]).ToString("dd-MM-yyyy")">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Status</label><span style="color:red">*</span>
+                                            <select name="Status" id="Status" class="form-control">
+
+                                                <option value="">Select Option</option>
+                                                @if (dtResidentComplaint.Rows[0]["Status"].ToString() == "1")
+                                                {
+                                                    <option value="-1">Rejected</option>
+                                                    <option value="0">Pending</option>
+                                                    <option selected value="1">Approved</option>
+                                                }
+                                                else if (dtResidentComplaint.Rows[0]["Status"].ToString() == "-1")
+                                                {
+                                                    <option selected value="-1">Rejected</option>
+                                                    <option value="0">Pending</option>
+                                                    <option value="1">Approved</option>
+                                                }
+                                                else if (dtResidentComplaint.Rows[0]["Status"].ToString() == "0")
+                                                {
+                                                    <option value="-1">Rejected</option>
+                                                    <option selected value="0">Pending</option>
+                                                    <option value="1">Approved</option>
+                                                }
+                                            </select>
+
+                                        </div>
+                                    </div>
+                                    
+
+                                </div>
+                               
+
+
+
+
+
+
+                                <div class="card-footer">
+
+                                    <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+
+                                    <button type="button" class="btn btn-default float-right">Cancel</button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+
+
+                 @*/.row*@ 
+            </div>
+             @*/.container-fluid*@ 
+        </section>
+
+
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+
+        $("#typeform").validate({
+            rules: {
+                Status: {
+                    required: true,
+
+                },
+            },
+            messages: {
+                Status: {
+                    required: "Please Select Option",
+                },
+            },
+
+        });
+    });
+</script>
