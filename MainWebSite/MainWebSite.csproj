@@ -51,6 +51,12 @@
     <Reference Include="CmsBO">
       <HintPath>..\CmsBL\bin\CmsBO.dll</HintPath>
     </Reference>
+    <Reference Include="ComplaintBL">
+      <HintPath>..\EnterpriseResourcePlanning\bin\ComplaintBL.dll</HintPath>
+    </Reference>
+    <Reference Include="ComplaintBO">
+      <HintPath>..\EnterpriseResourcePlanning\bin\ComplaintBO.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="ResidentbBO">
       <HintPath>..\ResidentsBL\bin\ResidentbBO.dll</HintPath>
