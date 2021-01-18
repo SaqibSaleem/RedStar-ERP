@@ -570,5 +570,31 @@ namespace MainWebSite.Controllers
                 return RedirectToAction("MsgPage/3", "Resident");
             }
         }
+        // Resdent Complaint Section
+        public ActionResult SaveResidentComplaintRegister(FormCollection collection)
+        {
+            //residentc resSecFormBO = new ResSecFormBO();
+
+            //resSecFormBO.MobileNo = collection["MobileNo"];
+            //resSecFormBO.ResidentId = Convert.ToInt32(Session["ResidentId"]);
+            //resSecFormBO.ResidentNo = Session["ResidentNo"].ToString();
+            //resSecFormBO.RelationId = Convert.ToInt32(collection["RelationId"]);
+            //resSecFormBO.RelationName = collection["RelationName"];
+            //resSecFormBO.CreatedBy = Convert.ToInt32(Session["ResidentId"]);
+            //resSecFormBO.CreatedDate = System.DateTime.Now;
+            //resSecFormBO.CreatedDate = System.DateTime.Now;
+            //ResSecFormBL resSecFormBL = new ResSecFormBL();
+            //DataTable dt = resSecFormBL.SaveResidentComplaintRegister(resSecFormBO);
+            //if (dt.Rows.Count > 0)
+            //{
+            //    return RedirectToAction("MsgPage/2", "Resident");
+            //}
+            //else
+            //{
+            //    return RedirectToAction("MsgPage/3", "Resident");
+            //}
+            return View();
+        }
+
     }
 }

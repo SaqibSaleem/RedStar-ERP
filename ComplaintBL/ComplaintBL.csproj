@@ -79,6 +79,7 @@
     <Compile Include="ComplaintNatureBL.cs" />
     <Compile Include="ComplaintTypeBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ResidentComplaintRegisterBL.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
