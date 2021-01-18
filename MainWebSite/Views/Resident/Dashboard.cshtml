@@ -9,6 +9,11 @@
     System.Data.DataTable dtResidentInfo = dsResidentInterestLookUp.Tables[6];
     System.Data.DataTable dtRelativeInfo = dsResidentInterestLookUp.Tables[9];
     System.Data.DataTable dtBloodInfo = dsResidentInterestLookUp.Tables[10];
+    System.Data.DataTable dtComplainType = dsResidentInterestLookUp.Tables[11];
+    System.Data.DataTable dtDepartment = dsResidentInterestLookUp.Tables[12];
+    System.Data.DataTable dtCategory = dsResidentInterestLookUp.Tables[13];
+    System.Data.DataTable dtSubCategory = dsResidentInterestLookUp.Tables[14];
+    System.Data.DataTable dtNature = dsResidentInterestLookUp.Tables[15];
     var CounterResDomStaff = 1;
     var CounterResVehicle = 1;
     var CounterRelative = 1;
@@ -375,145 +380,172 @@
                                         </a>
                                     </h4>
                                 </div>
-                                <div id="collapse1" class="panel-collapse collapse in">
-                                    <div class="panel-body">
-                                        <section class="ls section_padding_top_100 section_padding_bottom_100">
-                                            <div class="container">
-                                                <div class="row">
-                                                    <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="SaveEmployee">
+                               
+                                    <div id="collapse1" class="panel-collapse collapse in">
+                                        <div class="panel-body">
+                                            <section class="ls section_padding_top_100 section_padding_bottom_100">
+                                                <div class="container">
+                                                    <div class="row">
+                                                        <form class="form-horizontal" method="post" id="ComplaintForm" enctype="multipart/form-data" action="SaveEmployee">
 
-                                                        <div class="row">
-                                                            <div class="col-md-5">
-                                                                <div class="form-group">
-                                                                    <label>Full Name</label>
-                                                                    <input type="text" class="form-control" id="txtFullName" name="txtFullName" placeholder="Full Name">
+                                                            <div class="row">
+                                                                <div class="col-md-5">
+                                                                    <div class="form-group">
+                                                                        <label>Full Name</label>
+                                                                        <input type="text" readonly class="form-control" value="@dtResidentInfo.Rows[0]["FirstName"].ToString()">
+                                                                    </div>
+
                                                                 </div>
-
-                                                            </div>
-                                                            <!-- /.col -->
-                                                            <div class="col-md-2">
-                                                            </div>
-                                                            <div class="col-md-5">
-                                                                <div class="form-group">
-                                                                    <label>Phone Number</label>
-                                                                    <input type="text" class="form-control" id="txtControlNo" name="txtControlNo" placeholder="Phone Number">
+                                                                <!-- /.col -->
+                                                                <div class="col-md-2">
                                                                 </div>
+                                                                <div class="col-md-5">
+                                                                    <div class="form-group">
+                                                                        <label>Phone Number</label>
+                                                                        <input type="text" readonly class="form-control" value="@dtResidentInfo.Rows[0]["MobileNo"].ToString()">
+                                                                    </div>
 
 
-                                                            </div>
-                                                            <!-- /.col -->
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-md-12">
-                                                                <div class="form-group">
-                                                                    <label>Address</label>
-                                                                    <input type="text" class="form-control" id="txtControlNo" name="txtControlNo" placeholder="Address">
                                                                 </div>
+                                                                <!-- /.col -->
                                                             </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-md-5">
-                                                                <div class="form-group">
-                                                                    <label>Complaint Type</label>
-
-                                                                    <select>
-                                                                        <option>Select Complaint Type</option>
-                                                                    </select>
-                                                                </div>
-
-                                                            </div>
-                                                            <!-- /.col -->
-                                                            <div class="col-md-2">
-                                                            </div>
-                                                            <div class="col-md-5">
-                                                                <div class="form-group">
-                                                                    <label>Department</label>
-
-                                                                    <select>
-                                                                        <option>Select Department</option>
-                                                                    </select>
-                                                                </div>
-
-
-                                                            </div>
-                                                            <!-- /.col -->
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-md-5">
-                                                                <div class="form-group">
-                                                                    <label>Category</label>
-
-                                                                    <select>
-                                                                        <option>Select Category</option>
-                                                                    </select>
-                                                                </div>
-
-                                                            </div>
-                                                            <!-- /.col -->
-                                                            <div class="col-md-2">
-                                                            </div>
-                                                            <div class="col-md-5">
-                                                                <div class="form-group">
-                                                                    <label>Sub-Category</label>
-
-                                                                    <select>
-                                                                        <option>Select Sub-Category</option>
-                                                                    </select>
-                                                                </div>
-
-
-                                                            </div>
-                                                            <!-- /.col -->
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-md-5">
-                                                                <div class="form-group">
-                                                                    <label>Nature</label>
-
-                                                                    <select>
-                                                                        <option>Select Nature</option>
-                                                                    </select>
-                                                                </div>
-
-                                                            </div>
-                                                            <!-- /.col -->
-                                                            <div class="col-md-2">
-                                                            </div>
-                                                            <div class="col-md-5">
-                                                                <div class="form-group">
-                                                                    <label>Date</label>
-
-                                                                    <input type="date" class="form-control" />
-                                                                </div>
-
-                                                            </div>
-                                                            <!-- /.col -->
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-md-12">
-                                                                <div class="form-group">
-                                                                    <label>Detail</label>
-
-                                                                    <textarea class="form-control"></textarea>
+                                                            <div class="row">
+                                                                <div class="col-md-12">
+                                                                    <div class="form-group">
+                                                                        <label>Address</label>
+                                                                        <input type="text" readonly class="form-control" value="@dtResidentInfo.Rows[0]["Address"].ToString()">
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                        <div class="row">
-                                                            <div class="col-md-2">
-                                                                <div class="form-group">
+                                                            
+                                                            <div class="row">
+                                                               
+                                                                    <div class="col-md-5">
+                                                                        <div class="form-group">
+                                                                            <label>Complaint Type</label>
+                                                                            <select name="ComplaintTypeId" id="ComplaintTypeId">
+                                                                                <option value="">Select Complaint Type</option>
+                                                                                @foreach (System.Data.DataRow dr in (dtComplainType as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                                }
+                                                                            </select>
+                                                                            <input type="hidden" name="ComplaintTypeName" id="ComplaintTypeName" />
+                                                                        </div>
 
-                                                                    <button type="submit" class="theme_button">Save</button>
+                                                                    </div>
+                                                               
+                                                                    <!-- /.col -->
+                                                                    <div class="col-md-2">
+                                                                    </div>
+                                                                    <div class="col-md-5">
+                                                                        <div class="form-group">
+                                                                            <label>Department</label>
+
+                                                                            <select name="DepartmentId" id="DepartmentId">
+                                                                                <option value="">Select Department</option>
+                                                                                @foreach (System.Data.DataRow dr in (dtDepartment as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                                }
+                                                                            </select>
+                                                                            <input type="hidden" name="DepartmentName" id="DepartmentName" />
+                                                                        </div>
+
+
+                                                                    </div>
+                                                                    <!-- /.col -->
                                                                 </div>
-                                                            </div>
-                                                        </div>
-                                                    </form>
+                                                                <div class="row">
+                                                                    <div class="col-md-5">
+                                                                        <div class="form-group">
+                                                                            <label>Category</label>
+                                                                            <select name="CategoryId" id="CategoryId">
+                                                                                <option value="">Select Category</option>
+                                                                                @foreach (System.Data.DataRow dr in (dtCategory as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                                }
+                                                                            </select>
+                                                                            <input type="hidden" name="CategoryName" id="CategoryName" />
+                                                                        </div>
+
+                                                                    </div>
+                                                                    <!-- /.col -->
+                                                                    <div class="col-md-2">
+                                                                    </div>
+                                                                    <div class="col-md-5">
+                                                                        <div class="form-group">
+                                                                            <label>Sub-Category</label>
+                                                                            <select name="SubCategoryId" id="SubCategoryId">
+                                                                                <option value="">Select Sub-Category</option>
+                                                                                @foreach (System.Data.DataRow dr in (dtSubCategory as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                                }
+                                                                            </select>
+                                                                            <input type="hidden" name="SubCategoryName" id="SubCategoryName" />
+                                                                        </div>
+
+
+                                                                    </div>
+                                                                    <!-- /.col -->
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-5">
+                                                                        <div class="form-group">
+                                                                            <label>Nature</label>
+                                                                            <select name="NatureId" id="NatureId">
+                                                                                <option value="">Select Nature</option>
+                                                                                @foreach (System.Data.DataRow dr in (dtNature as System.Data.DataTable).Rows)
+                                                                                {
+                                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                                }
+                                                                            </select>
+                                                                            <input type="hidden" name="NatureName" id="NatureName" />
+                                                                        </div>
+
+                                                                    </div>
+                                                                    <!-- /.col -->
+                                                                    <div class="col-md-2">
+                                                                    </div>
+                                                                    <div class="col-md-5">
+                                                                        <div class="form-group">
+                                                                            <label>Date<span style="color:red">*</span></label>
+
+                                                                            <input type="date" id="ComplaintDate" name="ComplaintDate" class="form-control" />
+                                                                            <span id="DateError" style="color:red"></span>
+                                                                        </div>
+
+                                                                    </div>
+                                                                    <!-- /.col -->
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <div class="form-group">
+                                                                            <label>Detail</label>
+
+                                                                            <textarea id="Description" name="Description" class="form-control"></textarea>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-2">
+                                                                        <div class="form-group">
+
+                                                                            <button type="submit" class="theme_button">Save</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </form>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </section>
+                                            </section>
 
+                                        </div>
                                     </div>
+
                                 </div>
-                            </div>
 
 
                         </div>
@@ -1423,6 +1455,38 @@
 
             }
         });
+        $("#ComplaintForm").validate({
+            rules: {
+                ComplaintDate: {
+                    required: true
+
+                },
+                ComplaintTypeId: {
+                    required: true
+                },
+                DepartmentId: {
+                    required: true
+                },
+                CategoryId: {
+                    required: true
+                },
+                SubCategoryId: {
+                    required: true
+                },
+                NatureId: {
+                    required: true
+                },
+            },
+            /* messages: {
+                 Password: {
+                     required: "Please fill this field",
+                 },
+                 ConfirmPassword: {
+                     required: "Please fill this field",
+                 }
+ 
+             }*/
+        });
 
         // alert("test");
         $("#InterestId").change(function () {
@@ -1432,28 +1496,7 @@
         $("#SportsId").change(function () {
             $("#SportsName").val($("#SportsId option:selected").text());
         }).change();
-        //$.ajax({
-        //    type: "GET",
-        //    url: '/Resident/LoadBloodDonationResidentById',
-        //    data: $(this).serialize(),
-        //    success: function (response) {
-        //        var html = '';
-        //        var Counter = 1;
-        //        $.each(response, function (key, item) {
-        //            html += '<tr>';
-        //            html += '<td>' + Counter + '</td>';
-        //            html += '<td>' + item.BloodGroup + '</td>';
-        //            var BloodRequiredDate = new Date(parseInt(item.RequiredDate.replace("/Date(", "").replace(")/")));
-
-        //            html += '<td>' + BloodRequiredDate.getDate() + '/' + BloodRequiredDate.getMonth() + '/' + BloodRequiredDate.getFullYear() + '</td>';
-        //            //html += '<td>' + item.RequiredDate + '</td>';
-        //            Counter++;
-        //        });
-
-        //        $('#tbCmsType').html(html);
-
-        //    }
-        //});
+        
         $.ajax({
             type: "GET",
             url: '/ResidentVehicleInfo/LoadResidentVehicleInfoByResident',
@@ -1596,6 +1639,31 @@
             }
         });
     });
+    $("#ComplaintDate").change(function (e) {
+        var d = new Date();
+
+        var month = d.getMonth() + 1;
+        var day = d.getDate();
+
+        var output = d.getFullYear() + '/' +
+            (month < 10 ? '0' : '') + month + '/' +
+            (day < 10 ? '0' : '') + day;
+        var DateOfBirth = $("#ComplaintDate").val();
+
+        if (Date.parse(DateOfBirth) >= Date.parse(output)) {
+            $("#DateError").html("Future date is not valid");
+            $("#btnSaveUpdate").attr("disabled", true);
+            //$("#btnSaveUpdate").click(function (e) {
+            //    e.preventDefault();
+            //});
+
+        }
+        else {
+            $("#DateError").html("");
+            $("#btnSaveUpdate").attr("disabled", false);
+        }
+
+    })
 
 </script>
 <script>
@@ -1606,4 +1674,5 @@
 
     });
 </script>
+
 
