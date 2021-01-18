@@ -6,9 +6,10 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using CrystalDecisions;
-using CrystalDecisions.CrystalReports.Engine;
 using CrystalDecisions.Shared;
 using CrystalDecisions.Web;
+using CrystalDecisions.CrystalReports.Engine;
+
 using System.Data;
 using HrisBL;
 using HrisBO;
@@ -81,11 +82,11 @@ namespace EnterpriseResourcePlanning.Reports
             objReportDocument.Database.Tables[0].SetDataSource(dtCompany);
             objReportDocument.Database.Tables[1].SetDataSource(dtAttendance);
 
-            //CrystalReportViewer1.ReportSource = objReportDocument;
-            //CrystalReportViewer1.RefreshReport();
+            CrystalReportViewer2.ReportSource = objReportDocument;
+            CrystalReportViewer2.RefreshReport();
 
-           // objReportDocument.PrintOptions.PrinterName = "LC";
-           // objReportDocument.PrintToPrinter(1, false, 0, 0);// PrintToPrinter(1, false, 0, 0);
+            // objReportDocument.PrintOptions.PrinterName = "LC";
+            // objReportDocument.PrintToPrinter(1, false, 0, 0);// PrintToPrinter(1, false, 0, 0);
 
         }
 
