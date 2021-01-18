@@ -22,7 +22,7 @@ namespace PayrollBL
             sqlCmd.Parameters.AddWithValue("@FactoryId", pObjSalaryBO.FactoryId);
             sqlCmd.Parameters.AddWithValue("@DepartmentId", pObjSalaryBO.DepartmentId);
             sqlCmd.Parameters.AddWithValue("@ManagerWorkerAll", pObjSalaryBO.ManagerWorkerAll);
-            
+            sqlCmd.Parameters.AddWithValue("@FortNightNo", pObjSalaryBO.FortNightNo);
 
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
@@ -55,6 +55,21 @@ namespace PayrollBL
             objMSSQLDBHandler.Close();
             return dt;
         }
+        public DataTable ProcessSalaryFortNight(SalaryBO pObjSalaryBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_payroll_salary_fortnightly_process";
+            sqlCmd.Parameters.AddWithValue("@YearNo", pObjSalaryBO.YearNo);
+            sqlCmd.Parameters.AddWithValue("@MonthNo", pObjSalaryBO.MonthNo);
+            sqlCmd.Parameters.AddWithValue("@WeekNo", pObjSalaryBO.WeekNo);
+            sqlCmd.Parameters.AddWithValue("@FortNightNo", pObjSalaryBO.FortNightNo);
 
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
     }
 }

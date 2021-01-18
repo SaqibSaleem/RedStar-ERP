@@ -65,6 +65,7 @@
                                                 <th>Sr #</th>
                                                 <th>Code</th>
                                                 <th>Item Name</th>
+                                                <th>Purchase Price</th>
                                                 <th>Sale Price</th>
 
                                                 <th>Brand</th>
@@ -78,21 +79,23 @@
                                         <tbody id="tbCmsType">
                                             @foreach (System.Data.DataRow drItem in (dtItem as System.Data.DataTable).Rows)
                                             {
-                                                <tr>
-                                                    <td>@Counter</td>
-                                                    <td>@drItem["Code"].ToString()</td>
-                                                    <td>@drItem["Name"].ToString()</td>
-                                                    <td>@drItem["SalePrice"].ToString()</td>
-                                                   
-                                                    <td>@drItem["BrandName"].ToString()</td>
-                                                    <td></td>
+                                            <tr>
+                                                <td>@Counter</td>
+                                                <td>@drItem["Code"].ToString()</td>
+                                                <td>@drItem["Name"].ToString()</td>
+                                                <td>@drItem["PurchasePrice"].ToString()</td>
+                                                <td>@drItem["SalePrice"].ToString()</td>
 
-                                                    <td>@drItem["ItemTypeName"].ToString()</td>
-                                                    <td>@drItem["Status"].ToString()</td>
-                                                    <td><a href="Item/EditItem/@drItem["Id"].ToString()">Edit</a> &nbsp;
-                                                        <a href="#" onclick="DeleteRecord(@drItem["Id"].ToString())">Delete</a>
-                                                    </td>
-                                                </tr>
+                                                <td>@drItem["BrandName"].ToString()</td>
+                                                <td>@drItem["CategoryName"].ToString()</td>
+
+                                                <td>@drItem["ItemTypeName"].ToString()</td>
+                                                <td>@drItem["Status"].ToString()</td>
+                                                <td>
+                                                    <a href="Item/EditItem/@drItem["Id"].ToString()">Edit</a> &nbsp;
+                                                    <a href="#" onclick="DeleteRecord(@drItem["Id"].ToString())">Delete</a>
+                                                </td>
+                                            </tr>
                                                 Counter = Counter + 1;
                                             }
                                         </tbody>

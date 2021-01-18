@@ -84,6 +84,7 @@
     <Compile Include="StateBO.cs" />
     <Compile Include="UserIDInfo.cs" />
     <Compile Include="UserInfo.cs" />
+    <Compile Include="YearMonthBO.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

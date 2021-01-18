@@ -23,6 +23,20 @@ namespace GeneralSettingBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public DataTable LoadFortNightByMonthNoYearNo(YearMonthBO pObjYearMonthBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_gen_setting_load_FortNight_By_Year_Month";
+            sqlCmd.Parameters.AddWithValue("@YearNo", pObjYearMonthBO.YearNo);
+            sqlCmd.Parameters.AddWithValue("@MonthNo", pObjYearMonthBO.MonthNo);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjYearMonthBO.Status);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
 
     }
 }
