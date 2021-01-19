@@ -69,7 +69,7 @@
                                                 <label>Customer</label>
                                                 <div class="col-sm-10">
                                                     <select name="CustomerId" id="CustomerId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="-1">Select Customer</option>
+                                                        <option value="">Select Customer</option>
 
 
                                                         @if (dtCustomer.Rows.Count > 0)
@@ -476,10 +476,34 @@
                 BillNo: {
                     required: true
                 },
+                OrderDate: {
+                    required: true
+                },
+                CustomerId: {
+                    required: true
+                },
+                cmbItem: {
+                    required: true
+                },
+                txtQty: {
+                    required: true
+                },
 
             },
             messages: {
                 BillNo: {
+                    required: "Please fill this field",
+                },
+                OrderDate: {
+                    required: "Please Select Date",
+                },
+                CustomerId: {
+                    required: "Please Select Option",
+                },
+                cmbItem: {
+                    required: "Please Select Item",
+                },
+                txtQty: {
                     required: "Please fill this field",
                 },
 
