@@ -70,6 +70,7 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AppSettingBL.cs" />
     <Compile Include="CityBL.cs" />
     <Compile Include="ClearFlag.cs" />
     <Compile Include="CompanyBL.cs" />

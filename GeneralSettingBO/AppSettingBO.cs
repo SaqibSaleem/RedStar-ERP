@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace GeneralSettingBO
+{
+    public class AppSettingBO
+    {
+        public int Id { get; set; }
+        public string AppTitle { get; set; }
+        public string AppLogo { get; set; }
+        public string AppFVIcon { get; set; }
+        public string CopyRights { get; set; }
+        public int Status { get; set; }
+        public DateTime CreatedDate { get; set; }
+        public int CreatedBy { get; set; }
+        public DateTime ModifiedDate { get; set; }
+        public int ModifiedBy { get; set; }
+        public string sStatus { set; get; }
+        
+    }
+}

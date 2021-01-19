@@ -20,7 +20,7 @@ namespace EnterpriseResourcePlanning.Reports {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
-        
+
         /// <summary>
         /// CrystalReportViewer2 control.
         /// </summary>
@@ -28,6 +28,6 @@ namespace EnterpriseResourcePlanning.Reports {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::CrystalDecisions.Web.CrystalReportViewer CrystalReportViewer2;
+        //protected global::CrystalDecisions.Web.CrystalReportViewer CrystalReportViewer2;
     }
 }
