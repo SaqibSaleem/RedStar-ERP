@@ -97,12 +97,21 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             string[] arrNetAmount = collection["txtNetAmount[]"].Split(',');
             for (int i = 0; i < arrItemId.Length; i++)
             {
+                double dDiscount = 0;
+                if(arrDiscount[i]=="")
+                {
+                    dDiscount = 0;
+                }
+                else
+                {
+                    dDiscount = Convert.ToDouble(arrDiscount[i]);
+                }
                 dtSaleOrderDetail.Rows.Add(
 
                     Convert.ToInt32(arrItemId[i].ToString()),
                     Convert.ToDouble(arrQty[i].ToString()),
                     Convert.ToDouble(arrPrice[i].ToString()),
-                    Convert.ToDouble(arrDiscount[i].ToString()), 1,
+                    dDiscount, 1,
                     Convert.ToDouble(arrTotal[i].ToString()),
                     Convert.ToDouble(arrNetAmount[i].ToString())
 
@@ -110,7 +119,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             }
             SaleOrderBL objSaleOrderBL = new SaleOrderBL();
             objSaleOrderBL.SaveSaleOrderDetail(SaleOrderBO, dtSaleOrderDetail);
-            return View();
+            return RedirectToAction("Index", "SaleOrder");
         }
         public ActionResult PrintSaleOrderDetails(string id)
         {

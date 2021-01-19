@@ -40,7 +40,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
 
             CustomerBL objCustomerBL = new CustomerBL();
             DataTable dt = objCustomerBL.LoadActiveCustomer();
-           
+            ViewData["CustomerType"] = dt;
             return View();
         }
         [HttpGet]
