@@ -23,7 +23,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10088;
+            objSecZoneGateBO.FormId = 70084;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -55,23 +55,23 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             {
                 return RedirectToAction("../User");
             }
-            SecZoneGate objSecZoneGateBO = new SecZoneGate();
-            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10088;
-            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
-            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
-            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
-            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
-            if (dtSecurity.Rows.Count > 0)
-            {
-                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
-                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
-                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
-                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
-                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
-                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
-                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
-            }
+            //SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            //objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            //objSecZoneGateBO.FormId = 10088;
+            //SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            //DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            //DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            //ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            //if (dtSecurity.Rows.Count > 0)
+            //{
+            //    Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+            //    Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+            //    Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+            //    Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+            //    Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+            //    ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+            //    ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            //}
 
             // GRN Order LookUp
             GRNOrderBL objGRNOrderBL = new GRNOrderBL();

@@ -51,10 +51,10 @@
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-md-4">
-                                            <label>Purchase Order</label>
+                                            <label>Purchase Order<span style="color:red">*</span></label>
                                             <div class="col-sm-10">
                                                 <select name="PurchaseOrderId" id="PurchaseOrderId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                    <option value="-1">Select Purchase Order</option>
+                                                    <option value="">Select Purchase Order</option>
 
 
                                                     @if (dtPurchaseOrder.Rows.Count > 0)
@@ -71,7 +71,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <label>Order Date</label>
+                                                <label>Order Date<span style="color:red">*</span></label>
                                                 <input type="hidden" class="form-control" id="hdId" name="hdId">
                                                 <input type="date" class="form-control" id="OrderDate" name="OrderDate">
                                             </div>
@@ -79,7 +79,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <label>Bill No</label>
+                                                <label>Bill No<span style="color:red">*</span></label>
                                                 <input type="text" class="form-control" id="BillNo" name="BillNo" placeholder="Bill No">
                                             </div>
 
@@ -91,10 +91,10 @@
                                         <!-- /.col -->
                                        
                                         <div class="col-md-4">
-                                            <label>Vendor</label>
+                                            <label>Vendor<span style="color:red">*</span></label>
                                             <div class="col-sm-10">
                                                 <select name="VendorId" id="VendorId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                    <option value="-1">Select Vendor</option>
+                                                    <option value="">Select Vendor</option>
 
 
                                                     @if (dtVendor.Rows.Count > 0)
@@ -149,8 +149,8 @@
                                     <table id="purchaseorder" class="table table-bordered table-hover">
                                         <thead>
                                             <tr>
-                                                <th>Item</th>
-                                                <th>Quantity</th>
+                                                <th>Item<span style="color:red">*</span></th>
+                                                <th>Quantity<span style="color:red">*</span></th>
                                                 <th>Discount %</th>
 
                                                 <th></th>
@@ -494,25 +494,45 @@
                 BillNo: {
                     required: true
                 },
+                PurchaseOrderId: {
+                    required: true
+                },
+                VendorId: {
+                    required: true
+                },
+                OrderDate: {
+                    required: true
+                },
+                cmbItem: {
+                    required: true
+                },
+                txtQty: {
+                    required: true
+                },
 
             },
             messages: {
                 BillNo: {
                     required: "Please fill this field",
                 },
+                PurchaseOrderId: {
+                    required: "Please Select Purchase Order",
+                },
+                VendorId: {
+                    required: "Please Select Vendor",
+                },
+                OrderDate: {
+                    required: "Please Select Order Date",
+                },
+                cmbItem: {
+                    required: "Please Select Item",
+                },
+                txtQty: {
+                    required: "Please fill this field",
+                },
 
             },
-            errorElement: "span",
-            errorPlacement: function (error, element) {
-                error.addClass('Invalid-feedback');
-                element.closest('.form-group').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-            }
+            
         });
     });
 

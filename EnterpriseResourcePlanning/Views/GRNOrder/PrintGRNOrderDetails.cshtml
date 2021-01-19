@@ -45,21 +45,37 @@
                 <div class="col-lg-2 col-md-2">
                     @dtOrder.Rows[0]["BillNo"].ToString()
                 </div>
+               
+            </div>
+            <div class="row invoice-info">
+                <div class="col-lg-2 col-md-2  invoice-col">
+                    <strong>Vendor:</strong>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    @dtOrder.Rows[0]["VendorName"].ToString()
+
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <strong>Purchase Order No</strong>
+                </div>
+                <div class="col-lg-2 col-md-2">
+                    @dtOrder.Rows[0]["PurchaseOrderNo"].ToString()
+                </div>
             </div>
             @*<div class="row">
-                    <div class="col-lg-2 col-md-2">
-                        <strong>SECTION:</strong>
-                    </div>
-                    <div class="col-lg-4 col-md-4">
-                        @dtRequsition.Rows[0]["DepartmentName"].ToString()
-                    </div>
-                    <div class="col-lg-4 col-md-4">
-                        <strong>Employee:</strong>
-                    </div>
-                    <div class="col-lg-2 col-md-2">
-                        @dtRequsition.Rows[0]["FullName"].ToString()
-                    </div>
-                </div>*@
+            <div class="col-lg-2 col-md-2">
+                <strong>SECTION:</strong>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                @dtRequsition.Rows[0]["DepartmentName"].ToString()
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <strong>Employee:</strong>
+            </div>
+            <div class="col-lg-2 col-md-2">
+                @dtRequsition.Rows[0]["FullName"].ToString()
+            </div>
+        </div>*@
 
 
 
@@ -78,30 +94,26 @@
                                         <thead class="text-center">
                                             <tr>
                                                 <th class="text-left">Sr #</th>
-                                                <th class="text-left">Purchase Order No</th>
-                                                <th class="text-left">Vendor Name</th>
                                                 <th class="text-left">Item Name</th>
                                                 <th class="text-left">Net Amount</th>
                                                 <th class="text-left">Total Amount</th>
                                             </tr>
                                         </thead>
                                         <tbody class="text-center" id="tbCmsType">
-                                            @foreach (System.Data.DataRow dr in dtOrder.Rows)
+                                            @foreach (System.Data.DataRow drDetails in dtOrderDetails.Rows)
                                             {
+                                                <tr>
+                                                    <td class="text-left">@Counter</td>
 
-                                            <tr>
-                                                <td class="text-left">@Counter</td>
-                                                <td class="text-left">@dr["PurchaseOrderNo"].ToString()</td>
-                                                <td class="text-left">@dr["VendorName"].ToString()</td>
-                                                @foreach (System.Data.DataRow drDetails in dtOrderDetails.Rows)
-                                                {
                                                     <td class="text-left">@drDetails["ItemName"].ToString()</td>
                                                     <td class="text-left">@drDetails["NetAmount"].ToString()</td>
                                                     <td class="text-left">@drDetails["TotalAmount"].ToString()</td>
-                                                }
-                                                <td></td>
-                                            </tr>
+
+
+
+                                                </tr>
                                                 Counter++;
+
                                             }
 
 
