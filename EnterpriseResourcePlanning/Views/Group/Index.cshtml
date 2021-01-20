@@ -166,13 +166,13 @@
                        @if (Session["EditRight"] as String == "True")
                          {
                               <text> 
-                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                        html += '<a title="Edit" href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>&nbsp;';
                                 </text>
                         }
                         @if (Session["DeleteRight"] as String == "True")
                          {
                               <text> 
-                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                        html += ' <a title="Delete" href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
                                 </text>
                         }
                         html += '</td>';
@@ -182,13 +182,26 @@
                     $('#tbCmsType').html(html);
                     $('#example2').DataTable({
                         dom: 'Bfrtip',
-                        buttons: [
-                            'copyHtml5',
-                            'excelHtml5',
-                            'csvHtml5',
-                            'pdfHtml5'
-                        ],
-                        "paging": true,
+                         @if (Session["PrintRight"] as String == "True")
+                         {
+                             <text>
+                                     buttons: [
+                                                 'copyHtml5',
+                                                 'excelHtml5',
+                                                 'csvHtml5',
+                                                 'pdfHtml5',
+                                                 'print',
+
+                                         ],
+                             </text>
+                         }
+                         else
+                         {
+                             <text>
+                                     buttons:[],
+                             </text>
+                         }
+                         "paging": true,
                         "lengthChange": true,
                         "searching": true,
                         "ordering": true,
@@ -247,8 +260,16 @@
 ;                }
             });
         }
-        $(document).ready(function () {
+    $(document).ready(function () {
+        $(window).on('load', function () {
+         
             LoadData();
+        });
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
             $("#typeform").validate({
                 rules: {
                     Code: {
@@ -301,7 +322,7 @@
                                    @if (Session["EditRight"] as String == "True")
                                      {
                                           <text> 
-                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>&nbsp;';
                                             </text>
                                     }
                                     @if (Session["DeleteRight"] as String == "True")
@@ -319,12 +340,25 @@
 
                             $('#example2').DataTable({
                                 dom: 'Bfrtip',
-                                buttons: [
-                                    'copyHtml5',
-                                    'excelHtml5',
-                                    'csvHtml5',
-                                    'pdfHtml5'
-                                ],
+                               @if (Session["PrintRight"] as String == "True")
+                             {
+                             <text>
+                                     buttons: [
+                                                 'copyHtml5',
+                                                 'excelHtml5',
+                                                 'csvHtml5',
+                                                 'pdfHtml5',
+                                                 'print',
+
+                                         ],
+                                 </text>
+                             }
+                               else
+                         {
+                             <text>
+                                     buttons:[],
+                             </text>
+                         }
                                 "paging": true,
                                 "lengthChange": true,
                                 "searching": true,
@@ -361,7 +395,7 @@
                                    @if (Session["EditRight"] as String == "True")
                                      {
                                           <text> 
-                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>&nbsp;';
                                             </text>
                                     }
                                     @if (Session["DeleteRight"] as String == "True")
@@ -378,12 +412,25 @@
 
                             $('#example2').DataTable({
                                 dom: 'Bfrtip',
-                                buttons: [
-                                    'copyHtml5',
-                                    'excelHtml5',
-                                    'csvHtml5',
-                                    'pdfHtml5'
-                                ],
+                               @if (Session["PrintRight"] as String == "True")
+                             {
+                             <text>
+                                     buttons: [
+                                                 'copyHtml5',
+                                                 'excelHtml5',
+                                                 'csvHtml5',
+                                                 'pdfHtml5',
+                                                 'print',
+
+                                         ],
+                                 </text>
+                             }
+                               else
+                         {
+                             <text>
+                                     buttons:[],
+                             </text>
+                         }
                                 "paging": true,
                                 "lengthChange": true,
                                 "searching": true,
@@ -391,7 +438,7 @@
                                 "info": true,
                                 "autoWidth": false,
                                 "responsive": true,
-
+                              
                             });
                         }
                     });
