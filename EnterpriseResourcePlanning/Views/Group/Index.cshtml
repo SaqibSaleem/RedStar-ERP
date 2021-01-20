@@ -193,13 +193,13 @@
                                                  'print',
 
                                          ],
-                                 </text>
+                             </text>
                          }
                          else
                          {
                              <text>
                                      buttons:[],
-                                     </text>
+                             </text>
                          }
                          "paging": true,
                         "lengthChange": true,
@@ -260,8 +260,16 @@
 ;                }
             });
         }
-        $(document).ready(function () {
+    $(document).ready(function () {
+        $(window).on('load', function () {
+         
             LoadData();
+        });
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
             $("#typeform").validate({
                 rules: {
                     Code: {
@@ -314,7 +322,7 @@
                                    @if (Session["EditRight"] as String == "True")
                                      {
                                           <text> 
-                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>&nbsp;';
                                             </text>
                                     }
                                     @if (Session["DeleteRight"] as String == "True")
@@ -345,6 +353,12 @@
                                          ],
                                  </text>
                              }
+                               else
+                         {
+                             <text>
+                                     buttons:[],
+                             </text>
+                         }
                                 "paging": true,
                                 "lengthChange": true,
                                 "searching": true,
@@ -381,7 +395,7 @@
                                    @if (Session["EditRight"] as String == "True")
                                      {
                                           <text> 
-                                    html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>&nbsp;';
                                             </text>
                                     }
                                     @if (Session["DeleteRight"] as String == "True")
@@ -411,6 +425,12 @@
                                          ],
                                  </text>
                              }
+                               else
+                         {
+                             <text>
+                                     buttons:[],
+                             </text>
+                         }
                                 "paging": true,
                                 "lengthChange": true,
                                 "searching": true,
