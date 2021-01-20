@@ -6,14 +6,14 @@
 
 <div class="login-box">
     <div class="login-logo">
-        @if (ViewData["AppSetting"] != null)
+        @if (ViewData["AppSettingLogin"] != null)
         {
-            System.Data.DataTable dtAppSetting = ViewData["AppSetting"] as System.Data.DataTable;
+            System.Data.DataTable dtAppSetting = ViewData["AppSettingLogin"] as System.Data.DataTable;
             if (dtAppSetting.Rows.Count > 0)
             {
                 foreach (System.Data.DataRow dr in dtAppSetting.Rows)
                 {
-                    <a href="../../index2.html"><b>@dr["AppTitle"]</b>Login</a>
+                    <a href="../../index2.html"><b>@dr["AppTitle"]</b>&nbsp; Login</a>
                 }
             }
         }
