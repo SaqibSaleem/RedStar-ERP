@@ -89,7 +89,7 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
         public ActionResult Logout()
         {
             Session.Abandon();
-            return RedirectToAction("Login");
+            return RedirectToAction("../User");
         }
       
         public ActionResult LoginMobileApp(Users objUsersBO)
