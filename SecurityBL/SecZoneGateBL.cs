@@ -36,7 +36,7 @@ namespace SecurityBL
             sqlCmd.Parameters.AddWithValue("@ZoneId", pObjSecZoneGate.ZoneId);
             sqlCmd.Parameters.AddWithValue("@FormId", pObjSecZoneGate.FormId);
             ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
- objMSSQLDBHandler.Close();
+            objMSSQLDBHandler.Close();
             return ds;
         }
         public DataSet LoadLeftMenu(SecZoneGate pObjSecZoneGate)
@@ -76,6 +76,18 @@ namespace SecurityBL
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_hris_lookup_table_code_generateor";
             sqlCmd.Parameters.AddWithValue("@Status", iStatus);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
+
+        public DataTable LoadActiveAppSetting()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_app_setting_lookup";
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             return dt;
