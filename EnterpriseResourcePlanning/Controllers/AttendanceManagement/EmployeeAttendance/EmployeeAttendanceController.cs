@@ -739,5 +739,9 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.EmployeeAt
         public ActionResult AttendanceRegister() {
             return View();
         }
+        public ActionResult AttendanceDashboard()
+        {
+            return View();
+        }
     }
 }

@@ -595,6 +595,37 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
 
 
             #endregion
+            #region Education
+            DataTable dtEducation = new DataTable();
+            dtEducation.Columns.Add("EduId", typeof(int));
+            dtEducation.Columns.Add("DegreeName", typeof(string));
+            dtEducation.Columns.Add("DegreeTitle", typeof(string));
+            dtEducation.Columns.Add("MajorSubject", typeof(string));
+            dtEducation.Columns.Add("InstituteName", typeof(string));
+            dtEducation.Columns.Add("CompletionYear", typeof(string));
+            dtEducation.Columns.Add("DegreeLevel", typeof(string));
+            if (collection["txtDegreeName[]"] != null)
+            {
+                string[] arrEduId = collection["EduId[]"].Split(',');
+                string[] arrDegreeName = collection["txtDegreeName[]"].Split(',');
+                string[] arrDegreeTitle = collection["txtDegreeTitle[]"].Split(',');
+                string[] arrMajorSubject = collection["txtMajorSubject[]"].Split(',');
+                string[] arrInstituteName = collection["txtInstituteName[]"].Split(',');
+                string[] arrCompletionYear = collection["txtCompletionYear[]"].Split(',');
+                string[] arrDegreeLevel = collection["txtDegreeLevel[]"].Split(',');
+                for (int i = 0; i < arrDegreeName.Length; i++)
+                {
+                    dtEducation.Rows.Add(
+                        Convert.ToInt32 (arrEduId[i].ToString()),
+                        arrDegreeName[i].ToString(),
+                        arrDegreeTitle[i].ToString(),
+                        arrMajorSubject[i].ToString(),
+                        arrInstituteName[i].ToString(),
+                        arrCompletionYear[i].ToString(),
+                        arrDegreeLevel[i].ToString());
+                }
+            }
+            #endregion
             #region BankInformation
             EmployeeBankBO objEmployeeBankBO = new EmployeeBankBO();
             objEmployeeBankBO.Id = Convert.ToInt32(collection["hdBankInfoId"]);

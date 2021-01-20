@@ -34,6 +34,7 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
                 }
                 Session["UserId"] = dtUser.Rows[0]["Id"].ToString();
                 Session["ZoneId"] = dtUser.Rows[0]["ZoneId"].ToString();
+                Session["UserName"] = dtUser.Rows[0]["UserName"].ToString();
                 return RedirectToAction("../Home");
             }
             else
@@ -78,6 +79,7 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
                 }
                 Session["UserId"] = dtUser.Rows[0]["Id"].ToString();
                 Session["ZoneId"] = dtUser.Rows[0]["ZoneId"].ToString();
+                Session["UserName"] = dtUser.Rows[0]["UserName"].ToString();
                 return RedirectToAction("../Home");
             }
             else

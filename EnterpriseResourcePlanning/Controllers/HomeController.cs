@@ -28,7 +28,13 @@ namespace EnterpriseResourcePlanning.Controllers
             ViewData["dsLoadMenu"] = dsLeftMenu;
             ViewData["leftmenu"] = "";
             ViewData["leftmenuOpen"] = "";
-            SecZoneGateBL SecZoneGateBL = new SecZoneGateBL();
+            if (dsLeftMenu.Tables[2].Rows.Count > 0)
+            {
+                Session["WebLogo"] = dsLeftMenu.Tables[2].Rows[0]["AppLogo"].ToString();
+                Session["WebTitle"] = dsLeftMenu.Tables[2].Rows[0]["AppTitle"].ToString();
+                Session["WebCopyRights"] = dsLeftMenu.Tables[2].Rows[0]["CopyRights"].ToString();
+            }
+                SecZoneGateBL SecZoneGateBL = new SecZoneGateBL();
             DataTable dt = SecZoneGateBL.LoadActiveAppSetting();
             ViewData["AppSetting"] = dt;
             return View();

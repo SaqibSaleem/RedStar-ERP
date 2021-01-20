@@ -507,6 +507,7 @@
     <Content Include="Views\ResidentComplain\ResidentComplainVerificationUpdate.cshtml" />
     <Content Include="Views\AppSetting\Index.cshtml" />
     <Content Include="Views\AppSettingForm\Index.cshtml" />
+    <Content Include="Views\EmployeeAttendance\AttendanceDashboard.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
