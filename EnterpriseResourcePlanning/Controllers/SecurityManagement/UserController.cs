@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using SecurityBO;
 using SecurityBL;
 using System.Data;
+using SecurityBL;
 
 namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
 {
@@ -15,6 +16,9 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
 
         public ActionResult Index(FormCollection collection)
         {
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataTable dt = objSecZoneGateBL.LoadActiveAppSetting();
+            ViewData["AppSettingLogin"] = dt;
             Users objUsers = new Users();
             UserBL objUserBL = new UserBL();
             objUsers.UserName = collection["txtUserName"];
@@ -34,6 +38,8 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
                 }
                 Session["UserId"] = dtUser.Rows[0]["Id"].ToString();
                 Session["ZoneId"] = dtUser.Rows[0]["ZoneId"].ToString();
+                Session["UserName"] = dtUser.Rows[0]["UserName"].ToString();
+               
                 return RedirectToAction("../Home");
             }
             else
