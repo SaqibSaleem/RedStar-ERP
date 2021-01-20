@@ -193,6 +193,7 @@
     <Compile Include="Controllers\DepartmentManagement\DepartmentController.cs" />
     <Compile Include="Controllers\DesignationManagement\DesignationController.cs" />
     <Compile Include="Controllers\EmployeeManagement\EmployeeController.cs" />
+    <Compile Include="Controllers\EmployeeManagement\EmployeeDocumentController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\AppSettingManagement\AppSettingFormController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\CityManagement\CityController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\CountryManagement\CountryController.cs" />
@@ -507,6 +508,9 @@
     <Content Include="Views\ResidentComplain\ResidentComplainVerificationUpdate.cshtml" />
     <Content Include="Views\AppSetting\Index.cshtml" />
     <Content Include="Views\AppSettingForm\Index.cshtml" />
+    <Content Include="Views\EmployeeDocument\Index.cshtml" />
+    <Content Include="Views\EmployeeDocument\AddEmployeeDocument.cshtml" />
+    <Content Include="Views\EmployeeDocument\EditEmployeeDocument.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

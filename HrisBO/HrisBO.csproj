@@ -79,6 +79,7 @@
     <Compile Include="EmployeeAttendanceBO.cs" />
     <Compile Include="EmployeeBankBO.cs" />
     <Compile Include="EmployeeBO.cs" />
+    <Compile Include="EmployeeDocumentBO.cs" />
     <Compile Include="EmployeeJobInformationBO.cs" />
     <Compile Include="EmployeeLeaveApplicationBO.cs" />
     <Compile Include="EmployeeProgramTourBO.cs" />

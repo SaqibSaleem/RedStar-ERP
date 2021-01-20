@@ -1,0 +1,137 @@
+﻿<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    @if (ViewData["EmployeeDoc"] != null)
+    {
+        System.Data.DataSet dsEmployeeDocumentLookup = ViewData["EmployeeDoc"] as System.Data.DataSet;
+        System.Data.DataTable dtHrEmployee = dsEmployeeDocumentLookup.Tables[0];
+        System.Data.DataTable dtHrEmployeeDoc = dsEmployeeDocumentLookup.Tables[1];
+
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Employee Document Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Employee Document</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+
+                @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                {
+                    <div class="card card-info">
+                        @if (Session["AddRight"] as String == "True")
+                        {
+                            <div class="card-header">
+                                <h3 class="card-title" id="hdHeading">Edit Employee Document</h3>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="card-header">
+                                <h3 class="card-title" id="hdHeading">Edit Employee Document</h3>
+                            </div>
+                        }
+                        <!-- /.card-header -->
+                        <!-- form start -->
+                        <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/EmployeeDocument/UpdateEmployeeDocument">
+                            <div class="card card-default">
+
+                                <!-- /.card-header -->
+                                <div class="card-body">
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Control Number</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" readonly class="form-control" value="@dtHrEmployeeDoc.Rows[0]["EmployeeName"].ToString()">
+                                            <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtHrEmployeeDoc.Rows[0]["Id"].ToString()">
+                                        </div>
+                                    </div>
+                                    
+
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Document Title</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="DocumentTitle" name="DocumentTitle" value="@dtHrEmployeeDoc.Rows[0]["DocumentTitle"].ToString()">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Document No 1</label>
+                                        <div class="col-sm-10">
+                                            <input type="file" class="form-control" id="DocumentUrl1" name="DocumentUrl1">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Document No 2</label>
+                                        <div class="col-sm-10">
+                                            <input type="file" class="form-control" id="DocumentUrl2" name="DocumentUrl2">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Document No 3</label>
+                                        <div class="col-sm-10">
+                                            <input type="file" class="form-control" id="DocumentUrl3" name="DocumentUrl3">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Document No 4</label>
+                                        <div class="col-sm-10">
+                                            <input type="file" class="form-control" id="DocumentUrl4" name="DocumentUrl4">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Document No 5</label>
+                                        <div class="col-sm-10">
+                                            <input type="file" class="form-control" id="DocumentUrl5" name="DocumentUrl5">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Active/InActive</label>
+                                        <div class="col-sm-9">
+                                            <input checked type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                        </div>
+                                    </div>
+
+                                    <div class="card-footer">
+                                        @if (Session["AddRight"] as String == "True")
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                        }
+                                        <button type="button" class="btn btn-default float-right">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                }
+
+
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}

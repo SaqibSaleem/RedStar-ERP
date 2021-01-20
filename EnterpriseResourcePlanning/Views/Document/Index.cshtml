@@ -47,7 +47,7 @@
                                 <form class="form-horizontal" method="post" id="typeform">
                                     <div class="card-body">
                                         <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Document Name</label>
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Document Name<span style="color:red">*</span></label>
                                             <div class="col-sm-10">
                                                 <input type="hidden" class="form-control" id="hdId" name="hdId">
                                                 <input type="text" class="form-control" id="DocumentName" name="DocumentName" placeholder="Document Name">
@@ -55,7 +55,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Document</label>
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Document<span style="color:red">*</span></label>
                                             <div class="col-sm-8">
                                                 <input type="file" class="form-control" id="DocumentUrl" name="DocumentUrl">
 
@@ -65,10 +65,10 @@
                                             </div>
                                         </div>
                                         <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Document Type</label>
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Document Type<span style="color:red">*</span></label>
                                             <div class="col-sm-8">
                                                 <select class="form-control" name="DocumentTypeId" id="DocumentTypeId">
-                                                    <option value="-1">Select Type</option>
+                                                    <option value="">Select Type</option>
                                                     @if (dtDocumentType.Rows.Count > 0)
                                                     {
                                                         foreach (System.Data.DataRow dr in dtDocumentType.Rows)
@@ -85,7 +85,7 @@
                                         <div class="form-group row">
                                             <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
                                             <div class="col-sm-9">
-                                                <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                                <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
                                             </div>
                                         </div>
 
@@ -168,23 +168,25 @@
                 DocumentName: {
                     required: true
                 },
+                DocumentUrl: {
+                    required: true
+                },
+                DocumentTypeId: {
+                    required: true
+                },
             },
             messages: {
                 DocumentName: {
                     required: "Please fill this field",
                 },
+                DocumentUrl: {
+                    required: "Please Upload Document",
+                },
+                DocumentTypeId: {
+                    required: "Please Select Document Type",
+                },
             },
-            errorElement: "span",
-            errorPlacement: function (error, element) {
-                error.addClass('Invalid-feedback');
-                element.closest('.form-group').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-            }
+            
         });
     });
 
@@ -448,11 +450,11 @@
 
     function Clearfields() {
         $('#DocumentName').val(null);
-        $("#chkStatus").prop("checked", false);
+        $("#chkStatus").prop("checked", true);
         $('#btnSaveUpdate').text('Save');
         $('#DocumentUrl').val("");
         $("#imgSrc").attr("src", null);
-        $('#DocumentTypeId').val('-1');
+        $('#DocumentTypeId').val('');
     }
 
 </script>
