@@ -1,0 +1,233 @@
+﻿<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    @if (ViewData["EmployeeDocument"] != null)
+    {
+        System.Data.DataSet dsEmployeeDocumentLookup = ViewData["EmployeeDocument"] as System.Data.DataSet;
+        System.Data.DataTable dtHrEmployee = dsEmployeeDocumentLookup.Tables[0];
+
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Employee Document Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Employee Document</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+
+                @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                {
+                    <div class="card card-info">
+                        @if (Session["AddRight"] as String == "True")
+                        {
+                            <div class="card-header">
+                                <h3 class="card-title" id="hdHeading">Add New Employee Document</h3>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="card-header">
+                                <h3 class="card-title" id="hdHeading">Edit Employee Document</h3>
+                            </div>
+                        }
+                        <!-- /.card-header -->
+                        <!-- form start -->
+                    <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/EmployeeDocument/SaveEmployeeDocument">
+                        <div class="card card-default">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 col-6 col-lg-6 col-sm-6">
+                                        <div class="form-group">
+                                            <label>Control Number</label>
+                                            <select id="cmbControlNumber" name="cmbControlNumber" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                <option value="" selected="selected">Select ControlNo</option>
+                                                @foreach (System.Data.DataRow drEmployee in (dtHrEmployee as System.Data.DataTable).Rows)
+                                                {
+                                                    <option value="@drEmployee["Id"].ToString()">@drEmployee["ControlNumber"].ToString()</option>
+                                                }
+
+                                            </select>
+                                            <input type="hidden" name="txtControlNo" id="txtControlNo" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-6 col-lg-6 col-sm-6">
+                                        <div class="form-group">
+                                            <label>Employee Name</label>
+                                            <select disabled id="EmployeeId" name="EmployeeId" class="form-control select2" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                <option value="" selected="selected">Select Employee</option>
+                                                @foreach (System.Data.DataRow drEmployee in (dtHrEmployee as System.Data.DataTable).Rows)
+                                                {
+                                                    <option value="@drEmployee["Id"].ToString()">@drEmployee["FullName"].ToString()</option>
+                                                }
+                                            </select>
+                                            <input type="hidden" name="EmployeeName" id="EmployeeName" />
+
+                                        </div>
+                                    </div>
+
+                                    <!-- /.col -->
+                                    <!-- /.col -->
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">Document Title</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" class="form-control" id="DocumentTitle" name="DocumentTitle" placeholder="Document Title">
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">Document No 1</label>
+                                    <div class="col-sm-10">
+                                        <input type="file"  class="form-control" id="DocumentUrl1" name="DocumentUrl1">
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">Document No 2</label>
+                                    <div class="col-sm-10">
+                                        <input type="file"  class="form-control" id="DocumentUrl2" name="DocumentUrl2">
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">Document No 3</label>
+                                    <div class="col-sm-10">
+                                        <input type="file"  class="form-control" id="DocumentUrl3" name="DocumentUrl3">
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">Document No 4</label>
+                                    <div class="col-sm-10">
+                                        <input type="file"  class="form-control" id="DocumentUrl4" name="DocumentUrl4">
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">Document No 5</label>
+                                    <div class="col-sm-10">
+                                        <input type="file"  class="form-control" id="DocumentUrl5" name="DocumentUrl5">
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-3 col-form-label">Active/InActive</label>
+                                    <div class="col-sm-9">
+                                        <input checked type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                    </div>
+                                </div>
+
+                                <div class="card-footer">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    }
+                                    <button type="button" class="btn btn-default float-right">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    </div>
+                }
+
+
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+
+    }
+</div>
+        @{
+            Html.RenderPartial("footer");
+        }
+        <style>
+
+            .select2-container--default .select2-selection--single .select2-selection__rendered {
+                line-height: 18px;
+                height: 50px;
+            }
+
+            .error {
+                color: red;
+            }
+        </style>
+        <script>
+            $(document).ready(function () {
+                $(":input").inputmask();
+                //Initialize Select2 Elements
+                $('.select2').select2()
+
+                //Initialize Select2 Elements
+                $('.select2bs4').select2({
+                    theme: 'bootstrap4'
+                })
+
+                $("#cmbControlNumber").change(function () {
+                    $("#txtControlNo").val($("#cmbControlNumber option:selected").text());
+                    var EmployeeId = $("#cmbControlNumber").val();
+                    var EmployeeNo = $("#txtControlNo").val();
+                    $("#EmployeeId").val(EmployeeId).change();
+                    SearchData(JsonResponse, EmployeeNo);
+                   
+                });
+
+
+                $("#cmbControlNumber").change(function () {
+                   
+                    $("#txtControlNo").val($("#cmbControlNumber option:selected").text());
+                }).change();
+
+                $("#EmployeeId").change(function () {
+                    
+                    $("#EmployeeName").val($("#EmployeeId option:selected").text());
+                }).change();
+
+                $("#typeform").validate({
+                    rules: {
+                        cmbControlNumber: {
+                            required: true
+                        },
+                        DocumentTitle: {
+                            required: true
+                        },
+                        DocumentUrl1: {
+                            required: true
+                        },
+                        
+
+                    },
+                    messages: {
+                        cmbControlNumber: {
+                            required: "Please Select Control No.",
+                        },
+                        DocumentTitle: {
+                            required: "This Field is Required.",
+                        },
+                        DocumentUrl1: {
+                            required: "Document Required",
+                        },
+                    },
+                    
+                });
+            });
+        </script>

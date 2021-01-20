@@ -6,8 +6,18 @@
 
 <div class="login-box">
     <div class="login-logo">
-        <a href="../../index2.html"><b>ERP</b>Login</a>
-    </div>
+        @if (ViewData["AppSettingLogin"] != null)
+        {
+            System.Data.DataTable dtAppSetting = ViewData["AppSettingLogin"] as System.Data.DataTable;
+            if (dtAppSetting.Rows.Count > 0)
+            {
+                foreach (System.Data.DataRow dr in dtAppSetting.Rows)
+                {
+                    <a href="../../index2.html"><b>@dr["AppTitle"]</b>&nbsp; Login</a>
+                }
+            }
+        }
+                </div>
     <!-- /.login-logo -->
     <div class="card">
         <div class="card-body login-card-body">

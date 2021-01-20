@@ -43,7 +43,7 @@
                             <form class="form-horizontal" method="post" id="typeform">
                                 <div class="card-body">
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Document Type Name</label>
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Document Type Name<span style="color:red">*</span></label>
                                         <div class="col-sm-10">
                                             <input type="hidden" class="form-control" id="hdId" name="hdId">
                                             <input type="text" class="form-control" id="DocumentTypeName" name="DocumentTypeName" placeholder="Document Type Name">
@@ -55,7 +55,7 @@
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
                                         <div class="col-sm-9">
-                                            <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                            <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
                                         </div>
                                     </div>
 
@@ -138,17 +138,7 @@
                 },
 
             },
-            errorElement: "span",
-            errorPlacement: function (error, element) {
-                error.addClass('Invalid-feedback');
-                element.closest('.form-group').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-            }
+            
         });
     });
     function LoadData() {
@@ -206,7 +196,7 @@
     }
     function Clearfields() {
         $('#DocumentTypeName').val(null);
-        $("#chkStatus").prop("checked", false);
+        $("#chkStatus").prop("checked", true);
         $('#btnSaveUpdate').text('Save');
     }
     function EditRecord(Id) {

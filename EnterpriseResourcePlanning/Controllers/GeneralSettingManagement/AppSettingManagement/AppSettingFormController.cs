@@ -24,7 +24,7 @@ namespace EnterpriseResourcePlanning.Controllers.GeneralSettingManagement.AppSet
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
             objSecZoneGateBO.FormId = 10098;
-            //objSecZoneGateBO.FormId = 100088; erp
+            objSecZoneGateBO.FormId = 100088; /*erp*/
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];

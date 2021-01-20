@@ -37,6 +37,7 @@ namespace EnterpriseResourcePlanning.Controllers
                 SecZoneGateBL SecZoneGateBL = new SecZoneGateBL();
             DataTable dt = SecZoneGateBL.LoadActiveAppSetting();
             ViewData["AppSetting"] = dt;
+            ViewData["UserName"] = Session["UserName"].ToString();
             return View();
         }
 

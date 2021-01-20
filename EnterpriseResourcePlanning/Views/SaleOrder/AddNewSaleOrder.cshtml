@@ -133,7 +133,8 @@
                                     <table id="purchaseorder" class="table table-bordered table-hover">
                                         <thead>
                                             <tr>
-                                                <th>Item<span style="color:red">*</span></th>
+                                                <th>Item Code<span style="color:red">*</span></th>
+                                                <th class="IN">Item Name</th>
                                                 <th>Quantity<span style="color:red">*</span></th>
                                                 <th>Discount %</th>
 
@@ -156,7 +157,23 @@
                                                             }
                                                         }
                                                     </select>
+                                                    <input type="hidden" name="ICode" id="ICode" />
                                                 </td>
+                                                <td class="IN">
+                                                    <select name="ItemName" id="ItemName" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                        <option value="">Select Item</option>
+
+                                                        @if (dtItem.Rows.Count > 0)
+                                                        {
+                                                            foreach (System.Data.DataRow dr in dtItem.Rows)
+                                                            {
+                                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                    <input type="hidden" name="IName" id="IName" />
+                                                </td>
+
                                                 <td>
                                                     <input type="number" name="txtQty" id="txtQty" class="form-control" />
                                                 </td>
@@ -244,7 +261,7 @@
                     <!-- /.row -->
                     @*Item Form Start*@
                     <div class="row">
-                        <div class="col-12" hidden>
+                        <div class="col-12">
 
                             <div class="card card-info">
 
@@ -256,7 +273,7 @@
                                             <div class="form-group">
                                                 <label>Item Code</label>
                                                 <input type="hidden" class="form-control" id="hdId" name="hdId">
-                                                <input type="hidden" class="form-control" id="Code" name="Code" placeholder="Code">
+                                                <input type="text" class="form-control" id="Code" name="Code" placeholder="Code">
                                             </div>
 
                                         </div>
@@ -264,7 +281,7 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Item Name</label>
-                                                <input type="hidden" class="form-control" id="Name" name="Name" placeholder="Item Name">
+                                                <input type="text" class="form-control" id="Name" name="Name" placeholder="Item Name">
                                             </div>
 
                                         </div>
@@ -399,6 +416,36 @@
                 dataType: "json",
                 success: function (response) {
                     $.each(response, function (key, item) {
+                        
+                        $("#hdId").val(item.Id);
+                        $("#Code").val(item.Code);
+                        $("#Name").val(item.Name);
+                        $("#BarCode").val(item.BarCode);
+                        $("#SalePrice").val(item.SalePrice);
+                        $("#TaxValue").val(item.TaxValue);
+                        $("#PurchasePrice").val(item.PurchasePrice);
+                        $("#NetPrice").val(item.NetPrice);
+                        $("#TaxRate").val(item.TaxRate);
+                        $("#MinStockValue").val(item.MinStockValue);
+                        
+
+
+                    });
+                    ;
+                }
+            });
+
+            //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+        }).change();
+        $("#ItemName").change(function () {
+            var ItemId = $("#ItemName").val();
+            $.ajax({
+                type: "GET",
+                url: '/Item/LoadItemById/' + ItemId,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
 
                         $("#hdId").val(item.Id);
                         $("#Code").val(item.Code);
@@ -468,9 +515,6 @@
             RowId = RowId + 1;
 
         });
-
-
-
         $("#typeform").validate({
             rules: {
                 BillNo: {
@@ -510,6 +554,16 @@
             },
            
         });
+
+        $("#ItemName").change(function () {
+            $("#IName").val($("#ItemName option:selected").text());
+            var ItemIID = $("#ItemName").val();
+            var ItemNo = $("#IName").val();
+            $("#cmbItem").val(ItemIID).change();
+            SearchData(JsonResponse, ItemNo);
+            
+        });
+        
     });
 
 
