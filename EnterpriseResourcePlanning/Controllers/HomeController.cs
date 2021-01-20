@@ -28,6 +28,9 @@ namespace EnterpriseResourcePlanning.Controllers
             ViewData["dsLoadMenu"] = dsLeftMenu;
             ViewData["leftmenu"] = "";
             ViewData["leftmenuOpen"] = "";
+            SecZoneGateBL SecZoneGateBL = new SecZoneGateBL();
+            DataTable dt = SecZoneGateBL.LoadActiveAppSetting();
+            ViewData["AppSetting"] = dt;
             return View();
         }
 
