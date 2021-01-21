@@ -23,7 +23,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 90085;
+            objSecZoneGateBO.FormId = 10094;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];

@@ -65,6 +65,7 @@ namespace HrisBO
         public string FirstName { set; get; }
         public string SecondName { set; get; }
         public string AttendanceMachineNumber { set; get; }
+        public int EmployeeEducationId { set; get; }
 
 
     }

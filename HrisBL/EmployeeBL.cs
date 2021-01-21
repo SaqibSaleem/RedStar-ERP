@@ -109,7 +109,7 @@ namespace HrisBL
             return 0;
         }
 
-        public int UpdateEmployee(EmployeeBO pObjEmployeeBO, EmployeeJobInformationBO pObjEmployeeJobInformationBO, EmployeeBankBO pObjEmployeeBankBO, DataTable dtEmployeeAllowance, DataTable dtEmployeeDeduction, DataTable dtEpmloyeeLeave)
+        public int UpdateEmployee(EmployeeBO pObjEmployeeBO, EmployeeJobInformationBO pObjEmployeeJobInformationBO, EmployeeBankBO pObjEmployeeBankBO, DataTable dtEmployeeAllowance, DataTable dtEmployeeDeduction, DataTable dtEpmloyeeLeave,DataTable dtEmpEducation)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -192,6 +192,8 @@ namespace HrisBL
             sqlCmd.Parameters.AddWithValue("@type_employee_leave_entitlement_update", dtEpmloyeeLeave);
             sqlCmd.Parameters.AddWithValue("@isHoliday", pObjEmployeeBO.isHoliday);
             sqlCmd.Parameters.AddWithValue("@isOverTime", pObjEmployeeBO.isOverTime);
+            sqlCmd.Parameters.AddWithValue("@type_employee_education_update", dtEmpEducation);
+
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             if (dt.Rows.Count > 0)
@@ -368,5 +370,38 @@ namespace HrisBL
             }
             return lst;
         }
+        public List<EmployeeBO> DeleteEmployeeEducation(EmployeeBO pObjEmployeeBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_employee_delete_education";
+          
+            sqlCmd.Parameters.AddWithValue("@EmployeeEduId", pObjEmployeeBO.EmployeeEducationId);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<EmployeeBO> lst = new List<EmployeeBO>();
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new EmployeeBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                    });
+                }
+            }
+            else
+            {
+                lst.Add(new EmployeeBO
+                {
+                    Id = 0,
+                });
+            }
+            return lst;
+        }
+
     }
 }

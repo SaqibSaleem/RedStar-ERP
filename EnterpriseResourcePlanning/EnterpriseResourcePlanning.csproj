@@ -53,6 +53,12 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\AccountBO\bin\AccountBO.dll</HintPath>
     </Reference>
+    <Reference Include="CommercialZoneBL">
+      <HintPath>..\CommercialZoneBL\bin\CommercialZoneBL.dll</HintPath>
+    </Reference>
+    <Reference Include="CommercialZoneBO">
+      <HintPath>..\CommercialZoneBL\bin\CommercialZoneBO.dll</HintPath>
+    </Reference>
     <Reference Include="CrystalDecisions.CrystalReports.Design, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\CrystalDecisions.CrystalReports.Design.dll</HintPath>

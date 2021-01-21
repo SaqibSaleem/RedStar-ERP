@@ -1299,10 +1299,11 @@
             var sRowId = "#tr" + RemoveRowId;
             $(sRowId).remove();
         }
-        function RemoveRowEdu(RemoveRowId) {
-            var ERowId = "#tr" + RemoveRowId;
+        function RemoveEduRowR(RemoveRowId) {
+            var ERowId = "#trEdu" + RemoveRowId;
             $(ERowId).remove();
         }
+
         function RemoveRowFamily(RemoveRowId) {
             var FRowId = "#tr" + RemoveRowId;
             $(FRowId).remove();
@@ -1349,14 +1350,14 @@
             var DegreeLevel = $("#txtDegreeLevel").val();
 
 
-            var Html = '<tr id="tr' + RowIdEdu + '">';
+            var Html = '<tr id="trEdu' + RowIdEdu + '">';
             Html += '<td>' + DegreeName + '<input type="hidden" name="txtDegreeName[]" id="txtDegreeName" value=' + DegreeName + '></td>';
             Html += '<td>' + DegreeTitle + '<input type="hidden" name="txtDegreeTitle[]" id="txtDegreeTitle" value=' + DegreeTitle + '></td>';
             Html += '<td>' + MajorSubject + '<input type="hidden" name="txtMajorSubject[]" id="txtMajorSubject" value=' + MajorSubject + '></td>';
             Html += '<td>' + InstituteName + '<input type="hidden" value=' + InstituteName + ' name="txtInstituteName[]" id="txtInstituteName"> </td>';
             Html += '<td>' + CompletionYear + '<input type="hidden" value=' + CompletionYear + ' name="txtCompletionYear[]" id="txtCompletionYear"> </td>';
             Html += '<td>' + DegreeLevel + '<input type="hidden" value=' + DegreeLevel + ' name="txtDegreeLevel[]" id="txtDegreeLevel"> </td>';
-            Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRowR(' + RowIdEdu + ')">Remove</button></td>';
+            Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveEduRowR(' + RowIdEdu + ')">Remove</button></td>';
             Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
 
             Html += "</tr>";

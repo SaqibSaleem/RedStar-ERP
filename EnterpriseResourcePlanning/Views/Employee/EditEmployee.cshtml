@@ -900,13 +900,14 @@
                                                                                     </thead>
                                                                                     <tbody id="tbEducationdetail">
                                                                                         @if (dtEductation.Rows.Count > 0)
-                                                                                        {
-                                                                                            foreach (System.Data.DataRow drEmployeeEductation in (dtEductation as System.Data.DataTable).Rows)
-                                                                                            {
-                                                                                        <tr>
-
-                                                                                            <td>
-                                                                                            <input type="text" id="hdEduId[]" value="@drEmployeeEductation["Id"].ToString()" />
+                                                                                                    {
+                                                                                                       //var EmpEduCounter = "tr";
+                                                                                                        foreach (System.Data.DataRow drEmployeeEductation in (dtEductation as System.Data.DataTable).Rows)
+                                                                                                        {
+                                                                                    
+                                                                                        <tr id="@drEmployeeEductation["Id"].ToString()">
+                                                                                             <td>
+                                                                                            <input type="hidden" id="hdEduId" name="hdEduId[]" value="@drEmployeeEductation["Id"].ToString()" />
                                                                                             <input type="text" name="txtDegreeName[]" value="@drEmployeeEductation["DegreeName"].ToString()" class="form-control" /></td>
                                                                                             <td><input type="text" name="txtDegreeTitle[]" value="@drEmployeeEductation["DegreeTitle"].ToString()" class="form-control" /></td>
                                                                                             <td><input type="text" name="txtMajorSubject[]" value="@drEmployeeEductation["MajorSubject"].ToString()" class="form-control" /></td>
@@ -933,7 +934,136 @@
                                                                 </div>
                                                             </div>
                                                             <div class="tab-pane fade" id="customfamily" role="tabpanel" aria-labelledby="Family">
-                                                                <h2>Family</h2>
+                                                                <h4>Employee Family</h4>
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Family Member Name</label>
+                                                                            <div class="col-md-5 col-lg-5 col-sm-5">
+                                                                                <input type="text" class="form-control" id="txtEmployeeFamily" name="txtEmployeeFamily" placeholder="Family Member Name">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Relation</label>
+                                                                            <div class="col-md-5 col-lg-5 col-sm-5">
+                                                                                <input type="text" class="form-control" id="txtRelation" name="txtRelation" placeholder="Relation">
+
+                                                                            </div><span style="color:red" class="required">*</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Address</label>
+                                                                            <div class="col-md-5 col-lg-5 col-sm-5">
+                                                                                <input type="text" class="form-control" id="txtAddress" name="txtAddress" placeholder="Address">
+
+                                                                            </div><span style="color:red" class="required">*</span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Profession</label>
+                                                                            <div class="col-md-5 col-lg-5 col-sm-5">
+                                                                                <input type="text" class="form-control" id="txtProfession" name="txtProfession" placeholder="Profession">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Birth Year</label>
+                                                                            <div class="col-md-5 col-lg-5 col-sm-5">
+                                                                                <input type="number" class="form-control" id="txtYearOfBirth" name="txtYearOfBirth" placeholder="Birth Year">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Support Him</label>
+                                                                            <select id="cmbSupportHim" name="cmbSupportHim" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 40%;line-height:10px;">
+
+                                                                                <option value="-1" selected="selected">Select</option>
+                                                                                <option value="Yes">Yes</option>
+                                                                                <option value="No">No</option>
+
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Living</label>
+                                                                            <div class="col-md-5 col-lg-5 col-sm-5">
+                                                                                <input type="text" class="form-control" id="txtLiving" name="txtLiving" placeholder="Living">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Designation</label>
+                                                                            <div class="col-md-5 col-lg-5 col-sm-5">
+                                                                                <input type="text" class="form-control" id="txtDesignation" name="txtDesignation" placeholder="Designation">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-2">
+                                                                        <div class="form-group row">
+                                                                            <div class="col-md-8 col-lg-8 col-sm-8">
+                                                                                <button type="button" name="btnAddFamily" id="btnAddFamily" class="btn btn-info">Add</button>
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="row">
+                                                                    <div class="col-12">
+                                                                        <div class="card">
+
+                                                                            <!-- /.card-header -->
+                                                                            <div class="card-body">
+
+                                                                                <table id="FamilyDetails" class="table table-bordered table-hover">
+                                                                                    <thead>
+                                                                                        <tr>
+                                                                                        <tr>
+                                                                                            <th>Name</th>
+                                                                                            <th>Relation</th>
+                                                                                            <th>Address</th>
+                                                                                            <th>Profession</th>
+                                                                                            <th>Birth Year</th>
+                                                                                            <th>Support Him</th>
+                                                                                            <th>Living</th>
+                                                                                            <th>Designation</th>
+                                                                                            <th></th>
+
+                                                                                        </tr>
+
+                                                                                    </thead>
+                                                                                    <tbody id="tbFamilydetail"></tbody>
+                                                                                </table>
+
+
+                                                                            </div>
+                                                                            <!-- /.card-body -->
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+
                                                             </div>
                                                             <div class="tab-pane fade" id="customrefference" role="tabpanel" aria-labelledby="Reffernce">
                                                                 <h4>Refference</h4>
@@ -1148,8 +1278,42 @@
     Html.RenderPartial("footer");
 }
 <script>
+    var RowIdFamily = 1;
+    function RemoveRowR(RemoveRowId) {
+        var sRowId = "#tr" + RemoveRowId;
+        $(sRowId).remove();
+    }
     function DeleteEductation(EduId) {
-        alert(EduId);
+        var result = confirm("Are you sure want to delete?");
+        if (result) {
+
+            var EmpEduId = EduId;
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: '/Employee/DeleteEmployeeEducation',
+                data: {
+                    EmpEduId: EmpEduId
+                },
+                success: function (response) {
+
+                    $.each(response, function (key, item) {
+                        if (item.Id == 0) {
+
+                            var sRowId = "#" + EmpEduId;
+                            $(sRowId).remove();
+                            //   $("#msgCNICNo").html("");
+                            //  blnCNICStatus = true;
+                        }
+                        else {
+                            // $("#msgCNICNo").html("CNIC number already exists");
+                            // blnCNICStatus = false;
+                        }
+                    });
+
+                }
+            });
+        }
     }
     $(document).ready(function () {
         //Initialize Select2 Elements
@@ -1211,7 +1375,7 @@
 
             var Html = '<tr id="tr' + RowIdEdu + '">';
             
-            Html += '<td> <input type="text" id="hdEduId[]" value="0" />' + DegreeName + '<input type="hidden" name="txtDegreeName[]" id="txtDegreeName" value=' + DegreeName + '></td>';
+            Html += '<td> <input type="hidden" id="hdEduId" name="hdEduId[]" value="0" />' + DegreeName + '<input type="hidden" name="txtDegreeName[]" id="txtDegreeName" value=' + DegreeName + '></td>';
             Html += '<td>' + DegreeTitle + '<input type="hidden" name="txtDegreeTitle[]" id="txtDegreeTitle" value=' + DegreeTitle + '></td>';
             Html += '<td>' + MajorSubject + '<input type="hidden" name="txtMajorSubject[]" id="txtMajorSubject" value=' + MajorSubject + '></td>';
             Html += '<td>' + InstituteName + '<input type="hidden" value=' + InstituteName + ' name="txtInstituteName[]" id="txtInstituteName"> </td>';

@@ -34,6 +34,12 @@ namespace EnterpriseResourcePlanning.Controllers
                 Session["WebTitle"] = dsLeftMenu.Tables[2].Rows[0]["AppTitle"].ToString();
                 Session["WebCopyRights"] = dsLeftMenu.Tables[2].Rows[0]["CopyRights"].ToString();
             }
+            else
+            {
+                Session["WebLogo"] = "";
+                Session["WebTitle"] = "";
+                Session["WebCopyRights"] = "";
+            }
                 SecZoneGateBL SecZoneGateBL = new SecZoneGateBL();
             DataTable dt = SecZoneGateBL.LoadActiveAppSetting();
             ViewData["AppSetting"] = dt;

@@ -606,7 +606,7 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
             dtEducation.Columns.Add("DegreeLevel", typeof(string));
             if (collection["txtDegreeName[]"] != null)
             {
-                string[] arrEduId = collection["EduId[]"].Split(',');
+                string[] arrEduId = collection["hdEduId[]"].Split(',');
                 string[] arrDegreeName = collection["txtDegreeName[]"].Split(',');
                 string[] arrDegreeTitle = collection["txtDegreeTitle[]"].Split(',');
                 string[] arrMajorSubject = collection["txtMajorSubject[]"].Split(',');
@@ -706,7 +706,7 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
 
             #endregion
             EmployeeBL objEmployeeBL = new EmployeeBL();
-            int Status = objEmployeeBL.UpdateEmployee(objEmployeeBO, objEmployeeJobInformationBO, objEmployeeBankBO, dtAllowance, dtDeduction, dtEmployeeLeave);
+            int Status = objEmployeeBL.UpdateEmployee(objEmployeeBO, objEmployeeJobInformationBO, objEmployeeBankBO, dtAllowance, dtDeduction, dtEmployeeLeave, dtEducation);
            // if (Status == 1)
          ///   {
                 return RedirectToAction("Index", "Employee");//View("~/Employee");
@@ -731,10 +731,19 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
         {
             EmployeeBO EmployeeBO = new EmployeeBO();
             EmployeeBO.CNic = collection["CNic"];
-            EmployeeBL objResidentBL = new EmployeeBL();
+            EmployeeBL objEmployeeBL = new EmployeeBL();
             EmployeeBO.Status = Convert.ToInt32(collection["Status"]);
-            return Json(objResidentBL.CheckEmployeeControlMachineCNICNo(EmployeeBO, EmployeeBO.CNic), JsonRequestBehavior.AllowGet);
+            return Json(objEmployeeBL.CheckEmployeeControlMachineCNICNo(EmployeeBO, EmployeeBO.CNic), JsonRequestBehavior.AllowGet);
 
+
+        }
+        [HttpPost]
+        public ActionResult DeleteEmployeeEducation(FormCollection collection)
+        {
+            EmployeeBO objEmployeeBO = new EmployeeBO();
+            objEmployeeBO.EmployeeEducationId =Convert.ToInt32(collection["EmpEduId"]);
+            EmployeeBL objEmployeeBL = new EmployeeBL();
+            return Json(objEmployeeBL.DeleteEmployeeEducation(objEmployeeBO), JsonRequestBehavior.AllowGet);
 
         }
     }
