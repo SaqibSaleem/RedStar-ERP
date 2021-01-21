@@ -37,10 +37,6 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
                 ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
-            FormBL formBL = new FormBL();
-            DataTable dtForms = formBL.LoadActiveForms();
-            ViewData["LoadForms"] = dtForms;
-
             return View();
         }
         [HttpGet]
@@ -65,6 +61,7 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
             SecZoneBL secZoneBL = new SecZoneBL();
             return Json(secZoneBL.LoadZoneById(secZoneBO), JsonRequestBehavior.AllowGet);
         }
+
         [HttpPost]
         public ActionResult SaveZone(FormCollection collection)
         {
@@ -180,6 +177,30 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
             SecZoneBL secZoneBL = new SecZoneBL();
             secZoneBL.SaveZoneGate(secZoneBO, dtZoneGate);
             return Json(dtZoneGate);
+        }
+        public ActionResult AddZone()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            FormBL formBL = new FormBL();
+            DataTable dtForms = formBL.LoadActiveForms();
+            ViewData["LoadForms"] = dtForms;
+            return View();
+        }
+        public ActionResult ZoneUpdateView(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneBO objSecZoneBO = new SecZoneBO();
+            objSecZoneBO.Id = Convert.ToInt32(id);
+            SecZoneBL objSecZoneBL = new SecZoneBL();
+            DataSet ds = objSecZoneBL.ZoneLookUp(objSecZoneBO);
+            ViewData["ZoneLookup"] = ds;
+            return View();
         }
 
     }

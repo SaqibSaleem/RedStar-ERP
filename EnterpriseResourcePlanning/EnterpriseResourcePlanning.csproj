@@ -508,6 +508,8 @@
     <Content Include="Views\AppSetting\Index.cshtml" />
     <Content Include="Views\AppSettingForm\Index.cshtml" />
     <Content Include="Views\EmployeeAttendance\AttendanceDashboard.cshtml" />
+    <Content Include="Views\Zone\AddZone.cshtml" />
+    <Content Include="Views\Zone\ZoneUpdateView.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

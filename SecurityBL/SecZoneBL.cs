@@ -220,6 +220,19 @@ namespace SecurityBL
             }
             return lst;
         }
+        public DataSet ZoneLookUp(SecZoneBO objSecZoneBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_hr_load_zone_lookUp";
+            sqlCmd.Parameters.AddWithValue("@Id", objSecZoneBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
 
     }
 }
