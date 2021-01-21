@@ -1,0 +1,123 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using SecurityBO;
+using SecurityBL;
+using System.Data;
+using CommercialZoneBO;
+using CommercialZoneBL;
+
+namespace EnterpriseResourcePlanning.Controllers.CommercialZoneManagement
+{
+    public class PackageController : Controller
+    {
+        // GET: Package
+        public ActionResult Index()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10101;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+
+            return View();
+        }
+        [HttpGet]
+        public ActionResult LoadPackage()
+        {
+            PackageBL PackageBL = new PackageBL();
+            return Json(PackageBL.LoadPackage(), JsonRequestBehavior.AllowGet);
+        }
+        [HttpGet]
+        public ActionResult LoadPackageById(string id)
+        {
+            PackageBO PackageBO = new PackageBO();
+            PackageBO.Id = Convert.ToInt32(id);
+            PackageBL PackageBL = new PackageBL();
+            return Json(PackageBL.LoadPackageById(PackageBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpGet]
+        public ActionResult DeletePackage(string id)
+        {
+            PackageBO PackageBO = new PackageBO();
+            PackageBO.Id = Convert.ToInt32(id);
+            PackageBL PackageBL = new PackageBL();
+            return Json(PackageBL.DeletePackage(PackageBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult SavePackage(FormCollection collection)
+        {
+            PackageBO PackageBO = new PackageBO();
+            PackageBO.PackageName = collection["PackageName"];
+            PackageBO.Description = collection["Description"];
+            PackageBO.PackageDuration = Convert.ToInt32(collection["PackageDuration"]);
+            PackageBO.BannerBottom = collection["BannerBottom"];
+            PackageBO.BannerLeft = collection["BannerLeft"];
+            PackageBO.BannerMiddle = collection["BannerMiddle"];
+            PackageBO.BannerRight = collection["BannerRight"];
+            PackageBO.BannerTop = collection["BannerTop"];
+            PackageBO.Amount = Convert.ToDouble(collection["Amount"]);
+            if (collection["Status"] == null)
+            {
+                PackageBO.Status = 0;
+            }
+            else if (collection["Status"].ToString() == "on")
+            {
+                PackageBO.Status = 1;
+            }
+            PackageBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            PackageBO.CreatedDate = System.DateTime.Now;
+
+            PackageBL PackageBL = new PackageBL();
+            return Json(PackageBL.SavePackage(PackageBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult UpdatePackage(FormCollection collection)
+        {
+            PackageBO PackageBO = new PackageBO();
+            PackageBO.Id = Convert.ToInt32(collection["hdId"]);
+            PackageBO.PackageName = collection["PackageName"];
+            PackageBO.Description = collection["Description"];
+            PackageBO.PackageDuration = Convert.ToInt32(collection["PackageDuration"]);
+            PackageBO.BannerBottom = collection["BannerBottom"];
+            PackageBO.BannerLeft = collection["BannerLeft"];
+            PackageBO.BannerMiddle = collection["BannerMiddle"];
+            PackageBO.BannerRight = collection["BannerRight"];
+            PackageBO.BannerTop = collection["BannerTop"];
+            PackageBO.Amount = Convert.ToDouble(collection["Amount"]);
+            if (collection["Status"] == null)
+            {
+                PackageBO.Status = 0;
+            }
+            else if (collection["Status"].ToString() == "on")
+            {
+                PackageBO.Status = 1;
+            }
+            PackageBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
+            PackageBO.ModifiedDate = System.DateTime.Now;
+
+            PackageBL PackageBL = new PackageBL();
+            return Json(PackageBL.UpdatePackage(PackageBO), JsonRequestBehavior.AllowGet);
+
+        }
+    }
+}

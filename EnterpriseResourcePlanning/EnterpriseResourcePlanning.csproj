@@ -186,6 +186,7 @@
     <Compile Include="Controllers\BusinessTypeManagement\BusinessTypeController.cs" />
     <Compile Include="Controllers\CMSManagement\FaqController.cs" />
     <Compile Include="Controllers\CommercialZoneManagement\CommercialZoneVendorController.cs" />
+    <Compile Include="Controllers\CommercialZoneManagement\PackageController.cs" />
     <Compile Include="Controllers\ComplaintManagement\CategoryController.cs" />
     <Compile Include="Controllers\ComplaintManagement\CmsCategoryController.cs" />
     <Compile Include="Controllers\ComplaintManagement\CmsComplaintCategoryController.cs" />
@@ -518,6 +519,7 @@
     <Content Include="Views\Zone\AddZone.cshtml" />
     <Content Include="Views\Zone\ZoneUpdateView.cshtml" />
     <Content Include="Views\CommercialZoneVendor\Index.cshtml" />
+    <Content Include="Views\Package\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

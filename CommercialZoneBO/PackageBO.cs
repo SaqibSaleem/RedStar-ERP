@@ -12,7 +12,17 @@ namespace CommercialZoneBO
         public string Description { set; get; }
         public double Amount { set; get; }
         public int PackageDuration { set; get; }
-        public string BannerPosition { set; get; }
+        public string BannerTop { set; get; }
+        public string BannerLeft { set; get; }
+        public string BannerRight { set; get; }
+        public string BannerMiddle { set; get; }
+        public string BannerBottom { set; get; }
+        public int Status { set; get; }
+        public int CreatedBy { set; get; }
+        public DateTime CreatedDate { set; get; }
+        public int ModifiedBy { set; get; }
+        public DateTime ModifiedDate { set; get; }
+        public string sStatus { set; get; }
 
     }
 }
