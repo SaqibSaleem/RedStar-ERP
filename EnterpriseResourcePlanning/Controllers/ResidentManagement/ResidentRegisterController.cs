@@ -394,13 +394,13 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             ResidentRegisterBO.ProfessionId = Convert.ToInt32(collection["cmbProfession"]);
             ResidentRegisterBO.ProfessionName = collection["ProfessionName"];
             ResidentRegisterBO.CNICNo = collection["CNICNo"];
-            if (collection["Status"] == null)
+            if (collection["cmbResStatus"] == null)
             {
                 ResidentRegisterBO.Status = 0;
             }
-            else if (collection["Status"].ToString() == "on")
+            else
             {
-                ResidentRegisterBO.Status = 1;
+                ResidentRegisterBO.Status = Convert.ToInt32(collection["cmbResStatus"].ToString());
             }
 
             ResidentRegisterBO.ResidentTypeId = 1; //Convert.ToInt32(collection["cmbResidentType"]);
@@ -514,11 +514,20 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
 
                 for (int i = 0; i < arrEmploymentTypeId.Length; i++)
                 {
+                    DateTime dtSecExpDate;
+                    if (arrSecExpiryDate[i].ToString() == "")
+                    {
+                        dtSecExpDate = Convert.ToDateTime("1900-01-01");
+                    }
+                    else
+                    {
+                        dtSecExpDate = Convert.ToDateTime(arrSecExpiryDate[i].ToString());
+                    }
                     dtDomesticStaff.Rows.Add(Convert.ToInt32(arrStaffId[i]),
                         Convert.ToInt32(arrEmploymentTypeId[i]),
                         arrEmploymentTypeName[i].ToString(),
                         arrName[i].ToString(), arrCNIC[i].ToString(), arrSecPassNo[i].ToString(),
-                        Convert.ToDateTime(arrSecExpiryDate[i].ToString())
+                       dtSecExpDate
                         );
                 }
             }

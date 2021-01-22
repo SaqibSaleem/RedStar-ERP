@@ -4,7 +4,7 @@
     {
         System.Data.DataSet dsEmployeeLookup = ViewData["ResidentVehicleVerify"] as System.Data.DataSet;
         System.Data.DataTable dtVehicleVarification = dsEmployeeLookup.Tables[0];
-
+        System.Data.DataTable dtResVehicleStatus= dsEmployeeLookup.Tables[1];
         <section class="content-header">
             <div class="container-fluid">
 
@@ -136,24 +136,21 @@
                                                                          <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
 
                                                                              <option value="">Select Option</option>
-                                                                             @if (hrvarification["Status"].ToString() == "1")
+                                                                             @if (dtResVehicleStatus.Rows.Count > 0)
                                                                              {
-                                                                                 <option value="-1">Rejected</option>
-                                                                                 <option value="0">Pending</option>
-                                                                                 <option selected value="1">Approved</option>
+                                                                                 foreach (System.Data.DataRow drResVehicleStatus in (dtResVehicleStatus as System.Data.DataTable).Rows)
+                                                                                 {
+                                                                                     if (hrvarification["Status"].ToString() == drResVehicleStatus["StatusValue"].ToString())
+                                                                                     {
+                                                                                         <option selected value="@drResVehicleStatus["StatusValue"].ToString()">@drResVehicleStatus["Name"].ToString()</option>
+                                                                                     }
+                                                                                     else
+                                                                                     {
+                                                                                         <option value="@drResVehicleStatus["StatusValue"].ToString()">@drResVehicleStatus["Name"].ToString()</option>
+                                                                                     }
+                                                                                 }
                                                                              }
-                                                                             else if (hrvarification["Status"].ToString() == "-1")
-                                                                             {
-                                                                                 <option selected value="-1">Rejected</option>
-                                                                                 <option value="0">Pending</option>
-                                                                                 <option value="1">Approved</option>
-                                                                             }
-                                                                             else if (hrvarification["Status"].ToString() == "0")
-                                                                             {
-                                                                                 <option value="-1">Rejected</option>
-                                                                                 <option selected value="0">Pending</option>
-                                                                                 <option value="1">Approved</option>
-                                                                             }
+                                                                          
                                                                          </select>
 
                                                 </div>
@@ -165,7 +162,14 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Vehicle Document</label>
+                                                    @if (hrvarification["VehicleDocument"] == DBNull.Value || hrvarification["VehicleDocument"].ToString() == "NoUpdate")
+                                                    {
+                                                        <img src="~/dist/img/NoImage.jpg" width="75" height="75" />
+                                                    }
+                                                    else
+                                                    {
                                                     <img style="margin-left:30px" src="@hrvarification["VehicleDocument"]" width="75" height="75" />
+                                                    }
                                                 </div>
 
                                             </div>

@@ -56,8 +56,9 @@
     <Reference Include="CommercialZoneBL">
       <HintPath>..\CommercialZoneBL\bin\CommercialZoneBL.dll</HintPath>
     </Reference>
-    <Reference Include="CommercialZoneBO">
-      <HintPath>..\CommercialZoneBL\bin\CommercialZoneBO.dll</HintPath>
+    <Reference Include="CommercialZoneBO, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\CommercialZoneBO\bin\CommercialZoneBO.dll</HintPath>
     </Reference>
     <Reference Include="CrystalDecisions.CrystalReports.Design, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>

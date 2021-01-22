@@ -109,7 +109,7 @@ namespace HrisBL
             return 0;
         }
 
-        public int UpdateEmployee(EmployeeBO pObjEmployeeBO, EmployeeJobInformationBO pObjEmployeeJobInformationBO, EmployeeBankBO pObjEmployeeBankBO, DataTable dtEmployeeAllowance, DataTable dtEmployeeDeduction, DataTable dtEpmloyeeLeave,DataTable dtEmpEducation)
+        public int UpdateEmployee(EmployeeBO pObjEmployeeBO, EmployeeJobInformationBO pObjEmployeeJobInformationBO, EmployeeBankBO pObjEmployeeBankBO, DataTable dtEmployeeAllowance, DataTable dtEmployeeDeduction, DataTable dtEpmloyeeLeave,DataTable dtEmpEducation,DataTable dtEmpFamily,DataTable dtEmployeeReference)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -149,7 +149,7 @@ namespace HrisBL
             sqlCmd.Parameters.AddWithValue("@isNTN", pObjEmployeeBO.isNTN);
             sqlCmd.Parameters.AddWithValue("@isEOBI", pObjEmployeeBO.isEOBI);
             sqlCmd.Parameters.AddWithValue("@isSSN", pObjEmployeeBO.isSSN);
-            sqlCmd.Parameters.AddWithValue("@isPF", pObjEmployeeBO.isSSN);
+            sqlCmd.Parameters.AddWithValue("@isPF", pObjEmployeeBO.isPF);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@AdonisNumber", pObjEmployeeBO.AccNumber);
             sqlCmd.Parameters.AddWithValue("@NTNNumber", pObjEmployeeBO.NTNNumber);
@@ -193,7 +193,8 @@ namespace HrisBL
             sqlCmd.Parameters.AddWithValue("@isHoliday", pObjEmployeeBO.isHoliday);
             sqlCmd.Parameters.AddWithValue("@isOverTime", pObjEmployeeBO.isOverTime);
             sqlCmd.Parameters.AddWithValue("@type_employee_education_update", dtEmpEducation);
-
+            sqlCmd.Parameters.AddWithValue("@type_employee_family_update", dtEmpFamily);
+            sqlCmd.Parameters.AddWithValue("@type_employee_reference_update", dtEmployeeReference);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             if (dt.Rows.Count > 0)
@@ -402,6 +403,37 @@ namespace HrisBL
             }
             return lst;
         }
+        public List<EmployeeBO> DeleteEmployeeFamily(EmployeeBO pObjEmployeeBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_employee_delete_family";
 
+            sqlCmd.Parameters.AddWithValue("@EmployeeFamilyId", pObjEmployeeBO.EmployeeFamilyId);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<EmployeeBO> lst = new List<EmployeeBO>();
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new EmployeeBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                    });
+                }
+            }
+            else
+            {
+                lst.Add(new EmployeeBO
+                {
+                    Id = 0,
+                });
+            }
+            return lst;
+        }
     }
 }

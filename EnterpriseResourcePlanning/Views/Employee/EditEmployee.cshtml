@@ -33,6 +33,7 @@
         System.Data.DataTable dtEductation = dsEmployeeLookup.Tables[25];
         System.Data.DataTable dtFamily = dsEmployeeLookup.Tables[26];
         System.Data.DataTable dtReference = dsEmployeeLookup.Tables[27];
+        System.Data.DataTable dtEmployementJobStatus = dsEmployeeLookup.Tables[28];
             <section class="content-header">
                 <div class="container-fluid">
 
@@ -529,14 +530,26 @@
                                                     <label>Employee Status</label>
 
                                                     <div class="icheck-primary">
-                                                        @if (dthrEmployee.Rows[0]["Status"].ToString() == "1")
-                                                        {
-                                                            <input checked type="checkbox" id="chkEmployeeStatus" name="chkEmployeeStatus">
-                                                        }
-                                                        else
-                                                        {
-                                                            <input type="checkbox" id="chkEmployeeStatus" name="chkEmployeeStatus">
-                                                        }
+                                                        <select name="cmbEmployeeStatus" id="cmbEmployeeStatus" class="form-control">
+                                                            <option value="">Select Employeement Status</option>
+                                                            @if (dtEmployementJobStatus.Rows.Count > 0)
+                                                            {
+                                                                foreach (System.Data.DataRow drEmployementJobStatus in (dtEmployementJobStatus as System.Data.DataTable).Rows)
+                                                                {
+                                                                    if (dthrEmployee.Rows[0]["Status"].ToString() == drEmployementJobStatus["Code"].ToString())
+                                                                    {
+                                                                        <option selected value="@drEmployementJobStatus["Code"]">@drEmployementJobStatus["Code"]-@drEmployementJobStatus["Name"]</option>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <option value="@drEmployementJobStatus["Code"]">@drEmployementJobStatus["Code"]-@drEmployementJobStatus["Name"]</option>
+                                                                    }
+
+                                                                }
+                                                            }
+
+                                                        </select>
+                                                        
                                                         <label for="chkEmployeeStatus">
                                                         </label>
                                                     </div>
@@ -1053,7 +1066,48 @@
                                                                                         </tr>
 
                                                                                     </thead>
-                                                                                    <tbody id="tbFamilydetail"></tbody>
+                                                                                    <tbody id="tbFamilydetail">
+
+                                                                                        @if (dtFamily.Rows.Count > 0)
+                                                                                        {
+                                                                                            foreach (System.Data.DataRow drFamily in (dtFamily as System.Data.DataTable).Rows)
+                                                                                            {
+                                                                                        <tr id="@drFamily["Id"].ToString()">
+                                                                                            <td>
+                                                                                                <input type="hidden" class="form-control" name="hdFamilyId[]" value="@drFamily["Id"].ToString()" />
+                                                                                                <input type="text" class="form-control" name="txtEmployeeFamilyName[]" value="@drFamily["Name"].ToString()" />
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <input type="text" class="form-control" name="txtRelation[]" value="@drFamily["Relation"].ToString()" />
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <input type="text" class="form-control" name="txtAddress[]" value="@drFamily["Address"].ToString()" />
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <input type="text" class="form-control" name="txtProfession[]" value="@drFamily["Profession"].ToString()" />
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <input type="number" class="form-control" name="txtYearOfBirth[]" value="@drFamily["YearOfBirth"].ToString()" />
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <input type="text" class="form-control" name="txtSupportHim[]" value="@drFamily["SupportHim"].ToString()" />
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <input type="text" class="form-control" name="txtLiving[]" value="@drFamily["Living"].ToString()" />
+                                                                                            </td>
+                                                                                            <td>
+                                                                                                <input type="text" class="form-control" name="txtDesignation[]" value="@drFamily["Designation"].ToString()" />
+                                                                                            </td>
+                                                                                            <td>
+                                                                                            <button type="button" onclick="DeleteFamily(@drFamily["Id"].ToString())" class="btn btn-danger">Delete</button>
+                                                                                            
+                                                                                            </td>
+
+                                                                                        </tr>
+                                                                                            }
+
+                                                                                        }
+                                                                                    </tbody>
                                                                                 </table>
 
 
@@ -1066,7 +1120,110 @@
 
                                                             </div>
                                                             <div class="tab-pane fade" id="customrefference" role="tabpanel" aria-labelledby="Reffernce">
-                                                                <h4>Refference</h4>
+                                                                <h4>Reference Information</h4>
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Reference Name</label>
+                                                                            <div class="col-md-5 col-lg-5 col-sm-5">
+                                                                                <input type="text" class="form-control" id="txtReferenceName" name="txtReferenceName" placeholder="Reference Name">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Mobile Number</label>
+                                                                            <div class="col-md-5 col-lg-5 col-sm-5">
+                                                                                <input type="number" class="form-control" id="txtReferenceMobile" name="txtReferenceMobile" placeholder="Reference Mobile Number">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-6 col-lg-6 col-sm-6 col-form-label">Phone Number</label>
+                                                                            <div class="col-md-5 col-lg-5 col-sm-5">
+                                                                                <input type="number" class="form-control" id="txtReferencePhone" name="txtReferencePhone" placeholder="Reference Phone Number">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <div class="form-group row">
+                                                                            <label for="inputEmail3" class="col-md-3 col-lg-3 col-sm-3 col-form-label">Address</label>
+                                                                            <div class="col-md-8 col-lg-8 col-sm-8">
+                                                                                <input type="text" class="form-control" id="txtReferenceAddress" name="txtReferenceAddress" placeholder="Reference Address">
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-md-2">
+                                                                        <div class="form-group row">
+                                                                            <div class="col-md-8 col-lg-8 col-sm-8">
+                                                                                <button type="button" name="btnAdd" id="btnAdd" class="btn btn-info">Add</button>
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-12">
+                                                                        <div class="card">
+
+                                                                            <!-- /.card-header -->
+                                                                            <div class="card-body">
+
+                                                                                <table id="ReferenceDetails" class="table table-bordered table-hover">
+                                                                                    <thead>
+                                                                                        <tr>
+                                                                                        <tr>
+                                                                                            <th>Name</th>
+                                                                                            <th>Address</th>
+                                                                                            <th>Mobile No.</th>
+                                                                                            <th>Phone No.</th>
+                                                                                            <th></th>
+
+                                                                                        </tr>
+
+                                                                                    </thead>
+                                                                                    <tbody id="tbpurchaseorderdetail">
+                                                                                        @if (dtReference.Rows.Count > 0)
+                                                                                        {
+                                                                                            foreach (System.Data.DataRow drRefference in (dtReference as System.Data.DataTable).Rows)
+                                                                                            {
+                                                                                        <tr id="@drRefference["Id"].ToString()">
+                                                                                            <td>
+                                                                                            <input type="text" name="hdRefId[]" value="@drRefference["Id"].ToString()" />
+                                                                                            <input type="text" class="form-control" name="txtRName[]" value="@drRefference["ReferenceName"].ToString()" /></td>
+                                                                                            <td><input type="text" class="form-control" name="txtRAddress[]" value="@drRefference["Address"].ToString()" /></td>
+                                                                                            <td><input type="text" class="form-control" name="txtRMobile[]" value="@drRefference["MobileNumber"].ToString()" /></td>
+                                                                                            <td><input type="text" class="form-control" name="txtRPhone[]" value="@drRefference["PhoneNumber"].ToString()" /></td>
+                                                                                            <td>
+                                                                                                <button type="button" onclick="DeletReference(@drRefference["Id"].ToString())" class="btn btn-danger">Delete</button>
+
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                            }
+                                                                                        }
+
+                                                                                    </tbody>
+                                                                                </table>
+
+
+                                                                            </div>
+                                                                            <!-- /.card-body -->
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                             <div class="tab-pane fade" id="customsalaryinfo" role="tabpanel" aria-labelledby="SalaryInfo">
                                                                 <div class="row">
@@ -1278,6 +1435,8 @@
     Html.RenderPartial("footer");
 }
 <script>
+    var RowId = 1;
+    var RowIdR = 1;
     var RowIdFamily = 1;
     function RemoveRowR(RemoveRowId) {
         var sRowId = "#tr" + RemoveRowId;
@@ -1315,6 +1474,70 @@
             });
         }
     }
+    function DeleteFamily(FamilyId) {
+        var result = confirm("Are you sure want to delete?");
+        if (result) {
+
+            var EmpFamilyId = FamilyId;
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: '/Employee/DeleteEmployeeFamily',
+                data: {
+                    EmpFamilyId: EmpFamilyId
+                },
+                success: function (response) {
+
+                    $.each(response, function (key, item) {
+                        if (item.Id == 0) {
+
+                            var sRowId = "#" + EmpEduId;
+                            $(sRowId).remove();
+                            //   $("#msgCNICNo").html("");
+                            //  blnCNICStatus = true;
+                        }
+                        else {
+                            // $("#msgCNICNo").html("CNIC number already exists");
+                            // blnCNICStatus = false;
+                        }
+                    });
+
+                }
+            });
+        }
+    }
+    function DeleteReference(RefId) {
+        var result = confirm("Are you sure want to delete?");
+        if (result) {
+
+            var EmpRefId = RefId;
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: '/Employee/DeleteEmployeeReference',
+                data: {
+                    EmpRefId: EmpRefId
+                },
+                success: function (response) {
+
+                    $.each(response, function (key, item) {
+                        if (item.Id == 0) {
+
+                            var sRowId = "#" + EmpEduId;
+                            $(sRowId).remove();
+                            //   $("#msgCNICNo").html("");
+                            //  blnCNICStatus = true;
+                        }
+                        else {
+                            // $("#msgCNICNo").html("CNIC number already exists");
+                            // blnCNICStatus = false;
+                        }
+                    });
+
+                }
+            });
+        }
+    }
     $(document).ready(function () {
         //Initialize Select2 Elements
         $('.select2').select2()
@@ -1323,8 +1546,56 @@
         $('.select2bs4').select2({
             theme: 'bootstrap4'
         })
+        $("#btnAdd").click(function () {
+            var RName = $("#txtReferenceName").val();
+            var RAddress = $("#txtReferenceAddress").val();
+            var RMobile = $("#txtReferenceMobile").val();
+            var RPhone = $("#txtReferencePhone").val();
 
 
+            var Html = '<tr id="tr' + RowIdR + '">';
+            Html += '<td><input type="text" name="hdRefId[]" value="0"/>' + RName + '<input type="hidden" name="txtRName[]" id="txtRName" value=' + RName + '></td>';
+            Html += '<td>' + RAddress + '<input type="hidden" name="txtRAddress[]" id="txtRAddress" value=' + RAddress + '></td>';
+            Html += '<td>' + RMobile + '<input type="hidden" name="txtRMobile[]" id="txtRMobile" value=' + RMobile + '></td>';
+            Html += '<td>' + RPhone + '<input type="hidden" value=' + RPhone + ' name="txtRPhone[]" id="txtRPhone"> </td>';
+            Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRowR(' + RowIdR + ')">Remove</button></td>';
+            Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
+
+            Html += "</tr>";
+
+            $("#ReferenceDetails").append(Html);
+            RowIdR = RowIdR + 1;
+
+        });
+        $("#btnAddFamily").click(function () {
+            var EmployeeFamilyName = $("#txtEmployeeFamily").val();
+            var Relation = $("#txtRelation").val();
+            var Address = $("#txtAddress").val();
+            var Profession = $("#txtProfession").val();
+            var YearOfBirth = $("#txtYearOfBirth").val();
+            var SupportHim = $("#cmbSupportHim").val();
+            var Living = $("#txtLiving").val();
+            var Designation = $("#txtDesignation").val();
+
+
+            var Html = '<tr id="tr' + RowIdFamily + '">';
+            Html += '<td><input type="text" class="form-control" name="hdFamilyId[]" value="0" />' + EmployeeFamilyName + '<input type="hidden" name="txtEmployeeFamilyName[]" id="txtEmployeeFamily" value=' + EmployeeFamilyName + '></td>';
+            Html += '<td>' + Relation + '<input type="hidden" name="txtRelation[]" id="txtRelation" value=' + Relation + '></td>';
+            Html += '<td>' + Address + '<input type="hidden" name="txtAddress[]" id="txtAddress" value=' + Address + '></td>';
+            Html += '<td>' + Profession + '<input type="hidden" value=' + Profession + ' name="txtProfession[]" id="txtProfession"> </td>';
+            Html += '<td>' + YearOfBirth + '<input type="hidden" value=' + YearOfBirth + ' name="txtYearOfBirth[]" id="txtYearOfBirth"> </td>';
+            Html += '<td>' + SupportHim + '<input type="hidden" value=' + SupportHim + ' name="txtSupportHim[]" id="txtSupportHim"> </td>';
+            Html += '<td>' + Living + '<input type="hidden" value=' + Living + ' name="txtLiving[]" id="txtLiving"> </td>';
+            Html += '<td>' + Designation + '<input type="hidden" value=' + Designation + ' name="txtDesignation[]" id="txtDesignation"> </td>';
+            Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRowR(' + RowIdFamily + ')">Remove</button></td>';
+            Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
+
+            Html += "</tr>";
+
+            $("#tbFamilydetail").append(Html);
+            RowIdFamily = RowIdFamily + 1;
+
+        });
 
         //Date range picker
         $('#reservationdate').datetimepicker({

@@ -237,7 +237,7 @@
         });
         $("#ResidentPropertyTypeId").change(function () {
 
-            //alert('control');
+          
             $("#ResidentPropertyTypeName").val($("#ResidentPropertyTypeId option:selected").text());
             if ($("#ResidentPropertyTypeId option:selected").text() == "APT") {
                 $("#lblBlockNo").html("Block No <span style='color:red'>*</span>");

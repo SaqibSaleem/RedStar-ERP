@@ -554,14 +554,16 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
             objEmployeeBO.ReligionName = collection["txtRegligion"];
             objEmployeeBO.MartialStatus = collection["cmbMartialStatus"];
             objEmployeeBO.JobStatus = collection["cmbJobStatus"];
-            if (collection["chkEmployeeStatus"] == null)
-            {
-                objEmployeeBO.Status = 0;
-            }
-            else if (collection["chkEmployeeStatus"].ToString() == "on")
-            {
-                objEmployeeBO.Status = 1;
-            }
+            objEmployeeBO.Status = Convert.ToInt32(collection["cmbEmployeeStatus"]);
+
+            //if (collection["chkEmployeeStatus"] == null)
+            //{
+            //    objEmployeeBO.Status = 0;
+            //}
+            //else if (collection["chkEmployeeStatus"].ToString() == "on")
+            //{
+            //    objEmployeeBO.Status = 1;
+            //}
             objEmployeeBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             objEmployeeBO.CreatedDate = System.DateTime.Now;
             objEmployeeBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
@@ -625,6 +627,75 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
                         arrDegreeLevel[i].ToString());
                 }
             }
+            #endregion
+            #region Family
+            DataTable dtFamily = new DataTable();
+            dtFamily.Columns.Add("EmpFamilyId", typeof(int));
+            dtFamily.Columns.Add("FamilyName", typeof(string));
+            dtFamily.Columns.Add("FamilyRelation", typeof(string));
+            dtFamily.Columns.Add("FamilyAddress", typeof(string));
+            dtFamily.Columns.Add("FamilyProfession", typeof(string));
+            dtFamily.Columns.Add("FamilySupportHim", typeof(string));
+            dtFamily.Columns.Add("FamilyYearOfBirth", typeof(int));
+            dtFamily.Columns.Add("FamilyFamilyLiving", typeof(string));
+            dtFamily.Columns.Add("FamilyDesignation", typeof(string));
+            if (collection["txtEmployeeFamilyName[]"] != null)
+            {
+                string[] arrEmployeeFamilyId = collection["hdFamilyId[]"].Split(',');
+                string[] arrEmployeeFamilyName = collection["txtEmployeeFamilyName[]"].Split(',');
+                string[] arrRelation = collection["txtRelation[]"].Split(',');
+                string[] arrAddress = collection["txtAddress[]"].Split(',');
+                string[] arrProfession = collection["txtProfession[]"].Split(',');
+                string[] arrSupportHim = collection["txtSupportHim[]"].Split(',');
+                string[] arrYearOfBirth = collection["txtYearOfBirth[]"].Split(',');
+
+                string[] arrLiving = collection["txtLiving[]"].Split(',');
+                string[] arrDesignation = collection["txtDesignation[]"].Split(',');
+                for (int i = 0; i < arrEmployeeFamilyName.Length; i++)
+                {
+                    dtFamily.Rows.Add(
+                        Convert.ToInt32(arrEmployeeFamilyId[i].ToString()),
+                        arrEmployeeFamilyName[i].ToString(),
+                        arrRelation[i].ToString(),
+                        arrAddress[i].ToString(),
+                        arrProfession[i].ToString(),
+                         arrSupportHim[i].ToString(),
+                        Convert.ToInt32(arrYearOfBirth[i].ToString()),
+
+                        arrLiving[i].ToString(),
+                        arrDesignation[i].ToString());
+                }
+            }
+            #endregion
+            #region Reference
+            DataTable dtEmployeeReference = new DataTable();
+            dtEmployeeReference.Columns.Add("EmpRefId", typeof(int));
+            dtEmployeeReference.Columns.Add("EmployeeId", typeof(int));
+            dtEmployeeReference.Columns.Add("ReferenceName", typeof(string));
+            dtEmployeeReference.Columns.Add("ReferenceAddress", typeof(string));
+            dtEmployeeReference.Columns.Add("ReferenceMobile", typeof(string));
+            dtEmployeeReference.Columns.Add("ReferencePhone", typeof(string));
+            if (collection["txtRName[]"] != null)
+            {
+                
+                    string[] arrEmpRefId = collection["hdRefId[]"].Split(',');
+                string[] arrReferenceName = collection["txtRName[]"].Split(',');
+                string[] arrReferenceAddress = collection["txtRAddress[]"].Split(',');
+                string[] arrReferenceMobile = collection["txtRMobile[]"].Split(',');
+                string[] arrReferencePhone = collection["txtRPhone[]"].Split(',');
+                for (int i = 0; i < arrReferenceName.Length; i++)
+                {
+                    dtEmployeeReference.Rows.Add(
+                        Convert.ToInt32(arrEmpRefId[i].ToString()),
+                        0,
+                        arrReferenceName[i].ToString(),
+                        arrReferenceAddress[i].ToString(),
+                        arrReferenceMobile[i].ToString(),
+                        arrReferencePhone[i].ToString());
+                }
+            }
+
+
             #endregion
             #region BankInformation
             EmployeeBankBO objEmployeeBankBO = new EmployeeBankBO();
@@ -706,7 +777,7 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
 
             #endregion
             EmployeeBL objEmployeeBL = new EmployeeBL();
-            int Status = objEmployeeBL.UpdateEmployee(objEmployeeBO, objEmployeeJobInformationBO, objEmployeeBankBO, dtAllowance, dtDeduction, dtEmployeeLeave, dtEducation);
+            int Status = objEmployeeBL.UpdateEmployee(objEmployeeBO, objEmployeeJobInformationBO, objEmployeeBankBO, dtAllowance, dtDeduction, dtEmployeeLeave, dtEducation, dtFamily, dtEmployeeReference);
            // if (Status == 1)
          ///   {
                 return RedirectToAction("Index", "Employee");//View("~/Employee");
@@ -746,5 +817,15 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
             return Json(objEmployeeBL.DeleteEmployeeEducation(objEmployeeBO), JsonRequestBehavior.AllowGet);
 
         }
+        [HttpPost]
+        public ActionResult DeleteEmployeeFamily(FormCollection collection)
+        {
+            EmployeeBO objEmployeeBO = new EmployeeBO();
+            objEmployeeBO.EmployeeFamilyId = Convert.ToInt32(collection["EmpFamilyId"]);
+            EmployeeBL objEmployeeBL = new EmployeeBL();
+            return Json(objEmployeeBL.DeleteEmployeeFamily(objEmployeeBO), JsonRequestBehavior.AllowGet);
+
+        }
+        
     }
 }

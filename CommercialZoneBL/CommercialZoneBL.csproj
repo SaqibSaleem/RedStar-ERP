@@ -43,6 +43,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CommercialZoneBO, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\CommercialZoneBO\bin\CommercialZoneBO.dll</HintPath>
+    </Reference>
     <Reference Include="DBConnect">
       <HintPath>..\DBConnect\bin\DBConnect.dll</HintPath>
     </Reference>
