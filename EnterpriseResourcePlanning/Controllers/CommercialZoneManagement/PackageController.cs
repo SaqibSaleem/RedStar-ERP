@@ -70,11 +70,47 @@ namespace EnterpriseResourcePlanning.Controllers.CommercialZoneManagement
             PackageBO.PackageName = collection["PackageName"];
             PackageBO.Description = collection["Description"];
             PackageBO.PackageDuration = Convert.ToInt32(collection["PackageDuration"]);
-            PackageBO.BannerBottom = collection["BannerBottom"];
-            PackageBO.BannerLeft = collection["BannerLeft"];
-            PackageBO.BannerMiddle = collection["BannerMiddle"];
-            PackageBO.BannerRight = collection["BannerRight"];
-            PackageBO.BannerTop = collection["BannerTop"];
+            if (collection["BannerBottom"] == null)
+            {
+                PackageBO.BannerBottom =Convert.ToString(0);
+            }
+            else if (collection["BannerBottom"].ToString() == "on")
+            {
+                PackageBO.BannerBottom = Convert.ToString(1);
+            }
+            if (collection["BannerLeft"] == null)
+            {
+                PackageBO.BannerLeft = Convert.ToString(0);
+            }
+            else if (collection["BannerLeft"].ToString() == "on")
+            {
+                PackageBO.BannerLeft = Convert.ToString(1);
+            }
+            if (collection["BannerMiddle"] == null)
+            {
+                PackageBO.BannerMiddle = Convert.ToString(0);
+            }
+            else if (collection["BannerMiddle"].ToString() == "on")
+            {
+                PackageBO.BannerMiddle = Convert.ToString(1);
+            }
+            if (collection["BannerRight"] == null)
+            {
+                PackageBO.BannerRight = Convert.ToString(0);
+            }
+            else if (collection["BannerRight"].ToString() == "on")
+            {
+                PackageBO.BannerRight = Convert.ToString(1);
+            }
+            if (collection["BannerTop"] == null)
+            {
+                PackageBO.BannerTop = Convert.ToString(0);
+            }
+            else if (collection["BannerTop"].ToString() == "on")
+            {
+                PackageBO.BannerTop = Convert.ToString(1);
+            }
+
             PackageBO.Amount = Convert.ToDouble(collection["Amount"]);
             if (collection["Status"] == null)
             {
@@ -98,10 +134,10 @@ namespace EnterpriseResourcePlanning.Controllers.CommercialZoneManagement
             PackageBO.PackageName = collection["PackageName"];
             PackageBO.Description = collection["Description"];
             PackageBO.PackageDuration = Convert.ToInt32(collection["PackageDuration"]);
-            PackageBO.BannerBottom = collection["BannerBottom"];
-            PackageBO.BannerLeft = collection["BannerLeft"];
-            PackageBO.BannerMiddle = collection["BannerMiddle"];
-            PackageBO.BannerRight = collection["BannerRight"];
+            //PackageBO.BannerBottom = collection["BannerBottom"];
+            //PackageBO.BannerLeft = collection["BannerLeft"];
+            //PackageBO.BannerMiddle = collection["BannerMiddle"];
+            //PackageBO.BannerRight = collection["BannerRight"];
             PackageBO.BannerTop = collection["BannerTop"];
             PackageBO.Amount = Convert.ToDouble(collection["Amount"]);
             if (collection["Status"] == null)

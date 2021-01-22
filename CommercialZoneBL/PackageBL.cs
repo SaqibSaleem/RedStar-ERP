@@ -178,11 +178,11 @@ namespace CommercialZoneBL
                         PackageDuration = Convert.ToInt32(dr["PackageDuration"].ToString()),
                         Amount = Convert.ToDouble(dr["Amount"].ToString()),
                         Description = dr["Description"].ToString(),
-                        BannerBottom = dr["BannerBottom"].ToString(),
-                        BannerLeft = dr["BannerLeft"].ToString(),
-                        BannerMiddle = dr["BannerMiddle"].ToString(),
-                        BannerRight = dr["BannerRight"].ToString(),
-                        BannerTop = dr["BannerTop"].ToString(),
+                        //BannerBottom = dr["BannerBottom"].ToString(),
+                        //BannerLeft = dr["BannerLeft"].ToString(),
+                        //BannerMiddle = dr["BannerMiddle"].ToString(),
+                        //BannerRight = dr["BannerRight"].ToString(),
+                        //BannerTop = dr["BannerTop"].ToString(),
                         Status = Convert.ToInt32(dr["Status"].ToString()),
 
                     });

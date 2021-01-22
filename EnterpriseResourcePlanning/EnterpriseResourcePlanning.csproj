@@ -187,6 +187,7 @@
     <Compile Include="Controllers\CMSManagement\FaqController.cs" />
     <Compile Include="Controllers\CommercialZoneManagement\CommercialZoneVendorController.cs" />
     <Compile Include="Controllers\CommercialZoneManagement\PackageController.cs" />
+    <Compile Include="Controllers\CommercialZoneManagement\VendorPackageController.cs" />
     <Compile Include="Controllers\ComplaintManagement\CategoryController.cs" />
     <Compile Include="Controllers\ComplaintManagement\CmsCategoryController.cs" />
     <Compile Include="Controllers\ComplaintManagement\CmsComplaintCategoryController.cs" />
@@ -211,6 +212,7 @@
     <Compile Include="Controllers\GroupManagement\GroupController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\HrCategoryManagement\HrCategoryController.cs" />
+    <Compile Include="Controllers\HRISManagement\HrEmployeeDocumentController.cs" />
     <Compile Include="Controllers\IndustryManagement\IndustryController.cs" />
     <Compile Include="Controllers\InstituteManagement\InstituteController.cs" />
     <Compile Include="Controllers\InterestManagement\InterestController.cs" />
@@ -520,11 +522,13 @@
     <Content Include="Views\Zone\ZoneUpdateView.cshtml" />
     <Content Include="Views\CommercialZoneVendor\Index.cshtml" />
     <Content Include="Views\Package\Index.cshtml" />
+    <Content Include="Views\VendorPackage\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
     <Folder Include="Views\EditType\" />
+    <Folder Include="Views\HrEmployeeDocument\" />
     <Folder Include="Views\ZkTecho\" />
   </ItemGroup>
   <ItemGroup>

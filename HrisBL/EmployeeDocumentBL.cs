@@ -68,7 +68,43 @@ namespace HrisBL
 
             return dt;
         }
-        public DataSet LoadEmployeeDocumentById(EmployeeDocumentBO objEmployeeDocumentBO)
+        public List<EmployeeDocumentBO> LoadEmployeeDocumentById(EmployeeDocumentBO pObEmployeeDocumentBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_hr_employee_document_load_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", pObEmployeeDocumentBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            List<EmployeeDocumentBO> lst = new List<EmployeeDocumentBO>();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new EmployeeDocumentBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        DocumentTitle = dr["DocumentTitle"].ToString(),
+                        DocumentUrl1 = dr["DocumentUrl1"].ToString(),
+                        EmployeeId = Convert.ToInt32(dr["EmployeeId"].ToString()),
+                        EmployeeName = dr["EmployeeName"].ToString(),
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                        DocumentUrl2 = dr["DocumentUrl2"].ToString(),
+                        DocumentUrl3 = dr["DocumentUrl3"].ToString(),
+                        DocumentUrl4 = dr["DocumentUrl4"].ToString(),
+                        DocumentUrl5 = dr["DocumentUrl5"].ToString(),
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataSet LoadEmployeeDocumentLookUp(EmployeeDocumentBO objEmployeeDocumentBO)
         {
             DataSet ds = new DataSet();
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();

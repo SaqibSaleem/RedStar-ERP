@@ -72,7 +72,7 @@ namespace EnterpriseResourcePlanning.Controllers.CommercialZoneManagement
             VendorCommBO.PhoneNumber = collection["PhoneNumber"];
             VendorCommBO.EmailAddress = collection["EmailAddress"];
             VendorCommBO.Address = collection["Address"];
-            VendorCommBO.OpeningBalance =Convert.ToDouble(collection["OpeningBalance"]);
+            VendorCommBO.OpeningBalance = Convert.ToDouble(collection["OpeningBalance"]);
             if (collection["Status"] == null)
             {
                 VendorCommBO.Status = 0;

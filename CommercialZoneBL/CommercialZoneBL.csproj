@@ -43,9 +43,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="CommercialZoneBO">
-      <HintPath>..\CommercialZoneBO\bin\CommercialZoneBO.dll</HintPath>
-    </Reference>
     <Reference Include="DBConnect">
       <HintPath>..\DBConnect\bin\DBConnect.dll</HintPath>
     </Reference>
@@ -79,6 +76,7 @@
     <Compile Include="PackageBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="VendorCommBL.cs" />
+    <Compile Include="VendorPackageBL.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

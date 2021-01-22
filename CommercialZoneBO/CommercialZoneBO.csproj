@@ -73,6 +73,7 @@
     <Compile Include="PackageBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="VendorCommBO.cs" />
+    <Compile Include="VendorPackageBO.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
