@@ -47,7 +47,7 @@ namespace CommercialZoneBL
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_comm_zone_vendor_package_insert";
+            sqlCmd.CommandText = "usp_comm_zone_vendor_package_insert_new";
 
             sqlCmd.Parameters.AddWithValue("@PackageId", objVendorPackageBO.PackageId);
             sqlCmd.Parameters.AddWithValue("@PackageName", objVendorPackageBO.PackageName);
@@ -82,7 +82,7 @@ namespace CommercialZoneBL
                         PackageDuration = Convert.ToInt32(dr["PackageDuration"].ToString()),
                         PackageAmount = Convert.ToDouble(dr["PackageAmount"].ToString()),
                         sStatus = dr["Status"].ToString(),
-                        
+
                     });
                 }
 

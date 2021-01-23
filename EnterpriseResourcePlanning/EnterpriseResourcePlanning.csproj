@@ -522,8 +522,8 @@
     <Content Include="Views\Zone\AddZone.cshtml" />
     <Content Include="Views\Zone\ZoneUpdateView.cshtml" />
     <Content Include="Views\CommercialZoneVendor\Index.cshtml" />
-    <Content Include="Views\VendorPackage\Index.cshtml" />
     <Content Include="Views\Package\Index.cshtml" />
+    <Content Include="Views\VendorPackage\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

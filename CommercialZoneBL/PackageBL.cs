@@ -30,8 +30,14 @@ namespace CommercialZoneBL
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
                         PackageName = dr["PackageName"].ToString(),
-                        PackageDuration =Convert.ToInt32(dr["PackageDuration"].ToString()),
+                        PackageDuration = Convert.ToInt32(dr["PackageDuration"].ToString()),
                         Amount = Convert.ToDouble(dr["Amount"].ToString()),
+                        Description = dr["Description"].ToString(),
+                        BannerBottom = dr["BannerBottom"].ToString(),
+                        BannerLeft = dr["BannerLeft"].ToString(),
+                        BannerMiddle = dr["BannerMiddle"].ToString(),
+                        BannerRight = dr["BannerRight"].ToString(),
+                        BannerTop = dr["BannerTop"].ToString(),
                         sStatus = dr["Status"].ToString(),
 
                     });
