@@ -75,35 +75,35 @@
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Banner Top</label>
-                                                <input style="margin-left:30px"  type="checkbox" class="form-group" id="BannerTop" name="BannerTop">
+                                                <input style="margin-left:30px" type="checkbox" class="form-group" id="BannerTop" name="BannerTop">
                                             </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Banner Left</label>
-                                                <input style="margin-left:30px"  type="checkbox" class="form-group" id="BannerLeft" name="BannerLeft">
+                                                <input style="margin-left:30px" type="checkbox" class="form-group" id="BannerLeft" name="BannerLeft">
                                             </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Banner Right</label>
-                                                <input style="margin-left:30px"  type="checkbox" class="form-group" id="BannerRight" name="BannerRight">
+                                                <input style="margin-left:30px" type="checkbox" class="form-group" id="BannerRight" name="BannerRight">
                                             </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Banner Middle</label>
-                                                <input style="margin-left:30px"  type="checkbox" class="form-group" id="BannerMiddle" name="BannerMiddle">
+                                                <input style="margin-left:30px" type="checkbox" class="form-group" id="BannerMiddle" name="BannerMiddle">
                                             </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-group">
                                                 <label>Banner Bottom</label>
-                                                <input style="margin-left:30px"  type="checkbox" class="form-group" id="BannerBottom" name="BannerBottom">
+                                                <input style="margin-left:30px" type="checkbox" class="form-group" id="BannerBottom" name="BannerBottom">
                                             </div>
                                         </div>
                                     </div>
-                                   
+
 
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-2 col-form-label">Status</label>
@@ -267,15 +267,16 @@
         $('#Description').val(null);
         $('#Amount').val(null);
         $('#PackageDuration').val(null);
-        $('#BannerTop').val(null);
-        $('#BannerLeft').val(null);
-        $('#BannerRight').val(null);
-        $('#BannerMiddle').val(null);
-        $('#BannerBottom').val(null);
         $("#chkStatus").prop("checked", true);
         $('#btnSaveUpdate').text('Save');
+        $("#BannerTop").prop("checked", false);
+        $("#BannerLeft").prop("checked", false);
+        $("#BannerRight").prop("checked", false);
+        $("#BannerMiddle").prop("checked", false);
+        $("#BannerBottom").prop("checked", false);
     }
     function EditRecord(Id) {
+        
             $("#btnSaveUpdate").text("Update");
             $("#hdHeading").text("Edit Type");
 
@@ -291,11 +292,36 @@
                         $("#Description").val(item.Description);
                         $("#Amount").val(item.Amount);
                         $("#PackageDuration").val(item.PackageDuration);
-                        $("#BannerTop").val(item.BannerTop);
-                        $("#BannerLeft").val(item.BannerLeft);
-                        $("#BannerRight").val(item.BannerRight);
-                        $("#BannerMiddle").val(item.BannerMiddle);
-                        $("#BannerBottom").val(item.BannerBottom);
+                        if (item.BannerTop == 1) {
+                            $("#BannerTop").prop("checked", true);
+                        }
+                        else {
+                            $("#BannerTop").prop("checked", false);
+                        }
+                        if (item.BannerLeft == 1) {
+                            $("#BannerLeft").prop("checked", true);
+                        }
+                        else {
+                            $("#BannerLeft").prop("checked", false);
+                        }
+                        if (item.BannerRight == 1) {
+                            $("#BannerRight").prop("checked", true);
+                        }
+                        else {
+                            $("#BannerRight").prop("checked", false);
+                        }
+                        if (item.BannerMiddle == 1) {
+                            $("#BannerMiddle").prop("checked", true);
+                        }
+                        else {
+                            $("#BannerMiddle").prop("checked", false);
+                        }
+                        if (item.BannerBottom == 1) {
+                            $("#BannerBottom").prop("checked", true);
+                        }
+                        else {
+                            $("#BannerBottom").prop("checked", false);
+                        }
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
                         }
