@@ -84,11 +84,46 @@ namespace EnterpriseResourcePlanning.Controllers.CommercialZoneManagement
             }
             VendorPackageBO.StartDate = Convert.ToDateTime(collection["StartDate"]);
             VendorPackageBO.EndDate = Convert.ToDateTime(collection["EndDate"]);
-            VendorPackageBO.BannerBottom = collection["BannerBottom"];
-            VendorPackageBO.BannerLeft = collection["BannerLeft"];
-            VendorPackageBO.BannerMiddle = collection["BannerMiddle"];
-            VendorPackageBO.BannerRight = collection["BannerRight"];
-            VendorPackageBO.BannerTop = collection["BannerTop"];
+            if (collection["BannerBottom"] == null)
+            {
+                VendorPackageBO.BannerBottom = "0";
+            }
+            else if (collection["BannerBottom"].ToString() == "on")
+            {
+                VendorPackageBO.BannerBottom = "1";
+            }
+            if (collection["BannerLeft"] == null)
+            {
+                VendorPackageBO.BannerLeft = "0";
+            }
+            else if (collection["BannerLeft"].ToString() == "on")
+            {
+                VendorPackageBO.BannerLeft = "1";
+            }
+            if (collection["BannerMiddle"] == null)
+            {
+                VendorPackageBO.BannerMiddle = "0";
+            }
+            else if (collection["BannerMiddle"].ToString() == "on")
+            {
+                VendorPackageBO.BannerMiddle = "1";
+            }
+            if (collection["BannerRight"] == null)
+            {
+                VendorPackageBO.BannerRight = "0";
+            }
+            else if (collection["BannerRight"].ToString() == "on")
+            {
+                VendorPackageBO.BannerRight = "1";
+            }
+            if (collection["BannerTop"] == null)
+            {
+                VendorPackageBO.BannerTop = "0";
+            }
+            else if (collection["BannerTop"].ToString() == "on")
+            {
+                VendorPackageBO.BannerTop = "1";
+            }
 
             VendorPackageBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             VendorPackageBO.CreatedDate = System.DateTime.Now;
@@ -134,11 +169,46 @@ namespace EnterpriseResourcePlanning.Controllers.CommercialZoneManagement
             }
             VendorPackageBO.StartDate = Convert.ToDateTime(collection["StartDate"]);
             VendorPackageBO.EndDate = Convert.ToDateTime(collection["EndDate"]);
-            VendorPackageBO.BannerBottom = collection["BannerBottom"];
-            VendorPackageBO.BannerLeft = collection["BannerLeft"];
-            VendorPackageBO.BannerMiddle = collection["BannerMiddle"];
-            VendorPackageBO.BannerRight = collection["BannerRight"];
-            VendorPackageBO.BannerTop = collection["BannerTop"];
+            if (collection["BannerBottom"] == null)
+            {
+                VendorPackageBO.BannerBottom = "0";
+            }
+            else if (collection["BannerBottom"].ToString() == "on")
+            {
+                VendorPackageBO.BannerBottom = "1";
+            }
+            if (collection["BannerLeft"] == null)
+            {
+                VendorPackageBO.BannerLeft = "0";
+            }
+            else if (collection["BannerLeft"].ToString() == "on")
+            {
+                VendorPackageBO.BannerLeft = "1";
+            }
+            if (collection["BannerMiddle"] == null)
+            {
+                VendorPackageBO.BannerMiddle = "0";
+            }
+            else if (collection["BannerMiddle"].ToString() == "on")
+            {
+                VendorPackageBO.BannerMiddle = "1";
+            }
+            if (collection["BannerRight"] == null)
+            {
+                VendorPackageBO.BannerRight = "0";
+            }
+            else if (collection["BannerRight"].ToString() == "on")
+            {
+                VendorPackageBO.BannerRight = "1";
+            }
+            if (collection["BannerTop"] == null)
+            {
+                VendorPackageBO.BannerTop = "0";
+            }
+            else if (collection["BannerTop"].ToString() == "on")
+            {
+                VendorPackageBO.BannerTop = "1";
+            }
             VendorPackageBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             VendorPackageBO.ModifiedDate = System.DateTime.Now;
 
