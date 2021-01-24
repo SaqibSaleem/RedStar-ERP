@@ -73,7 +73,6 @@ namespace MainWebSite.Controllers
         {
             ResidentRegisterBO ResidentRegisterBO = new ResidentRegisterBO();
             ResidentRegisterBO.Id = Convert.ToInt32(collection["hdId"]);
-            ResidentRegisterBO.FirstName = collection["FirstName"];
             //ResidentRegisterBO.MiddleName = collection["MiddleName"];
             //ResidentRegisterBO.LastName = collection["LastName"];
             //ResidentRegisterBO.Gender = collection["Gender"];
@@ -100,7 +99,7 @@ namespace MainWebSite.Controllers
             ResidentRegisterBO.ModifiedDate = System.DateTime.Now;
 
             ResidentRegisterBL residentRegisterBL = new ResidentRegisterBL();
-            residentRegisterBL.UpdateResidentRegisterClient(ResidentRegisterBO);
+            residentRegisterBL.UpdateResidentRegisterPasswordClient(ResidentRegisterBO);
             return RedirectToAction("Login", "Home");
 
         }
@@ -129,7 +128,7 @@ namespace MainWebSite.Controllers
             ResidentRegisterBL objResidentRegisterBL = new ResidentRegisterBL();
             objResidentRegisterBL.UpdateResidentRndNo(objResidentRegisterBO);
             MailMessage mail = new MailMessage();
-            SmtpClient SmtpServer = new SmtpClient("mail.quanticsol.com");
+            SmtpClient SmtpServer = new SmtpClient("a5lahore.pk");
 
 
             mail.From = new MailAddress("noreply@a5lahore.pk");
@@ -194,8 +193,8 @@ namespace MainWebSite.Controllers
             sHtml += "</tr>";
             sHtml += "</table>";
             mail.Body = sHtml;;
-            SmtpServer.Port = 587;
-            SmtpServer.Credentials = new System.Net.NetworkCredential("mail@quanticsol.com", "mail!@#78666");
+            SmtpServer.Port = 25;
+            SmtpServer.Credentials = new System.Net.NetworkCredential("cofig@a5lahore.pk", "vb067xL%");
             SmtpServer.EnableSsl = true;
             SmtpServer.Send(mail);
             return RedirectToAction("MsgPage/1", "Resident");

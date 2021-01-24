@@ -21,7 +21,10 @@
                         <article class="post format-small-image to_animate" data-animation="fadeInRight">
                             <div class="side-item side-md content-padding big-padding with_border bottom_color_border left">
                                 <div class="row">
-                                    @Html.Raw(dtPageContent.Rows[0]["Description"].ToString())
+                                    <div class="col-md-12 col-lg-12 col-sm-12  col-xs-12" style="padding:10px;">
+                                        @Html.Raw(dtPageContent.Rows[0]["LongDescription"].ToString())
+                                    </div>
+                                    
                                 </div>
                                 @*   @Html.Raw(@dtHomePageContent.Rows[1]["Description"].ToString())*@
                             </div>

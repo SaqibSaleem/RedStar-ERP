@@ -105,10 +105,10 @@ namespace MainWebSite.Controllers
                 // String url = "https://sms.lrt.com.pk/api/sms-single-or-bulk-api.php?username=FruitOye&password=FruitOye&sender=FruitOye&phone=923244492569&type=English&message=" + Msg;
 
                 /*  String url = "https://connect.jazzcmt.com/sendsms_url.html?Username=03029500152&Password=Jazz@123&From=Business&To=" + objResidentRegisterBO.MobileNo + "&Message=" + "Your OTP is 123";*/
-                String url = "https://login.brandedsms.me/sms/api?action=send-sms&api_key=ZmVMcW5lZ0phYz1kY2xPaWluc0I=&to=" + objResidentRegisterBO.MobileNo + "&from=SMS%20Alert&sms=" + Msg;
+              //  String url = "https://login.brandedsms.me/sms/api?action=send-sms&api_key=ZmVMcW5lZ0phYz1kY2xPaWluc0I=&to=" + objResidentRegisterBO.MobileNo + "&from=SMS%20Alert&sms=" + Msg;
                 //String url = "https://login.brandedsms.me/New/sms/api?action=send-sms&api_key=ZmVMcW5lZ0phYz1kY2xPaWluc0I=&to=923244492569&from=SMSAlert&sms="+ Msg;
-                var client = new System.Net.WebClient();
-                string response = client.DownloadString(url);
+              // var client = new System.Net.WebClient();
+              //  string response = client.DownloadString(url);
             }
             else
             {

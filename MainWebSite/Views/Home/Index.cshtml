@@ -81,7 +81,23 @@
                 <img src="images/ads/Advertise-here-Banner.png" class="xs-show">
 
             </div>
-            @Html.Raw(@dtHomePageContent.Rows[0]["Description"].ToString())
+            <div class="col-md-5 col-sm-12 col-lg-5 col-xs-12 col-lg-push-5 col-md-push-5 to_animate" data-animation="fadeInUp" data-delay="600">
+                <div class="embed-responsive embed-responsive-3by2">
+                    <a href="https://www.youtube.com/embed/xKxrkht7CpY" class="embed-placeholder">
+                        <img src="images/gallery/01.jpg" alt="">
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-5 col-lg-5 col-sm-12 col-xs-12 col-lg-pull-5 col-md-pull-5 to_animate" data-animation="fadeInRight" data-delay="300">
+                <h2 class="section_header color4"> About Askari-V </h2>
+                <p class="section-excerpt grey">
+                    @Html.Raw(@dtHomePageContent.Rows[0]["Description"].ToString())
+                    
+
+                </p>
+
+            </div>
+            @* @Html.Raw(@dtHomePageContent.Rows[0]["Description"].ToString())*@
 
             <div class="col-md-1 col-lg-1 col-sm-12 col-xs-12 small-banner-mobile" style="padding:0px;">
                 <img src="images/ads/banner-half-1.jpg" class="img-responsive" />
@@ -184,19 +200,56 @@
                 <div class="loop-colors">
                     <article class="post format-small-image to_animate" data-animation="fadeInRight">
                         <div class="side-item side-md content-padding big-padding with_border bottom_color_border left">
-                            @Html.Raw(@dtHomePageContent.Rows[1]["Description"].ToString())
+
+                            <div class="row">
+                                <div class="col-md-5 col-lg-4">
+                                    <div class="item-media entry-thumbnail"> <img src="images/pm.jpeg" alt=""> </div>
+                                </div>
+                                <div class="col-md-7 col-lg-8">
+                                    <div class="item-content">
+                                        <header class="entry-header">
+                                            <h3 class="entry-title small"> <a href="blog-single-right.html" rel="bookmark">President's Message</a> </h3>
+                                            <div class="entry-meta inline-content greylinks">
+
+                                            </div>
+                                        </header>
+                                        <div class="entry-content md-content-4lines-ellipsis">
+                                            @Html.Raw(@dtHomePageContent.Rows[1]["Description"].ToString())
+                                            <a href="~/Home/PageContent/@Html.Raw(@dtHomePageContent.Rows[1]["Id"].ToString())">Read More</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            
                         </div>
                     </article>
                     <article class="post format-small-image topmargin_30 to_animate" data-animation="fadeInLeft">
                         <div class="side-item side-md content-padding big-padding with_border bottom_color_border right">
-                            @Html.Raw(@dtHomePageContent.Rows[2]["Description"].ToString())
+                            <div class="row">
+                                <div class="col-md-5 col-lg-4">
+                                    <div class="item-media entry-thumbnail"> <img src="images/COVID-19.jpg" alt=""> </div>
+                                </div>
+                                <div class="col-md-7 col-lg-8">
+                                    <div class="item-content">
+                                        <header class="entry-header">
+                                            <h3 class="entry-title small"> <a href="blog-single-right.html" rel="bookmark">What's New in Askari V</a> </h3>
+                                            <div class="entry-meta inline-content greylinks">
+
+                                            </div>
+                                        </header>
+                                        <div class="entry-content md-content-4lines-ellipsis">
+                                            @Html.Raw(@dtHomePageContent.Rows[2]["Description"].ToString())
+                                            <a href="~/Home/PageContent/@Html.Raw(@dtHomePageContent.Rows[2]["Id"].ToString())">Read More</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
                         </div>
                     </article>
-                    <article class="post format-small-image topmargin_30 to_animate" data-animation="fadeInRight">
-                        <div class="side-item side-md content-padding big-padding with_border bottom_color_border left">
-                            @Html.Raw(@dtHomePageContent.Rows[3]["Description"].ToString())
-                        </div>
-                    </article>
+                    
                 </div>
             </div>
         </div>

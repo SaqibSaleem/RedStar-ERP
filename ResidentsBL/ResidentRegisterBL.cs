@@ -325,6 +325,53 @@ namespace ResidentsBL
             objMSSQLDBHandler.Close();
             return dt;
         }
+        public List<ResidentRegisterBO> UpdateResidentRegisterPasswordClient(ResidentRegisterBO objResidentRegisterBO)
+
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_resident_register_password_client_update";
+            sqlCmd.Parameters.AddWithValue("@Id", objResidentRegisterBO.Id);
+            sqlCmd.Parameters.AddWithValue("@Status", objResidentRegisterBO.Status);
+            sqlCmd.Parameters.AddWithValue("@Password", objResidentRegisterBO.Password);
+         
+            
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", objResidentRegisterBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", objResidentRegisterBO.ModifiedDate);
+           
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<ResidentRegisterBO> lst = new List<ResidentRegisterBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ResidentRegisterBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        //FirstName = dr["FirstName"].ToString(),
+                        //MiddleName = dr["MiddleName"].ToString(),
+                        //LastName = dr["LastName"].ToString(),
+                        //Gender = dr["Gender"].ToString(),
+                        //DateOfBirth = Convert.ToDateTime(dr["DateOfBirth"].ToString()),
+                        //AboutMe = dr["AboutMe"].ToString(),
+                        //Password = dr["Password"].ToString(),
+                        //Address = dr["Address"].ToString(),
+                        //LandLineNo = dr["LandLineNo"].ToString(),
+                        //sStatus = dr["Status"].ToString(),
+                        ////ProfessionId = Convert.ToInt32(dr["ProfessionId"].ToString()),
+                        //ProfessionName = dr["ProfessionName"].ToString(),
+                        ////InterestId = Convert.ToInt32(dr["InterestId"].ToString()),
+                        //InterestName = dr["InterestName"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
         public List<ResidentRegisterBO> UpdateResidentRegisterClient(ResidentRegisterBO objResidentRegisterBO)
 
         {
