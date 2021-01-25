@@ -524,12 +524,12 @@
     <Content Include="Views\CommercialZoneVendor\Index.cshtml" />
     <Content Include="Views\Package\Index.cshtml" />
     <Content Include="Views\VendorPackage\Index.cshtml" />
+    <Content Include="Views\HrEmployeeDocument\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
     <Folder Include="Views\EditType\" />
-    <Folder Include="Views\HrEmployeeDocument\" />
     <Folder Include="Views\ZkTecho\" />
   </ItemGroup>
   <ItemGroup>
