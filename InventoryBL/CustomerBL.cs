@@ -40,6 +40,10 @@ namespace InventoryBL
                         TempAddress = dr["TempAddress"].ToString(),
                         PermanentAddress = dr["PermanentAddress"].ToString(),
                         OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                        KeyAccountManagerName = dr["KeyAccountManagerName"].ToString(),
+                        KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
+                        ContactPerson = dr["ContactPerson"].ToString(),
+                        CustomerCode = dr["CustomerCode"].ToString(),
                     });
                 }
 
@@ -56,6 +60,10 @@ namespace InventoryBL
 
             sqlCmd.Parameters.AddWithValue("@CustomerTypeId", objCustomerBO.CustomerTypeId);
             sqlCmd.Parameters.AddWithValue("@CustomerTypeName", objCustomerBO.CustomerTypeName);
+            sqlCmd.Parameters.AddWithValue("@KeyAccountManagerId", objCustomerBO.KeyAccountManagerId);
+            sqlCmd.Parameters.AddWithValue("@KeyAccountManagerName", objCustomerBO.KeyAccountManagerName);
+            sqlCmd.Parameters.AddWithValue("@CustomerCode", objCustomerBO.CustomerCode);
+            sqlCmd.Parameters.AddWithValue("@ContactPerson", objCustomerBO.ContactPerson);
             sqlCmd.Parameters.AddWithValue("@CustomerName", objCustomerBO.CustomerName);
             sqlCmd.Parameters.AddWithValue("@MobileNo", objCustomerBO.MobileNo);
             sqlCmd.Parameters.AddWithValue("@PhoneNo", objCustomerBO.PhoneNo);
@@ -88,6 +96,10 @@ namespace InventoryBL
                         TempAddress = dr["TempAddress"].ToString(),
                         PermanentAddress = dr["PermanentAddress"].ToString(),
                         OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                        KeyAccountManagerName = dr["KeyAccountManagerName"].ToString(),
+                        KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
+                        ContactPerson = dr["ContactPerson"].ToString(),
+                        CustomerCode = dr["CustomerCode"].ToString(),
                     });
                 }
 
@@ -104,6 +116,10 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@Id", objCustomerBO.Id);
             sqlCmd.Parameters.AddWithValue("@CustomerTypeId", objCustomerBO.CustomerTypeId);
             sqlCmd.Parameters.AddWithValue("@CustomerTypeName", objCustomerBO.CustomerTypeName);
+            sqlCmd.Parameters.AddWithValue("@KeyAccountManagerId", objCustomerBO.KeyAccountManagerId);
+            sqlCmd.Parameters.AddWithValue("@KeyAccountManagerName", objCustomerBO.KeyAccountManagerName);
+            sqlCmd.Parameters.AddWithValue("@CustomerCode", objCustomerBO.CustomerCode);
+            sqlCmd.Parameters.AddWithValue("@ContactPerson", objCustomerBO.ContactPerson);
             sqlCmd.Parameters.AddWithValue("@CustomerName", objCustomerBO.CustomerName);
             sqlCmd.Parameters.AddWithValue("@MobileNo", objCustomerBO.MobileNo);
             sqlCmd.Parameters.AddWithValue("@PhoneNo", objCustomerBO.PhoneNo);
@@ -137,6 +153,10 @@ namespace InventoryBL
                         TempAddress = dr["TempAddress"].ToString(),
                         PermanentAddress = dr["PermanentAddress"].ToString(),
                         OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                        KeyAccountManagerName = dr["KeyAccountManagerName"].ToString(),
+                        KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
+                        ContactPerson = dr["ContactPerson"].ToString(),
+                        CustomerCode = dr["CustomerCode"].ToString(),
                     });
                 }
 
@@ -202,23 +222,29 @@ namespace InventoryBL
                         TempAddress = dr["TempAddress"].ToString(),
                         PermanentAddress = dr["PermanentAddress"].ToString(),
                         OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                        KeyAccountManagerName = dr["KeyAccountManagerName"].ToString(),
+                        KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
+                        ContactPerson = dr["ContactPerson"].ToString(),
+                        CustomerCode = dr["CustomerCode"].ToString(),
                     });
                 }
 
             }
             return lst;
         }
-        public DataTable LoadActiveCustomer()
+        public DataSet LoadActiveCustomer()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
-            DataTable dt = new DataTable();
+            DataSet ds = new DataSet();
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_inv_customer_lookup";
-            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
             objMSSQLDBHandler.Close();
-            return dt;
+            return ds;
         }
+       
        
     }
 }
