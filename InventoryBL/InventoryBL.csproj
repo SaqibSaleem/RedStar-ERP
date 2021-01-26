@@ -70,6 +70,7 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccountManagerBL.cs" />
     <Compile Include="AttributeBL.cs" />
     <Compile Include="BrandBL.cs" />
     <Compile Include="CategoryBL.cs" />
