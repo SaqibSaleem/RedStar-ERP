@@ -25,6 +25,10 @@ namespace MainWebSite.Controllers
             {
                 ViewData["Error"] = "Invalid mobile number or password";
             }
+            else if (id == "3")
+            {
+                ViewData["Error"] = "Your account is locked";
+            }
             else
             {
                 ViewData["Error"] = "";
@@ -65,10 +69,21 @@ namespace MainWebSite.Controllers
             DataTable dtResidentLogin = objresidentRegisterBL.ResidentLogin(objResidentRegisterBO);
             if (dtResidentLogin.Rows.Count > 0)
             {
-                Session["ResidentId"] = dtResidentLogin.Rows[0]["Id"].ToString();
-                Session["ResidentNo"] = dtResidentLogin.Rows[0]["ResidentNo"].ToString();
-                Session["ResidentName"] = dtResidentLogin.Rows[0]["FirstName"].ToString() + " "+ dtResidentLogin.Rows[0]["LastName"].ToString();
-                return RedirectToAction("Dashboard", "Resident");
+                if (dtResidentLogin.Rows[0]["Status"].ToString() == "1")
+                {
+                    Session["ResidentId"] = dtResidentLogin.Rows[0]["Id"].ToString();
+                    Session["ResidentNo"] = dtResidentLogin.Rows[0]["ResidentNo"].ToString();
+                    Session["ResidentName"] = dtResidentLogin.Rows[0]["FirstName"].ToString() + " " + dtResidentLogin.Rows[0]["LastName"].ToString();
+                    return RedirectToAction("Dashboard", "Resident");
+                }
+                else if (dtResidentLogin.Rows[0]["Status"].ToString() == "3")
+                {
+                    return RedirectToAction("Login/3", "Home");
+                }
+                else
+                {
+                    return RedirectToAction("Login/1", "Home");
+                }
             }
             else
             {

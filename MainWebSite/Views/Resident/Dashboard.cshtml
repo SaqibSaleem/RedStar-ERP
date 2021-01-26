@@ -126,9 +126,9 @@
                         <div class="row">
                             <div class="col-sm-10">
                                 <div class="row">
-                                    <div class="col-sm-2 three-div">A</div>
+                                    <div class="col-sm-2 three-div">@*A*@</div>
                                     <div class="col-sm-10">
-                                        @foreach (System.Data.DataRow drResident in (dtResidentInfo as System.Data.DataTable).Rows)
+                                        @*@foreach (System.Data.DataRow drResident in (dtResidentInfo as System.Data.DataTable).Rows)
                                         {
                                             <div id="collapse1" class="panel-collapse collapse in">
                                                 <div class="panel-body">
@@ -146,7 +146,7 @@
                                                             <span class="colorLabel"> Date of Birth</span>
                                                         </div>
                                                         <div class="col-lg-3">
-                                                            @drResident["DateOfBirth"]
+                                                            @Convert.ToDateTime(drResident["DateOfBirth"]).ToString("dd-MM-yyyy")
                                                         </div>
                                                         <div class="col-lg-3">
                                                             <span class="colorLabel">Blood Group</span>
@@ -219,17 +219,17 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        }
+                                        }*@
                                     </div>
-                                    <div class="col-sm-5 two-div pull-right">C</div>
-                                    <div class="col-sm-5 two-div pull-right">D</div>
+                                    <div class="col-sm-5 two-div pull-right">@*C*@</div>
+                                    <div class="col-sm-5 two-div pull-right">@*D*@</div>
 
                                 </div>
                             </div>
                             <div class="col-sm-2">
                                 <div class="row">
-                                    <div class="col-sm-12 two-div-new">y</div>
-                                    <div class="col-sm-12 two-div-new">z</div>
+                                    <div class="col-sm-12 two-div-new">@*y  *@</div>
+                                    <div class="col-sm-12 two-div-new">@* z *@</div>
                                 </div>
                             </div>
                         </div>
@@ -557,10 +557,10 @@
                                     <div id="collapse1" class="panel-collapse collapse in">
                                         <div class="panel-body">
                                             <div class="row">
-                                                <div class="col-md-12 col-lg-12">
+                                                <div class="col-md-6 col-lg-6">
                                                     <h4>@drResident["FirstName"]</h4>
                                                 </div>
-                                                <div class="col-md-12 col-lg-12">
+                                                <div class="col-md-6 col-lg-6">
                                                     <span>@drResident["ProfessionName"]</span>
                                                 </div>
                                             </div>
@@ -745,10 +745,11 @@
 
                         <div class="row">
                             <div class="col-sm-12 col-md-12 col-lg-12 text-center">
-                                <a href="~/Resident/DomesticStaff">
+                                @*<a href="~/Resident/DomesticStaff">
 
-                                    Add New Staff
-                                </a>
+            Add New Staff
+        </a>*@
+                                Add New Staff
                             </div>
                         </div>
                         <div class="row">
@@ -833,10 +834,11 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12 col-md-12 col-lg-12 text-center">
-                        <a href="~/ResidentVehicleInfo">
+                        @*<a href="~/ResidentVehicleInfo">
 
-                            Add New Vehicle Pass
-                        </a>
+            Add New Vehicle Pass
+        </a>*@
+                        Add New Vehicle Pass
                     </div>
 
                 </div>

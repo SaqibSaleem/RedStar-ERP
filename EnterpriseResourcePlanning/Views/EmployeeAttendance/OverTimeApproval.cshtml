@@ -149,7 +149,7 @@
                     return;
                 }
                 
-
+              //  alert("test");
                 $.ajax({
                     type: "POST",
                     url: '/EmployeeAttendance/LoadProcessOverTimeByDate',
@@ -201,7 +201,8 @@
                             else {
                                 comEndMin = completedEndDate.getMinutes();
                             }
-                            if (completedEndDate.getHours() < 10) {
+                           // alert(completedEndDate);
+                            if (parseInt(completedEndDate.getHours()) < 10) {
                                 comEndHour = "0" + completedEndDate.getHours();
                             }
                             else {
@@ -232,25 +233,32 @@
 
 
                             var completedShiftEndDate = new Date(parseInt(item.ShiftEndTime.replace("/Date(", "").replace(")/")));
-
+                             // alert(parseInt(completedShiftEndDate.getHours()));
+                           
+                            
                             var comShiftEndMin = "";
                             var comShiftEndHour = "";
                             if (completedShiftEndDate.getMinutes() < 10) {
                                 comShiftEndMin = "0" + completedShiftEndDate.getMinutes();
                             }
                             else {
-                                completedShiftEndDate = completedShiftEndDate.getMinutes();
+                                comShiftEndMin = completedShiftEndDate.getMinutes();
                             }
-                            if (completedShiftEndDate.getHours() < 10) {
+                          //  alert(completedShiftEndDate);
+                            var dGetShiftEndHrs = parseInt(completedShiftEndDate.getHours());
+                          //  alert(completedShiftEndDate.getHours());
+                            if (dGetShiftEndHrs < 10) {
                                 comShiftEndHour = "0" + completedShiftEndDate.getHours();
                             }
                             else {
                                 comShiftEndHour = completedShiftEndDate.getHours();
                             }
                             var sShiftEndTime = comShiftEndHour + ":" + comShiftEndMin + ":00";
-
-                            html += '<td><input readonly name="txtShiftStartTime[]" id="txtShiftStartTime' + Counter+'" type="time" value="' + sShiftStartTime + '">';
-                            html += '<input readonly name="txtShiftEndTime[]" id="txtShiftEndTime' + Counter +'" type="time" value="' + sShiftEndTime + '"></td>';
+                           
+                            html += '<td><input readonly name="txtShiftStartTime[]" id="txtShiftStartTime' + Counter + '" type="time" value="' + sShiftStartTime + '">';
+                          
+                          //  html += "Xyz"+item.ShiftEndTime + "Abc";
+                            html += '<input readonly name="txtShiftEndTime[]" id="txtShiftEndTime' + Counter + '" type="time" value="' + sShiftEndTime + '"></td>';
 
 
                             html += '<td><input readonly name="txtCheckinTime[]" id="txtCheckinTime' + Counter+'" type="time" value="' + sStartTime + '">';

@@ -29,8 +29,10 @@
                             <label for="txtMobileNumber" class="control-label">
                                 <span class="grey">Mobile Number:</span>
                                 <span class="required">*</span>
-                            </label> <input type="number" class="form-control" name="txtMobileNo" id="txtMobileNo" placeholder="03xxx">
-                            <label style="color:red" id="lblMsg"></label>
+                            </label>
+                            <input type="number" required class="form-control" name="txtMobileNo" id="txtMobileNo" placeholder="03xxx">
+                            <span id="spnPhoneStatus"></span>
+
                         </div>
                     </div>
                     <div class="col-sm-2">
@@ -45,7 +47,7 @@
                                 <span class="grey">Password:</span>
                                 <span class="required">*</span>
                             </label> <input type="password" class="form-control " name="txtPassword" id="txtPassword" placeholder="Password">
-                            <label style="color:red" id="lblPass"></label>
+                            
                         </div>
                     </div>
                     <div class="col-sm-2">
@@ -66,7 +68,16 @@
 </section>
 <script src="~/Scripts/jquery-3.3.1.min.js"></script>
 <script>
-
+    function validatePhone(txtPhone) {
+        var a = document.getElementById(txtPhone).value;
+        var filter = /^\+(?:[0-9] ?){6,14}[0-9]$/;
+        if (filter.test(a)) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
     $(document).ready(function () {
 
         $body = $("body");
@@ -74,19 +85,51 @@
             ajaxStart: function () { $body.addClass("loading"); },
             ajaxStop: function () { $body.removeClass("loading"); }
         });
-
+        $('#txtMobileNo').blur(function (e) {
+            /*if (validatePhone('txtMobileNo')) {
+                $('#spnPhoneStatus').html('Valid');
+                $('#spnPhoneStatus').css('color', 'green');
+            }
+            else {
+                $('#spnPhoneStatus').html('Invalid');
+                $('#spnPhoneStatus').css('color', 'red');
+            }*/
+        });
+        $("#typeform").validate({
+            rules: {
+                txtMobileNo: {
+                    required: true,
+                    maxlength: 11,
+                    minlength: 11,
+                 //   min:11
+                },
+                txtPassword: {
+                    required: true,
+                    maxlength:"Invalid Mobile number"
+                }
+            },
+             messages: {
+                 Password: {
+                     required: "Please Enter Register Mobile number",
+                 },
+                 ConfirmPassword: {
+                     required: "Please Enter Password",
+                 }
+ 
+             }
+        });    
     });
 
-    $("#btnLogin").click(function (e) {
-        var Num = $("#txtMobileNo").val();
-        var Pass = $("#txtPassword").val();
+    //$("#btnLogin").click(function (e) {
+    //    var Num = $("#txtMobileNo").val();
+    //    var Pass = $("#txtPassword").val();
 
-        if (Num == "" && Pass == "") {
-            $("#lblMsg").html("Please Enter Register Mobile number");
-            $("#lblPass").html("Please Enter Password");
-            e.preventDefault();
-        }
-    });
+    //    if (Num == "" && Pass == "") {
+    //        $("#lblMsg").html("Please Enter Register Mobile number");
+    //        $("#lblPass").html("Please Enter Password");
+    //        e.preventDefault();
+    //    }
+    //});
 </script>
 
 
