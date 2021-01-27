@@ -38,5 +38,8 @@ namespace InventoryBO
         public string StoreName { set; get; }
         public int UnitId { set; get; }
         public string UnitName { set; get; }
+        public double EcomPrice { set; get; }
+        public string ItemSlug { set; get; }
+
     }
 }

@@ -131,7 +131,18 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
         public ActionResult LoadItem()
         {
             ItemBL itemBL = new ItemBL();
-            return Json(itemBL.LoadItem(), JsonRequestBehavior.AllowGet);
+            var jsonResult = Json(itemBL.LoadItem(), JsonRequestBehavior.AllowGet);
+            jsonResult.MaxJsonLength = int.MaxValue;
+            return jsonResult;
+           // return Json(itemBL.LoadItem(), JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult LoadItemByTypeForRemote(ItemBO pObjItemBO)
+        {
+            ItemBL itemBL = new ItemBL();
+            var jsonResult = Json(itemBL.LoadItemByType(pObjItemBO), JsonRequestBehavior.AllowGet);
+            jsonResult.MaxJsonLength = int.MaxValue;
+            return jsonResult;
+            // return Json(itemBL.LoadItem(), JsonRequestBehavior.AllowGet);
         }
         [HttpGet]
         public ActionResult LoadItemById(string id)

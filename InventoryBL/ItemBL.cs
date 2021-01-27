@@ -436,5 +436,51 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+
+        public List<ItemBO> LoadItemByType(ItemBO pObjItemBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_load_item_by_type_id_for_shop";
+            sqlCmd.Parameters.AddWithValue("@TypeId", pObjItemBO.ItemTypeId);
+
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<ItemBO> lst = new List<ItemBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ItemBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Code = dr["Code"].ToString(),
+                        Name = dr["Name"].ToString(),
+                        BarCode = dr["BarCode"].ToString(),
+                        Picture = dr["Picture"].ToString(),
+                        SalePrice = Convert.ToDouble(dr["SalePrice"]),
+                        PurchasePrice = Convert.ToDouble(dr["PurchasePrice"]),
+                        NetPrice = Convert.ToDouble(dr["NetPrice"]),
+                        TaxRate = Convert.ToDouble(dr["TaxRate"]),
+                        MinStockValue = Convert.ToDouble(dr["MinStockValue"]),
+                        BrandId = Convert.ToInt32(dr["BrandId"].ToString()),
+                        BrandName = dr["BrandName"].ToString(),
+                        CategoryId = Convert.ToInt32(dr["CategoryId"].ToString()),
+                        CategoryName = dr["CategoryName"].ToString(),
+                        ItemTypeId = Convert.ToInt32(dr["ItemTypeId"].ToString()),
+                        ItemTypeName = dr["ItemTypeName"].ToString(),
+                        sStatus = dr["Status"].ToString()
+
+
+                    });
+                }
+
+            }
+            return lst;
+        }
     }
 }
