@@ -1,5 +1,7 @@
-﻿using System;
+﻿using InventoryBL;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -10,6 +12,9 @@ namespace ECommerceApplication.Controllers
     {
         public ActionResult Index()
         {
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.LoadIndexLookup();
+            ViewData["Index"] = ds;
             return View();
         }
 
