@@ -23,5 +23,9 @@ namespace InventoryBO
         public int ModifiedBy { set; get; }
         public DateTime ModifiedDate { set; get; }
         public string sStatus { set; get; }
+        public int KeyAccountManagerId { set; get; }
+        public string KeyAccountManagerName { set; get; }
+        public string CustomerCode { get; set; }
+        public string ContactPerson { get; set; }
     }
 }

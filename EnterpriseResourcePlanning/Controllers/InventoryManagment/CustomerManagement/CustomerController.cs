@@ -22,7 +22,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10092;
+            objSecZoneGateBO.FormId = 90084;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -39,8 +39,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             }
 
             CustomerBL objCustomerBL = new CustomerBL();
-            DataTable dt = objCustomerBL.LoadActiveCustomer();
-            ViewData["CustomerType"] = dt;
+            DataSet ds = objCustomerBL.LoadActiveCustomer();
+            ViewData["Customer"] = ds;
             return View();
         }
         [HttpGet]
@@ -64,6 +64,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             }
             CustomerBO.CustomerTypeId = Convert.ToInt32(collection["CustomerTypeId"]);
             CustomerBO.CustomerTypeName = collection["CustomerTypeName"];
+            CustomerBO.KeyAccountManagerId = Convert.ToInt32(collection["KeyAccountManagerId"]);
+            CustomerBO.KeyAccountManagerName = collection["KeyAccountManagerName"];
+            CustomerBO.CustomerCode = collection["CustomerCode"];
+            CustomerBO.ContactPerson = collection["ContactPerson"];
             CustomerBO.CustomerName = collection["CustomerName"];
             CustomerBO.MobileNo = collection["MobileNo"];
             CustomerBO.PhoneNo = collection["PhoneNo"];
@@ -109,6 +113,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             }
             CustomerBO.CustomerTypeId = Convert.ToInt32(collection["CustomerTypeId"]);
             CustomerBO.CustomerTypeName = collection["CustomerTypeName"];
+            CustomerBO.KeyAccountManagerId = Convert.ToInt32(collection["KeyAccountManagerId"]);
+            CustomerBO.KeyAccountManagerName = collection["KeyAccountManagerName"];
+            CustomerBO.CustomerCode = collection["CustomerCode"];
+            CustomerBO.ContactPerson = collection["ContactPerson"];
             CustomerBO.CustomerName = collection["CustomerName"];
             CustomerBO.MobileNo = collection["MobileNo"];
             CustomerBO.PhoneNo = collection["PhoneNo"];

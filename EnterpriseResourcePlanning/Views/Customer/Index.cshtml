@@ -1,194 +1,230 @@
-﻿<div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-        <div class="container-fluid">
+﻿@if (ViewData["Customer"] != null)
+{
+    System.Data.DataSet dsCustomerLookup = ViewData["Customer"] as System.Data.DataSet;
+    System.Data.DataTable dtCustomerType = dsCustomerLookup.Tables[0];
+    System.Data.DataTable dtKeyManager = dsCustomerLookup.Tables[1];
+    
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
 
-            <div class="row mb-2">
-                <div class="col-sm-6">
-                    <h1>Customer Management</h1>
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Customer Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Customer</li>
+                        </ol>
+                    </div>
                 </div>
-                <div class="col-sm-6">
-                    <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
-                        <li class="breadcrumb-item active">Customer</li>
-                    </ol>
-                </div>
-            </div>
-        </div><!-- /.container-fluid -->
-    </section>
+            </div><!-- /.container-fluid -->
+        </section>
 
-    <!-- Main content -->
-    <section class="content">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-12">
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
 
-                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
-                    {
-                        <div class="card card-info">
-                            @if (Session["AddRight"] as String == "True")
-                            {
-                                <div class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Add New Customer</h3>
-                                </div>
-                            }
-                            else
-                            {
-                                <div class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Edit Customer</h3>
-                                </div>
-                            }
-                            <!-- /.card-header -->
-                            <!-- form start -->
-                            <form class="form-horizontal" method="post" id="typeform">
-                                <div class="card-body">
-                                    <div class="form-group row">
-
-                                        <div class="col-sm-10">
-                                            <input type="hidden" class="form-control" id="hdId" name="hdId">
-                                        </div>
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Add New Customer</h3>
                                     </div>
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Customer Type</label>
-                                        <div class="col-sm-10">
-                                            <select class="form-control" name="CustomerTypeId" id="CustomerTypeId">
-                                                <option value="-1">Select Customer Type</option>
-                                                @if (ViewData["CustomerType"] != null)
-                                                {
-                                                    System.Data.DataTable dtCustomerInfo = ViewData["CustomerType"] as System.Data.DataTable;
-                                                    if (dtCustomerInfo.Rows.Count > 0)
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Customer</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form class="form-horizontal" method="post" id="typeform">
+                                    <div class="card-body">
+                                        <div class="form-group row">
+
+                                            <div class="col-sm-10">
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Customer Type</label>
+                                            <div class="col-sm-10">
+                                                <select class="form-control" name="CustomerTypeId" id="CustomerTypeId">
+                                                    <option value="">Select Customer Type</option>
+                                                    @if (dtCustomerType.Rows.Count > 0)
                                                     {
-                                                        foreach (System.Data.DataRow dr in dtCustomerInfo.Rows)
+                                                        foreach (System.Data.DataRow dr in dtCustomerType.Rows)
                                                         {
                                                             <option value="@dr["Id"].ToString()">@dr["CustomerTypeName"].ToString()</option>
                                                         }
                                                     }
-                                                }
-                                            </select>
-                                            <input type="hidden" name="CustomerTypeName" id="CustomerTypeName" />
+                                                </select>
+                                                <input type="hidden" name="CustomerTypeName" id="CustomerTypeName" />
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Customer Name</label>
-                                        <div class="col-sm-10">
-                                            <input type="text" class="form-control" id="CustomerName" name="CustomerName" placeholder="Customer Name">
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Account Manager</label>
+                                            <div class="col-sm-10">
+                                                <select class="form-control" name="KeyAccountManagerId" id="KeyAccountManagerId">
+                                                    <option value="">Select Manager</option>
+                                                    @if (dtCustomerType.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtKeyManager.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+                                                    }
+                                                </select>
+                                                <input type="hidden" name="KeyAccountManagerName" id="KeyAccountManagerName" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Customer Code</label>
+                                            <div class="col-sm-10">
+                                                <input type="text" class="form-control" id="CustomerCode" name="CustomerCode" placeholder="Customer Code">
 
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Email Address</label>
-                                        <div class="col-sm-10">
-                                            <input type="email" class="form-control" id="EmailAddress" name="EmailAddress" placeholder="Email Address">
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Customer Name</label>
+                                            <div class="col-sm-10">
+                                                <input type="text" class="form-control" id="CustomerName" name="CustomerName" placeholder="Customer Name">
 
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Mobile No</label>
-                                        <div class="col-sm-10">
-                                            <input type="number" class="form-control" id="MobileNo" name="MobileNo" placeholder="Mobile Number">
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Contact Person</label>
+                                            <div class="col-sm-10">
+                                                <input type="text" class="form-control" id="ContactPerson" name="ContactPerson" placeholder="Contact Person">
 
+                                            </div>
                                         </div>
-                                    </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Email Address</label>
+                                            <div class="col-sm-10">
+                                                <input type="email" class="form-control" id="EmailAddress" name="EmailAddress" placeholder="Email Address">
 
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Phone No</label>
-                                        <div class="col-sm-10">
-                                            <input type="number" class="form-control" id="PhoneNo" name="PhoneNo" placeholder="Phone No">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Mobile No</label>
+                                            <div class="col-sm-10">
+                                                <input type="number" class="form-control" id="MobileNo" name="MobileNo" placeholder="Mobile Number">
 
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Temporary Address</label>
-                                        <div class="col-sm-10">
-                                            <input type="text" class="form-control" id="TempAddress" name="TempAddress" placeholder="Temporary Address">
 
-                                        </div>
-                                    </div>
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Permanent Address</label>
-                                        <div class="col-sm-10">
-                                            <input type="text" class="form-control" id="PermanentAddress" name="PermanentAddress" placeholder="Permanent Address">
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Phone No</label>
+                                            <div class="col-sm-10">
+                                                <input type="number" class="form-control" id="PhoneNo" name="PhoneNo" placeholder="Phone No">
 
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Opening Balance</label>
-                                        <div class="col-sm-10">
-                                            <input type="number" class="form-control" id="OpeningBalance" name="OpeningBalance" placeholder="Opening Balance">
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Temporary Address</label>
+                                            <div class="col-sm-10">
+                                                <input type="text" class="form-control" id="TempAddress" name="TempAddress" placeholder="Temporary Address">
 
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
-                                        <div class="col-sm-9">
-                                            <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Permanent Address</label>
+                                            <div class="col-sm-10">
+                                                <input type="text" class="form-control" id="PermanentAddress" name="PermanentAddress" placeholder="Permanent Address">
+
+                                            </div>
                                         </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Opening Balance</label>
+                                            <div class="col-sm-10">
+                                                <input type="number" class="form-control" id="OpeningBalance" name="OpeningBalance" placeholder="Opening Balance">
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                            <div class="col-sm-9">
+                                                <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
+                                            </div>
+                                        </div>
+
                                     </div>
+                                    <!-- /.card-body -->
+                                    <div class="card-footer">
+                                        @if (Session["AddRight"] as String == "True")
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                        }
+                                        <button type="button" class="btn btn-default float-right">Cancel</button>
+                                    </div>
+                                    <!-- /.card-footer -->
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        @if (Session["ViewRight"] as String == "True")
+                        {
+                            <div class="card">
+
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="example2" class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Sr #</th>
+                                                <th>Customer Name</th>
+                                                <th>Customer Type</th>
+                                                <th>Mobile No</th>
+                                                <th>Manager Name</th>
+                                                <th>Permanent Address</th>
+                                                <th>Opening Balance</th>
+                                                <th>Status</th>
+                                                <th>Manage</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbCmsType"></tbody>
+                                    </table>
 
                                 </div>
                                 <!-- /.card-body -->
-                                <div class="card-footer">
-                                    @if (Session["AddRight"] as String == "True")
-                                    {
-                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
-                                    }
-                                    else
-                                    {
-                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
-                                    }
-                                    <button type="button" class="btn btn-default float-right">Cancel</button>
-                                </div>
-                                <!-- /.card-footer -->
-                            </form>
-                        </div>
-                    }
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12">
-                    @if (Session["ViewRight"] as String == "True")
-                    {
-                        <div class="card">
-
-                            <!-- /.card-header -->
-                            <div class="card-body">
-
-                                <table id="example2" class="table table-bordered table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th>Sr #</th>
-                                            <th>Customer Name</th>
-                                            <th>Customer Type</th>
-                                            <th>Mobile No</th>
-                                            <th>Email Address</th>
-                                            <th>Permanent Address</th>
-                                            <th>Opening Balance</th>
-                                            <th>Status</th>
-                                            <th>Manage</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tbCmsType"></tbody>
-                                </table>
-
                             </div>
-                            <!-- /.card-body -->
-                        </div>
-                        <!-- /.card -->
-                        <!-- /.card -->
-                    }
+                            <!-- /.card -->
+                            <!-- /.card -->
+                        }
+                    </div>
+                    <!-- /.col -->
                 </div>
-                <!-- /.col -->
+                <!-- /.row -->
             </div>
-            <!-- /.row -->
-        </div>
-        <!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
-</div>
-@{
-    Html.RenderPartial("footer");
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+
+
+
 }
-<script>
+    @{
+        Html.RenderPartial("footer");
+    }
+    <script>
     function LoadData() {
 
             $.ajax({
@@ -205,7 +241,7 @@
                         html += '<td>' + item.CustomerName + '</td>';
                         html += '<td>' + item.CustomerTypeName + '</td>';
                         html += '<td>' + item.MobileNo + '</td>';
-                        html += '<td>' + item.EmailAddress + '</td>';
+                        html += '<td>' + item.KeyAccountManagerName + '</td>';
                         html += '<td>' + item.PermanentAddress + '</td>';
                         html += '<td>' + item.OpeningBalance + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
@@ -255,6 +291,9 @@
         $("#CustomerTypeId").change(function () {
             $("#CustomerTypeName").val($("#CustomerTypeId option:selected").text());
         }).change();
+        $("#KeyAccountManagerId").change(function () {
+            $("#KeyAccountManagerName").val($("#KeyAccountManagerId option:selected").text());
+        }).change();
 
 
         $body = $("body");
@@ -273,6 +312,15 @@
                 MobileNo: {
                     required: true
                 },
+                KeyAccountManagerId: {
+                    required: true
+                },
+                CustomerCode: {
+                    required: true
+                },
+                CustomerTypeId: {
+                    required: true
+                },
 
             },
             messages: {
@@ -281,6 +329,15 @@
                 },
                 MobileNo: {
                     required: "Please fill this field",
+                },
+                KeyAccountManagerId: {
+                    required: "Please select option",
+                },
+                CustomerCode: {
+                    required: "Please fill this field",
+                },
+                CustomerTypeId: {
+                    required: "Please select option",
                 },
 
             },
@@ -306,7 +363,7 @@
                             html += '<td>' + item.CustomerName + '</td>';
                             html += '<td>' + item.CustomerTypeName + '</td>';
                             html += '<td>' + item.MobileNo + '</td>';
-                            html += '<td>' + item.EmailAddress + '</td>';
+                            html += '<td>' + item.KeyAccountManagerName + '</td>';
                             html += '<td>' + item.PermanentAddress + '</td>';
                             html += '<td>' + item.OpeningBalance + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
@@ -366,7 +423,7 @@
                             html += '<td>' + item.CustomerName + '</td>';
                             html += '<td>' + item.CustomerTypeName + '</td>';
                             html += '<td>' + item.MobileNo + '</td>';
-                            html += '<td>' + item.EmailAddress + '</td>';
+                            html += '<td>' + item.KeyAccountManagerName + '</td>';
                             html += '<td>' + item.PermanentAddress + '</td>';
                             html += '<td>' + item.OpeningBalance + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
@@ -436,8 +493,12 @@
                         $("#TempAddress").val(item.TempAddress);
                         $("#PermanentAddress").val(item.PermanentAddress);
                         $("#OpeningBalance").val(item.OpeningBalance);
+                        $("#CustomerCode").val(item.CustomerCode);
+                        $("#ContactPerson").val(item.ContactPerson);
                         $("#CustomerTypeId").val(item.CustomerTypeId);
                         $("#CustomerTypeName").val(item.CustomerTypeName);
+                        $("#KeyAccountManagerId").val(item.KeyAccountManagerId);
+                        $("#KeyAccountManagerName").val(item.KeyAccountManagerName);
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
                         }
@@ -473,6 +534,8 @@
         }
     function Clearfields() {
         $('#CustomerName').val(null);
+        $('#CustomerCode').val(null);
+        $('#ContactPerson').val(null);
         $('#PhoneNo').val(null);
         $('#MobileNo').val(null);
         $('#EmailAddress').val(null);
@@ -481,8 +544,9 @@
         $('#OpeningBalance').val(null);
         $("#chkStatus").prop("checked", true);
         $('#btnSaveUpdate').text('Save');
-        $('#CustomerTypeId').val('-1');
+        $('#CustomerTypeId').val('');
+        $('#KeyAccountManagerId').val('');
     }
 
 
-</script>
+    </script>
