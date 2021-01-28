@@ -19,7 +19,6 @@ namespace InventoryBL
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_Ecomm_Index_lookup";
             ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
-
             objMSSQLDBHandler.Close();
             return ds;
         }

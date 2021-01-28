@@ -54,11 +54,12 @@
                                         <div class="col-sm-10">
                                             <input type="hidden" class="form-control" id="hdId" name="hdId">
                                             <input type="number" class="form-control" id="Amount" name="Amount" placeholder="Amount">
+                                            <span style="color:red" id="PAmount"></span>
 
                                         </div>
                                     </div>
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Package Duration<span style="color:red">*</span></label>
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Package Duration (Days)<span style="color:red">*</span></label>
                                         <div class="col-sm-10">
                                             <input type="number" class="form-control" id="PackageDuration" name="PackageDuration" placeholder="Package Duration">
                                             <span id="PD" style="color:red"></span>
@@ -106,7 +107,7 @@
 
 
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Status</label>
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Active</label>
                                         <div class="col-sm-10">
                                             <input checked type="checkbox" class="form-check-input" id="chkStatus" name="Status">
                                         </div>
@@ -146,7 +147,7 @@
                                         <tr>
                                             <th>Sr #</th>
                                             <th>Package Name </th>
-                                            <th>Package Duration</th>
+                                            <th>Package Duration(Days)</th>
                                             <th>Amount</th>
                                             <th>Status</th>
                                             <th>Manage</th>
@@ -278,7 +279,7 @@
     function EditRecord(Id) {
         
             $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
+            $("#hdHeading").text("Edit Package");
 
             $.ajax({
                 type: "GET",
@@ -486,6 +487,17 @@
         }
         else {
             $("#PD").html("");
+        }
+    });
+    $("#Amount").change(function () {
+        var amount = $("#Amount").val();
+        if (amount <= 0) {
+            $("#PAmount").html("Invalid Value");
+            $("#btnSaveUpdate").attr("disabled", true);
+        }
+        else {
+            $("#PAmount").html("");
+            $("#btnSaveUpdate").attr("disabled", false);
         }
     });
 

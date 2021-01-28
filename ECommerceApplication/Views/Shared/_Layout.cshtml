@@ -415,437 +415,448 @@
     @*<div id="preloader">
             <div class="spinner"> <img src="assets/images/image/preloader.gif" alt="Home"></div>
         </div>*@
-    
-<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
-                <header>
-                    <div class="top-header">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-xl-3 col-lg-2 my-auto d-none d-lg-block">
-                                    <div class="logo">
-                                        <a href="index.html" class="custom-logo-link" rel="home" aria-current="page">
-                                            <img width="512" height="114" src="~/assets/images/06/logo.png" class="custom-logo" alt="Sayara" sizes="(max-width: 512px) 100vw, 512px" />
+
+    <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+    <header>
+        <div class="top-header">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-3 col-lg-2 my-auto d-none d-lg-block">
+                        <div class="logo">
+                            <a href="index.html" class="custom-logo-link" rel="home" aria-current="page">
+                                <img width="512" height="114" src="~/assets/images/06/logo.png" class="custom-logo" alt="Sayara" sizes="(max-width: 512px) 100vw, 512px" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-xl-5 col-lg-4 my-auto d-none d-lg-block">
+                        <form class="ajax-search-form" action="https://themebing.com/wp/sayara/">
+                            <input type="text" name="s" id="keyword" placeholder="Search">
+                            <button type="submit"><i class="fa fa-search"></i></button>
+                            <input type="hidden" name="post_type" value="product" />
+                        </form>
+                        <div id="datafetch"></div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col my-auto">
+                        <div class="top-header-action">
+                            <div class="widget-header">
+                                @if (Session["UserId"] == null)
+                                {
+                            <div class="my-account-widget">
+                                <i class="fal fa-fw fa-user"></i>
+                                <div class="my-account-button">
+                                    <small>
+                                        Login here
+                                    </small>
+                                    <h5>My Account</h5>
+                                </div>
+                                <div class="my-account-content">
+                                    <div class="header-profile-login">
+                                        <h6 class="text-center">Log In to Your Account</h6>
+                                        <form name="loginform" id="loginform" action="~/Home/LoginProcess" method="post">
+                                            <p class="login-username">
+                                                <label for="user_login">Username or Email Address</label>
+                                                <input type="text" name="EmailAddress" id="EmailAddress" class="input" size="20" />
+                                            </p>
+                                            <p class="login-password">
+                                                <label for="user_pass">Password</label>
+                                                <input type="password" name="Password" id="Password" class="input" size="20" />
+                                            </p>
+
+                                            <p class="login-submit">
+                                                <input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Log In" />
+                                            </p>
+                                        </form> <a href="~/Home/Register">Register</a> <span class="mr-2 ml-2">|</span> <a href="my-account/lost-password/index.html" alt="Lost Password">
+                                            Lost Password
                                         </a>
                                     </div>
                                 </div>
-                                <div class="col-xl-5 col-lg-4 my-auto d-none d-lg-block">
-                                    <form class="ajax-search-form" action="https://themebing.com/wp/sayara/">
-                                        <input type="text" name="s" id="keyword" placeholder="Search">
-                                        <button type="submit"><i class="fa fa-search"></i></button>
-                                        <input type="hidden" name="post_type" value="product" />
-                                    </form>
-                                    <div id="datafetch"></div>
-                                </div>
-                                <div class="col-xl-2 col-lg-3 col my-auto">
-                                    <div class="top-header-action">
-                                        <div class="widget-header">
+                            </div> }
+                                        else
+                                        {
                                             <div class="my-account-widget">
-                                                <i class="fal fa-fw fa-user"></i>
-                                                <div class="my-account-button">
-                                                    <small>
-                                                        Login here
-                                                    </small>
-                                                    <h5>My Account</h5>
-                                                </div>
-                                                <div class="my-account-content">
-                                                    <div class="header-profile-login">
-                                                        <h6 class="text-center">Log In to Your Account</h6>
-                                                        <form name="loginform" id="loginform" action="https://themebing.com/wp/sayara/wp-login.php" method="post">
-                                                            <p class="login-username">
-                                                                <label for="user_login">Username or Email Address</label>
-                                                                <input type="text" name="log" id="user_login" class="input" value="" size="20" />
-                                                            </p>
-                                                            <p class="login-password">
-                                                                <label for="user_pass">Password</label>
-                                                                <input type="password" name="pwd" id="user_pass" class="input" value="" size="20" />
-                                                            </p>
-                                                            <p class="login-remember">
-                                                                <label>
-                                                                    <input name="rememberme" type="checkbox" id="rememberme" value="forever" /> Remember Me
-                                                                </label>
-                                                            </p>
-                                                            <p class="login-submit">
-                                                                <input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Log In" />
-                                                                <input type="hidden" name="redirect_to" value="https://themebing.com/wp/sayara/" />
-                                                            </p>
-                                                        </form> <a href="wp-signup.html?action=register">Register</a> <span class="mr-2 ml-2">|</span> <a href="my-account/lost-password/index.html" alt="Lost Password">
-                                                            Lost Password
-                                                        </a>
+                                                <img src="@Session["ProfilePicture"]" height="10" width="70" class="rounded-circle" />
+                                                    <div class="my-account-button">
+                                                        <small>
+                                                            User Name
+                                                        </small>
+                                                        <h5>@Session["UserName"]</h5>
                                                     </div>
-                                                </div>
-                                            </div>
-                                        </div>
+
+</div>
+                                        }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-3 col my-auto">
+                        <div class="top-header-action">
+                            <div class="widget-header">
+                                <div class="shopping-cart-widget">
+                                    <i class="fal fa-fw fa-cart-plus"></i>
+                                    <div class="shopping-cart-button">
+                                        <small>Shopping Cart</small>
+                                        <h5 class="subtotal">
+                                            <span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&#36;</span>0.00</bdi></span>
+                                        </h5>
                                     </div>
-                                </div>
-                                <div class="col-xl-2 col-lg-3 col my-auto">
-                                    <div class="top-header-action">
-                                        <div class="widget-header">
-                                            <div class="shopping-cart-widget">
-                                                <i class="fal fa-fw fa-cart-plus"></i>
-                                                <div class="shopping-cart-button">
-                                                    <small>Shopping Cart</small>
-                                                    <h5 class="subtotal">
-                                                        <span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">&#36;</span>0.00</bdi></span>
-                                                    </h5>
-                                                </div>
-                                                <div class="widget_shopping_cart_content"></div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <div class="widget_shopping_cart_content"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="site-header ">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-xl-3 my-auto">
-                                    <div class="departments-container">
-                                        <button class="departments-menu-button d-none d-xl-block"> <i class="fal fa-bars text-white"></i> <span>Shop By Category</span> </button>
-                                        <div class="departments-menu">
-                                            <ul id="menu-departments-menu" class="sayara-departments-mega-menu">
-                                                <li id="menu-item-454" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-454">
-                                                    <a href="product-category/engine-drivetrain/index.html" class="dropdown-mega-menu-toggle">Engine &amp; Drivetrain</a>
-                                                    <div class="mega-menu-content">
-                                                        <div data-elementor-type="page" data-elementor-id="778" class="elementor elementor-778" data-elementor-settings="[]">
-                                                            <div class="elementor-inner">
-                                                                <div class="elementor-section-wrap">
+                </div>
+            </div>
+        </div>
+        <div class="site-header ">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-3 my-auto">
+                        <div class="departments-container">
+                            <button class="departments-menu-button d-none d-xl-block"> <i class="fal fa-bars text-white"></i> <span>Shop By Category</span> </button>
+                            <div class="departments-menu">
+                                <ul id="menu-departments-menu" class="sayara-departments-mega-menu">
+                                    <li id="menu-item-454" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-454">
+                                        <a href="product-category/engine-drivetrain/index.html" class="dropdown-mega-menu-toggle">Engine &amp; Drivetrain</a>
+                                        <div class="mega-menu-content">
+                                            <div data-elementor-type="page" data-elementor-id="778" class="elementor elementor-778" data-elementor-settings="[]">
+                                                <div class="elementor-inner">
+                                                    <div class="elementor-section-wrap">
 
-                                                                </div>
-                                                            </div>
-                                                        </div>
                                                     </div>
-                                                    @if (ViewData["Index"] != null)
-                                                    {
-                                                        System.Data.DataSet dsIndexLookup = ViewData["Index"] as System.Data.DataSet;
-                                                        System.Data.DataTable dtBrands = dsIndexLookup.Tables[0];
-                                                        System.Data.DataTable dtCategory = dsIndexLookup.Tables[1];
-                                                if (dtCategory.Rows.Count > 0)
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @if (ViewData["Index"] != null)
+                                        {
+                                            System.Data.DataSet dsIndexLookup = ViewData["Index"] as System.Data.DataSet;
+                                            System.Data.DataTable dtBrands = dsIndexLookup.Tables[0];
+                                            System.Data.DataTable dtCategory = dsIndexLookup.Tables[1];
+                                            if (dtCategory.Rows.Count > 0)
+                                            {
+                                                foreach (System.Data.DataRow dr in dtCategory.Rows)
                                                 {
-                                                    foreach (System.Data.DataRow dr in dtCategory.Rows)
-                                                    {
-                                                        <li id="menu-item-459" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-459"><a href="">@dr["Name"]</a></li>
+                        <li id="menu-item-459" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-459"><a href="">@dr["Name"]</a></li>}
+                                        }
+                                    }
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-7 col-md-9 my-auto">
+                            <div class="primary-menu d-none d-lg-inline-block">
+                                <nav class="desktop-menu">
+                                    <ul id="menu-primary" class="menu">
+                                        <li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-13 current_page_item current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-246">
+                                            <a href="index.html">Home</a>
+                                            <ul class="sub-menu">
+                                                <li id="menu-item-18" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-13 current_page_item menu-item-18"><a href="index.html">Home 1</a></li>
+                                                <li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="home-2/index.html">Home 2</a></li>
+                                                <li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="home-3/index.html">Home 3</a></li>
+                                            </ul>
+                                        </li>
+                                        <li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-50">
+                                            <a href="shop/index.html">Shop</a>
+                                            <ul class="sub-menu">
+                                                <li id="menu-item-772" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-772"><a href="shop/index7740.html?shop_layout=full_width&amp;shop_columns=3">Full width</a></li>
+                                                <li id="menu-item-66" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-66"><a href="shop/index.html">Shop left sidebar</a></li>
+                                                <li id="menu-item-773" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-773"><a href="shop/index1527.html?shop_layout=right_sidebar">Shop right sidebar</a></li>
+                                                <li id="menu-item-67" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-67"><a href="cart/index.html">Cart</a></li>
+                                                <li id="menu-item-68" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-68"><a href="checkout/index.html">Checkout</a></li>
+                                            </ul>
+                                        </li>
+                                        <li id="menu-item-17" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17"><a href="blog/index.html">Blog</a></li>
+                                        <li id="menu-item-64" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-64"><a href="about-us/index.html">About Us</a></li>
+                                        <li id="menu-item-63" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-63"><a href="contact-us/index.html">Contact Us</a></li>
+                                        <li id="menu-item-52" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-52">
+                                            <a href="#">Pages</a>
+                                            <ul class="sub-menu">
+                                                <li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a href="my-account/index.html">Account</a></li>
+                                                <li id="menu-item-766" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-766"><a href="wishlist/index.html">Wishlist</a></li>
+                                                <li id="menu-item-509" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-509"><a href="terms-and-conditions/index.html">Terms And Conditions</a></li>
+                                                <li id="menu-item-61" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-61"><a href="faq/index.html">FAQ</a></li>
+                                                <li id="menu-item-65" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-65"><a href="404.html">404</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-3 p-0 text-right my-auto">
+                            <div class="header-btn d-none d-lg-block"> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        }
+        @RenderBody()
+        <footer id="colophon" class="site-footer">
+            <div class="footer-widgets">
+                <div class="container">
+                    <div class="row">
+                        <div class="widget_text col-xl-3 col-lg-4 col-md-6">
+                            <div id="custom_html-1" class="widget_text footer-widget widget_custom_html">
+                                <div class="textwidget custom-html-widget">
+                                    <a href="index.html" class="d-block mb-4" rel="home"><img width="220" src="~/assets/images/06/logo-alt.png" class="custom-logo" alt="AutoMax"></a>
+                                    <p class="mb-4">It is a long fact that a reader content a page when at its . The point of using Lorem Ipsum is that it has</p>
+                                    <div class="footer-social">
+                                        <ul class="mb-0">
+                                            <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                            <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                            <li><a href="#"><i class="fab fa-pinterest-p"></i></a></li>
+                                            <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-4 col-md-6">
+                            <div id="nav_menu-1" class="footer-widget widget_nav_menu">
+                                <h5 class="widget-title">Customer Services</h5>
+                                <div class="menu-customer-services-container">
+                                    <ul id="menu-customer-services" class="menu">
+                                        <li id="menu-item-70" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-70"><a href="contact-us/index.html">Contact Us</a></li>
+                                        <li id="menu-item-553" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-553"><a href="terms-and-conditions/index.html">Terms And Conditions</a></li>
+                                        <li id="menu-item-69" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-69"><a href="about-us/index.html">About Us</a></li>
+                                        <li id="menu-item-71" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-71"><a href="faq/index.html">FAQ</a></li>
+                                        <li id="menu-item-304" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-304"><a href="#">Delivery Information</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-4 col-md-6">
+                            <div id="sayara_recent_post-2" class="footer-widget widget_sayara_recent_post">
+                                <h5 class="widget-title">Recent Posts</h5>
+                                <ul class="sidebar-recent-post">
+                                    <li>
+                                        <div class="recent-post-thumb">
+                                            <a href="blog/2020/05/20/electric-cars-arent-pollution-free-they-have-to-get-their-energy-from-somewhere/index.html"> <img width="80" height="80" src="assets/images/06/automotive-car-coupe-dashboard-498694-80x80.jpg" class="attachment-sayara-80x80 size-sayara-80x80 wp-post-image" alt="" loading="lazy" srcset="https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-80x80.jpg 80w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-150x150.jpg 150w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-400x400.jpg 400w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-200x200.jpg 200w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-115x115.jpg 115w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-32x32.jpg 32w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-300x300.jpg 300w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-100x100.jpg 100w" sizes="(max-width: 80px) 100vw, 80px" /> </a>
+                                        </div>
+                                        <div class="recent-post-content">
+                                            <p> <a href="blog/2020/05/20/electric-cars-arent-pollution-free-they-have-to-get-their-energy-from-somewhere/index.html">Electric cars aren’t pollution-free; the</a></p> <span>May 20, 2020</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="recent-post-thumb">
+                                            <a href="blog/2020/05/19/you-can-know-or-not-know-how-a-car-runs-and-still-enjoy-riding-in-a-car/index.html"> <img width="80" height="80" src="assets/images/05/parked-white-coupe-during-night-3354648-80x80.jpg" class="attachment-sayara-80x80 size-sayara-80x80 wp-post-image" alt="" loading="lazy" srcset="https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-80x80.jpg 80w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-150x150.jpg 150w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-400x400.jpg 400w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-200x200.jpg 200w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-115x115.jpg 115w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-32x32.jpg 32w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-300x300.jpg 300w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-100x100.jpg 100w" sizes="(max-width: 80px) 100vw, 80px" /> </a>
+                                        </div>
+                                        <div class="recent-post-content">
+                                            <p> <a href="blog/2020/05/19/you-can-know-or-not-know-how-a-car-runs-and-still-enjoy-riding-in-a-car/index.html">You can know or not know how a car runs </a></p> <span>May 19, 2020</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-lg-4 col-md-6">
+                            <div id="text-1" class="footer-widget widget_text">
+                                <h5 class="widget-title">Newsletter</h5>
+                                <div class="textwidget">
+                                    <p class="mt-35 mb-30">Subscribe to our Newsletter and get bonuses for the next purchase</p>
+                                    <script>
+                                        (function () {
+                                            window.mc4wp = window.mc4wp || {
+                                                listeners: [],
+                                                forms: {
+                                                    on: function (evt, cb) {
+                                                        window.mc4wp.listeners.push({
+                                                            event: evt,
+                                                            callback: cb
+                                                        });
                                                     }
                                                 }
-                                                    }
-                                            </ul>
+                                            }
+                                        })();
+                                    </script>
+                                    <form id="mc4wp-form-1" class="mc4wp-form mc4wp-form-302" method="post" data-id="302" data-name="Newsletter">
+                                        <div class="mc4wp-form-fields">
+                                            <input type="email" name="EMAIL" placeholder="Your email address" required />
+                                            <input class="mt-3 pl-5 pr-5" type="submit" value="Sign up" />
                                         </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-7 col-md-9 my-auto">
-                                    <div class="primary-menu d-none d-lg-inline-block">
-                                        <nav class="desktop-menu">
-                                            <ul id="menu-primary" class="menu">
-                                                <li id="menu-item-246" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-13 current_page_item current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children menu-item-246">
-                                                    <a href="index.html">Home</a>
-                                                    <ul class="sub-menu">
-                                                        <li id="menu-item-18" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-13 current_page_item menu-item-18"><a href="index.html">Home 1</a></li>
-                                                        <li id="menu-item-245" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-245"><a href="home-2/index.html">Home 2</a></li>
-                                                        <li id="menu-item-244" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-244"><a href="home-3/index.html">Home 3</a></li>
-                                                    </ul>
-                                                </li>
-                                                <li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-50">
-                                                    <a href="shop/index.html">Shop</a>
-                                                    <ul class="sub-menu">
-                                                        <li id="menu-item-772" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-772"><a href="shop/index7740.html?shop_layout=full_width&amp;shop_columns=3">Full width</a></li>
-                                                        <li id="menu-item-66" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-66"><a href="shop/index.html">Shop left sidebar</a></li>
-                                                        <li id="menu-item-773" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-773"><a href="shop/index1527.html?shop_layout=right_sidebar">Shop right sidebar</a></li>
-                                                        <li id="menu-item-67" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-67"><a href="cart/index.html">Cart</a></li>
-                                                        <li id="menu-item-68" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-68"><a href="checkout/index.html">Checkout</a></li>
-                                                    </ul>
-                                                </li>
-                                                <li id="menu-item-17" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-17"><a href="blog/index.html">Blog</a></li>
-                                                <li id="menu-item-64" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-64"><a href="about-us/index.html">About Us</a></li>
-                                                <li id="menu-item-63" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-63"><a href="contact-us/index.html">Contact Us</a></li>
-                                                <li id="menu-item-52" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-52">
-                                                    <a href="#">Pages</a>
-                                                    <ul class="sub-menu">
-                                                        <li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a href="my-account/index.html">Account</a></li>
-                                                        <li id="menu-item-766" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-766"><a href="wishlist/index.html">Wishlist</a></li>
-                                                        <li id="menu-item-509" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-509"><a href="terms-and-conditions/index.html">Terms And Conditions</a></li>
-                                                        <li id="menu-item-61" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-61"><a href="faq/index.html">FAQ</a></li>
-                                                        <li id="menu-item-65" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-65"><a href="404.html">404</a></li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </nav>
-                                    </div>
-                                </div>
-                                <div class="col-xl-2 col-md-3 p-0 text-right my-auto">
-                                    <div class="header-btn d-none d-lg-block"> </div>
+                                        <label style="display: none !important;">
+                                            Leave this field empty if you"re human:
+                                            <input type="text" name="_mc4wp_honeypot" value="" tabindex="-1" autocomplete="off" />
+                                        </label>
+                                        <input type="hidden" name="_mc4wp_timestamp" value="1609245574" />
+                                        <input type="hidden" name="_mc4wp_form_id" value="302" />
+                                        <input type="hidden" name="_mc4wp_form_element_id" value="mc4wp-form-1" />
+                                        <div class="mc4wp-response"></div>
+                                    </form>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </header>
-    }
-                                @RenderBody()
-                                                <footer id="colophon" class="site-footer">
-                                                    <div class="footer-widgets">
-                                                        <div class="container">
-                                                            <div class="row">
-                                                                <div class="widget_text col-xl-3 col-lg-4 col-md-6">
-                                                                    <div id="custom_html-1" class="widget_text footer-widget widget_custom_html">
-                                                                        <div class="textwidget custom-html-widget">
-                                                                            <a href="index.html" class="d-block mb-4" rel="home"><img width="220" src="~/assets/images/06/logo-alt.png" class="custom-logo" alt="AutoMax"></a>
-                                                                            <p class="mb-4">It is a long fact that a reader content a page when at its . The point of using Lorem Ipsum is that it has</p>
-                                                                            <div class="footer-social">
-                                                                                <ul class="mb-0">
-                                                                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                                                                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
-                                                                                    <li><a href="#"><i class="fab fa-pinterest-p"></i></a></li>
-                                                                                    <li><a href="#"><i class="fab fa-linkedin"></i></a></li>
-                                                                                </ul>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-xl-3 col-lg-4 col-md-6">
-                                                                    <div id="nav_menu-1" class="footer-widget widget_nav_menu">
-                                                                        <h5 class="widget-title">Customer Services</h5>
-                                                                        <div class="menu-customer-services-container">
-                                                                            <ul id="menu-customer-services" class="menu">
-                                                                                <li id="menu-item-70" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-70"><a href="contact-us/index.html">Contact Us</a></li>
-                                                                                <li id="menu-item-553" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-553"><a href="terms-and-conditions/index.html">Terms And Conditions</a></li>
-                                                                                <li id="menu-item-69" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-69"><a href="about-us/index.html">About Us</a></li>
-                                                                                <li id="menu-item-71" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-71"><a href="faq/index.html">FAQ</a></li>
-                                                                                <li id="menu-item-304" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-304"><a href="#">Delivery Information</a></li>
-                                                                            </ul>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-xl-3 col-lg-4 col-md-6">
-                                                                    <div id="sayara_recent_post-2" class="footer-widget widget_sayara_recent_post">
-                                                                        <h5 class="widget-title">Recent Posts</h5>
-                                                                        <ul class="sidebar-recent-post">
-                                                                            <li>
-                                                                                <div class="recent-post-thumb">
-                                                                                    <a href="blog/2020/05/20/electric-cars-arent-pollution-free-they-have-to-get-their-energy-from-somewhere/index.html"> <img width="80" height="80" src="assets/images/06/automotive-car-coupe-dashboard-498694-80x80.jpg" class="attachment-sayara-80x80 size-sayara-80x80 wp-post-image" alt="" loading="lazy" srcset="https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-80x80.jpg 80w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-150x150.jpg 150w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-400x400.jpg 400w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-200x200.jpg 200w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-115x115.jpg 115w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-32x32.jpg 32w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-300x300.jpg 300w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/automotive-car-coupe-dashboard-498694-100x100.jpg 100w" sizes="(max-width: 80px) 100vw, 80px" /> </a>
-                                                                                </div>
-                                                                                <div class="recent-post-content">
-                                                                                    <p> <a href="blog/2020/05/20/electric-cars-arent-pollution-free-they-have-to-get-their-energy-from-somewhere/index.html">Electric cars aren’t pollution-free; the</a></p> <span>May 20, 2020</span>
-                                                                                </div>
-                                                                            </li>
-                                                                            <li>
-                                                                                <div class="recent-post-thumb">
-                                                                                    <a href="blog/2020/05/19/you-can-know-or-not-know-how-a-car-runs-and-still-enjoy-riding-in-a-car/index.html"> <img width="80" height="80" src="assets/images/05/parked-white-coupe-during-night-3354648-80x80.jpg" class="attachment-sayara-80x80 size-sayara-80x80 wp-post-image" alt="" loading="lazy" srcset="https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-80x80.jpg 80w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-150x150.jpg 150w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-400x400.jpg 400w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-200x200.jpg 200w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-115x115.jpg 115w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-32x32.jpg 32w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-300x300.jpg 300w, https://themebing.com/wp/sayara/wp-content/uploads/2020/05/parked-white-coupe-during-night-3354648-100x100.jpg 100w" sizes="(max-width: 80px) 100vw, 80px" /> </a>
-                                                                                </div>
-                                                                                <div class="recent-post-content">
-                                                                                    <p> <a href="blog/2020/05/19/you-can-know-or-not-know-how-a-car-runs-and-still-enjoy-riding-in-a-car/index.html">You can know or not know how a car runs </a></p> <span>May 19, 2020</span>
-                                                                                </div>
-                                                                            </li>
-                                                                        </ul>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-xl-3 col-lg-4 col-md-6">
-                                                                    <div id="text-1" class="footer-widget widget_text">
-                                                                        <h5 class="widget-title">Newsletter</h5>
-                                                                        <div class="textwidget">
-                                                                            <p class="mt-35 mb-30">Subscribe to our Newsletter and get bonuses for the next purchase</p>
-                                                                            <script>
-                                                                                (function () {
-                                                                                    window.mc4wp = window.mc4wp || {
-                                                                                        listeners: [],
-                                                                                        forms: {
-                                                                                            on: function (evt, cb) {
-                                                                                                window.mc4wp.listeners.push({
-                                                                                                    event: evt,
-                                                                                                    callback: cb
-                                                                                                });
-                                                                                            }
-                                                                                        }
-                                                                                    }
-                                                                                })();
-                                                                            </script>
-                                                                            <form id="mc4wp-form-1" class="mc4wp-form mc4wp-form-302" method="post" data-id="302" data-name="Newsletter">
-                                                                                <div class="mc4wp-form-fields">
-                                                                                    <input type="email" name="EMAIL" placeholder="Your email address" required />
-                                                                                    <input class="mt-3 pl-5 pr-5" type="submit" value="Sign up" />
-                                                                                </div>
-                                                                                <label style="display: none !important;">
-                                                                                    Leave this field empty if you"re human:
-                                                                                    <input type="text" name="_mc4wp_honeypot" value="" tabindex="-1" autocomplete="off" />
-                                                                                </label>
-                                                                                <input type="hidden" name="_mc4wp_timestamp" value="1609245574" />
-                                                                                <input type="hidden" name="_mc4wp_form_id" value="302" />
-                                                                                <input type="hidden" name="_mc4wp_form_element_id" value="mc4wp-form-1" />
-                                                                                <div class="mc4wp-response"></div>
-                                                                            </form>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="copyright-bar">
-                                                        <div class="container">
-                                                            <div class="row justify-content-center">
-                                                                <div class="col-sm-7 text-left">
-                                                                    <p> Copyright © 2020 Sayara All Rights Reserved.</p>
-                                                                </div>
-                                                                <div class="col-sm-5 currency-footer"> <img src="~/assets/images/05/mastercard.png" alt=""> <img src="~/assets/images/05/visa.png" alt=""> <img src="~/assets/images/05/jcb.png" alt=""> <img src="~/assets/images/05/discover.png" alt=""> <img src="~/assets/images/05/paypal.png" alt=""></div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </footer>
-                                                                <div id="backtotop"><i class="fal fa-lg fa-arrow-up"></i></div>
-                                                                                <script>
-                                                                                    (function () {
-                                                                                        function maybePrefixUrlField() {
-                                                                                            if (this.value.trim() !== "" && this.value.indexOf("http") !== 0) {
-                                                                                                this.value = "http://" + this.value;
-                                                                                            }
-                                                                                        }
-                                                                                        var urlFields = document.querySelectorAll(".mc4wp-form input[type="url"]");
-                                                                                        if (urlFields) {
-                                                                                            for (var j = 0; j < urlFields.length; j++) {
-                                                                                                urlFields[j].addEventListener("blur", maybePrefixUrlField);
-                                                                                            }
-                                                                                        }
-                                                                                    })();
-                                                                                </script>
-                                                                                                <script type="text/javascript">
-                                                                                                    (function () {
-                                                                                                        var c = document.body.className;
-                                                                                                        c = c.replace(/woocommerce-no-js/, "woocommerce-js");
-                                                                                                        document.body.className = c;
-                                                                                                    })()
-                                                                                                </script>
-                                                                                                                <link data-optimized="1" rel="stylesheet" id="elementor-post-778-css" href="~/assets/css/fcc7ebd79.css?8cb17" type="text/css" media="all" />
-                                                                                                                                <link data-optimized="1" rel="stylesheet" id="elementor-post-780-css" href="~/assets/css/ae0132947.css?ad447" type="text/css" media="all" />
-                                                                                                                                                <link data-optimized="1" rel="stylesheet" id="elementor-post-788-css" href="~/assets/css/069faaa30.css?9abe5" type="text/css" media="all" />
-                                                                                                                                                                <link data-optimized="1" rel="stylesheet" id="elementor-post-789-css" href="~/assets/css/51d6c0a4f.css?7949f" type="text/css" media="all" />
-                                                                                                                                                                                <link data-optimized="1" rel="stylesheet" id="elementor-post-790-css" href="~/assets/css/4f49c5de5.css?ce8ab" type="text/css" media="all" />
-                                                                                                                                                                                                <script type="text/javascript" id="jquery-yith-wcwl-js-extra">
-                                                                                                                                                                                                    var yith_wcwl_l10n = {
-                                                                                                                                                                                                        "ajax_url": "\/wp\/sayara\/wp-admin\/admin-ajax.php",
-                                                                                                                                                                                                        "redirect_to_cart": "no",
-                                                                                                                                                                                                        "multi_wishlist": "",
-                                                                                                                                                                                                        "hide_add_button": "1",
-                                                                                                                                                                                                        "enable_ajax_loading": "",
-                                                                                                                                                                                                        "ajax_loader_url": "https:\/\/themebing.com\/wp\/sayara\/wp-content\/plugins\/yith-woocommerce-wishlist\/assets\/images\/ajax-loader-alt.svg",
-                                                                                                                                                                                                        "remove_from_wishlist_after_add_to_cart": "1",
-                                                                                                                                                                                                        "is_wishlist_responsive": "1",
-                                                                                                                                                                                                        "time_to_close_prettyphoto": "3000",
-                                                                                                                                                                                                        "fragments_index_glue": ".",
-                                                                                                                                                                                                        "reload_on_found_variation": "1",
-                                                                                                                                                                                                        "labels": {
-                                                                                                                                                                                                            "cookie_disabled": "We are sorry, but this feature is available only if cookies on your browser are enabled.",
-                                                                                                                                                                                                            "added_to_cart_message": "<div class=\"woocommerce-notices-wrapper\"><div class=\"woocommerce-message\" role=\"alert\">Product added to cart successfully<\/div><\/div>"
-                                                                                                                                                                                                        },
-                                                                                                                                                                                                        "actions": {
-                                                                                                                                                                                                            "add_to_wishlist_action": "add_to_wishlist",
-                                                                                                                                                                                                            "remove_from_wishlist_action": "remove_from_wishlist",
-                                                                                                                                                                                                            "reload_wishlist_and_adding_elem_action": "reload_wishlist_and_adding_elem",
-                                                                                                                                                                                                            "load_mobile_action": "load_mobile",
-                                                                                                                                                                                                            "delete_item_action": "delete_item",
-                                                                                                                                                                                                            "save_title_action": "save_title",
-                                                                                                                                                                                                            "save_privacy_action": "save_privacy",
-                                                                                                                                                                                                            "load_fragments": "load_fragments"
-                                                                                                                                                                                                        }
-                                                                                                                                                                                                    };
-                                                                                                                                                                                                </script>
-                                                                                                                                                                                                                <script type="text/javascript" id="contact-form-7-js-extra">
-                                                                                                                                                                                                                    var wpcf7 = {
-                                                                                                                                                                                                                        "apiSettings": {
-                                                                                                                                                                                                                            "root": "https:\/\/themebing.com\/wp\/sayara\/wp-json\/contact-form-7\/v1",
-                                                                                                                                                                                                                            "namespace": "contact-form-7\/v1"
-                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                    };
-                                                                                                                                                                                                                </script>
-                                                                                                                                                                                                                                <script type="text/javascript" id="sayara-main-js-extra">
-                                                                                                                                                                                                                                    var sayaraAjaxUrlObj = {
-                                                                                                                                                                                                                                        "ajaxurl": "https:\/\/themebing.com\/wp\/sayara\/wp-admin\/admin-ajax.php"
-                                                                                                                                                                                                                                    };
-                                                                                                                                                                                                                                </script>
-                                                                                                                                                                                                                                                <script type="text/javascript" id="sayara-plugin-js-extra">
-                                                                                                                                                                                                                                                    var sayaraPluginAjaxObj = {
-                                                                                                                                                                                                                                                        "ajaxurl": "https:\/\/themebing.com\/wp\/sayara\/wp-admin\/admin-ajax.php"
-                                                                                                                                                                                                                                                    };
-                                                                                                                                                                                                                                                </script>
-                                                                                                                                                                                                                                                                <script type="text/javascript" id="wc-add-to-cart-js-extra">
-                                                                                                                                                                                                                                                                    var wc_add_to_cart_params = {
-                                                                                                                                                                                                                                                                        "ajax_url": "\/wp\/sayara\/wp-admin\/admin-ajax.php",
-                                                                                                                                                                                                                                                                        "wc_ajax_url": "\/wp\/sayara\/?wc-ajax=%%endpoint%%",
-                                                                                                                                                                                                                                                                        "i18n_view_cart": "View cart",
-                                                                                                                                                                                                                                                                        "cart_url": "https:\/\/themebing.com\/wp\/sayara\/cart\/",
-                                                                                                                                                                                                                                                                        "is_cart": "",
-                                                                                                                                                                                                                                                                        "cart_redirect_after_add": "no"
-                                                                                                                                                                                                                                                                    };
-                                                                                                                                                                                                                                                                </script>
-                                                                                                                                                                                                                                                                                <script type="text/javascript" id="woocommerce-js-extra">
-                                                                                                                                                                                                                                                                                    var woocommerce_params = {
-                                                                                                                                                                                                                                                                                        "ajax_url": "\/wp\/sayara\/wp-admin\/admin-ajax.php",
-                                                                                                                                                                                                                                                                                        "wc_ajax_url": "\/wp\/sayara\/?wc-ajax=%%endpoint%%"
-                                                                                                                                                                                                                                                                                    };
-                                                                                                                                                                                                                                                                                </script>
-                                                                                                                                                                                                                                                                                                <script type="text/javascript" id="wc-cart-fragments-js-extra">
-                                                                                                                                                                                                                                                                                                    var wc_cart_fragments_params = {
-                                                                                                                                                                                                                                                                                                        "ajax_url": "\/wp\/sayara\/wp-admin\/admin-ajax.php",
-                                                                                                                                                                                                                                                                                                        "wc_ajax_url": "\/wp\/sayara\/?wc-ajax=%%endpoint%%",
-                                                                                                                                                                                                                                                                                                        "cart_hash_key": "wc_cart_hash_92e1f605aab284e25e771830504b7fd9",
-                                                                                                                                                                                                                                                                                                        "fragment_name": "wc_fragments_92e1f605aab284e25e771830504b7fd9",
-                                                                                                                                                                                                                                                                                                        "request_timeout": "5000"
-                                                                                                                                                                                                                                                                                                    };
-                                                                                                                                                                                                                                                                                                </script>
-                                                                                                                                                                                                                                                                                                                <script type="text/javascript" id="elementor-frontend-js-before">
-                                                                                                                                                                                                                                                                                                                    var elementorFrontendConfig = {
-                                                                                                                                                                                                                                                                                                                        "environmentMode": {
-                                                                                                                                                                                                                                                                                                                            "edit": false,
-                                                                                                                                                                                                                                                                                                                            "wpPreview": false
-                                                                                                                                                                                                                                                                                                                        },
-                                                                                                                                                                                                                                                                                                                        "i18n": {
-                                                                                                                                                                                                                                                                                                                            "shareOnFacebook": "Share on Facebook",
-                                                                                                                                                                                                                                                                                                                            "shareOnTwitter": "Share on Twitter",
-                                                                                                                                                                                                                                                                                                                            "pinIt": "Pin it",
-                                                                                                                                                                                                                                                                                                                            "download": "Download",
-                                                                                                                                                                                                                                                                                                                            "downloadImage": "Download image",
-                                                                                                                                                                                                                                                                                                                            "fullscreen": "Fullscreen",
-                                                                                                                                                                                                                                                                                                                            "zoom": "Zoom",
-                                                                                                                                                                                                                                                                                                                            "share": "Share",
-                                                                                                                                                                                                                                                                                                                            "playVideo": "Play Video",
-                                                                                                                                                                                                                                                                                                                            "previous": "Previous",
-                                                                                                                                                                                                                                                                                                                            "next": "Next",
-                                                                                                                                                                                                                                                                                                                            "close": "Close"
-                                                                                                                                                                                                                                                                                                                        },
-                                                                                                                                                                                                                                                                                                                        "is_rtl": false,
-                                                                                                                                                                                                                                                                                                                        "breakpoints": {
-                                                                                                                                                                                                                                                                                                                            "xs": 0,
-                                                                                                                                                                                                                                                                                                                            "sm": 480,
-                                                                                                                                                                                                                                                                                                                            "md": 768,
-                                                                                                                                                                                                                                                                                                                            "lg": 1025,
-                                                                                                                                                                                                                                                                                                                            "xl": 1440,
-                                                                                                                                                                                                                                                                                                                            "xxl": 1600
-                                                                                                                                                                                                                                                                                                                        },
-                                                                                                                                                                                                                                                                                                                        "version": "3.0.15",
-                                                                                                                                                                                                                                                                                                                        "is_static": false,
-                                                                                                                                                                                                                                                                                                                        "legacyMode": {
-                                                                                                                                                                                                                                                                                                                            "elementWrappers": true
-                                                                                                                                                                                                                                                                                                                        },
-                                                                                                                                                                                                                                                                                                                        "urls": {
-                                                                                                                                                                                                                                                                                                                            "assets": "https:\/\/themebing.com\/wp\/sayara\/wp-content\/plugins\/elementor\/assets\/"
-                                                                                                                                                                                                                                                                                                                        },
-                                                                                                                                                                                                                                                                                                                        "settings": {
-                                                                                                                                                                                                                                                                                                                            "page": [],
-                                                                                                                                                                                                                                                                                                                            "editorPreferences": []
-                                                                                                                                                                                                                                                                                                                        },
-                                                                                                                                                                                                                                                                                                                        "kit": {
-                                                                                                                                                                                                                                                                                                                            "global_image_lightbox": "yes",
-                                                                                                                                                                                                                                                                                                                            "lightbox_enable_counter": "yes",
-                                                                                                                                                                                                                                                                                                                            "lightbox_enable_fullscreen": "yes",
-                                                                                                                                                                                                                                                                                                                            "lightbox_enable_zoom": "yes",
-                                                                                                                                                                                                                                                                                                                            "lightbox_enable_share": "yes",
-                                                                                                                                                                                                                                                                                                                            "lightbox_title_src": "title",
-                                                                                                                                                                                                                                                                                                                            "lightbox_description_src": "description"
-                                                                                                                                                                                                                                                                                                                        },
-                                                                                                                                                                                                                                                                                                                        "post": {
-                                                                                                                                                                                                                                                                                                                            "id": 13,
-                                                                                                                                                                                                                                                                                                                            "title": "Sayara%20%E2%80%93%20Auto%20Parts%20Store%20WordPress%20Theme",
-                                                                                                                                                                                                                                                                                                                            "excerpt": "",
-                                                                                                                                                                                                                                                                                                                            "featuredImage": false
-                                                                                                                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                                                                                                                    };
-                                                                                                                                                                                                                                                                                                                </script>
-                                                                                                                                                                                                                                                                                                                                <script data-optimized="1" src="~/assets/js/b182634c3.js?cf983" defer></script>
-                                                                                                                                                                                                                                                                                                                                            </body>
+                </div>
+            </div>
+            <div class="copyright-bar">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-sm-7 text-left">
+                            <p> Copyright © 2020 Sayara All Rights Reserved.</p>
+                        </div>
+                        <div class="col-sm-5 currency-footer"> <img src="~/assets/images/05/mastercard.png" alt=""> <img src="~/assets/images/05/visa.png" alt=""> <img src="~/assets/images/05/jcb.png" alt=""> <img src="~/assets/images/05/discover.png" alt=""> <img src="~/assets/images/05/paypal.png" alt=""></div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <div id="backtotop"><i class="fal fa-lg fa-arrow-up"></i></div>
+        <script>
+            (function () {
+                function maybePrefixUrlField() {
+                    if (this.value.trim() !== "" && this.value.indexOf("http") !== 0) {
+                        this.value = "http://" + this.value;
+                    }
+                }
+                var urlFields = document.querySelectorAll(".mc4wp-form input[type="url"]");
+                if (urlFields) {
+                    for (var j = 0; j < urlFields.length; j++) {
+                        urlFields[j].addEventListener("blur", maybePrefixUrlField);
+                    }
+                }
+            })();
+        </script>
+        <script type="text/javascript">
+            (function () {
+                var c = document.body.className;
+                c = c.replace(/woocommerce-no-js/, "woocommerce-js");
+                document.body.className = c;
+            })()
+        </script>
+        <link data-optimized="1" rel="stylesheet" id="elementor-post-778-css" href="~/assets/css/fcc7ebd79.css?8cb17" type="text/css" media="all" />
+        <link data-optimized="1" rel="stylesheet" id="elementor-post-780-css" href="~/assets/css/ae0132947.css?ad447" type="text/css" media="all" />
+        <link data-optimized="1" rel="stylesheet" id="elementor-post-788-css" href="~/assets/css/069faaa30.css?9abe5" type="text/css" media="all" />
+        <link data-optimized="1" rel="stylesheet" id="elementor-post-789-css" href="~/assets/css/51d6c0a4f.css?7949f" type="text/css" media="all" />
+        <link data-optimized="1" rel="stylesheet" id="elementor-post-790-css" href="~/assets/css/4f49c5de5.css?ce8ab" type="text/css" media="all" />
+        <script type="text/javascript" id="jquery-yith-wcwl-js-extra">
+            var yith_wcwl_l10n = {
+                "ajax_url": "\/wp\/sayara\/wp-admin\/admin-ajax.php",
+                "redirect_to_cart": "no",
+                "multi_wishlist": "",
+                "hide_add_button": "1",
+                "enable_ajax_loading": "",
+                "ajax_loader_url": "https:\/\/themebing.com\/wp\/sayara\/wp-content\/plugins\/yith-woocommerce-wishlist\/assets\/images\/ajax-loader-alt.svg",
+                "remove_from_wishlist_after_add_to_cart": "1",
+                "is_wishlist_responsive": "1",
+                "time_to_close_prettyphoto": "3000",
+                "fragments_index_glue": ".",
+                "reload_on_found_variation": "1",
+                "labels": {
+                    "cookie_disabled": "We are sorry, but this feature is available only if cookies on your browser are enabled.",
+                    "added_to_cart_message": "<div class=\"woocommerce-notices-wrapper\"><div class=\"woocommerce-message\" role=\"alert\">Product added to cart successfully<\/div><\/div>"
+                },
+                "actions": {
+                    "add_to_wishlist_action": "add_to_wishlist",
+                    "remove_from_wishlist_action": "remove_from_wishlist",
+                    "reload_wishlist_and_adding_elem_action": "reload_wishlist_and_adding_elem",
+                    "load_mobile_action": "load_mobile",
+                    "delete_item_action": "delete_item",
+                    "save_title_action": "save_title",
+                    "save_privacy_action": "save_privacy",
+                    "load_fragments": "load_fragments"
+                }
+            };
+        </script>
+        <script type="text/javascript" id="contact-form-7-js-extra">
+            var wpcf7 = {
+                "apiSettings": {
+                    "root": "https:\/\/themebing.com\/wp\/sayara\/wp-json\/contact-form-7\/v1",
+                    "namespace": "contact-form-7\/v1"
+                }
+            };
+        </script>
+        <script type="text/javascript" id="sayara-main-js-extra">
+            var sayaraAjaxUrlObj = {
+                "ajaxurl": "https:\/\/themebing.com\/wp\/sayara\/wp-admin\/admin-ajax.php"
+            };
+        </script>
+        <script type="text/javascript" id="sayara-plugin-js-extra">
+            var sayaraPluginAjaxObj = {
+                "ajaxurl": "https:\/\/themebing.com\/wp\/sayara\/wp-admin\/admin-ajax.php"
+            };
+        </script>
+        <script type="text/javascript" id="wc-add-to-cart-js-extra">
+            var wc_add_to_cart_params = {
+                "ajax_url": "\/wp\/sayara\/wp-admin\/admin-ajax.php",
+                "wc_ajax_url": "\/wp\/sayara\/?wc-ajax=%%endpoint%%",
+                "i18n_view_cart": "View cart",
+                "cart_url": "https:\/\/themebing.com\/wp\/sayara\/cart\/",
+                "is_cart": "",
+                "cart_redirect_after_add": "no"
+            };
+        </script>
+        <script type="text/javascript" id="woocommerce-js-extra">
+            var woocommerce_params = {
+                "ajax_url": "\/wp\/sayara\/wp-admin\/admin-ajax.php",
+                "wc_ajax_url": "\/wp\/sayara\/?wc-ajax=%%endpoint%%"
+            };
+        </script>
+        <script type="text/javascript" id="wc-cart-fragments-js-extra">
+            var wc_cart_fragments_params = {
+                "ajax_url": "\/wp\/sayara\/wp-admin\/admin-ajax.php",
+                "wc_ajax_url": "\/wp\/sayara\/?wc-ajax=%%endpoint%%",
+                "cart_hash_key": "wc_cart_hash_92e1f605aab284e25e771830504b7fd9",
+                "fragment_name": "wc_fragments_92e1f605aab284e25e771830504b7fd9",
+                "request_timeout": "5000"
+            };
+        </script>
+        <script type="text/javascript" id="elementor-frontend-js-before">
+            var elementorFrontendConfig = {
+                "environmentMode": {
+                    "edit": false,
+                    "wpPreview": false
+                },
+                "i18n": {
+                    "shareOnFacebook": "Share on Facebook",
+                    "shareOnTwitter": "Share on Twitter",
+                    "pinIt": "Pin it",
+                    "download": "Download",
+                    "downloadImage": "Download image",
+                    "fullscreen": "Fullscreen",
+                    "zoom": "Zoom",
+                    "share": "Share",
+                    "playVideo": "Play Video",
+                    "previous": "Previous",
+                    "next": "Next",
+                    "close": "Close"
+                },
+                "is_rtl": false,
+                "breakpoints": {
+                    "xs": 0,
+                    "sm": 480,
+                    "md": 768,
+                    "lg": 1025,
+                    "xl": 1440,
+                    "xxl": 1600
+                },
+                "version": "3.0.15",
+                "is_static": false,
+                "legacyMode": {
+                    "elementWrappers": true
+                },
+                "urls": {
+                    "assets": "https:\/\/themebing.com\/wp\/sayara\/wp-content\/plugins\/elementor\/assets\/"
+                },
+                "settings": {
+                    "page": [],
+                    "editorPreferences": []
+                },
+                "kit": {
+                    "global_image_lightbox": "yes",
+                    "lightbox_enable_counter": "yes",
+                    "lightbox_enable_fullscreen": "yes",
+                    "lightbox_enable_zoom": "yes",
+                    "lightbox_enable_share": "yes",
+                    "lightbox_title_src": "title",
+                    "lightbox_description_src": "description"
+                },
+                "post": {
+                    "id": 13,
+                    "title": "Sayara%20%E2%80%93%20Auto%20Parts%20Store%20WordPress%20Theme",
+                    "excerpt": "",
+                    "featuredImage": false
+                }
+            };
+        </script>
+        <script data-optimized="1" src="~/assets/js/b182634c3.js?cf983" defer></script>
+        <script src="~/plugins/jquery-validation/jquery.validate.min.js"></script>
+        <script src="~/plugins/jquery-validation/additional-methods.min.js"></script>
+    </body>
 </html>

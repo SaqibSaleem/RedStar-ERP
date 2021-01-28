@@ -188,9 +188,9 @@ namespace CommercialZoneBL
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
                         PackageName = dr["PackageName"].ToString(),
-                        PackageId =Convert.ToInt32(dr["PackageName"].ToString()),
+                        PackageId =Convert.ToInt32(dr["PackageId"].ToString()),
                         VendorName = dr["VendorName"].ToString(),
-                        VendorId = Convert.ToInt32(dr["VendorName"].ToString()),
+                        VendorId = Convert.ToInt32(dr["VendorId"].ToString()),
                         PackageDuration = Convert.ToInt32(dr["PackageDuration"].ToString()),
                         PackageAmount = Convert.ToDouble(dr["PackageAmount"].ToString()),
                         StartDate = Convert.ToDateTime(dr["VendorName"].ToString()),

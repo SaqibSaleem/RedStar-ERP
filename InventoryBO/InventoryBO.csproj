@@ -93,6 +93,7 @@
     <Compile Include="StoreRequisitionIssueItemBO.cs" />
     <Compile Include="TagBO.cs" />
     <Compile Include="UnitBO.cs" />
+    <Compile Include="UserBO.cs" />
     <Compile Include="VehicleBO.cs" />
     <Compile Include="VendorBO.cs" />
     <Compile Include="VendorPaymentBO.cs" />
