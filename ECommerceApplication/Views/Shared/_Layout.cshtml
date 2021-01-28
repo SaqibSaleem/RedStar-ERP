@@ -415,11 +415,7 @@
     @*<div id="preloader">
             <div class="spinner"> <img src="assets/images/image/preloader.gif" alt="Home"></div>
         </div>*@
-    @if (ViewData["Index"] != null)
-    {
-        System.Data.DataSet dsIndexLookup = ViewData["Index"] as System.Data.DataSet;
-        System.Data.DataTable dtBrands = dsIndexLookup.Tables[0];
-        System.Data.DataTable dtCategory = dsIndexLookup.Tables[1];
+    
 <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
                 <header>
                     <div class="top-header">
@@ -519,63 +515,19 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </li>
-                                                @*<li id="menu-item-455" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-455">
-            <a href="product-category/headlights-lighting/index.html" class="dropdown-mega-menu-toggle">Headlights &amp; Lighting</a>
-            <div class="mega-menu-content">
-                <div data-elementor-type="page" data-elementor-id="780" class="elementor elementor-780" data-elementor-settings="[]">
-                    <div class="elementor-inner">
-                        <div class="elementor-section-wrap">
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </li>
-        <li id="menu-item-456" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-456">
-            <a href="product-category/tools-garage/index.html" class="dropdown-mega-menu-toggle">Tools &amp; Garage</a>
-            <div class="mega-menu-content">
-                <div data-elementor-type="page" data-elementor-id="788" class="elementor elementor-788" data-elementor-settings="[]">
-                    <div class="elementor-inner">
-                        <div class="elementor-section-wrap">
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </li>
-        <li id="menu-item-457" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-457">
-            <a href="product-category/body-parts/index.html" class="dropdown-mega-menu-toggle">Body Parts</a>
-            <div class="mega-menu-content">
-                <div data-elementor-type="page" data-elementor-id="789" class="elementor elementor-789" data-elementor-settings="[]">
-                    <div class="elementor-inner">
-                        <div class="elementor-section-wrap">
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </li>
-        <li id="menu-item-458" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-458">
-            <a href="product-category/interior-parts/consoles-organizers/index.html" class="dropdown-mega-menu-toggle">Consoles &amp; Organizers</a>
-            <div class="mega-menu-content">
-                <div data-elementor-type="page" data-elementor-id="790" class="elementor elementor-790" data-elementor-settings="[]">
-                    <div class="elementor-inner">
-                        <div class="elementor-section-wrap">
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </li>*@
-                                                @if (dtCategory.Rows.Count > 0)
+                                                    @if (ViewData["Index"] != null)
+                                                    {
+                                                        System.Data.DataSet dsIndexLookup = ViewData["Index"] as System.Data.DataSet;
+                                                        System.Data.DataTable dtBrands = dsIndexLookup.Tables[0];
+                                                        System.Data.DataTable dtCategory = dsIndexLookup.Tables[1];
+                                                if (dtCategory.Rows.Count > 0)
                                                 {
                                                     foreach (System.Data.DataRow dr in dtCategory.Rows)
                                                     {
-                                            <li id="menu-item-459" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-459"><a href="">@dr["Name"]</a></li>
+                                                        <li id="menu-item-459" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-459"><a href="">@dr["Name"]</a></li>
                                                     }
                                                 }
-                                                
+                                                    }
                                             </ul>
                                         </div>
                                     </div>

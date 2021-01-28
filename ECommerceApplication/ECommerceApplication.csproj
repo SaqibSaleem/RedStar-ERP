@@ -405,6 +405,7 @@
     <Content Include="Views\Product\Contact.cshtml" />
     <Content Include="Views\Product\Shop.cshtml" />
     <Content Include="Views\Product\Product_Detail.cshtml" />
+    <Content Include="Views\Home\Login.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
