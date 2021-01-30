@@ -73,18 +73,21 @@
                                                                             Product name
                                                                         </th>
                                                                         <th class="product-thumbnail">Price</th>
+                                                                        <th class="product-thumbnail">Quantity</th>
+                                                                        <th class="product-thumbnail">Subtotal</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="wishlist-items-wrapper">
                                                                     @foreach (System.Data.DataRow drDetails in dtCartDetails.Rows)
                                                                     {
-                                                                        <tr>
-                                                                            <td class="wishlist-empty">@Counter</td>
+                                                                    <tr>
+                                                                        <td class="wishlist-empty">@Counter</td>
 
-                                                                            <td class="wishlist-empty">@drDetails["Name"].ToString()</td>
-                                                                            <td class="wishlist-empty">@drDetails["SalePrice"].ToString()</td>
-
-                                                                        </tr>
+                                                                        <td class="wishlist-empty">@drDetails["Name"].ToString()</td>
+                                                                        <td class="wishlist-empty">@drDetails["SalePrice"].ToString()<input type="hidden" id="price" value="@drDetails["SalePrice"].ToString()" /></td>
+                                                                        <td class="wishlist-empty"><input type="number" value="1" name="qty" id="qty" class="input-text qty text" /></td>
+                                                                        <td class="wishlist-empty">@drDetails["SalePrice"].ToString()</td>
+                                                                    </tr>
                                                                         Counter++;
                                                                         Sum = Sum + Convert.ToDouble(drDetails["SalePrice"].ToString());
                                                                     }
@@ -161,4 +164,13 @@
 
         }
     }
+    //$(document).ready(function () {
+        
+    //});
+    jQuery("#qty").change(function () {
+        var Qty = jQuery("#qty").val();
+        var price = jQuery("#price").val();
+        var TotalAmount = Qty * price;
+        alert(TotalAmount);
+    });
 </script>
