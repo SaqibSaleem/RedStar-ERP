@@ -73,6 +73,7 @@
     <Compile Include="AccountManagerBO.cs" />
     <Compile Include="AttributeBO.cs" />
     <Compile Include="BrandBO.cs" />
+    <Compile Include="CartBO.cs" />
     <Compile Include="CategoryBO.cs" />
     <Compile Include="CustomerBO.cs" />
     <Compile Include="CustomerTypeBO.cs" />
@@ -98,6 +99,7 @@
     <Compile Include="VendorBO.cs" />
     <Compile Include="VendorPaymentBO.cs" />
     <Compile Include="WarehouseBO.cs" />
+    <Compile Include="WishlistECommBO.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

@@ -1,0 +1,184 @@
+﻿@if (ViewData["Cart"] != null)
+{
+    System.Data.DataSet dsCartDetail = ViewData["Cart"] as System.Data.DataSet;
+    System.Data.DataTable dtCartDetails = dsCartDetail.Tables[0];
+    var Counter = 1;
+
+    <div class="off-canvas-menu-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 my-auto">
+                    <a href="../index.html" class="custom-logo-link" rel="home"><img width="512" height="114" src="../wp-content/uploads/2020/06/logo.png" class="custom-logo" alt="Sayara" srcset="https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo.png 512w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo-300x67.png 300w" sizes="(max-width: 512px) 100vw, 512px" /></a>
+                </div>
+                <div class="col-6">
+                    <div class="mobile-nav-toggler"><span class="fal fa-bars"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="off-canvas-menu">
+        <div class="menu-backdrop"></div> <i class="close-btn fa fa-close"></i>
+        <nav class="mobile-nav">
+            <div class="text-center pt-3 pb-3">
+                <a href="../index.html" class="custom-logo-link" rel="home"><img width="512" height="114" src="../wp-content/uploads/2020/06/logo.png" class="custom-logo" alt="Sayara" srcset="https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo.png 512w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo-300x67.png 300w" sizes="(max-width: 512px) 100vw, 512px" /></a>
+            </div>
+            <ul class="navigation"></ul>
+        </nav>
+    </div>
+    <section class="breadcrumbs">
+        <div class="container">
+            <h1>
+                Cart
+            </h1>
+            <ul class="trail-items" itemscope itemtype="http://schema.org/BreadcrumbList">
+                <li class="trail-item trail-begin">
+                    <a href="../index.html"><span itemprop="name">Home</span></a>
+                    <meta itemprop="position" content="1" />
+                </li>
+                <li class="trail-item trail-end">
+                    <span itemprop="item"><span itemprop="name">Cart</span></span>
+                    <meta itemprop="position" content="2" />
+                </li>
+            </ul>
+        </div>
+    </section>
+    <div class="container">
+        <div data-elementor-type="wp-page" data-elementor-id="765" class="elementor elementor-765" data-elementor-settings="[]">
+            <div class="elementor-inner">
+                <div class="elementor-section-wrap">
+                    <section class="elementor-section elementor-top-section elementor-element elementor-element-d6e73fe elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="d6e73fe" data-element_type="section">
+                        <div class="elementor-container elementor-column-gap-no">
+                            <div class="elementor-row">
+                                <div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-cb46b4e" data-id="cb46b4e" data-element_type="column">
+                                    <div class="elementor-column-wrap elementor-element-populated">
+                                        <div class="elementor-widget-wrap">
+                                            <div class="elementor-element elementor-element-2d3a386 elementor-widget elementor-widget-shortcode" data-id="2d3a386" data-element_type="widget" data-widget_type="shortcode.default">
+                                                <div class="elementor-widget-container">
+                                                    <div class="elementor-shortcode">
+                                                        <form id="yith-wcwl-form" action="https://themebing.com/wp/sayara/wishlist/" method="post" class="woocommerce yith-wcwl-form wishlist-fragment" data-fragment-options="{&quot;per_page&quot;:5,&quot;current_page&quot;:1,&quot;pagination&quot;:&quot;no&quot;,&quot;wishlist_id&quot;:false,&quot;action_params&quot;:&quot;&quot;,&quot;no_interactions&quot;:false,&quot;layout&quot;:&quot;&quot;,&quot;wishlist&quot;:false,&quot;is_default&quot;:true,&quot;is_custom_list&quot;:false,&quot;wishlist_token&quot;:&quot;&quot;,&quot;is_private&quot;:false,&quot;count&quot;:0,&quot;page_title&quot;:&quot;My wishlist&quot;,&quot;default_wishlsit_title&quot;:&quot;My wishlist&quot;,&quot;page_links&quot;:false,&quot;is_user_logged_in&quot;:false,&quot;is_user_owner&quot;:true,&quot;can_user_edit_title&quot;:false,&quot;show_price&quot;:false,&quot;show_dateadded&quot;:false,&quot;show_stock_status&quot;:false,&quot;show_add_to_cart&quot;:false,&quot;show_remove_product&quot;:true,&quot;add_to_cart_text&quot;:&quot;Add to cart&quot;,&quot;show_ask_estimate_button&quot;:false,&quot;ask_estimate_url&quot;:&quot;&quot;,&quot;price_excl_tax&quot;:true,&quot;show_cb&quot;:false,&quot;show_quantity&quot;:false,&quot;show_variation&quot;:false,&quot;show_price_variations&quot;:false,&quot;show_update&quot;:false,&quot;enable_drag_n_drop&quot;:false,&quot;enable_add_all_to_cart&quot;:false,&quot;move_to_another_wishlist&quot;:false,&quot;repeat_remove_button&quot;:false,&quot;show_last_column&quot;:false,&quot;heading_icon&quot;:&quot;&lt;i class=\&quot;fa fa-heart-o\&quot;&gt;&lt;\/i&gt;&quot;,&quot;share_enabled&quot;:false,&quot;template_part&quot;:&quot;view&quot;,&quot;additional_info&quot;:false,&quot;available_multi_wishlist&quot;:false,&quot;form_action&quot;:&quot;https:\/\/themebing.com\/wp\/sayara\/wishlist\/&quot;,&quot;item&quot;:&quot;wishlist&quot;}">
+                                                            <div class="wishlist-title-container">
+                                                                <div class="wishlist-title ">
+                                                                    <h2>My Cart</h2>
+                                                                </div>
+                                                            </div>
+                                                            <table class="" data-pagination="no" data-per-page="5" data-page="1" data-id="" data-token="">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th class="product-remove">
+                                                                            Sr#
+                                                                        </th>
+
+                                                                        <th class="product-name">
+                                                                            Product name
+                                                                        </th>
+                                                                        <th class="product-thumbnail">Price</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody class="wishlist-items-wrapper">
+                                                                    @foreach (System.Data.DataRow drDetails in dtCartDetails.Rows)
+                                                                    {
+                                                                    <tr>
+                                                                        <td class="wishlist-empty">@Counter</td>
+
+                                                                        <td class="wishlist-empty">@drDetails["Name"].ToString()</td>
+                                                                        <td class="wishlist-empty">@drDetails["SalePrice"].ToString()</td>
+                                                                    </tr>
+                                                                        Counter++;
+
+                                                                    }
+
+                                                                </tbody>
+                                                            </table>
+                                                            <div class="yith_wcwl_wishlist_footer"></div>
+                                                            <input type="hidden" id="yith_wcwl_edit_wishlist" name="yith_wcwl_edit_wishlist" value="fe751eec5d" />
+                                                            <input type="hidden" name="_wp_http_referer" value="/wp/sayara/wishlist/" />
+                                                            <input type="hidden" value="" name="wishlist_id" id="wishlist_id">
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="section-padding">
+        <div class="container">
+            <article id="post-46" class="post-46 page type-page status-publish hentry">
+                <div class="entry-content">
+                    <div class="woocommerce">
+                        <div class="woocommerce-notices-wrapper"></div>
+                        <p class="return-to-shop">
+                            <a class="button wc-backward" href="../shop/index.html">
+                                Return to shop
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+
+}
+
+@*<div class="off-canvas-menu-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 my-auto">
+                    <a href="../index.html" class="custom-logo-link" rel="home"><img width="512" height="114" src="../wp-content/uploads/2020/06/logo.png" class="custom-logo" alt="Sayara" srcset="https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo.png 512w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo-300x67.png 300w" sizes="(max-width: 512px) 100vw, 512px" /></a>
+                </div>
+                <div class="col-6">
+                    <div class="mobile-nav-toggler"><span class="fal fa-bars"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="off-canvas-menu">
+        <div class="menu-backdrop"></div> <i class="close-btn fa fa-close"></i>
+        <nav class="mobile-nav">
+            <div class="text-center pt-3 pb-3">
+                <a href="../index.html" class="custom-logo-link" rel="home"><img width="512" height="114" src="../wp-content/uploads/2020/06/logo.png" class="custom-logo" alt="Sayara" srcset="https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo.png 512w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo-300x67.png 300w" sizes="(max-width: 512px) 100vw, 512px" /></a>
+            </div>
+            <ul class="navigation"></ul>
+        </nav>
+    </div>
+    <section class="breadcrumbs">
+        <div class="container">
+            <h1>
+                Cart
+            </h1>
+            <ul class="trail-items" itemscope itemtype="http://schema.org/BreadcrumbList">
+                <li class="trail-item trail-begin">
+                    <a href="../index.html"><span itemprop="name">Home</span></a>
+                    <meta itemprop="position" content="1" />
+                </li>
+                <li class="trail-item trail-end">
+                    <span itemprop="item"><span itemprop="name">Cart</span></span>
+                    <meta itemprop="position" content="2" />
+                </li>
+            </ul>
+        </div>
+    </section>
+    <section class="section-padding">
+        <div class="container">
+            <article id="post-46" class="post-46 page type-page status-publish hentry">
+                <div class="entry-content">
+                    <div class="woocommerce">
+                        <div class="woocommerce-notices-wrapper"></div>
+                        <p class="cart-empty woocommerce-info">Your cart is currently empty.</p>
+                        <p class="return-to-shop">
+                            <a class="button wc-backward" href="../shop/index.html">
+                                Return to shop
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>*@

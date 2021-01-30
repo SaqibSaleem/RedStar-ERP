@@ -73,6 +73,7 @@
     <Compile Include="AccountManagerBL.cs" />
     <Compile Include="AttributeBL.cs" />
     <Compile Include="BrandBL.cs" />
+    <Compile Include="CartBL.cs" />
     <Compile Include="CategoryBL.cs" />
     <Compile Include="CustomerBL.cs" />
     <Compile Include="CustomerTypeBL.cs" />
@@ -97,6 +98,7 @@
     <Compile Include="VehicleBL.cs" />
     <Compile Include="VendorBL.cs" />
     <Compile Include="VendorPaymentBL.cs" />
+    <Compile Include="WishlistECommBL.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

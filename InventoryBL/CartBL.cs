@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using DBConnect.Models.DL.DataAccess;
+using System.Data.SqlClient;
+using System.Data;
+using InventoryBO;
+
+namespace InventoryBL
+{
+    public class CartBL
+    {
+        public List<CartBO> SaveCart(CartBO pObjCartBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_cart_insert";
+            sqlCmd.Parameters.AddWithValue("@UserId", pObjCartBO.UserId);
+            sqlCmd.Parameters.AddWithValue("@ItemId", pObjCartBO.ItemId);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjCartBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", pObjCartBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", pObjCartBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<CartBO> lst = new List<CartBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CartBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString())
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataSet LoadCartDetails(CartBO objCartBO)
+        {
+            DataSet ds = new DataSet();
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_cart_Detail";
+            sqlCmd.Parameters.AddWithValue("@Id", objCartBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+    }
+}
