@@ -3,6 +3,7 @@
     System.Data.DataSet dsCartDetail = ViewData["Cart"] as System.Data.DataSet;
     System.Data.DataTable dtCartDetails = dsCartDetail.Tables[0];
     var Counter = 1;
+    Double Sum = 0; 
 
     <div class="off-canvas-menu-bar">
         <div class="container">
@@ -77,20 +78,36 @@
                                                                 <tbody class="wishlist-items-wrapper">
                                                                     @foreach (System.Data.DataRow drDetails in dtCartDetails.Rows)
                                                                     {
-                                                                    <tr>
-                                                                        <td class="wishlist-empty">@Counter</td>
+                                                                        <tr>
+                                                                            <td class="wishlist-empty">@Counter</td>
 
-                                                                        <td class="wishlist-empty">@drDetails["Name"].ToString()</td>
-                                                                        <td class="wishlist-empty">@drDetails["SalePrice"].ToString()</td>
-                                                                    </tr>
+                                                                            <td class="wishlist-empty">@drDetails["Name"].ToString()</td>
+                                                                            <td class="wishlist-empty">@drDetails["SalePrice"].ToString()</td>
+
+                                                                        </tr>
                                                                         Counter++;
-
+                                                                        Sum = Sum + Convert.ToDouble(drDetails["SalePrice"].ToString());
                                                                     }
+                                                                </tbody>
 
+                                                            </table>
+                                                            <table>
+                                                                <tbody>
+                                                                    <tr style="text-align:end">
+
+                                                                        <td class="wishlist-empty"><h4>Total Amount = @Sum</h4> </td>
+                                                                    </tr>
                                                                 </tbody>
                                                             </table>
                                                             <div class="yith_wcwl_wishlist_footer"></div>
-                                                            <input type="hidden" id="yith_wcwl_edit_wishlist" name="yith_wcwl_edit_wishlist" value="fe751eec5d" />
+                                                            <p class="return-to-shop">
+                                                                <a id="ClearCart" class="button wc-backward" href="">
+                                                                    Proceed To Pay
+                                                                </a>&emsp;
+                                                                <a class="button wc-backward" href="../shop/index.html">
+                                                                    Return to shop
+                                                                </a>
+                                                            </p>
                                                             <input type="hidden" name="_wp_http_referer" value="/wp/sayara/wishlist/" />
                                                             <input type="hidden" value="" name="wishlist_id" id="wishlist_id">
                                                         </form>
@@ -107,78 +124,41 @@
             </div>
         </div>
     </div>
-    <section class="section-padding">
-        <div class="container">
-            <article id="post-46" class="post-46 page type-page status-publish hentry">
-                <div class="entry-content">
-                    <div class="woocommerce">
-                        <div class="woocommerce-notices-wrapper"></div>
-                        <p class="return-to-shop">
-                            <a class="button wc-backward" href="../shop/index.html">
-                                Return to shop
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
+  
 
 
 }
 
-@*<div class="off-canvas-menu-bar">
-        <div class="container">
-            <div class="row">
-                <div class="col-6 my-auto">
-                    <a href="../index.html" class="custom-logo-link" rel="home"><img width="512" height="114" src="../wp-content/uploads/2020/06/logo.png" class="custom-logo" alt="Sayara" srcset="https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo.png 512w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo-300x67.png 300w" sizes="(max-width: 512px) 100vw, 512px" /></a>
-                </div>
-                <div class="col-6">
-                    <div class="mobile-nav-toggler"><span class="fal fa-bars"></span></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="off-canvas-menu">
-        <div class="menu-backdrop"></div> <i class="close-btn fa fa-close"></i>
-        <nav class="mobile-nav">
-            <div class="text-center pt-3 pb-3">
-                <a href="../index.html" class="custom-logo-link" rel="home"><img width="512" height="114" src="../wp-content/uploads/2020/06/logo.png" class="custom-logo" alt="Sayara" srcset="https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo.png 512w, https://themebing.com/wp/sayara/wp-content/uploads/2020/06/logo-300x67.png 300w" sizes="(max-width: 512px) 100vw, 512px" /></a>
-            </div>
-            <ul class="navigation"></ul>
-        </nav>
-    </div>
-    <section class="breadcrumbs">
-        <div class="container">
-            <h1>
-                Cart
-            </h1>
-            <ul class="trail-items" itemscope itemtype="http://schema.org/BreadcrumbList">
-                <li class="trail-item trail-begin">
-                    <a href="../index.html"><span itemprop="name">Home</span></a>
-                    <meta itemprop="position" content="1" />
-                </li>
-                <li class="trail-item trail-end">
-                    <span itemprop="item"><span itemprop="name">Cart</span></span>
-                    <meta itemprop="position" content="2" />
-                </li>
-            </ul>
-        </div>
-    </section>
-    <section class="section-padding">
-        <div class="container">
-            <article id="post-46" class="post-46 page type-page status-publish hentry">
-                <div class="entry-content">
-                    <div class="woocommerce">
-                        <div class="woocommerce-notices-wrapper"></div>
-                        <p class="cart-empty woocommerce-info">Your cart is currently empty.</p>
-                        <p class="return-to-shop">
-                            <a class="button wc-backward" href="../shop/index.html">
-                                Return to shop
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>*@
+<script>
+    jQuery("#ClearCart").click(function () {
+        jQuery.ajax({
+            type: "GET",
+            url: '/Product/DeleteCart',
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                alert("Your Order is Placed");
+            }
+        });
+    });
+
+
+    function DeleteRecord(Id) {
+        var result = confirm("Are you sure want to delete?");
+        if (result) {
+            $('#example2').dataTable().fnClearTable();
+            $('#example2').dataTable().fnDestroy();
+            $.ajax({
+                type: "GET",
+                url: '/Relation/DeleteRelation/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    LoadData();
+                    Clearfields();
+                }
+            });
+
+        }
+    }
+</script>

@@ -54,5 +54,37 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public List<CartBO> DeleteCart(CartBO pObjCartBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_cart_Delete";
+
+            sqlCmd.Parameters.AddWithValue("@Id", pObjCartBO.UserId);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<CartBO> lst = new List<CartBO>();
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CartBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                    });
+                }
+            }
+            else
+            {
+                lst.Add(new CartBO
+                {
+                    Id = 0,
+                });
+            }
+            return lst;
+        }
     }
 }

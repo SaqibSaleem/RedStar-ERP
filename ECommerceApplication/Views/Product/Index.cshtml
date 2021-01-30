@@ -1021,7 +1021,7 @@
                                                                                 <div class="product-item-content">
                                                                                     <a href="~/Product/Product_Detail/@dr["Id"]">
                                                                                         <h5>@dr["Name"]</h5>
-                                                                                        <input type="text" value="@dr["Id"]" />
+                                                                                        <input type="text" id="hdId" class="txtId" value="@dr["Id"]" />
                                                                                     </a>
                                                                                     <ul class="list-inline">
                                                                                         <li class="list-inline-item">
@@ -1032,7 +1032,7 @@
                                                                                             </p>
                                                                                         </li>
                                                                                         <li class="list-inline-item float-right"></li>
-                                                                                    </ul> <a href="index5668.html?add-to-cart=100" data-quantity="1" class="button product_type_simple add_to_cart_button ajax_add_to_cart" data-product_id="100" data-product_sku="" aria-label="Add &ldquo;Replace – OE Replacement Engine&rdquo; to your cart" rel="nofollow">Add to cart</a>
+                                                                                    </ul> <a href="" data-quantity="1" id="SaveCart" class="button product_type_simple add_to_cart_button ajax_add_to_cart AddCart" data-product_id="100" data-product_sku="" aria-label="Add &ldquo;Replace – OE Replacement Engine&rdquo; to your cart" rel="nofollow">Add to cart</a>
                                                                                 </div>
                                                                                 <a class="ajax-quick-view-popup" href="#" data-product-id="100"> <i class="fas fa-search-plus"></i> </a>
                                                                                 <div class="yith-wcwl-add-to-wishlist add-to-wishlist-100  wishlist-fragment on-first-load" data-fragment-ref="100" data-fragment-options="{&quot;base_url&quot;:&quot;&quot;,&quot;in_default_wishlist&quot;:false,&quot;is_single&quot;:false,&quot;show_exists&quot;:false,&quot;product_id&quot;:100,&quot;parent_product_id&quot;:100,&quot;product_type&quot;:&quot;simple&quot;,&quot;show_view&quot;:false,&quot;browse_wishlist_text&quot;:&quot;&quot;,&quot;already_in_wishslist_text&quot;:&quot;&quot;,&quot;product_added_text&quot;:&quot;&quot;,&quot;heading_icon&quot;:&quot;fa-heart-o&quot;,&quot;available_multi_wishlist&quot;:false,&quot;disable_wishlist&quot;:false,&quot;show_count&quot;:false,&quot;ajax_loading&quot;:false,&quot;loop_position&quot;:&quot;after_add_to_cart&quot;,&quot;item&quot;:&quot;add_to_wishlist&quot;}">
@@ -2343,4 +2343,20 @@
         </div>
     </div>
 }
+<script>
+    jQuery(".AddCart").click(function () {
+        var id = jQuery(".hdId").val();
+        jQuery.ajax({
+            type: "POST",
+            url: '/Product/AddCart/' + id,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                alert("Youe Item is Added into Cart Successfully");
+            }
+        });
+    });
+
+</script>
+
 

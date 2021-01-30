@@ -94,5 +94,13 @@ namespace ECommerceApplication.Controllers
             return Json(objCartBL.SaveCart(objCartBO), JsonRequestBehavior.AllowGet);
 
         }
+        public ActionResult DeleteCart(FormCollection collection)
+        {
+            CartBO objCartBO = new CartBO();
+            objCartBO.UserId = Convert.ToInt32(Session["UserId"].ToString());
+            CartBL objCartBL = new CartBL();
+            return Json(objCartBL.DeleteCart(objCartBO), JsonRequestBehavior.AllowGet);
+
+        }
     }
 }
