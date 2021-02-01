@@ -1,0 +1,356 @@
+﻿@if (ViewData["EmployeeInfo"] != null)
+{
+    System.Data.DataSet dsEmployeeInfo = ViewData["EmployeeInfo"] as System.Data.DataSet;
+    System.Data.DataTable dtEmployeeInfo = dsEmployeeInfo.Tables[0];
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Employee Attendance Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Add Attendance</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Add Attendance</h3>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit Attendance</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form class="form-horizontal" method="post" id="typeform" action="~/EmployeeAttendance/AddNewEmployeeAttendence">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Control No</label>
+                                                    <select id="EmployeeId" name="EmployeeId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+
+                                                        <option value="" selected="selected">Select Control No</option>
+                                                        @foreach (System.Data.DataRow dr in (dtEmployeeInfo as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["ControlNumber"].ToString()</option>
+                                                        }
+                                                    </select>
+                                                    <input type="hidden" name="ControlNo" id="ControlNo" />
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Full Name</label>
+                                                    <input type="text" readonly class="form-control" id="FullName" name="FullName">
+                                                    <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                                </div>
+
+                                            </div>
+
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Start Date</label>
+                                                    <input type="date"  class="form-control" id="StartDate" name="StartDate">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>End Date</label>
+                                                    <input type="date" class="form-control" id="EndDate" name="EndDate">
+                                                </div>
+
+                                            </div>
+
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Factory Name</label>
+                                                    <input type="text" readonly class="form-control" id="FactoryName" name="FactoryName" placeholder="Factory Name">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Group Name</label>
+                                                    <input type="text" readonly class="form-control" id="GroupName" name="GroupName" placeholder="Group Name">
+                                                </div>
+
+                                            </div>
+
+
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Department Name</label>
+                                                    <input type="text" readonly class="form-control" id="DepartmentName" name="DepartmentName" placeholder="Department Name">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Designation Name</label>
+                                                    <input type="text" readonly class="form-control" id="DesignationName" name="DesignationName" placeholder="Designation Name">
+                                                </div>
+
+                                            </div>
+
+
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Category Name</label>
+                                                    <input type="text" readonly class="form-control" id="EmployeeCategoryName" name="EmployeeCategoryName" placeholder="Employee Category Name">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Shift Name</label>
+                                                    <input type="text" readonly class="form-control" id="ShiftName" name="ShiftName" placeholder="ShiftName">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Shift Code</label>
+                                                    <input type="text" readonly class="form-control" id="ShiftCode" name="ShiftCode" placeholder="Shift Code">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Shift StartTime</label>
+                                                    <input type="text" class="form-control" id="ShiftStartTime" name="ShiftStartTime" placeholder="Shift StartTime">
+                                                </div>
+
+                                            </div>
+
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Shift EndTime</label>
+                                                    <input type="text" readonly class="form-control" id="ShiftEndTime" name="ShiftEndTime" placeholder="Shift EndTime">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
+                                                    <div class="col-sm-9">
+                                                        <input checked type="checkbox" style="margin-left:20px" class="form-check-input" id="chkStatus" name="Status">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <!-- /.col -->
+                                        </div>
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <div class="card-footer">
+                                        @if (Session["AddRight"] as String == "True")
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                        }
+                                        <button type="submit" class="btn btn-default float-right">Cancel</button>
+                                    </div>
+                                    <!-- /.card-footer -->
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+             
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+}
+
+@{
+    Html.RenderPartial("footer");
+}
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+
+    .error {
+        color: red;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $("#EmployeeId").change(function () {
+            $("#ControlNo").val($("#EmployeeId option:selected").text());
+        }).change();
+        $(":input").inputmask();
+        //Initialize Select2 Elements
+        $('.select2').select2()
+
+        //Initialize Select2 Elements
+        $('.select2bs4').select2({
+            theme: 'bootstrap4'
+        })
+
+        
+
+        
+        //        $("#typeform").validate({
+        //    rules: {
+        //        txtFullName: {
+        //            required: true
+        //        },
+        //        txtControlNo: {
+        //            required: true
+        //        },
+        //        txtDateOfJoining: {
+        //            required: false
+        //        },
+        //        txtDateOfBirth: {
+        //            required: false
+        //        },
+        //        cmbFactory: {
+        //            required: true
+        //        },
+        //        cmbGroup: {
+        //            required: true
+        //        },
+        //        cmbDepartment: {
+        //            required: true
+        //        },
+        //        cmbDesignation: {
+        //            required: true
+        //        },
+        //        cmbEmployeeCategory: {
+        //            required: true
+        //        }
+        //        ,
+        //        cmbEmployeeCategory: {
+        //            required: true
+        //        },
+        //        cmbJobStatus: {
+        //            required: true
+        //        },
+        //        cmbSalaryPayMethod: {
+        //            required: true
+        //                },
+        //        KinId: {
+        //            required: true
+        //                }
+
+        //    },
+        //    messages: {
+        //        txtFullName: {
+        //            required: "Employee Name is required.",
+        //        },
+        //        txtControlNo: {
+        //            required: "Employee Control Number is required.",
+        //        },
+        //        txtDateOfJoining: {
+        //            required: "Date of Joining is required.",
+        //        },
+        //        txtDateOfBirth: {
+        //            required: "Date of Birth is required.",
+        //        },
+        //        KinId: {
+        //            required: "Please Select Option.",
+        //        },
+
+        //    },
+        //    errorElement: "span",
+        //    errorPlacement: function (error, element) {
+        //        error.addClass('Invalid-feedback');
+        //        element.closest('.form-group').append(error);
+        //    },
+        //    highlight: function (element, errorClass, validClass) {
+        //        $(element).addClass('is-invalid');
+        //    },
+        //    unhighlight: function (element, errorClass, validClass) {
+        //        $(element).removeClass('is-invalid');
+        //    }
+        //});
+    });
+    $("#EmployeeId").change(function () {
+        var id = $("#EmployeeId").val();
+        $.ajax({
+            type: "GET",
+            url: '/EmployeeAttendance/LoadEmployeeDetailById/' + id,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    $("#hdId").val(item.Id);
+                    $("#FullName").val(item.FullName);
+                    $("#FactoryName").val(item.FactoryName);
+                    $("#GroupName").val(item.GroupName);
+                    $("#DepartmentName").val(item.DepartmentName);
+                    $("#DesignationName").val(item.DesignationName);
+                    $("#EmployeeCategoryName").val(item.EmployeeCategoryName);
+                    $("#ShiftName").val(item.ShiftName);
+                    $("#ShiftCode").val(item.ShiftCode);
+                    $("#ShiftStartTime").val(item.ShiftStartTime);
+                    $("#ShiftEndTime").val(item.ShiftEndTime);
+                    
+
+                    //  $("#chkStatus").ch
+                });
+                ;
+            }
+        });
+    });
+</script>

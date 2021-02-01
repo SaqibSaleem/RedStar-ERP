@@ -527,6 +527,7 @@
     <Content Include="Views\VendorPackage\Index.cshtml" />
     <Content Include="Views\HrEmployeeDocument\Index.cshtml" />
     <Content Include="Views\AccountManager\Index.cshtml" />
+    <Content Include="Views\EmployeeAttendance\AddNewEmployeeAttendence.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
