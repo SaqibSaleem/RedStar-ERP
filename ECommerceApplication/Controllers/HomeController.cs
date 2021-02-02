@@ -47,40 +47,19 @@ namespace ECommerceApplication.Controllers
         public ActionResult SaveUser(FormCollection collection)
         {
             UserBO objUserBO = new UserBO();
-            HttpFileCollectionBase files = Request.Files;
-            if (files.Count > 0)
-            {
-                HttpPostedFileBase file = files[0];
-                if (file.ContentLength > 0)
-                {
-                    string fname;
-                    fname = file.FileName;
-                    fname = Path.Combine(Server.MapPath("~/UserPicture/"), fname);
-                    var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
-                    file.SaveAs(fname);
-                    objUserBO.ProfilePicture = baseUrl + "UserPicture/" + file.FileName;
-                }
-                else
-                {
-                    objUserBO.ProfilePicture = "NoUpdate";
-                }
-            }
-            else
-            {
-                objUserBO.ProfilePicture = "NoUpdate";
-            }
             objUserBO.FirstName = collection["FirstName"];
             objUserBO.LastName = collection["LastName"];
             objUserBO.EmailAddress = collection["EmailAddress"];
             objUserBO.UserName = collection["UserName"];
             objUserBO.Password = collection["Password"];
+            objUserBO.ProfilePicture = "Url";
             objUserBO.Role = 1;
             objUserBO.Status = 1;
             objUserBO.CreatedBy = 1;
             objUserBO.CreatedDate = System.DateTime.Now;
             UserBL objUserBL = new UserBL();
             objUserBL.SaveUser(objUserBO);
-            return RedirectToAction("Index", "Product");
+            return RedirectToAction("Index", "Home");
         }
         [HttpPost]
         public ActionResult CheckUserInfo(FormCollection collection)
