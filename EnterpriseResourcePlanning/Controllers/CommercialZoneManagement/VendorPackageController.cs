@@ -38,21 +38,6 @@ namespace EnterpriseResourcePlanning.Controllers.CommercialZoneManagement
                 ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
-
-            ViewData["leftmenuDashboard"] = "";
-            ViewData["leftmenuAttendance"] = "";
-            ViewData["leftmenuAttendanceOpen"] = "";
-            ViewData["leftmenuHRIS"] = "active";
-            ViewData["leftmenuHRISOpen"] = "menu-open";
-            ViewData["leftmenuPAYROLL"] = "";
-            ViewData["leftmenuLOAN"] = "";
-            ViewData["leftmenuINVENTORY"] = "";
-            ViewData["leftmenuCosting"] = "";
-            ViewData["leftmenuVisitor"] = "";
-            ViewData["leftmenuSecurity"] = "";
-
-            ViewData["leftmenuHRISDep"] = "active";
-            ViewData["leftmenuAttLeaveType"] = "";
             VendorPackageBL objVendorPackageBL = new VendorPackageBL();
             DataSet ds = objVendorPackageBL.LoadVendorPackageLookup();
             ViewData["VendorPackage"] = ds;

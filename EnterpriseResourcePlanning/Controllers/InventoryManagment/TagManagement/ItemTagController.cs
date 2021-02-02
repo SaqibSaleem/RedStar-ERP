@@ -22,7 +22,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.TagManagemen
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 90091;
+            objSecZoneGateBO.FormId = 10099;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -39,25 +39,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.TagManagemen
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
 
-
             ItemTagBL objItemTagBL = new ItemTagBL();
             DataTable dt = objItemTagBL.LoadActiveItemTag();
             ViewData["ItemTag"] = dt;
 
-            ViewData["leftmenuDashboard"] = "";
-            ViewData["leftmenuAttendance"] = "";
-            ViewData["leftmenuAttendanceOpen"] = "";
-            ViewData["leftmenuHRIS"] = "active";
-            ViewData["leftmenuHRISOpen"] = "menu-open";
-            ViewData["leftmenuPAYROLL"] = "";
-            ViewData["leftmenuLOAN"] = "";
-            ViewData["leftmenuINVENTORY"] = "";
-            ViewData["leftmenuCosting"] = "";
-            ViewData["leftmenuVisitor"] = "";
-            ViewData["leftmenuSecurity"] = "";
-
-            ViewData["leftmenuHRISDep"] = "active";
-            ViewData["leftmenuAttLeaveType"] = "";
             return View();
         }
         [HttpGet]

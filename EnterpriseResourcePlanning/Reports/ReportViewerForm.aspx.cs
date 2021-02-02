@@ -21,24 +21,9 @@ namespace EnterpriseResourcePlanning.Reports
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            //CrystalReportViewer1.ToolPanelView = CrystalDecisions.Web.ToolPanelViewType.None;
+            /*
             ReportDocument objReportDocument = new ReportDocument();
-            // objReportDocument.Load(Path.Combine(Server.MapPath("~/Reports"), "crReportNewTest.rpt"));
             objReportDocument.Load(Path.Combine(Server.MapPath("~/Reports"), "rptEmployeeDailyAttendance.rpt"));
-            //   objReportDocument.Load(Path.Combine(Server.MapPath("crReportNewTest.rpt")));
-            //         string sReportPath = "D:\\pwork\\EnterpriseResourcePlanning\\BiometricAttendanceApplication\\rptTestReport.rpt";
-            ///  objReportDocument.Load(@sReportPath);
-
-            //Repo
-            // CustomerReport crystalReport = new CustomerReport();
-            // NorthwindEntities entities = new NorthwindEntities();
-            // crystalReport.SetDataSource(from customer in entities.Customers.Take(10)
-            //EmployeeBL objEmployeeBL = new EmployeeBL();
-            //DataTable dt= objEmployeeBL.LoadEmployee();
-
-
-
-            //            objReportDocument.Database.Tables[0].SetDataSource(dt);
             
             CompanyBL objCompanyBL = new CompanyBL();
             EmployeeAttendanceBO objEmployeeAttendanceBO = new EmployeeAttendanceBO();
@@ -48,8 +33,6 @@ namespace EnterpriseResourcePlanning.Reports
             objEmployeeAttendanceBO.GroupId = 1;
             string dtDate = Request.QueryString["sDate"];
             int iStatus =Convert.ToInt32(Request.QueryString["id"]);
-           // string dtDate = "2021-01-08";
-           // int iStatus = 1;
             objEmployeeAttendanceBO.AttendanceDate = Convert.ToDateTime(dtDate); 
             if (iStatus == 1)
             {
@@ -87,7 +70,7 @@ namespace EnterpriseResourcePlanning.Reports
 
             // objReportDocument.PrintOptions.PrinterName = "LC";
             // objReportDocument.PrintToPrinter(1, false, 0, 0);// PrintToPrinter(1, false, 0, 0);
-
+            */
         }
 
         protected void CrystalReportViewer1_Init(object sender, EventArgs e)

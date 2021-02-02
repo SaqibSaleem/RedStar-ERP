@@ -244,7 +244,46 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
-       
-       
+        public List<CustomerBO> LoadCustomersByTypeForStore(CustomerBO objCustomerBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_customer_load_by_type";
+            sqlCmd.Parameters.AddWithValue("@CustomerTypeId", objCustomerBO.CustomerTypeId);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<CustomerBO> lst = new List<CustomerBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CustomerBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        CustomerName = dr["CustomerName"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        CustomerTypeName = dr["CustomerTypeName"].ToString(),
+                        CustomerTypeId = Convert.ToInt32(dr["CustomerTypeId"].ToString()),
+                        MobileNo = dr["MobileNo"].ToString(),
+                        PhoneNo = dr["PhoneNo"].ToString(),
+                        EmailAddress = dr["EmailAddress"].ToString(),
+                        TempAddress = dr["TempAddress"].ToString(),
+                        PermanentAddress = dr["PermanentAddress"].ToString(),
+                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                        KeyAccountManagerName = dr["KeyAccountManagerName"].ToString(),
+                        KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
+                        ContactPerson = dr["ContactPerson"].ToString(),
+                        CustomerCode = dr["CustomerCode"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+
     }
 }

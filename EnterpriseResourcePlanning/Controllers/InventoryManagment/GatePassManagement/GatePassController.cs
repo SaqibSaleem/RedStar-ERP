@@ -18,13 +18,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
         {
             if (Session["UserId"] == null)
             {
-                return RedirectToAction("../User/Login");
+                return RedirectToAction("../User");
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 70086;
+            objSecZoneGateBO.FormId = 10101;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
-            DataTable dtSecurity = objSecZoneGateBL.LoadSecurityByZoneFormId(objSecZoneGateBO);
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
             if (dtSecurity.Rows.Count > 0)
             {
                 Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
@@ -32,22 +34,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
                 Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
                 Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
                 Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
-            ViewData["leftmenuDashboard"] = "";
-            ViewData["leftmenuAttendance"] = "";
-            ViewData["leftmenuAttendanceOpen"] = "";
-            ViewData["leftmenuHRIS"] = "active";
-            ViewData["leftmenuHRISOpen"] = "menu-open";
-            ViewData["leftmenuPAYROLL"] = "";
-            ViewData["leftmenuLOAN"] = "";
-            ViewData["leftmenuINVENTORY"] = "";
-            ViewData["leftmenuCosting"] = "";
-            ViewData["leftmenuVisitor"] = "";
-            ViewData["leftmenuSecurity"] = "";
-
-            ViewData["leftmenuHRISDep"] = "active";
-            ViewData["leftmenuAttLeaveType"] = "";
-
             return View();
         }
         [HttpGet]

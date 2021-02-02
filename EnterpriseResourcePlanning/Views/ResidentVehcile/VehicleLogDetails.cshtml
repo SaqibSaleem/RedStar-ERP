@@ -113,22 +113,68 @@
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label>Vehicle Image</label>
-                                                      
-                                                            <img style="margin-left:30px" src="@imgsrc" width="150" height="150" />
-                                                        
+                                                        <a title="Click for Large Image" href="#" class="btn btn-default" data-toggle="modal" data-target="#modal-xl">
+                                                            <img class="thumbnail" style="" src="@imgsrc" width="150" height="150" />
+                                                        </a>
+                                                        @*<button type="button" class="btn btn-default" data-toggle="modal" data-target="#modal-xl">
+                            Launch Extra Large Modal
+                        </button>*@
                                                     </div>
 
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label>CNIC Image</label>
-                                                        
-                                                            <img style="margin-left:30px" src="@imgsrcCNIC" width="150" height="150" />
-                                                           
+                                                        <a title="Click for Large Image" href="#" class="btn btn-default" data-toggle="modal" data-target="#modal-xl-cnic">
+                                                            <img class="thumbnail" src="@imgsrcCNIC" width="150" height="150" />
+                                                        </a>
                                                     </div>
 
                                                 </div>
 
+                                            </div>
+                                            <div class="modal fade" id="modal-xl">
+                                                <div class="modal-dialog" style="max-width:100%">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title">Vehicle Image</h4>
+                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <img src="@imgsrc" style="max-width:100%" height="800" />
+                                                        </div>
+                                                        <div class="modal-footer justify-content-between">
+                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+
+                                                        </div>
+                                                    </div>
+                                                    <!-- /.modal-content -->
+                                                </div>
+                                                <!-- /.modal-dialog -->
+                                            </div>
+
+                                            <div class="modal fade" id="modal-xl-cnic">
+                                                <div class="modal-dialog" style="max-width:100%">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title">CNIC Image</h4>
+                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <img src="@imgsrcCNIC" style="max-width:100%" height="800" />
+                                                        </div>
+                                                        <div class="modal-footer justify-content-between">
+                                                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+
+                                                        </div>
+                                                    </div>
+                                                    <!-- /.modal-content -->
+                                                </div>
+                                                <!-- /.modal-dialog -->
                                             </div>
                                         }
 

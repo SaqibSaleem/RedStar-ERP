@@ -460,22 +460,20 @@ namespace InventoryBL
                         Id = Convert.ToInt32(dr["Id"].ToString()),
                         Code = dr["Code"].ToString(),
                         Name = dr["Name"].ToString(),
+                        CategoryId = Convert.ToInt32(dr["CategoryId"].ToString()),
                         BarCode = dr["BarCode"].ToString(),
-                        Picture = dr["Picture"].ToString(),
-                        SalePrice = Convert.ToDouble(dr["SalePrice"]),
+                        Description = dr["Description"].ToString(),
+                        MinStockValue = Convert.ToDouble(dr["MinStockValue"]),
+                        SalePrice= Convert.ToDouble(dr["SalePrice"]),
+                        BrandId = Convert.ToInt32(dr["BrandId"].ToString()),
+                        UnitId = Convert.ToInt32(dr["UnitId"].ToString()),
+                        TaxRate = Convert.ToDouble(dr["TaxRate"]),
+                        TaxValue = Convert.ToDouble(dr["TaxRate"]),
+                        UnitName = dr["UnitValue"].ToString(),
                         PurchasePrice = Convert.ToDouble(dr["PurchasePrice"]),
                         NetPrice = Convert.ToDouble(dr["NetPrice"]),
-                        TaxRate = Convert.ToDouble(dr["TaxRate"]),
-                        MinStockValue = Convert.ToDouble(dr["MinStockValue"]),
-                        BrandId = Convert.ToInt32(dr["BrandId"].ToString()),
-                        BrandName = dr["BrandName"].ToString(),
-                        CategoryId = Convert.ToInt32(dr["CategoryId"].ToString()),
-                        CategoryName = dr["CategoryName"].ToString(),
-                        ItemTypeId = Convert.ToInt32(dr["ItemTypeId"].ToString()),
-                        ItemTypeName = dr["ItemTypeName"].ToString(),
-                        sStatus = dr["Status"].ToString()
-
-
+                         BranchId = Convert.ToInt32(dr["BranchId"].ToString()),
+                       
                     });
                 }
 

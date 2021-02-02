@@ -333,21 +333,26 @@
 
 
                             var completedShiftEndDate = new Date(parseInt(item.ShiftEndTime.replace("/Date(", "").replace(")/")));
-
+                          //  alert(completedShiftEndDate);
                             var comShiftEndMin = "";
                             var comShiftEndHour = "";
                             if (completedShiftEndDate.getMinutes() < 10) {
                                 comShiftEndMin = "0" + completedShiftEndDate.getMinutes();
                             }
                             else {
-                                completedShiftEndDate = completedShiftEndDate.getMinutes();
+                                comShiftEndHour = completedShiftEndDate.getMinutes();
                             }
-                            if (completedShiftEndDate.getHours() < 10) {
+
+
+                            var dGetShiftEndHrs = parseInt(completedShiftEndDate.getHours());
+                            //  alert(completedShiftEndDate.getHours());
+                            if (dGetShiftEndHrs < 10) {
                                 comShiftEndHour = "0" + completedShiftEndDate.getHours();
                             }
                             else {
                                 comShiftEndHour = completedShiftEndDate.getHours();
                             }
+
                             var sShiftEndTime = comShiftEndHour + ":" + comShiftEndMin + ":00";
 
                             html += '<td><input name="txtShiftStartTime[]" id="txtShiftStartTime' + Counter+'" type="time" value="' + sShiftStartTime + '">';

@@ -22,7 +22,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 90084;
+            objSecZoneGateBO.FormId = 10092;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -129,5 +129,11 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             CustomerBL CustomerBL = new CustomerBL();
             return Json(CustomerBL.UpdateCustomer(CustomerBO), JsonRequestBehavior.AllowGet);
         }
+        public ActionResult LoadCustomerByType(CustomerBO pObjCustomerBO)
+        {
+            CustomerBL CustomerBL = new CustomerBL();
+            return Json(CustomerBL.LoadCustomersByTypeForStore(pObjCustomerBO), JsonRequestBehavior.AllowGet);
+        }
+
     }
 }
