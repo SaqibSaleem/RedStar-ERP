@@ -118,11 +118,11 @@ namespace EnterpriseResourcePlanning.Controllers.CommercialZoneManagement
         [HttpGet]
         public ActionResult LoadVendorPackageById(string id)
         {
-            VendorPackageBO VendorPackageBO = new VendorPackageBO();
-            VendorPackageBO.Id = Convert.ToInt32(id);
+            VendorPackageBO objVendorPackageBO = new VendorPackageBO();
+            objVendorPackageBO.Id = Convert.ToInt32(id);
 
             VendorPackageBL VendorPackageBL = new VendorPackageBL();
-            return Json(VendorPackageBL.LoadVendorPackageById(VendorPackageBO), JsonRequestBehavior.AllowGet);
+            return Json(VendorPackageBL.LoadVendorPackageById(objVendorPackageBO), JsonRequestBehavior.AllowGet);
         }
         [HttpGet]
         public ActionResult DeleteVendorPackage(string id)

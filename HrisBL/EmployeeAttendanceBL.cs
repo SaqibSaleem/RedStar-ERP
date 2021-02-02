@@ -139,11 +139,7 @@ namespace HrisBL
             sqlCmd.Parameters.AddWithValue("@YearNo", pObjEmployeeAttendanceBO.YearNo);
             sqlCmd.Parameters.AddWithValue("@MonthNo", pObjEmployeeAttendanceBO.MonthNo);
             sqlCmd.Parameters.AddWithValue("@EmployeeId", pObjEmployeeAttendanceBO.EmployeeId);
-            
-
-            
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
-
             objMSSQLDBHandler.Close();
             List<EmployeeAttendanceBO> lst = new List<EmployeeAttendanceBO>();
 
@@ -401,7 +397,6 @@ namespace HrisBL
 
             return lst;
         }
-
         public List<EmployeeAttendanceBO> LoadProcessOverTimeByDate(EmployeeAttendanceBO pObjEmployeeAttendanceBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -447,7 +442,6 @@ namespace HrisBL
 
             return lst;
         }
-
         public int UpdateProcessAttendance(DataTable dtAttendanceUpdate)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -490,7 +484,6 @@ namespace HrisBL
 
             return 0;
         }
-
         public List<EmployeeAttendanceBO> LoadAttendanceDailySummary(EmployeeAttendanceBO pObjEmployeeAttendanceBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -521,7 +514,6 @@ namespace HrisBL
 
             return lst;
         }
-
         public List<EmployeeAttendanceBO> LoadEmployeeAttendanceStatusByDate(EmployeeAttendanceBO pObjEmployeeAttendanceBO)
         {
 
@@ -579,6 +571,76 @@ namespace HrisBL
             DataSet ds = new DataSet();
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_payroll_load_employee_allowance_lookup_load";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+        // 01-02-2021
+        public DataTable AddEmployeeAttendance(AddEmployeeAttendenceBO pObjAddEmployeeAttendenceBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_hr_att_insert_new_joing_employeee_attendance";
+
+            sqlCmd.Parameters.AddWithValue("@ControlNo", pObjAddEmployeeAttendenceBO.ControlNo);
+            sqlCmd.Parameters.AddWithValue("@StartDate", pObjAddEmployeeAttendenceBO.StartDate);
+            sqlCmd.Parameters.AddWithValue("@EndDate", pObjAddEmployeeAttendenceBO.EndDate);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
+        public List<AddEmployeeAttendenceBO> LoadEmployeeDetailLookup(AddEmployeeAttendenceBO pObjAddEmployeeAttendenceBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_hr_load_employee_detail_lookup";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjAddEmployeeAttendenceBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            List<AddEmployeeAttendenceBO> lst = new List<AddEmployeeAttendenceBO>();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new AddEmployeeAttendenceBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        EmployeeId = Convert.ToInt32(dr["Id"].ToString()),
+                        ControlNo = dr["ControlNumber"].ToString(),
+                        FullName = dr["FirstName"].ToString(),
+                        FactoryName = dr["FactoryName"].ToString(),
+                        GroupName = dr["GroupName"].ToString(),
+                        DepartmentName = dr["DepartmentName"].ToString(),
+                        DesignationName = dr["DesignationName"].ToString(),
+                        EmployeeCategoryName = dr["EmployeeCategoryName"].ToString(),
+                        ShiftId = Convert.ToInt32(dr["ShiftId"].ToString()),
+                        ShiftName = dr["ShiftName"].ToString(),
+                        ShiftCode = dr["ShiftCode"].ToString(),
+                        ShiftStartTime = Convert.ToDateTime(dr["StartTime"].ToString()),
+                        ShiftEndTime =Convert.ToDateTime(dr["EndTime"].ToString()),
+                        //Status = Convert.ToInt32(dr["Status"].ToString()),
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+        
+        public DataSet LoadEmployeeInfo()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_employee_load";
             ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
 
             objMSSQLDBHandler.Close();

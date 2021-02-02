@@ -292,7 +292,6 @@
 
     $(document).ready(function () {
 
-
         $("#PackageId").change(function () {
             $("#PackageName").val($("#PackageId option:selected").text());
         }).change();
@@ -344,6 +343,7 @@
         });
         $("#PackageId").change(function () {
 
+            alert();
             var PkgeId = $("#PackageId").val();
             $.ajax({
                 type: "GET",
@@ -520,7 +520,7 @@
 
     function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
+            $("#hdHeading").text("Edit Vendor Package");
 
             $.ajax({
                 type: "GET",

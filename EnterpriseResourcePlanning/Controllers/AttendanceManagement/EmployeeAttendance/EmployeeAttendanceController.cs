@@ -209,7 +209,6 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.EmployeeAt
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
             EmployeeAttendanceBL objEmployeeAttendanceBL = new EmployeeAttendanceBL();
-
             EmployeeLeaveApplicationBL objEmployeeLeaveApplicationBL = new EmployeeLeaveApplicationBL();
             DataSet dsLeaveApplicationLookup = objEmployeeAttendanceBL.LoadSignleEmployeeAttendanceLookup();
 
@@ -537,7 +536,6 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.EmployeeAt
             return Json(objEmployeeAttendanceBL.LoadProcessOverTimeByDate(objEmployeeAttendanceBO), JsonRequestBehavior.AllowGet);
             //  return 0;
         }
-
         [HttpPost]
         public ActionResult UpdateProcessAttendance(FormCollection collection)
         {
@@ -644,7 +642,6 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.EmployeeAt
             return RedirectToAction("Index", "EmployeeAttendance");
            
         }
-
         [HttpPost]
         public ActionResult UpdateProcessAttendanceOverTime(FormCollection collection)
         {
@@ -743,5 +740,36 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.EmployeeAt
         {
             return View();
         }
+        public ActionResult AddNewEmployeeAttendence()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            EmployeeAttendanceBL objEmployeeAttendanceBL = new EmployeeAttendanceBL();
+            DataSet ds = objEmployeeAttendanceBL.LoadEmployeeInfo();
+            ViewData["EmployeeInfo"] = ds;
+            return View();
+        }
+        [HttpGet]
+        public JsonResult LoadEmployeeDetailById(string id)
+        {
+            AddEmployeeAttendenceBO objAddEmployeeAttendenceBO = new AddEmployeeAttendenceBO();
+            objAddEmployeeAttendenceBO.Id = Convert.ToInt32(id);
+            EmployeeAttendanceBL objEmployeeAttendanceBL = new EmployeeAttendanceBL();
+            return Json(objEmployeeAttendanceBL.LoadEmployeeDetailLookup(objAddEmployeeAttendenceBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult AddNewEmployeeAttendence(FormCollection collection)
+        {
+            AddEmployeeAttendenceBO objAddEmployeeAttendenceBO = new AddEmployeeAttendenceBO();
+            objAddEmployeeAttendenceBO.ControlNo = collection["ControlNo"];
+            objAddEmployeeAttendenceBO.StartDate =Convert.ToDateTime(collection["StartDate"]);
+            objAddEmployeeAttendenceBO.EndDate =Convert.ToDateTime(collection["EndDate"]);
+            EmployeeAttendanceBL objEmployeeAttendanceBL = new EmployeeAttendanceBL();
+            objEmployeeAttendanceBL.AddEmployeeAttendance(objAddEmployeeAttendenceBO);
+            return RedirectToAction("Index", "EmployeeAttendance");
+        }
+
     }
 }
