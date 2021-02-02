@@ -45,7 +45,19 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="InventoryBL">
+      <HintPath>..\InventoryBL\bin\InventoryBL.dll</HintPath>
+    </Reference>
+    <Reference Include="InventoryBO">
+      <HintPath>..\InventoryBO\bin\InventoryBO.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="SecurityBL">
+      <HintPath>..\SecurityBL\bin\SecurityBL.dll</HintPath>
+    </Reference>
+    <Reference Include="SecurityBO">
+      <HintPath>..\SecurityBO\bin\SecurityBO.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
