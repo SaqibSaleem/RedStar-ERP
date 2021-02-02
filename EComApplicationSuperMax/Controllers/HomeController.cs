@@ -1,8 +1,11 @@
-﻿using System;
+﻿using InventoryBL;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using InventoryBO;
 
 namespace EComApplicationSuperMax.Controllers
 {
@@ -26,11 +29,6 @@ namespace EComApplicationSuperMax.Controllers
 
             return View();
         }
-        public ActionResult Login()
-        {
-            ViewBag.Message = "Your contact page.";
-            return View();
-        }
         public ActionResult Register()
         {
             ViewBag.Message = "Your contact page.";
@@ -39,20 +37,63 @@ namespace EComApplicationSuperMax.Controllers
         [HttpPost]
         public ActionResult SaveUser(FormCollection collection)
         {
-            //UserBO objUserBO = new UserBO();
-            //objUserBO.FirstName = collection["FirstName"];
-            //objUserBO.LastName = collection["LastName"];
-            //objUserBO.EmailAddress = collection["EmailAddress"];
-            //objUserBO.UserName = collection["UserName"];
-            //objUserBO.Password = collection["Password"];
-            //objUserBO.ProfilePicture = "Url";
-            //objUserBO.Role = 1;
-            //objUserBO.Status = 1;
-            //objUserBO.CreatedBy = 1;
-            //objUserBO.CreatedDate = System.DateTime.Now;
-            //UserBL objUserBL = new UserBL();
-            //objUserBL.SaveUser(objUserBO);
+            UserBO objUserBO = new UserBO();
+            objUserBO.FirstName = collection["FirstName"];
+            objUserBO.LastName = collection["LastName"];
+            objUserBO.EmailAddress = collection["EmailAddress"];
+            objUserBO.UserName = collection["UserName"];
+            objUserBO.Password = collection["Password"];
+            objUserBO.ProfilePicture = "Url";
+            objUserBO.Role = 1;
+            objUserBO.Status = 1;
+            objUserBO.CreatedBy = 1;
+            objUserBO.CreatedDate = System.DateTime.Now;
+            UserBL objUserBL = new UserBL();
+            objUserBL.SaveUser(objUserBO);
             return RedirectToAction("Index", "Home");
+        }
+        [HttpPost]
+        public ActionResult CheckUserInfo(FormCollection collection)
+        {
+            UserBO objUserBO = new UserBO();
+            objUserBO.EmailAddress = collection["EmailAddress"];
+            UserBL objUserBL = new UserBL();
+            objUserBO.Status = Convert.ToInt32(collection["Status"]);
+            return Json(objUserBL.CheckUserInfo(objUserBO, objUserBO.EmailAddress), JsonRequestBehavior.AllowGet);
+
+
+        }
+        public ActionResult LoginProcess(FormCollection collection)
+        {
+            UserBO objUserBO = new UserBO();
+            UserBL objUserBL = new UserBL();
+            objUserBO.EmailAddress = collection["EmailAddress1"];
+            objUserBO.Password = collection["Password"];
+            DataTable dtUserLogin = objUserBL.UserLogin(objUserBO);
+            if (dtUserLogin.Rows.Count > 0)
+            {
+                if (dtUserLogin.Rows[0]["Status"].ToString() == "1")
+                {
+                    Session["UserId"] = dtUserLogin.Rows[0]["Id"].ToString();
+                    Session["UserName"] = dtUserLogin.Rows[0]["UserName"].ToString();
+                    Session["Name"] = dtUserLogin.Rows[0]["FirstName"].ToString();
+                    return RedirectToAction("Index", "Home");
+                }
+                else if (dtUserLogin.Rows[0]["Status"].ToString() == "3")
+                {
+                    return RedirectToAction("Login/3", "Home");
+                }
+                else
+                {
+                    return RedirectToAction("Login/1", "Home");
+                }
+            }
+            else
+            {
+                return RedirectToAction("Login/1", "Home");
+            }
+
+
         }
 
     }

@@ -85,8 +85,8 @@ namespace ECommerceApplication.Controllers
                 {
                     Session["UserId"] = dtUserLogin.Rows[0]["Id"].ToString();
                     Session["UserName"] = dtUserLogin.Rows[0]["UserName"].ToString();
-                    Session["ProfilePicture"] = dtUserLogin.Rows[0]["ProfilePicture"].ToString();
-                    return RedirectToAction("Index", "Product");
+                    Session["Name"] = dtUserLogin.Rows[0]["FirstName"].ToString();
+                    return RedirectToAction("Index", "Home");
                 }
                 else if (dtUserLogin.Rows[0]["Status"].ToString() == "3")
                 {
