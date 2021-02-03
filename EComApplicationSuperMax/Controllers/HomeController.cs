@@ -77,7 +77,7 @@ namespace EComApplicationSuperMax.Controllers
                     Session["UserId"] = dtUserLogin.Rows[0]["Id"].ToString();
                     Session["UserName"] = dtUserLogin.Rows[0]["UserName"].ToString();
                     Session["Name"] = dtUserLogin.Rows[0]["FirstName"].ToString();
-                    return RedirectToAction("Index", "Home");
+                    return RedirectToAction("Index", "Product");
                 }
                 else if (dtUserLogin.Rows[0]["Status"].ToString() == "3")
                 {

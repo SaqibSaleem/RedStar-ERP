@@ -1,0 +1,69 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using InventoryBL;
+using InventoryBO;
+using System.Data;
+
+namespace EComApplicationSuperMax.Controllers
+{
+    public class ProductController : Controller
+    {
+        // GET: Product
+        public ActionResult Index()
+        {
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.LoadIndexLookup();
+            ViewData["Index"] = ds;
+            return View();
+        }
+        public ActionResult Product_Detail(string id)
+        {
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.Id = Convert.ToInt32(id);
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.LoadProductDetails(objItemBO);
+            ViewData["ProductDetail"] = ds;
+            return View();
+        }
+        [HttpGet]
+        public ActionResult Cart()
+        {
+            return View();
+            
+            
+        }
+        [HttpGet]
+        public JsonResult GetCartValues()
+        {
+            CartBO objCartBO = new CartBO();
+            objCartBO.Id = Convert.ToInt32(Session["USerId"].ToString());
+            CartBL objCartBL = new CartBL();
+            return Json(objCartBL.LoadCartDetails(objCartBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult AddCart(FormCollection collection)
+        {
+            CartBO objCartBO = new CartBO();
+            objCartBO.ItemId = Convert.ToInt32(collection["hdId"]);
+            objCartBO.UserId = Convert.ToInt32(Session["UserId"]);
+            objCartBO.Quantity =Convert.ToInt32(collection["quantity"]);
+            objCartBO.Status = 1;
+            objCartBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            objCartBO.CreatedDate = System.DateTime.Now;
+            CartBL objCartBL = new CartBL();
+            return Json(objCartBL.SaveCart(objCartBO), JsonRequestBehavior.AllowGet);
+
+        }
+        public ActionResult DeleteCart(FormCollection collection)
+        {
+            CartBO objCartBO = new CartBO();
+            objCartBO.UserId = Convert.ToInt32(Session["UserId"].ToString());
+            CartBL objCartBL = new CartBL();
+            return Json(objCartBL.DeleteCart(objCartBO), JsonRequestBehavior.AllowGet);
+
+        }
+    }
+}

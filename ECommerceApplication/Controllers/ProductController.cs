@@ -72,15 +72,15 @@ namespace ECommerceApplication.Controllers
             return Json(WishlistECommBL.SaveWishlistEComm(objWishlistECommBO), JsonRequestBehavior.AllowGet);
             
         }
-        public ActionResult Cart()
-        {
-            CartBO objCartBO = new CartBO();
-            objCartBO.Id = Convert.ToInt32(Session["USerId"].ToString());
-            CartBL objCartBL = new CartBL();
-            DataSet ds = objCartBL.LoadCartDetails(objCartBO);
-            ViewData["Cart"] =ds;
-            return View();
-        }
+        //public ActionResult Cart()
+        //{
+        //    CartBO objCartBO = new CartBO();
+        //    objCartBO.Id = Convert.ToInt32(Session["USerId"].ToString());
+        //    CartBL objCartBL = new CartBL();
+        //    DataSet ds = objCartBL.LoadCartDetails(objCartBO);
+        //    ViewData["Cart"] =ds;
+        //    return View();
+        //}
         [HttpPost]
         public ActionResult AddCart(string id)
         {

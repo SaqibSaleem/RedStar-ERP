@@ -62,7 +62,15 @@
                             </form>
                         </div>
                         <div class="header-column justify-content-end">
-                            <a href="shop-login.html" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">Login</a>
+                            @if (Session["UserId"] == null)
+                            {
+                                <a href="~/Home/Register" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">Login</a>
+                            }
+                            else
+                            {
+                                <a href="#" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">@Session["UserName"]</a>
+                            }
+
                             <form class="search-form-mobile d-md-none" method="GET">
                                 <div class="mobile-search-toggle"><i class="lnr lnr-magnifier"></i></div>
                                 <div class="input-group">
