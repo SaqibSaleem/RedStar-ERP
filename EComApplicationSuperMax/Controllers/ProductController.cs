@@ -32,8 +32,6 @@ namespace EComApplicationSuperMax.Controllers
         public ActionResult Cart()
         {
             return View();
-            
-            
         }
         [HttpGet]
         public JsonResult GetCartValues()
@@ -73,5 +71,50 @@ namespace EComApplicationSuperMax.Controllers
             CartBL objCartBL = new CartBL();
             return Json(objCartBL.DeleteCartById(objCartBO), JsonRequestBehavior.AllowGet);
         }
+        [HttpGet]
+        public ActionResult Order()
+        {
+            return View();
+        }
+        public ActionResult SaveOrderDetail(FormCollection collection)
+        {
+            OrderBO OrderBO = new OrderBO();
+            OrderBO.OrderDate = System.DateTime.Now;
+            OrderBO.OrderNo = collection["OrderNo"];
+            OrderBO.OrderTotal = Convert.ToDouble(collection["GrandTotal"]);
+            OrderBO.Status = 1;
+            OrderBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            OrderBO.CreatedDate = System.DateTime.Now;
+            CartBL CartBL = new CartBL();
+
+            DataTable dtOrderDetail = new DataTable();
+            dtOrderDetail.Columns.Add("ItemId", typeof(int));
+            dtOrderDetail.Columns.Add("ItemName", typeof(string));
+            dtOrderDetail.Columns.Add("SalePrice", typeof(double));
+            dtOrderDetail.Columns.Add("Quantity", typeof(int));
+            dtOrderDetail.Columns.Add("ItemTotal", typeof(double));
+
+            string[] arrItemId = collection["txtItemId[]"].Split(',');
+            string[] arrItemName = collection["txtName[]"].Split(',');
+            string[] arrSalePrice = collection["txtItemPrice[]"].Split(',');
+            string[] arrQuantity = collection["txtItemQty[]"].Split(',');
+            string[] arrItemTotal = collection["txtItemTotal[]"].Split(',');
+            for (int i = 0; i < arrItemId.Length; i++)
+            {
+                dtOrderDetail.Rows.Add(
+
+                    Convert.ToInt32(arrItemId[i].ToString()),
+                    arrItemName[i].ToString(),
+                    Convert.ToDouble(arrSalePrice[i].ToString()),
+                    Convert.ToInt32(arrQuantity[i].ToString()),
+                    Convert.ToDouble(arrItemTotal[i].ToString())
+
+                    );
+            }
+            CartBL objCartBL = new CartBL();
+            objCartBL.SaveOrderDetail(OrderBO, dtOrderDetail);
+            return View();
+        }
+
     }
 }

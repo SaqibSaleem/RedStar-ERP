@@ -63,6 +63,7 @@ namespace InventoryBL
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
                         Name = dr["Name"].ToString(),
+                        ItemId =Convert.ToInt32(dr["ItemId"].ToString()),
                         Picture = dr["Picture"].ToString(),
                         SalePrice =Convert.ToDouble(dr["SalePrice"].ToString()),
                         Status = Convert.ToInt32(dr["Status"].ToString()),
@@ -167,6 +168,38 @@ namespace InventoryBL
                     });
                 }
 
+            }
+            return lst;
+        }
+        public List<OrderBO> SaveOrderDetail(OrderBO objOrderBO, DataTable OrderDetail)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_order_insert";
+
+            sqlCmd.Parameters.AddWithValue("@OrderDate", objOrderBO.OrderDate);
+            sqlCmd.Parameters.AddWithValue("@OrderNo", objOrderBO.OrderNo);
+            sqlCmd.Parameters.AddWithValue("@OrderTotal", objOrderBO.OrderTotal);
+            sqlCmd.Parameters.AddWithValue("@Status", objOrderBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", objOrderBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", objOrderBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@typeOrderDetail", OrderDetail);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<OrderBO> lst = new List<OrderBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new OrderBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        sStatus = dr["Status"].ToString(),
+                    });
+                }
             }
             return lst;
         }
