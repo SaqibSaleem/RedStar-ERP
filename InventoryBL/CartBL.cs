@@ -135,5 +135,40 @@ namespace InventoryBL
             }
             return lst;
         }
+        public List<CartBO> DeleteCartById(CartBO pObjCartBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_cart_delete_by_Product";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjCartBO.Id);
+            sqlCmd.Parameters.AddWithValue("@UserId", pObjCartBO.UserId);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<CartBO> lst = new List<CartBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CartBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Name = dr["Name"].ToString(),
+                        Picture = dr["Picture"].ToString(),
+                        SalePrice = Convert.ToDouble(dr["SalePrice"].ToString()),
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                        Quantity = Convert.ToInt32(dr["Quantity"].ToString()),
+
+                        // Status = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
     }
 }

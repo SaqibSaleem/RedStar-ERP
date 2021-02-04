@@ -26,11 +26,13 @@
                             <table class="shop-cart-table w-100">
                                 <thead>
                                     <tr>
-                                        
+
                                         <th class="product-name"><strong>Product</strong></th>
                                         <th class="product-price"><strong>Unit Price</strong></th>
                                         <th class="product-quantity"><strong>Quantity</strong></th>
                                         <th class="product-subtotal"><strong>Total</strong></th>
+                                        <th class="product-remove"></th>
+                                     
                                     </tr>
                                 </thead>
                                 <tbody id="tbCmsType">
@@ -473,7 +475,7 @@
 <script>
     var GrandTotal = 0;
     $(document).ready(function () {
-
+        
         LoadData();
         $body = $("body");
         $(document).on({
@@ -498,6 +500,7 @@
                         html += '<td>' + item.Quantity + '</td>';
                         UTotal = item.SalePrice * item.Quantity;
                         html += '<td>' + UTotal + '</td>';
+                        html += '<td class="product-remove"><a href="#" onclick=DeleteRecord(' + item.Id + ')><i class="fas fa-times" aria-label="Remove"></i></a></td>';
                         GrandTotal = GrandTotal + UTotal;
                         html += '</tr>';
                     });
@@ -506,5 +509,31 @@
                     
                 }
             });
+    }
+    function DeleteRecord(Id) {
+            $.ajax({
+                type: "GET",
+                url: '/Product/DeleteCart/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+                        var UTotal = 1;
+                        html += '<tr>';
+                        html += '<td>' + item.Name + '</td>';
+                        html += '<td>' + item.SalePrice + '</td>';
+                        html += '<td>' + item.Quantity + '</td>';
+                        UTotal = item.SalePrice * item.Quantity;
+                        html += '<td>' + UTotal + '</td>';
+                        html += '<td class="product-remove"><a href="#" onclick=DeleteRecord(' + item.Id + ')><i class="fas fa-times" aria-label="Remove"></i></a></td>';
+                        GrandTotal = GrandTotal + UTotal;
+                        html += '</tr>';
+                    });
+                    $("#GTotal").html("Rs." + GrandTotal);
+                    $('#tbCmsType').html(html);
+                }
+            });
+
+        location.reload();
     }
 </script>

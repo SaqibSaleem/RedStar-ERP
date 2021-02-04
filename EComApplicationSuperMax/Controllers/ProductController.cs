@@ -57,13 +57,21 @@ namespace EComApplicationSuperMax.Controllers
             return Json(objCartBL.SaveCart(objCartBO), JsonRequestBehavior.AllowGet);
 
         }
-        public ActionResult DeleteCart(FormCollection collection)
+        public ActionResult DeleteAllCart(FormCollection collection)
         {
             CartBO objCartBO = new CartBO();
             objCartBO.UserId = Convert.ToInt32(Session["UserId"].ToString());
             CartBL objCartBL = new CartBL();
             return Json(objCartBL.DeleteCart(objCartBO), JsonRequestBehavior.AllowGet);
 
+        }
+        public JsonResult DeleteCart(string id)
+        {
+            CartBO objCartBO = new CartBO();
+            objCartBO.Id = Convert.ToInt32(id);
+            objCartBO.UserId = Convert.ToInt32(Session["USerId"].ToString());
+            CartBL objCartBL = new CartBL();
+            return Json(objCartBL.DeleteCartById(objCartBO), JsonRequestBehavior.AllowGet);
         }
     }
 }
