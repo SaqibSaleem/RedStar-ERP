@@ -31,11 +31,11 @@
     <link rel="stylesheet" href="~/vendor/rs-plugin/css/navigation.css">
 
     <link rel="stylesheet" href="~/css/skins/default.css">
-    <script src="master/style-switcher/style.switcher.localstorage.js"></script>
+    <script src="~/master/style-switcher/style.switcher.localstorage.js"></script>
 
-    <link rel="stylesheet" href="~/css/custom.css">
+    <link rel="~/stylesheet" href="~/css/custom.css">
 
-    <script src="vendor/modernizr/modernizr.min.js"></script>
+    <script src="~/vendor/modernizr/modernizr.min.js"></script>
 </head>
 <body>
     <div class="body">
@@ -62,7 +62,15 @@
                             </form>
                         </div>
                         <div class="header-column justify-content-end">
-                            <a href="shop-login.html" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">Login</a>
+                            @if (Session["UserId"] == null)
+                            {
+                                <a href="~/Home/Register" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">Login</a>
+                            }
+                            else
+                            {
+                                <a href="#" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">@Session["UserName"]</a>
+                            }
+
                             <form class="search-form-mobile d-md-none" method="GET">
                                 <div class="mobile-search-toggle"><i class="lnr lnr-magnifier"></i></div>
                                 <div class="input-group">
@@ -798,6 +806,8 @@
             </div>
         </header>
         @RenderBody()
+
+   
         <footer id="footer" class="footer footer-hover-links-light mt-0">
             <div class="container container-lg-custom">
                 <div class="row">
@@ -864,43 +874,10 @@
         </footer>
     </div>
 
-    <script data-cfasync="false" src="../../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/jquery.appear/jquery.appear.min.js"></script>
-    <script src="vendor/jquery.easing/jquery.easing.min.js"></script>
-    <script src="vendor/jquery.cookie/jquery.cookie.js"></script>
-    <script src="master/style-switcher/style.switcher.js" id="styleSwitcherScript" data-base-path="" data-skin-src=""></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="vendor/common/common.min.js"></script>
-    <script src="vendor/jquery.validation/jquery.validate.min.js"></script>
-    <script src="vendor/jquery.easy-pie-chart/jquery.easypiechart.min.js"></script>
-    <script src="vendor/jquery.gmap/jquery.gmap.min.js"></script>
-    <script src="vendor/jquery.lazyload/jquery.lazyload.min.js"></script>
-    <script src="vendor/isotope/jquery.isotope.min.js"></script>
-    <script src="vendor/owl.carousel/owl.carousel.min.js"></script>
-    <script src="vendor/magnific-popup/jquery.magnific-popup.min.js"></script>
-    <script src="vendor/vide/jquery.vide.min.js"></script>
-    <script src="vendor/vivus/vivus.min.js"></script>
+   
 
-    <script src="js/theme.js"></script>
 
-    <script src="vendor/rs-plugin/js/jquery.themepunch.tools.min.js"></script>
-    <script src="vendor/rs-plugin/js/jquery.themepunch.revolution.min.js"></script>
 
-    <script src="js/custom.js"></script>
-
-    <script async src="js/theme.init.js"></script>
-    <script>
-        (function (i, s, o, g, r, a, m) {
-        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
-            (i[r].q = i[r].q || []).push(arguments)
-        }, i[r].l = 1 * new Date(); a = s.createElement(o),
-            m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
-        })(window, document, 'script', '../../../../www.google-analytics.com/analytics.js', 'ga');
-
-        ga('create', 'UA-42715764-9', 'auto');
-        ga('send', 'pageview');
-    </script>
 </body>
 
 <!-- Mirrored from www.okler.net/previews/ezy/2.1.0/shop-1.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 29 Jan 2021 14:16:52 GMT -->

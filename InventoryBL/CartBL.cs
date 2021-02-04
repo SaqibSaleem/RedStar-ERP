@@ -20,6 +20,7 @@ namespace InventoryBL
             sqlCmd.CommandText = "usp_comm_cart_insert";
             sqlCmd.Parameters.AddWithValue("@UserId", pObjCartBO.UserId);
             sqlCmd.Parameters.AddWithValue("@ItemId", pObjCartBO.ItemId);
+            sqlCmd.Parameters.AddWithValue("@Quantity", pObjCartBO.Quantity);
             sqlCmd.Parameters.AddWithValue("@Status", pObjCartBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedBy", pObjCartBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", pObjCartBO.CreatedDate);
@@ -41,19 +42,68 @@ namespace InventoryBL
             }
             return lst;
         }
-        public DataSet LoadCartDetails(CartBO objCartBO)
+        public List<CartBO> LoadCartDetails(CartBO pObjCartBO)
         {
-            DataSet ds = new DataSet();
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_comm_cart_Detail";
-            sqlCmd.Parameters.AddWithValue("@Id", objCartBO.Id);
-            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            sqlCmd.Parameters.AddWithValue("@Id", pObjCartBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
             objMSSQLDBHandler.Close();
-            return ds;
+            List<CartBO> lst = new List<CartBO>();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CartBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Name = dr["Name"].ToString(),
+                        ItemId =Convert.ToInt32(dr["ItemId"].ToString()),
+                        Picture = dr["Picture"].ToString(),
+                        SalePrice =Convert.ToDouble(dr["SalePrice"].ToString()),
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                        Quantity = Convert.ToInt32(dr["Quantity"].ToString()),
+
+                    }) ;
+                }
+
+            }
+            return lst;
         }
+        //public List<CartBO> LoadCartDetails(CartBO objCartBO)
+        //{
+        //    DataSet ds = new DataSet();
+        //    SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+        //    DBHandler objDBHandler = new DBHandler();
+        //    DataTable dt = new DataTable();
+        //    SqlCommand sqlCmd = new SqlCommand();
+        //    sqlCmd.CommandText = "usp_comm_cart_Detail";
+        //    sqlCmd.Parameters.AddWithValue("@Id", objCartBO.Id);
+        //    ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+        //    objMSSQLDBHandler.Close();
+        //    List<CartBO> lst = new List<CartBO>();
+        //    if (dt.Rows.Count > 0)
+        //    {
+
+        //        foreach (DataRow dr in dt.Rows)
+        //        {
+        //            lst.Add(new CartBO
+        //            {
+        //                Id = Convert.ToInt32(dr["Id"].ToString()),
+                        
+        //                Status = Convert.ToInt32(dr["Status"].ToString()),
+
+        //            });
+        //        }
+
+        //    }
+        //    return lst;
+        //}
         public List<CartBO> DeleteCart(CartBO pObjCartBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -83,6 +133,73 @@ namespace InventoryBL
                 {
                     Id = 0,
                 });
+            }
+            return lst;
+        }
+        public List<CartBO> DeleteCartById(CartBO pObjCartBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_cart_delete_by_Product";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjCartBO.Id);
+            sqlCmd.Parameters.AddWithValue("@UserId", pObjCartBO.UserId);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<CartBO> lst = new List<CartBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CartBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Name = dr["Name"].ToString(),
+                        Picture = dr["Picture"].ToString(),
+                        SalePrice = Convert.ToDouble(dr["SalePrice"].ToString()),
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                        Quantity = Convert.ToInt32(dr["Quantity"].ToString()),
+
+                        // Status = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<OrderBO> SaveOrderDetail(OrderBO objOrderBO, DataTable OrderDetail)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_order_insert";
+
+            sqlCmd.Parameters.AddWithValue("@OrderDate", objOrderBO.OrderDate);
+            sqlCmd.Parameters.AddWithValue("@OrderNo", objOrderBO.OrderNo);
+            sqlCmd.Parameters.AddWithValue("@OrderTotal", objOrderBO.OrderTotal);
+            sqlCmd.Parameters.AddWithValue("@Status", objOrderBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", objOrderBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", objOrderBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@typeOrderDetail", OrderDetail);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<OrderBO> lst = new List<OrderBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new OrderBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        sStatus = dr["Status"].ToString(),
+                    });
+                }
             }
             return lst;
         }

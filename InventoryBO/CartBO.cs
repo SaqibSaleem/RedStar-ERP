@@ -15,6 +15,10 @@ namespace InventoryBO
         public DateTime ModifiedDate { get; set; }
         public int CreatedBy { get; set; }
         public int ModifiedBy { get; set; }
+        public int Quantity { get; set; }
         public string sStatus { get; set; }
+        public string Name { get; set; }
+        public string Picture { get; set; }
+        public double SalePrice { get; set; }
     }
 }

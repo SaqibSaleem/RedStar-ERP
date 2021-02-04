@@ -1,0 +1,336 @@
+﻿<div role="main" class="main">
+    <section class="page-header mb-0">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="breadcrumb">
+                        <li><a href="index.html">Home</a></li>
+                        <li class="active">Shop</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <h1 class="font-weight-bold">Checkout</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container container-lg-custom">
+            <div class="row pb-4 mb-3">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <div class="accordion accordion-default accordion-toggle accordion-style-1" role="tablist">
+                        <div class="card">
+                            <div class="card-header accordion-header accordion-header-shrink" role="tab" id="shopCheckoutLogin">
+                                <span class="mb-0">
+                                    <a href="#" class="text-color-dark collapsed" data-toggle="collapse" data-target="#toggleShopCheckoutLogin" aria-expanded="false" aria-controls="toggleShopCheckoutLogin">Returning Customer? <span class="text-color-primary">Click here to login</span></a>
+                                </span>
+                            </div>
+                            <div id="toggleShopCheckoutLogin" class="accordion-body collapse" role="tabpanel" aria-labelledby="shopCheckoutLogin">
+                                <div class="card-body">
+                                    <form action="https://www.okler.net/" id="shopCheckoutSignIn" method="post">
+                                        <div class="form-row">
+                                            <div class="form-group col mb-2">
+                                                <input type="email" value="" maxlength="100" class="form-control rounded-0 bg-light-5 border-0 px-3 text-1" name="email" id="signInEmail" placeholder="Email / Username" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group col">
+                                                <input type="password" value="" class="form-control rounded-0 bg-light-5 border-0 px-3 text-1" name="password" id="signInPassword" placeholder="Password" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group col">
+                                                <div class="form-check checkbox-custom checkbox-default">
+                                                    <input class="form-check-input" type="checkbox" id="signInRemember">
+                                                    <label class="form-check-label" for="signInRemember">
+                                                        Remember me
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group col text-right">
+                                                <a href="#" id="headerRecover" class="forgot-pw text-color-dark d-block">Forgot password?</a>
+                                            </div>
+                                        </div>
+                                        <div class="row align-items-center">
+                                            <div class="col text-right">
+                                                <button class="btn btn-primary btn-rounded btn-v-3 btn-h-3 text-color-light font-weight-bold">SIGN IN</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="accordion accordion-default accordion-toggle accordion-style-1" role="tablist">
+                        <div class="card">
+                            <div class="card-header accordion-header accordion-header-shrink" role="tab" id="shopCheckoutCoupon">
+                                <span class="mb-0">
+                                    <a href="#" class="text-color-dark collapsed" data-toggle="collapse" data-target="#toggleShopCheckoutCoupon" aria-expanded="false" aria-controls="toggleShopCheckoutCoupon">Have a Coupon? <span class="text-color-primary">Click here to enter your code</span></a>
+                                </span>
+                            </div>
+                            <div id="toggleShopCheckoutCoupon" class="accordion-body collapse" role="tabpanel" aria-labelledby="shopCheckoutCoupon">
+                                <div class="card-body">
+                                    <form action="#" method="post">
+                                        <div class="input-group input-group-style-3 rounded">
+                                            <input type="text" class="form-control bg-light-5 border-0" placeholder="Enter Coupon Code..." aria-label="Enter Coupon Code" required>
+                                            <span class="input-group-btn bg-light-5 p-1">
+                                                <button class="btn btn-primary font-weight-semibold btn-h-3 rounded h-100" type="submit">APPLY</button>
+                                            </span>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <form id="shopCheckout" action="~/Product/SaveOrderDetail" method="post">
+                        <div class="row mb-5">
+                            <div class="col-md-6 mb-5 mb-md-0">
+                                <h2 class="font-weight-bold mb-3">Billing Address</h2>
+                                <p class="mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus blandit massa enim. Nullam id varius nunc.</p>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label class="text-color-dark font-weight-semibold" for="billing_name">NAME:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_name" id="billing_name" >
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="text-color-dark font-weight-semibold" for="billing_last_name">LAST NAME:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_last_name" id="billing_last_name" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label class="text-color-dark font-weight-semibold" for="billing_company">COMPANY NAME:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_company" id="billing_company" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label class="text-color-dark font-weight-semibold" for="billing_address">ADDRESS:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_address" id="billing_address" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_address2" id="billing_address2" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label class="text-color-dark font-weight-semibold" for="billing_city">CITY / TOWN:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_city" id="billing_city" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label class="text-color-dark font-weight-semibold" for="billing_email">EMAIL ADDRESS:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_email" id="billing_email" >
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="text-color-dark font-weight-semibold" for="billing_phone">PHONE:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_phone" id="billing_phone" >
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h2 class="font-weight-bold mb-3">Shipping Address</h2>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label class="text-color-dark font-weight-semibold" for="shipping_name">NAME:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_name" id="shipping_name" >
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="text-color-dark font-weight-semibold" for="shipping_last_name">LAST NAME:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_last_name" id="shipping_last_name" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label class="text-color-dark font-weight-semibold" for="shipping_company">COMPANY NAME:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_company" id="shipping_company" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label class="text-color-dark font-weight-semibold" for="shipping_address">ADDRESS:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_address" id="shipping_address" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_address2" id="shipping_address2" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label class="text-color-dark font-weight-semibold" for="shipping_city">CITY / TOWN:</label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_city" id="shipping_city" >
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col">
+                                        <label class="text-color-dark font-weight-semibold" for="shipping_notes">NOTES:</label>
+<textarea class="form-control line-height-1 bg-light-5" name="shipping_notes" id="shipping_notes" rows="7" ></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-4 mb-md-0">
+                                <h3 class="font-weight-bold text-4">Your Orders <input type="text" placeholder="OrderNo" id="OrderNo" name="OrderNo" /></h3>
+                                <div class="shop-cart">
+                                    <div class="table-responsive">
+                                        <table class="shop-cart-table w-100">
+                                            <thead>
+                                                <tr>
+                                                    <th class="product-thumbnail"></th>
+                                                    <th class="product-name"><strong>Product</strong></th>
+                                                    <th class="product-price"><strong>Unit Price</strong></th>
+                                                    <th class="product-quantity"><strong>Quantity</strong></th>
+                                                    <th class="product-subtotal"><strong>Total</strong></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tbCmsType">
+                                                
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h3 class="font-weight-bold text-4 mb-3">Cart Totals</h3>
+                                <div class="table-responsive mb-4">
+                                    <table class="cart-totals w-100">
+                                        <tbody class="border-top-0">
+                                            <tr>
+                                                <td>
+                                                    <span class="cart-total-label">Cart Subtotal</span>
+                                                </td>
+                                                <td>
+                                                    <span class="cart-total-value">$135</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <span class="cart-total-label">Shipping</span>
+                                                </td>
+                                                <td>
+                                                    <span class="cart-total-value">Free Delivery</span>
+                                                </td>
+                                            </tr>
+                                            <tr class="border-bottom-0">
+                                                <td>
+                                                    <span class="cart-total-label">Total</span>
+                                                </td>
+                                                <td>
+                                                    <input type="hidden" id="GrandTotal" name="GrandTotal" />
+                                                    <span id="GTotal" class="cart-total-value text-color-primary text-4"></span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <h3 class="font-weight-bold text-4 mb-3">Payment</h3>
+                                <div id="shopPayment">
+                                    <div class="radio-custom">
+                                        <input type="radio" id="shopPaymentBankTransfer" name="paymentMethod" checked>
+                                        <label class="font-weight-semibold" for="shopPaymentBankTransfer">Direct Bank Transfer</label>
+                                    </div>
+                                    <div class="radio-custom">
+                                        <input type="radio" id="shopPaymentCheque" name="paymentMethod">
+                                        <label class="font-weight-semibold" for="shopPaymentCheque">Cheque Payment</label>
+                                    </div>
+                                    <div class="radio-custom">
+                                        <input type="radio" id="shopPaymentPaypal" name="paymentMethod">
+                                        <label class="font-weight-semibold" for="shopPaymentPaypal">Paypal</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col text-right">
+                                <button class="btn btn-primary btn-rounded font-weight-bold btn-h-2 btn-v-3" type="submit">PLACE ORDER</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section bg-dark-4 py-5">
+        <div class="container container-lg-custom">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <h2 class="text-color-light text-4">NEWSLETTER</h2>
+                </div>
+                <div class="col-md-4">
+                    <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidun.</p>
+                </div>
+                <div class="col-md-6">
+                    <form class="newsletter-form" action="https://www.okler.net/previews/ezy/2.1.0/php/newsletter-subscribe.php" method="POST">
+                        <div class="newsletter-form-success alert alert-success d-none">
+                            <strong>Success!</strong> You've been added to our email list.
+                        </div>
+                        <div class="newsletter-form-error alert alert-danger d-none">
+                            <strong>Error!</strong> There was an error to add your email.
+                        </div>
+                        <div class="input-group bg-light rounded">
+                            <input type="email" class="newsletter-email form-control border-0 rounded" placeholder="Enter Email address" aria-label="Enter Email address" required>
+                            <span class="input-group-btn p-1">
+                                <button class="btn btn-primary font-weight-semibold btn-h-2 rounded h-100" type="submit">SUBSCRIBE</button>
+                            </span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+@{ Html.RenderPartial("footer"); }
+<script>
+    var GrandTotal = 0;
+    $(document).ready(function () {
+
+        LoadData();
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+
+    });
+    function LoadData() {
+
+        $.ajax({
+            type: "GET",
+            url: '/Product/GetCartValues',
+            data: $(this).serialize(),
+            success: function (response) {
+                var html = '';
+                $.each(response, function (key, item) {
+                    var UTotal = 1;
+                    html += '<tr>';
+                    html += '<td><input type="hidden" value=' + item.ItemId + ' name="txtItemId[]" id="ItemId"></td>';
+                    html += '<td>' + item.Name + '<input type="hidden" value=' + item.Name + ' name="txtName[]" id="ItemName"></td>';
+                    html += '<td>' + item.SalePrice + '<input type="hidden" value=' + item.SalePrice + ' name="txtItemPrice[]" id="ItemPrice"></td > ';
+                    html += '<td>' + item.Quantity + '<input type="hidden" value=' + item.Quantity + ' name="txtItemQty[]" id="ItemQty"></td >';
+                    UTotal = item.SalePrice * item.Quantity;
+                    html += '<td>' + UTotal + '<input type="hidden" value=' + UTotal + ' name="txtItemTotal[]" id="ItemTotal"></td >';
+                    GrandTotal = GrandTotal + UTotal;
+                    html += '</tr>';
+                });
+                $("#GTotal").html("Rs." + GrandTotal);
+                $("#GrandTotal").val(GrandTotal);
+                $('#tbCmsType').html(html);
+
+            }
+        });
+    }
+</script>

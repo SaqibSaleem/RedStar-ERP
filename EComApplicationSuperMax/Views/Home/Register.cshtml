@@ -5,7 +5,7 @@
                 <div class="col-md-12">
                     <ul class="breadcrumb">
                         <li><a href="index.html">Home</a></li>
-                       
+
                     </ul>
                 </div>
             </div>
@@ -23,17 +23,17 @@
                     <div class="bg-primary rounded p-5">
                         <span class="top-sub-title text-color-light-2">ALREADY A MEMBER?</span>
                         <h2 class="text-color-light font-weight-bold text-4 mb-4">Sign In</h2>
-                        <form id="typeform" method="post" action="~/Home/SaveUser">
+                        <form id="loginForm" method="post" action="~/Home/LoginProcess">
                             <div class="form-row">
                                 <div class="form-group col mb-2">
-                                    <label class="text-color-light-2" for="shopLoginSignInEmail">EMAIL / USERNAME</label>
-                                    <input type="email" value="" maxlength="100" class="form-control bg-light border-0 rounded text-1" name="email" id="shopLoginSignInEmail" required>
+                                    <label class="text-color-light-2" for="shopLoginSignInEmail">EMAIL Address</label>
+                                    <input type="email" value="" maxlength="100" class="form-control bg-light border-0 rounded text-1" name="EmailAddress1" id="EmailAddress1">
                                 </div>
                             </div>
                             <div class="form-row">
                                 <div class="form-group col">
                                     <label class="text-color-light-2" for="shopLoginSignInPassword">PASSWORD</label>
-                                    <input type="password" value="" class="form-control bg-light border-0 rounded text-1" name="password" id="shopLoginSignInPassword" required>
+                                    <input type="password" value="" class="form-control bg-light border-0 rounded text-1" name="Password" id="Password">
                                 </div>
                             </div>
                             <div class="form-row mb-3">
@@ -61,7 +61,7 @@
                     <span class="top-sub-title">NEW USER</span>
                     <h2 class="font-weight-bold text-4 mb-1">Don't have an account? Register Now!</h2>
                     <p class="lead mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus blandit massa enim. Nullam id varius.</p>
-                    <form id="typeform" method="post" action="~/Home/SaveUser">
+                    <form id="RegisterForm" method="post" action="~/Home/SaveUser">
                         <div class="form-row">
                             <div class="form-group col-lg-6">
                                 <label class="text-color-dark" for="shopLoginRegisterName">FIRST NAME:</label>
@@ -75,11 +75,13 @@
                         <div class="form-row">
                             <div class="form-group col-lg-6">
                                 <label class="text-color-dark" for="shopLoginRegisterUsername">EMAIL ADDRESS:</label>
-                                <input type="email" value="" class="form-control bg-light-5 border-0 rounded" name="EmailAddress" id="EmailAddress" >
+                                <input type="email" value="" class="form-control bg-light-5 border-0 rounded" name="EmailAddress" id="EmailAddress">
+                                <span id="msgEmailAddress" style="color:red"></span>
                             </div>
                             <div class="form-group col-lg-6">
                                 <label class="text-color-dark" for="shopLoginRegisterPhone">USERNAME:</label>
                                 <input type="text" value="" class="form-control bg-light-5 border-0 rounded" name="UserName" id="UserName">
+                                <span id="msgUserName" style="color:red"></span>
                             </div>
                         </div>
                         <div class="form-row mb-4">
@@ -90,6 +92,7 @@
                             <div class="form-group col-lg-6">
                                 <label class="text-color-dark" for="shopLoginRegisterPassword2">RE-ENTER PASSWORD:</label>
                                 <input type="password" value="" class="form-control bg-light-5 border-0 rounded" name="password2" id="password2">
+                                <span id="pass2" style="color:red"></span>
                             </div>
                         </div>
                         <div class="form-row">
@@ -130,4 +133,147 @@
             </div>
         </div>
     </section>
-</div>
+</div>  @{
+    Html.RenderPartial("Footer");
+}
+<script>
+    var blnEmailStatus = false;
+    $(document).ready(function () {
+       
+        
+        $("#RegisterForm").validate({
+            rules: {
+                FirstName: {
+                    required: true
+                },
+                EmailAddress: {
+                    required: true
+                },
+                UserName: {
+                    required: true
+                },
+                Password: {
+                    required: true
+                },
+                password2: {
+                    required: true
+                },
+            },
+            messages: {
+                FirstName: {
+                    required: "<div style='color:red'>Please fill this field</div>",
+                },
+                EmailAddress: {
+                    required: "<div style='color:red'>Please provide valid Email Address</div>",
+                },
+                UserName: {
+                    required: "<div style='color:red'>Please fill this field</div>",
+                },
+                Password: {
+                    required: "<div style='color:red'>Please fill this field</div>",
+                },
+                password2: {
+                    required: "<div style='color:red'>Please fill this field</div>",
+                },
+            }
+        });
+        $("#loginForm").validate({
+            rules: {
+                
+                EmailAddress1: {
+                    required: true
+                },
+                
+                Password: {
+                    required: true
+                },
+                
+            },
+            messages: {
+               
+                EmailAddress1: {
+                    required: "<div style='color:white'>Please provide valid Email Address</div>",
+                },
+                
+                Password: {
+                    required: "<div style='color:white'>Please fill this field</div>",
+                },
+                
+            }
+        });
+    });
+    // Check Email
+    $('#EmailAddress').change(function () {
+        CheckEmailAvailability();
+    });
+    function CheckEmailAvailability() {
+        var email = $("#EmailAddress").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Home/CheckUserInfo',
+            data: {
+                EmailAddress: email, Status: 1
+            },
+            success: function (response) {
+
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgEmailAddress").html("");
+                        blnEmailStatus = true;
+                    }
+                    else {
+                        $("#msgEmailAddress").html("Email address already exists");
+                        blnEmailStatus = false;
+                    }
+                });
+
+            }
+        });
+
+    }
+    //Check UserName
+    $('#UserName').change(function () {
+        CheckUserNameAvailability();
+    });
+    function CheckUserNameAvailability() {
+        var email = $("#UserName").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Home/CheckUserInfo',
+            data: {
+                EmailAddress: email, Status: 2
+            },
+            success: function (response) {
+
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgUserName").html("");
+                        blnEmailStatus = true;
+                    }
+                    else {
+                        $("#msgUserName").html("User Name already exists");
+                        blnEmailStatus = false;
+                    }
+                });
+
+            }
+        });
+
+    }
+    $('#password2').change(function () {
+        var p1 = $("#Password").val();
+        var p2 = $("#password2").val();
+        if (p1 != p2) {
+            
+            $("#pass2").html("Password are not same");
+        }
+        else
+        {
+            $("#pass2").html("");
+        }
+        
+    });
+
+</script>
