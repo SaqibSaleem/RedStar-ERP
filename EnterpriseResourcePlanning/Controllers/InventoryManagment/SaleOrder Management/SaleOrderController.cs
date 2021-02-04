@@ -130,5 +130,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             ViewData["dsSaleOrder"] = dsGRNOrder;
             return View();
         }
+
+
     }
 }

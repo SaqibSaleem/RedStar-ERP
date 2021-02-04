@@ -445,7 +445,7 @@ namespace InventoryBL
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_inv_load_item_by_type_id_for_shop";
             sqlCmd.Parameters.AddWithValue("@TypeId", pObjItemBO.ItemTypeId);
-
+            sqlCmd.Parameters.AddWithValue("@CustomerId", pObjItemBO.CustomerId);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             List<ItemBO> lst = new List<ItemBO>();
@@ -468,8 +468,8 @@ namespace InventoryBL
                         BrandId = Convert.ToInt32(dr["BrandId"].ToString()),
                         UnitId = Convert.ToInt32(dr["UnitId"].ToString()),
                         TaxRate = Convert.ToDouble(dr["TaxRate"]),
-                        TaxValue = Convert.ToDouble(dr["TaxRate"]),
-                        UnitName = dr["UnitValue"].ToString(),
+                        TaxValue = Convert.ToDouble(dr["TaxValue"]),
+                        UnitName = dr["UnitName"].ToString(),
                         PurchasePrice = Convert.ToDouble(dr["PurchasePrice"]),
                         NetPrice = Convert.ToDouble(dr["NetPrice"]),
                          BranchId = Convert.ToInt32(dr["BranchId"].ToString()),

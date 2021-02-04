@@ -42,5 +42,6 @@ namespace InventoryBO
         public string ItemSlug { set; get; }
         public string Description { set; get; }
         public int BranchId { set; get; }
+        public int CustomerId { set; get; }
     }
 }

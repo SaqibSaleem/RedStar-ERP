@@ -105,5 +105,98 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public List<SaleOrderBO> LoadSaleOrderForRemoteByCustomerId(SaleOrderBO objSaleOrderBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_sale_order_load_customer_id";
+            sqlCmd.Parameters.AddWithValue("@CustomerIdd", objSaleOrderBO.CustomerId);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<SaleOrderBO> lst = new List<SaleOrderBO>();
+          //  List<SaleOrderDetail> saleorderdetail = new List<SaleOrderDetail>();
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                
+                foreach (DataRow dr in ds.Tables[0].Rows)
+                {
+                    string expression = "";
+                    expression = "SaleOrderId='" + dr["Id"].ToString() + "'";
+                    DataRow[] foundRows;
+                    foundRows = ds.Tables[1].Select(expression);
+                    List<SaleOrderDetail> saleorderdetail = new List<SaleOrderDetail>();
+                    if (foundRows.Length > 0)
+                    {
+                        for (int i = 0; i < foundRows.Length; i++)
+                        {
+                            saleorderdetail.Add(new SaleOrderDetail
+                            {
+                                Id = Convert.ToInt32(foundRows[i][0].ToString()),
+                                SaleOrderId= Convert.ToInt32(foundRows[i][1].ToString()),
+                                ItemId= Convert.ToInt32(foundRows[i][2].ToString()),
+                                ItemName= foundRows[i][3].ToString(),
+                                SalePrice=Convert.ToDouble(foundRows[i][4].ToString()),
+                                TaxValue= Convert.ToDouble(foundRows[i][5].ToString()),
+                                TaxRate= Convert.ToDouble(foundRows[i][6].ToString()),
+                                PurchasePrice= Convert.ToDouble(foundRows[i][7].ToString()),
+                                BrandId= Convert.ToInt32(foundRows[i][8].ToString()),
+                                BrnadName = foundRows[i][9].ToString(),
+                                CategoryId = Convert.ToInt32(foundRows[i][10].ToString()),
+                                CategoryName = foundRows[i][11].ToString(),
+                                ItemTypeId = Convert.ToInt32(foundRows[i][12].ToString()),
+                                ItemTypeName = foundRows[i][13].ToString(),
+                                UnitId = Convert.ToInt32(foundRows[i][14].ToString()),
+                                UnitName = foundRows[i][15].ToString(),
+                                DiscountId = Convert.ToInt32(foundRows[i][16].ToString()),
+                                DiscountType = foundRows[i][17].ToString(),
+                                DiscountValue = Convert.ToDouble(foundRows[i][18].ToString()),
+                                DiscPerFlat = Convert.ToInt32(foundRows[i][19].ToString()),
+                                TotalAmount = Convert.ToDouble(foundRows[i][20].ToString()),
+                                NetAmount = Convert.ToDouble(foundRows[i][21].ToString()),
+                                Status= Convert.ToInt32(foundRows[i][22].ToString()),
+                                CreatedBy = Convert.ToInt32(foundRows[i][23].ToString()),
+                                CreatedDate=Convert.ToDateTime(foundRows[i][24].ToString()),
+                                ModifiedBy = Convert.ToInt32(foundRows[i][25].ToString()),
+                                ModifiedDate = Convert.ToDateTime(foundRows[i][26].ToString())
+                            });
+                        }
+                    }
+                    lst.Add(new SaleOrderBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        OrderDate = Convert.ToDateTime(dr["Id"].ToString()),
+                        CustomerId = Convert.ToInt32(dr["Id"].ToString()),
+                        CustomerName = dr["BillNo"].ToString(),
+                        SaleOrderDate = Convert.ToDateTime(dr["Id"].ToString()),
+                        BillNo = dr["BillNo"].ToString(),
+                        DiscountId = Convert.ToInt32(dr["Id"].ToString()),
+                        DiscountType = dr["BillNo"].ToString(),
+                        DiscountValue = Convert.ToDecimal(dr["BillNo"].ToString()),
+                        OrderTotal = Convert.ToDecimal(dr["OrderTotal"].ToString()),
+                        SalesTax = Convert.ToDecimal(dr["DiscountTotal"].ToString()),
+
+                        FurtherTax = Convert.ToDecimal(dr["DiscountTotal"].ToString()),
+                        NetAmount = Convert.ToDecimal(dr["DiscountTotal"].ToString()),
+                        YearNo = Convert.ToInt32(dr["Id"].ToString()),
+                        MonthNo = Convert.ToInt32(dr["Id"].ToString()),
+
+                        FinancialYearId = Convert.ToInt32(dr["Id"].ToString()),
+                        FinanicialYearNo = Convert.ToInt32(dr["Id"].ToString()),
+                        Status = Convert.ToInt32(dr["Id"].ToString()),
+                        CreatedBy = Convert.ToInt32(dr["Id"].ToString()),
+                        CreatedDate = Convert.ToDateTime(dr["Id"].ToString()),
+                        ModifiedBy = Convert.ToInt32(dr["Id"].ToString()),
+                        ModifiedDate = Convert.ToDateTime(dr["Id"].ToString()),
+                        saleorderdetail = saleorderdetail
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+
     }
 }
