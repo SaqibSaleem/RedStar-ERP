@@ -81,14 +81,14 @@
                                 </div>
                             </form>
                             <div class="mini-cart order-4 mr-3 mr-sm-0">
-                                <span class="font-weight-bold font-primary d-none d-sm-block">Cart / <span class="cart-total">$0.00</span></span>
+                                <span class="font-weight-bold font-primary d-none d-sm-block">Cart / <span id="CartTotal" class="cart-total">$0.00</span></span>
                                 <div class="mini-cart-icon">
                                     <img src="~/img/icons/cart-bag.svg" class="img-fluid" alt="" />
-                                    <span class="badge badge-primary rounded-circle">0</span>
+                                    <span id="CartQty" class="badge badge-primary rounded-circle">0</span>
                                 </div>
                                 <div class="mini-cart-content">
                                     <div class="inner-wrapper bg-light rounded">
-                                        <div class="mini-cart-product">
+                                        @*<div class="mini-cart-product">
                                             <div class="row">
                                                 <div class="col-7">
                                                     <h2 class="text-color-default font-secondary text-1 mt-3 mb-0">Blue Hoodies</h2>
@@ -114,14 +114,14 @@
                                                     <strong class="total-value text-color-dark">$12.00</strong>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div>*@
                                         <div class="mini-cart-actions">
                                             <div class="row">
                                                 <div class="col pr-1">
-                                                    <a href="shop-cart.html" class="btn btn-dark font-weight-bold rounded text-0">VIEW CART</a>
+                                                    <a href="~/Product/Cart" class="btn btn-dark font-weight-bold rounded text-0">VIEW CART</a>
                                                 </div>
                                                 <div class="col pl-1">
-                                                    <a href="shop-checkout.html" class="btn btn-primary font-weight-bold rounded text-0">CHECKOUT</a>
+                                                    <a href="~/Product/Order" class="btn btn-primary font-weight-bold rounded text-0">CHECKOUT</a>
                                                 </div>
                                             </div>
                                         </div>
@@ -882,3 +882,19 @@
 
 <!-- Mirrored from www.okler.net/previews/ezy/2.1.0/shop-1.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 29 Jan 2021 14:16:52 GMT -->
 </html>l>
+<script>
+    $(document).ready(function () {
+        
+        var CartValue = sessionStorage.getItem("ItemNo");
+        $("#CartQty").html(CartValue);
+        var CartTotal = sessionStorage.getItem("TotalAmount");
+        $("#CartTotal").html(CartTotal);
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+
+    });
+    
+</script>

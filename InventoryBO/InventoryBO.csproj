@@ -81,6 +81,7 @@
     <Compile Include="GatePassBO.cs" />
     <Compile Include="GRNOrderBO.cs" />
     <Compile Include="ItemBO.cs" />
+    <Compile Include="ItemPictureBO.cs" />
     <Compile Include="ItemSpecificationBO.cs" />
     <Compile Include="ItemTagBO.cs" />
     <Compile Include="ItemTypeBO.cs" />

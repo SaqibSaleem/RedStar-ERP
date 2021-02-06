@@ -226,7 +226,9 @@
     <Compile Include="Controllers\InventoryManagment\GatePassManagement\GatePassController.cs" />
     <Compile Include="Controllers\InventoryManagment\GatePassManagement\InvVehicleController.cs" />
     <Compile Include="Controllers\InventoryManagment\GRNOrderManagement\GRNOrderController.cs" />
+    <Compile Include="Controllers\InventoryManagment\ItemManagement\InvItemPicturesController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemController.cs" />
+    <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemPictureController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemTypeManagement\ItemTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\KeyAccountManagerManagement\AccountManagerController.cs" />
     <Compile Include="Controllers\InventoryManagment\PurchaseOrderManagement\InvPurchaseOrderController.cs" />
@@ -528,6 +530,7 @@
     <Content Include="Views\HrEmployeeDocument\Index.cshtml" />
     <Content Include="Views\AccountManager\Index.cshtml" />
     <Content Include="Views\EmployeeAttendance\AddNewEmployeeAttendence.cshtml" />
+    <Content Include="Views\InvItemPictures\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
