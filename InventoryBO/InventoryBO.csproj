@@ -72,6 +72,7 @@
   <ItemGroup>
     <Compile Include="AccountManagerBO.cs" />
     <Compile Include="AttributeBO.cs" />
+    <Compile Include="BilligAddressBO.cs" />
     <Compile Include="BrandBO.cs" />
     <Compile Include="CartBO.cs" />
     <Compile Include="CategoryBO.cs" />
@@ -90,6 +91,7 @@
     <Compile Include="PurchaseOrderBO.cs" />
     <Compile Include="SaleOrderBO.cs" />
     <Compile Include="SaleOrderDetail.cs" />
+    <Compile Include="ShippingAddressBO.cs" />
     <Compile Include="SpecificationBO.cs" />
     <Compile Include="StoreBO.cs" />
     <Compile Include="StoreRequisitionBO.cs" />

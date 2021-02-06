@@ -171,7 +171,7 @@ namespace InventoryBL
             }
             return lst;
         }
-        public List<OrderBO> SaveOrderDetail(OrderBO objOrderBO, DataTable OrderDetail)
+        public List<OrderBO> SaveOrderDetail(OrderBO objOrderBO, DataTable OrderDetail,BilligAddressBO objBilligAddressBO,ShippingAddressBO objShippingAddressBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -186,6 +186,22 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objOrderBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objOrderBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            // Billing Address
+            sqlCmd.Parameters.AddWithValue("@BillName", objBilligAddressBO.BillName);
+            sqlCmd.Parameters.AddWithValue("@BillLastName", objBilligAddressBO.BillLastName);
+            sqlCmd.Parameters.AddWithValue("@BillCompanyName", objBilligAddressBO.BillCompanyName);
+            sqlCmd.Parameters.AddWithValue("@BillAddress", objBilligAddressBO.BillAddress);
+            sqlCmd.Parameters.AddWithValue("@BillCity", objBilligAddressBO.BillCity);
+            sqlCmd.Parameters.AddWithValue("@BillEmailAddress", objBilligAddressBO.BillEmailAddress);
+            sqlCmd.Parameters.AddWithValue("@BillNumber", objBilligAddressBO.BillNumber);
+            // Shipping Address
+            sqlCmd.Parameters.AddWithValue("@ShipName", objShippingAddressBO.ShipName);
+            sqlCmd.Parameters.AddWithValue("@ShipLastName", objShippingAddressBO.ShipLastName);
+            sqlCmd.Parameters.AddWithValue("@ShipCompanyName", objShippingAddressBO.ShipCompanyName);
+            sqlCmd.Parameters.AddWithValue("@ShipAddress", objShippingAddressBO.ShipAddress);
+            sqlCmd.Parameters.AddWithValue("@ShipCity", objShippingAddressBO.ShipCity);
+            sqlCmd.Parameters.AddWithValue("@ShipNotes", objShippingAddressBO.ShipNotes);
+
             sqlCmd.Parameters.AddWithValue("@typeOrderDetail", OrderDetail);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<OrderBO> lst = new List<OrderBO>();

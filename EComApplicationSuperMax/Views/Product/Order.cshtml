@@ -91,51 +91,47 @@
             <div class="row">
                 <div class="col">
                     <form id="shopCheckout" action="~/Product/SaveOrderDetail" method="post">
+                        
                         <div class="row mb-5">
                             <div class="col-md-6 mb-5 mb-md-0">
                                 <h2 class="font-weight-bold mb-3">Billing Address</h2>
                                 <p class="mb-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus blandit massa enim. Nullam id varius nunc.</p>
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
-                                        <label class="text-color-dark font-weight-semibold" for="billing_name">NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_name" id="billing_name" >
+                                        <label class="text-color-dark font-weight-semibold" for="billing_name">NAME:<span style="color:red">*</span></label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillName" id="BillName" >
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="billing_last_name">LAST NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_last_name" id="billing_last_name" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillLastName" id="BillLastName" >
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
-                                        <label class="text-color-dark font-weight-semibold" for="billing_company">COMPANY NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_company" id="billing_company" >
+                                        <label class="text-color-dark font-weight-semibold" for="billing_company">COMPANY NAME:<span style="color:red">*</span></label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillCompanyName" id="BillCompanyName" >
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
-                                        <label class="text-color-dark font-weight-semibold" for="billing_address">ADDRESS:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_address" id="billing_address" >
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group col">
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_address2" id="billing_address2" >
+                                        <label class="text-color-dark font-weight-semibold" for="billing_address">ADDRESS:<span style="color:red">*</span></label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillAddress" id="BillAddress" >
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="billing_city">CITY / TOWN:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_city" id="billing_city" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillCity" id="BillCity" >
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
-                                        <label class="text-color-dark font-weight-semibold" for="billing_email">EMAIL ADDRESS:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_email" id="billing_email" >
+                                        <label class="text-color-dark font-weight-semibold" for="billing_email">EMAIL ADDRESS:<span style="color:red">*</span></label>
+                                        <input type="email" value="" class="form-control line-height-1 bg-light-5" name="BillEmailAddress" id="BillEmailAddress" >
                                     </div>
                                     <div class="form-group col-md-6">
-                                        <label class="text-color-dark font-weight-semibold" for="billing_phone">PHONE:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="billing_phone" id="billing_phone" >
+                                        <label class="text-color-dark font-weight-semibold" for="billing_phone">PHONE:<span style="color:red">*</span></label>
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillNumber" id="BillNumber" >
                                     </div>
                                 </div>
                             </div>
@@ -144,40 +140,35 @@
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_name">NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_name" id="shipping_name" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipName" id="ShipName" >
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_last_name">LAST NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_last_name" id="shipping_last_name" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipLastName" id="ShipLastName" >
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_company">COMPANY NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_company" id="shipping_company" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipCompanyName" id="ShipCompanyName" >
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_address">ADDRESS:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_address" id="shipping_address" >
-                                    </div>
-                                </div>
-                                <div class="form-row">
-                                    <div class="form-group col">
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_address2" id="shipping_address2" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipAddress" id="ShipAddress" >
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_city">CITY / TOWN:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="shipping_city" id="shipping_city" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipCity" id="ShipCity" >
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_notes">NOTES:</label>
-<textarea class="form-control line-height-1 bg-light-5" name="shipping_notes" id="shipping_notes" rows="7" ></textarea>
+                                        <textarea class="form-control line-height-1 bg-light-5" name="ShipNotes" id="ShipNotes" rows="7" ></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -241,16 +232,10 @@
                                 <div id="shopPayment">
                                     <div class="radio-custom">
                                         <input type="radio" id="shopPaymentBankTransfer" name="paymentMethod" checked>
-                                        <label class="font-weight-semibold" for="shopPaymentBankTransfer">Direct Bank Transfer</label>
+                                        @*<input type="hidden" id="COD" name="COD">*@
+                                        <label class="font-weight-semibold" id="COD" name="COD" for="shopPaymentBankTransfer">Cash on Delivery</label>
                                     </div>
-                                    <div class="radio-custom">
-                                        <input type="radio" id="shopPaymentCheque" name="paymentMethod">
-                                        <label class="font-weight-semibold" for="shopPaymentCheque">Cheque Payment</label>
-                                    </div>
-                                    <div class="radio-custom">
-                                        <input type="radio" id="shopPaymentPaypal" name="paymentMethod">
-                                        <label class="font-weight-semibold" for="shopPaymentPaypal">Paypal</label>
-                                    </div>
+                                    
                                 </div>
                             </div>
                         </div>
@@ -303,6 +288,42 @@
         $(document).on({
             ajaxStart: function () { $body.addClass("loading"); },
             ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        $("#shopCheckout").validate({
+            rules: {
+                BillName: {
+                    required: true
+                },
+                BillCompanyName: {
+                    required: true
+                },
+                BillAddress: {
+                    required: true
+                },
+                BillEmailAddress: {
+                    required: true
+                },
+                BillNumber: {
+                    required: true
+                },
+            },
+            messages: {
+                BillName: {
+                    required: "This field is required",
+                },
+                BillCompanyName: {
+                    required: "This field is required",
+                },
+                BillAddress: {
+                    required: "This field is required",
+                },
+                BillEmailAddress: {
+                    required: "This field is required",
+                },
+                BillNumber: {
+                    required: "This field is required",
+                },
+            }
         });
 
     });

@@ -78,6 +78,7 @@ namespace EComApplicationSuperMax.Controllers
         }
         public ActionResult SaveOrderDetail(FormCollection collection)
         {
+            // Order
             OrderBO OrderBO = new OrderBO();
             OrderBO.OrderDate = System.DateTime.Now;
             OrderBO.OrderNo = collection["OrderNo"];
@@ -85,8 +86,25 @@ namespace EComApplicationSuperMax.Controllers
             OrderBO.Status = 1;
             OrderBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             OrderBO.CreatedDate = System.DateTime.Now;
-            CartBL CartBL = new CartBL();
+            // Billing Address
+            BilligAddressBO objBilligAddressBO = new BilligAddressBO();
+            objBilligAddressBO.BillName = collection["BillName"];
+            objBilligAddressBO.BillLastName = collection["BillLastName"];
+            objBilligAddressBO.BillCompanyName = collection["BillCompanyName"];
+            objBilligAddressBO.BillAddress = collection["BillAddress"];
+            objBilligAddressBO.BillCity = collection["BillCity"];
+            objBilligAddressBO.BillEmailAddress = collection["BillEmailAddress"];
+            objBilligAddressBO.BillNumber = collection["BillNumber"];
+            // Shippng Address
+            ShippingAddressBO objShippingAddressBO = new ShippingAddressBO();
+            objShippingAddressBO.ShipName = collection["ShipName"];
+            objShippingAddressBO.ShipLastName = collection["ShipLastName"];
+            objShippingAddressBO.ShipCompanyName = collection["ShipCompanyName"];
+            objShippingAddressBO.ShipAddress = collection["ShipAddress"];
+            objShippingAddressBO.ShipCity = collection["ShipCity"];
+            objShippingAddressBO.ShipNotes = collection["ShipNotes"];
 
+            CartBL CartBL = new CartBL();
             DataTable dtOrderDetail = new DataTable();
             dtOrderDetail.Columns.Add("ItemId", typeof(int));
             dtOrderDetail.Columns.Add("ItemName", typeof(string));
@@ -112,7 +130,7 @@ namespace EComApplicationSuperMax.Controllers
                     );
             }
             CartBL objCartBL = new CartBL();
-            objCartBL.SaveOrderDetail(OrderBO, dtOrderDetail);
+            objCartBL.SaveOrderDetail(OrderBO, dtOrderDetail,objBilligAddressBO,objShippingAddressBO);
             return View();
         }
 
