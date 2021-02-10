@@ -212,7 +212,19 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             itemBO.RackNo = collection["RackNo"];
             itemBO.StoreId = Convert.ToInt32(collection["StoreId"]);
             itemBO.StoreName = collection["StoreName"];
-
+            itemBO.PerUnitPrice =Convert.ToDouble(collection["PerUnitPrice"]);
+            itemBO.EcomPrice= Convert.ToDouble(collection["ECommPrice"]);
+            if (collection["ChkAvailableForEcom"] == null)
+            {
+                itemBO.AvailableForECom = 0;
+            }
+            else
+            {
+                itemBO.AvailableForECom = 1;
+            }
+            itemBO.ItemSlug = collection["ItemSlug"];
+            itemBO.Description = collection["Description"];
+            itemBO.QuantityBoxLitre=Convert.ToDouble(collection["txtQuntityLtrBox"]);
             ItemBL itemBL = new ItemBL();
             return Json(itemBL.SaveItem(itemBO), JsonRequestBehavior.AllowGet);
 
@@ -326,8 +338,43 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             {
                 itemBO.UnitName = "";
             }
-            else {
+            else
+            {
                 itemBO.UnitName = collection["UnitName"];
+            }
+            if(collection["PerUnitPrice"]==null || collection["PerUnitPrice"]=="")
+            {
+                itemBO.PerUnitPrice = 0;
+            }
+            else
+            {
+                itemBO.PerUnitPrice = Convert.ToDouble(collection["PerUnitPrice"]);
+            }
+            if (collection["ECommPrice"] == null || collection["ECommPrice"] == "")
+            {
+                itemBO.EcomPrice = 0;
+            }
+            else
+            {
+                itemBO.EcomPrice = Convert.ToDouble(collection["ECommPrice"]);
+            }
+            if (collection["ChkAvailableForEcom"] == null)
+            {
+                itemBO.AvailableForECom = 0;
+            }
+            else
+            {
+                itemBO.AvailableForECom = 1;
+            }
+            itemBO.ItemSlug = collection["ItemSlug"];
+            itemBO.Description = collection["Description"];
+            if(collection["txtQuntityLtrBox"]=="" || collection["txtQuntityLtrBox"]==null)
+            {
+                itemBO.QuantityBoxLitre =0;
+            }
+            else
+            {
+                itemBO.QuantityBoxLitre = Convert.ToDouble(collection["txtQuntityLtrBox"]);
             }
             
             /* itemBO.Location = collection["Location"];
@@ -548,6 +595,35 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             itemBO.MinStockValue = Convert.ToDouble(collection["MinStockValue"]);
             itemBO.UnitId = Convert.ToInt32(collection["cmbUnit"]);
             itemBO.UnitName = collection["UnitName"];
+
+            itemBO.PerUnitPrice = Convert.ToDouble(collection["PerUnitPrice"]);
+            if(collection["ECommPrice"]==null || collection["ECommPrice"]=="")
+            {
+                itemBO.EcomPrice = 0;
+            }
+            else
+            {
+                itemBO.EcomPrice = Convert.ToDouble(collection["ECommPrice"]);
+            }
+            if (collection["ChkAvailableForEcom"] == null)
+            {
+                itemBO.AvailableForECom = 0;
+            }
+            else
+            {
+                itemBO.AvailableForECom = 1;
+            }
+            itemBO.ItemSlug = collection["ItemSlug"];
+            itemBO.Description = collection["Description"];
+            if (collection["txtQuntityLtrBox"] == "" || collection["txtQuntityLtrBox"] == null)
+            {
+                itemBO.QuantityBoxLitre = 0;
+            }
+            else
+            {
+                itemBO.QuantityBoxLitre = Convert.ToDouble(collection["txtQuntityLtrBox"]);
+            }
+
             /* itemBO.Location = collection["Location"];
              itemBO.RackNo = collection["RackNo"];
              itemBO.StoreId = Convert.ToInt32(collection["StoreId"]);
@@ -559,50 +635,62 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             dtStore.Columns.Add("StoreName", typeof(string));
             dtStore.Columns.Add("RackNo", typeof(int));
             dtStore.Columns.Add("Location", typeof(string));
-            string[] arrStoreId = collection["txtStoreId[]"].Split(',');
-            string[] arrStoreName = collection["txtStoreName[]"].Split(',');
-            string[] arrRackNo = collection["txtRackNo[]"].Split(',');
-            string[] arrLocation = collection["txtLocation[]"].Split(',');
-            if (arrStoreId.Length > 0)
+           
+            if (collection["txtStoreId[]"] != null)
             {
-                for (int k = 0; k < arrStoreId.Length; k++)
+
+                string[] arrStoreId = collection["txtStoreId[]"].Split(',');
+
+                string[] arrStoreName = collection["txtStoreName[]"].Split(',');
+                string[] arrRackNo = collection["txtRackNo[]"].Split(',');
+                string[] arrLocation = collection["txtLocation[]"].Split(',');
+                if (arrStoreId.Length > 0)
                 {
-                    dtStore.Rows.Add(Convert.ToInt32(arrStoreId[k].ToString()),
-                        arrStoreName[k].ToString(), Convert.ToInt32(arrRackNo[k].ToString()),
-                       arrLocation[k].ToString());
+                    for (int k = 0; k < arrStoreId.Length; k++)
+                    {
+                        dtStore.Rows.Add(Convert.ToInt32(arrStoreId[k].ToString()),
+                            arrStoreName[k].ToString(), Convert.ToInt32(arrRackNo[k].ToString()),
+                           arrLocation[k].ToString());
+                    }
                 }
             }
             DataTable dtVendor = new DataTable();
             dtVendor.Columns.Add("VendorId", typeof(int));
             dtVendor.Columns.Add("VendorName", typeof(string));
 
-            string[] arrVendorId = collection["txtVendorId[]"].Split(',');
-            string[] arrVendorName = collection["txtVendorName[]"].Split(',');
-
-            if (arrVendorId.Length > 0)
+            if (collection["txtVendorId[]"] != null)
             {
-                for (int k = 0; k < arrVendorId.Length; k++)
+                string[] arrVendorId = collection["txtVendorId[]"].Split(',');
+                string[] arrVendorName = collection["txtVendorName[]"].Split(',');
+
+                if (arrVendorId.Length > 0)
                 {
-                    dtVendor.Rows.Add(Convert.ToInt32(arrVendorId[k].ToString()),
-                        arrVendorName[k].ToString()
-                        );
+                    for (int k = 0; k < arrVendorId.Length; k++)
+                    {
+                        dtVendor.Rows.Add(Convert.ToInt32(arrVendorId[k].ToString()),
+                            arrVendorName[k].ToString()
+                            );
+                    }
                 }
             }
             DataTable dtAttribute = new DataTable();
             dtAttribute.Columns.Add("AttributeId", typeof(int));
             dtAttribute.Columns.Add("AttributeName", typeof(string));
             dtAttribute.Columns.Add("AttributeValue", typeof(string));
-            string[] arrAttributeId = collection["txtAttributeId[]"].Split(',');
-            string[] arrAttributeName = collection["txtAttributeName[]"].Split(',');
-            string[] arrAttributeValue = collection["txtAttributeValue[]"].Split(',');
-            if (arrAttributeId.Length > 0)
+            if (collection["txtAttributeId[]"] != null)
             {
-                for (int k = 0; k < arrAttributeId.Length; k++)
+                string[] arrAttributeId = collection["txtAttributeId[]"].Split(',');
+                string[] arrAttributeName = collection["txtAttributeName[]"].Split(',');
+                string[] arrAttributeValue = collection["txtAttributeValue[]"].Split(',');
+                if (arrAttributeId.Length > 0)
                 {
-                    dtAttribute.Rows.Add(Convert.ToInt32(arrAttributeId[k].ToString()),
-                        arrAttributeName[k].ToString(),
-                        arrAttributeValue[k].ToString()
-                        );
+                    for (int k = 0; k < arrAttributeId.Length; k++)
+                    {
+                        dtAttribute.Rows.Add(Convert.ToInt32(arrAttributeId[k].ToString()),
+                            arrAttributeName[k].ToString(),
+                            arrAttributeValue[k].ToString()
+                            );
+                    }
                 }
             }
             ItemBL itemBL = new ItemBL();

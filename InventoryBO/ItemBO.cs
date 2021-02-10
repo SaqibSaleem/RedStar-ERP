@@ -43,5 +43,9 @@ namespace InventoryBO
         public string Description { set; get; }
         public int BranchId { set; get; }
         public int CustomerId { set; get; }
+        public int AvailableForECom { set; get; }
+        public double PerUnitPrice { set; get; }
+        public double QuantityBoxLitre { set; get; }
+
     }
 }

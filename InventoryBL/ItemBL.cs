@@ -102,7 +102,16 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@StoreId", objItemBO.StoreId);
             sqlCmd.Parameters.AddWithValue("@StoreName", objItemBO.StoreName);
 
+            sqlCmd.Parameters.AddWithValue("@UnitId", objItemBO.UnitId);
+            sqlCmd.Parameters.AddWithValue("@UnitName", objItemBO.UnitName);
 
+            sqlCmd.Parameters.AddWithValue("@EcomPrice", objItemBO.EcomPrice);
+            sqlCmd.Parameters.AddWithValue("@ItemSlug", objItemBO.ItemSlug);
+
+            sqlCmd.Parameters.AddWithValue("@Description", objItemBO.Description);
+            sqlCmd.Parameters.AddWithValue("@AvailableForECom", objItemBO.AvailableForECom);
+            sqlCmd.Parameters.AddWithValue("@PerUnitPrice", objItemBO.PerUnitPrice);
+            sqlCmd.Parameters.AddWithValue("@QuantityBoxLitre", objItemBO.QuantityBoxLitre);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ItemBO> lst = new List<ItemBO>();
@@ -176,6 +185,14 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@UnitId", objItemBO.UnitId);
             sqlCmd.Parameters.AddWithValue("@UnitName", objItemBO.UnitName);
 
+            sqlCmd.Parameters.AddWithValue("@EcomPrice", objItemBO.EcomPrice);
+            sqlCmd.Parameters.AddWithValue("@ItemSlug", objItemBO.ItemSlug);
+
+            sqlCmd.Parameters.AddWithValue("@Description", objItemBO.Description);
+            sqlCmd.Parameters.AddWithValue("@AvailableForECom", objItemBO.AvailableForECom);
+            sqlCmd.Parameters.AddWithValue("@PerUnitPrice", objItemBO.PerUnitPrice);
+            sqlCmd.Parameters.AddWithValue("@QuantityBoxLitre", objItemBO.QuantityBoxLitre);
+
             sqlCmd.Parameters.AddWithValue("@type_item_store", dtStore);
             sqlCmd.Parameters.AddWithValue("@type_item_vendor", dtVendor);
             sqlCmd.Parameters.AddWithValue("@type_item_attribute", dtAttribute);
@@ -225,6 +242,13 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objItemBO.ModifiedBy);
             sqlCmd.Parameters.AddWithValue("@UnitId", objItemBO.UnitId);
             sqlCmd.Parameters.AddWithValue("@UnitName", objItemBO.UnitName);
+            sqlCmd.Parameters.AddWithValue("@EcomPrice", objItemBO.EcomPrice);
+            sqlCmd.Parameters.AddWithValue("@ItemSlug", objItemBO.ItemSlug);
+            sqlCmd.Parameters.AddWithValue("@Description", objItemBO.Description);
+            sqlCmd.Parameters.AddWithValue("@AvailableForECom", objItemBO.AvailableForECom);
+            sqlCmd.Parameters.AddWithValue("@PerUnitPrice", objItemBO.PerUnitPrice);
+            sqlCmd.Parameters.AddWithValue("@QuantityBoxLitre", objItemBO.QuantityBoxLitre);
+
             sqlCmd.Parameters.AddWithValue("@type_item_store", dtStore);
             sqlCmd.Parameters.AddWithValue("@type_item_vendor", dtVendor);
             sqlCmd.Parameters.AddWithValue("@type_item_attribute", dtAttribute);
@@ -472,8 +496,10 @@ namespace InventoryBL
                         UnitName = dr["UnitName"].ToString(),
                         PurchasePrice = Convert.ToDouble(dr["PurchasePrice"]),
                         NetPrice = Convert.ToDouble(dr["NetPrice"]),
-                         BranchId = Convert.ToInt32(dr["BranchId"].ToString()),
-                       
+                        BranchId = Convert.ToInt32(dr["BranchId"].ToString()),
+                        PerUnitPrice = Convert.ToDouble(dr["PerUnitPrice"]),
+                        QuantityBoxLitre = Convert.ToDouble(dr["QuantityBoxLitre"]),
+
                     });
                 }
 

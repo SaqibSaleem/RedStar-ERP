@@ -221,6 +221,49 @@
                                             <!-- /.col -->
                                         </div>
                                         <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Per Unit/Liter Price</label>
+                                                    <input type="number" class="form-control" id="PerUnitPrice" name="PerUnitPrice" placeholder="Per Unit Price">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Quantity in Box/Litre</label>
+                                                    <input type="number" class="form-control" id="txtQuntityLtrBox" name="txtQuntityLtrBox" placeholder="Quanity in Box/Litre">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>E-Commerce Price</label>
+                                                    <input type="number" class="form-control" id="ECommPrice" name="ECommPrice" placeholder="E-Commerce Price">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <div class="form-group">
+                                                    <label>Item Slug</label>
+                                                    <input type="text" class="form-control" id="ItemSlug" name="ItemSlug" placeholder="Item Slug">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group text-left">
+                                                    <label>Available For E-Commerce</label>
+                                                    <input type="checkbox" class="form-control" id="ChkAvailableForEcom" name="ChkAvailableForEcom" placeholder="Per Unit Price">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label>Description</label>
+                                                    <textarea class="textarea" placeholder="Place some text here" id="Description" name="Description" style="width: 100%;font-size: 14px;  border: 1px solid #dddddd; padding: 10px;"></textarea>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
                                             <div class="col-md-3">
                                                 <label>Store</label>
                                                 <div class="form-group">
@@ -410,21 +453,21 @@
                                     </div>
 
 
-                                    <!-- /.card-body -->
-                                    <div class="card-footer">
-                                        @if (Session["AddRight"] as String == "True")
-                                        {
-                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
-                                        }
-                                        else
-                                        {
-                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
-                                        }
-                                        <button type="button" class="btn btn-default float-right">Cancel</button>
-                                    </div>
-                                    <!-- /.card-footer -->
+                                        <!-- /.card-body -->
+                                        <div class="card-footer">
+                                            @if (Session["AddRight"] as String == "True")
+                                            {
+                                                <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                            }
+                                            <button type="button" class="btn btn-default float-right">Cancel</button>
+                                        </div>
+                                        <!-- /.card-footer -->
 
-                                </form>
+</form>
 
                             </div>
 
