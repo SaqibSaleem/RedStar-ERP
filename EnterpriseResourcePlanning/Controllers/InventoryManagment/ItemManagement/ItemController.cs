@@ -366,6 +366,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             {
                 itemBO.AvailableForECom = 1;
             }
+            if(collection["chkFeaturedEcom"]==null)
+            {
+                itemBO.FeaturedForECom = 0;
+            }
+            else
+            {
+                itemBO.FeaturedForECom = 1;
+            }
             itemBO.ItemSlug = collection["ItemSlug"];
             itemBO.Description = collection["Description"];
             if(collection["txtQuntityLtrBox"]=="" || collection["txtQuntityLtrBox"]==null)
@@ -612,6 +620,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             else
             {
                 itemBO.AvailableForECom = 1;
+            }
+            if (collection["chkFeaturedEcom"] == null)
+            {
+                itemBO.FeaturedForECom = 0;
+            }
+            else
+            {
+                itemBO.FeaturedForECom = 1;
             }
             itemBO.ItemSlug = collection["ItemSlug"];
             itemBO.Description = collection["Description"];
