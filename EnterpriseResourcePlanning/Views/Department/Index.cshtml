@@ -399,7 +399,7 @@
                 else if ($("#btnSaveUpdate").text() == "Update") {
                     $('#example2').dataTable().fnClearTable();
                     $('#example2').dataTable().fnDestroy();
-                    e.preventDefault();
+                 //   e.preventDefault();
                     $.ajax({
                         type: "POST",
                         url: '/Department/UpdateDepartment',

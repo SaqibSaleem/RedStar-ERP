@@ -37,5 +37,7 @@ namespace InventoryBO
         public int Sync { set; get; }
         public double Quantity { set; get; }
 
+
+
     }
 }

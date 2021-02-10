@@ -175,6 +175,7 @@
                     url: '/Nationality/SaveNataionality',
                     data: $("#typeform").serialize(),
                     success: function (response) {
+                        Clearfields();
                         var html = '';
                         var Counter = 1;
                         $.each(response, function (key, item) {
@@ -231,6 +232,7 @@
                     url: '/Nationality/UpdateNationality',
                     data: $("#typeform").serialize(),
                     success: function (response) {
+                        Clearfields();
                         var html = '';
                         var Counter = 1;
                         $.each(response, function (key, item) {
@@ -342,7 +344,7 @@
 
     function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
+            $("#hdHeading").text("Edit Nationality");
 
             $.ajax({
                 type: "GET",
@@ -366,6 +368,12 @@
 ;                }
             });
     } // Same
+    function Clearfields() {
+        $('#Nationality').val(null);
+        $('#Description').val(null);
+        $("#chkStatus").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+    }
 
     function DeleteRecord(Id) {
             var result = confirm("Are you sure want to delete?");

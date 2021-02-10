@@ -66,7 +66,7 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Item Name</label>
-                                                <input type="text" class="form-control" id="Name" name="Name" placeholder="Item Name"  value="@dtItem.Rows[0]["Name"].ToString()">
+                                                <input type="text" class="form-control" id="Name" name="Name" placeholder="Item Name" value="@dtItem.Rows[0]["Name"].ToString()">
                                             </div>
 
                                         </div>
@@ -134,7 +134,7 @@
                                                             {
                                                                 <option value="@drBrand["Id"].ToString()">@drBrand["Name"].ToString()</option>
                                                             }
-                                                            
+
                                                         }
                                                     }
 
@@ -151,13 +151,13 @@
                                                     {
                                                         foreach (System.Data.DataRow dr in dtCategoryInfo.Rows)
                                                         {
-                                                            if (dr["Id"].ToString()== dtItem.Rows[0]["CategoryId"].ToString())
+                                                            if (dr["Id"].ToString() == dtItem.Rows[0]["CategoryId"].ToString())
                                                             {
                                                                 <option selected value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
                                                             }
                                                             else
                                                             {
-                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
                                                             }
                                                         }
                                                     }
@@ -177,7 +177,7 @@
                                                         {
                                                             foreach (System.Data.DataRow dr in dtItemTypeInfo.Rows)
                                                             {
-                                                                if (dr["Id"].ToString()== dtItem.Rows[0]["ItemTypeId"].ToString())
+                                                                if (dr["Id"].ToString() == dtItem.Rows[0]["ItemTypeId"].ToString())
                                                                 {
                                                                     <option value="@dr["Id"].ToString()" selected>@dr["Name"].ToString()</option>
                                                                 }
@@ -235,7 +235,7 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Tax Rate</label>
-                                                <input type="number" class="form-control" id="TaxRate" name="TaxRate" placeholder="Tax Rate" value="@dtItem.Rows[0]["TaxRate"].ToString()"/>
+                                                <input type="number" class="form-control" id="TaxRate" name="TaxRate" placeholder="Tax Rate" value="@dtItem.Rows[0]["TaxRate"].ToString()" />
                                             </div>
 
                                         </div>
@@ -248,6 +248,58 @@
 
                                         </div>
                                         <!-- /.col -->
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Per Unit/Liter Price</label>
+                                                <input type="number" class="form-control" id="PerUnitPrice" name="PerUnitPrice" placeholder="Per Unit Price" value="@dtItem.Rows[0]["PerUnitPrice"].ToString()">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Quantity in Box/Litre</label>
+                                                <input type="number" class="form-control" id="txtQuntityLtrBox" name="txtQuntityLtrBox" placeholder="Quanity in Box/Litre" value="@dtItem.Rows[0]["QuantityBoxLitre"].ToString()">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>E-Commerce Price</label>
+                                                <input type="number" class="form-control" id="ECommPrice" name="ECommPrice" placeholder="E-Commerce Price" value="@dtItem.Rows[0]["EcomPrice"].ToString()">
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="form-group">
+                                                <label>Item Slug</label>
+                                                <input type="text" class="form-control" id="ItemSlug" name="ItemSlug" placeholder="Item Slug" value="@dtItem.Rows[0]["ItemSlug"].ToString()">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Available For E-Commerce</label>
+                                                @if (dtItem.Rows[0]["AvailableForECom"].ToString() == "1")
+                                                {
+                                                    <input checked type="checkbox" class="form-control" id="ChkAvailableForEcom" name="ChkAvailableForEcom" placeholder="Per Unit Price">
+                                                }
+                                                else
+                                                {
+                                                    <input type="checkbox" class="form-control" id="ChkAvailableForEcom" name="ChkAvailableForEcom" placeholder="Per Unit Price">
+                                                }
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Description</label>
+                                                <textarea class="textarea" placeholder="Place some text here" id="Description" name="Description" style="width: 100%;font-size: 14px;  border: 1px solid #dddddd; padding: 10px;">@dtItem.Rows[0]["Description"].ToString()</textarea>
+
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-3">
@@ -320,16 +372,16 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody id="tbStoreLocation">
-                                                            @if(dtItemStoreLocation.Rows.Count>0)
+                                                            @if (dtItemStoreLocation.Rows.Count > 0)
                                                             {
-                                                                foreach(System.Data.DataRow dr in dtItemStoreLocation.Rows)
+                                                                foreach (System.Data.DataRow dr in dtItemStoreLocation.Rows)
                                                                 {
-                                                            <tr>
-                                                                
-                                                                <td><input class="form-control" type="hidden" name="txtItemStoreId[]" value="@dr["Id"].ToString()" /><input class="form-control" type="hidden" name="txtStoreId[]" value="@dr["StoreId"].ToString()" /><input class="form-control"  name="txtStoreName[]" type="text" value="@dr["StoreName"].ToString()" /></td>
-                                                                <td><input class="form-control" type="text" name="txtRackNo[]" value="@dr["RackNo"].ToString()" /></td>
-                                                                <td><input class="form-control" type="text" name="txtLocation[]" value="@dr["Location"].ToString()" /></td>
-                                                            </tr>
+                                                                    <tr>
+
+                                                                        <td><input class="form-control" type="hidden" name="txtItemStoreId[]" value="@dr["Id"].ToString()" /><input class="form-control" type="hidden" name="txtStoreId[]" value="@dr["StoreId"].ToString()" /><input class="form-control" name="txtStoreName[]" type="text" value="@dr["StoreName"].ToString()" /></td>
+                                                                        <td><input class="form-control" type="text" name="txtRackNo[]" value="@dr["RackNo"].ToString()" /></td>
+                                                                        <td><input class="form-control" type="text" name="txtLocation[]" value="@dr["Location"].ToString()" /></td>
+                                                                    </tr>
                                                                 }
                                                             }
                                                         </tbody>
@@ -386,16 +438,16 @@
                                                             {
                                                                 foreach (System.Data.DataRow dr in dtItemVendor.Rows)
                                                                 {
-                                                            <tr>
-                                                                <td>
-                                                                    <input type="hidden" name="txtVendorId[]" value="@dr["VendorId"].ToString()">
-                                                                    <input type="text" name="txtVendorName[]" class="form-control" value="@dr["VendorName"].ToString()">
-                                                                </td>
-                                                            </tr>
-                                                                        }
-                                                                        }
-                                                                   
-                                                                </tbody>
+                                                                    <tr>
+                                                                        <td>
+                                                                            <input type="hidden" name="txtVendorId[]" value="@dr["VendorId"].ToString()">
+                                                                            <input type="text" name="txtVendorName[]" class="form-control" value="@dr["VendorName"].ToString()">
+                                                                        </td>
+                                                                    </tr>
+                                                                }
+                                                            }
+
+                                                        </tbody>
                                                     </table>
 
                                                 </div>
@@ -456,17 +508,17 @@
                                                             {
                                                                 foreach (System.Data.DataRow dr in dtItemAttribute.Rows)
                                                                 {
-                                                            <tr>
-                                                                <td><input type="hidden" name="txtAttributeId[]" value="@dr["AttributeId"].ToString()"><input type="text" name="txtAttributeName[]" class="form-control" value="@dr["AttributeName"].ToString()"></td>
-                                                                <td><input type="text" name="txtAttributeValue[]" class="form-control" value="@dr["AttributeValue"].ToString()"></td>
-                                                            </tr>
-                                                                        }
-                                                                        }
-                                                                  
-                                                                </tbody>
+                                                                    <tr>
+                                                                        <td><input type="hidden" name="txtAttributeId[]" value="@dr["AttributeId"].ToString()"><input type="text" name="txtAttributeName[]" class="form-control" value="@dr["AttributeName"].ToString()"></td>
+                                                                        <td><input type="text" name="txtAttributeValue[]" class="form-control" value="@dr["AttributeValue"].ToString()"></td>
+                                                                    </tr>
+                                                                }
+                                                            }
+
+                                                        </tbody>
                                                     </table>
 
-                                                </div>  
+                                                </div>
                                                 <!-- /.card-body -->
                                             </div>
                                         </div>

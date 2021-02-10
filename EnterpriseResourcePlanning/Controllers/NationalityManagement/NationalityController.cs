@@ -19,7 +19,7 @@ namespace EnterpriseResourcePlanning.Controllers.NationalityManagement
         {
             if (Session["UserId"] == null)
             {
-                return RedirectToAction("../User/Login");
+                return RedirectToAction("../User");
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
