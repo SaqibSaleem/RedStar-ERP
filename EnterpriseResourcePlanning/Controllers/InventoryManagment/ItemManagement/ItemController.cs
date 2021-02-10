@@ -190,13 +190,13 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             {
                 itemBO.Status = 1;
             }
-            itemBO.BrandId = Convert.ToInt32(collection["BrandId"]);
+            itemBO.BrandId = Convert.ToInt32(collection["cmbBrand"]);
             itemBO.BrandName = collection["BrandName"];
             itemBO.CategoryId = Convert.ToInt32(collection["CategoryId"]);
             itemBO.CategoryName = collection["CategoryName"];
             itemBO.ItemTypeId = Convert.ToInt32(collection["ItemTypeId"]);
             itemBO.ItemTypeName = collection["ItemTypeName"];
-            itemBO.AttributeId = Convert.ToInt32(collection["AttributeId"]);
+            itemBO.AttributeId = Convert.ToInt32(collection["cmbAttribute"]);
             itemBO.AttributeName = collection["AttributeName"];
             itemBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             itemBO.CreatedDate = System.DateTime.Now;

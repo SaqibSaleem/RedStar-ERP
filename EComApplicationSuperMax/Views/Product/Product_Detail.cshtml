@@ -2,6 +2,7 @@
 {
     System.Data.DataSet dsProductDetailLookup = ViewData["ProductDetail"] as System.Data.DataSet;
     System.Data.DataTable dtProductDetail = dsProductDetailLookup.Tables[0];
+    System.Data.DataTable dtCategory = dsProductDetailLookup.Tables[1];
     <div role="main" class="main">
         <div class="container container-lg-custom">
             <div class="row">
@@ -24,10 +25,13 @@
                             <div id="toggleCategories" class="accordion-body collapse show" role="tabpanel" aria-labelledby="categories">
                                 <div class="card-body">
                                     <ul class="list list-unstyled mb-0">
-                                        <li><a href="#">accessories</a></li>
-                                        <li><a href="#">clothes</a></li>
-                                        <li><a href="#">hats</a></li>
-                                        <li><a href="#">shoes</a></li>
+                                        @if (dtCategory.Rows.Count > 0)
+                                        {
+                                            foreach (System.Data.DataRow dr in dtCategory.Rows)
+                                            {
+                                                <li><a href="#">@dr["ParentCategoryName"]</a></li>
+                                            }
+                                        }
                                     </ul>
                                 </div>
                             </div>

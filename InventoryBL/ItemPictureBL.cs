@@ -33,7 +33,8 @@ namespace InventoryBL
                         PictureSmallPath = dr["PictureSmallPath"].ToString(),
                         PictureLargePath = dr["PictureLargePath"].ToString(),
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
-                        sStatus = dr["Status"].ToString()
+                        sStatus = dr["Status"].ToString(),
+                        Name = dr["Name"].ToString(),
 
 
                     });
@@ -71,7 +72,8 @@ namespace InventoryBL
                         PictureSmallPath = dr["PictureSmallPath"].ToString(),
                         PictureLargePath = dr["PictureLargePath"].ToString(),
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
-                        sStatus = dr["Status"].ToString()
+                        sStatus = dr["Status"].ToString(),
+                        Name = dr["Name"].ToString(),
                     });
                 }
 
@@ -107,7 +109,8 @@ namespace InventoryBL
                         PictureSmallPath = dr["PictureSmallPath"].ToString(),
                         PictureLargePath = dr["PictureLargePath"].ToString(),
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
-                        sStatus = dr["Status"].ToString()
+                        sStatus = dr["Status"].ToString(),
+                        Name = dr["Name"].ToString(),
 
                     });
                 }
