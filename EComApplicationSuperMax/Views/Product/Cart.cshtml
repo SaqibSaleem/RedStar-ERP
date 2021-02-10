@@ -492,6 +492,7 @@
                 data: $(this).serialize(),
                 success: function (response) {
                     var html = '';
+                    var Counter = 0;
                     $.each(response, function (key, item) {
                         var UTotal = 1;
                         html += '<tr>';
@@ -502,11 +503,15 @@
                         html += '<td>' + UTotal + '</td>';
                         html += '<td class="product-remove"><a href="#" onclick=DeleteRecord(' + item.Id + ')><i class="fas fa-times" aria-label="Remove"></i></a></td>';
                         GrandTotal = GrandTotal + UTotal;
+                        Counter++;
+                        sessionStorage.setItem("ItemNo", Counter);
+                        sessionStorage.setItem("TotalAmount", GrandTotal);
                         html += '</tr>';
                     });
                     $("#GTotal").html("Rs." + GrandTotal);
                     $('#tbCmsType').html(html);
                     
+                   
                 }
             });
     }

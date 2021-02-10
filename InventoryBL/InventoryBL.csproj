@@ -82,6 +82,7 @@
     <Compile Include="GatePassBL.cs" />
     <Compile Include="GRNOrderBL.cs" />
     <Compile Include="ItemBL.cs" />
+    <Compile Include="ItemPictureBL.cs" />
     <Compile Include="ItemSpecificationBL.cs" />
     <Compile Include="ItemTagBL.cs" />
     <Compile Include="ItemTypeBL.cs" />

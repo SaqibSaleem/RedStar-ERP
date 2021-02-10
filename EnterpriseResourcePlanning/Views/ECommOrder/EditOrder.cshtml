@@ -1,0 +1,323 @@
+﻿<div class="content-wrapper">
+
+    @if (ViewData["Order"] != null)
+    {
+        System.Data.DataSet dsOrder = ViewData["Order"] as System.Data.DataSet;
+        System.Data.DataTable dtOrder = dsOrder.Tables[0];
+        System.Data.DataTable dtOrderDetails = dsOrder.Tables[1];
+        System.Data.DataTable dtBillAddress = dsOrder.Tables[2];
+        System.Data.DataTable dtShipAddress = dsOrder.Tables[3];
+        int Counter = 1;
+
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Order</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Order</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+
+
+                <div class="card card-info">
+
+
+                    <div class="card-header">
+                        <h3 class="card-title" id="hdHeading">Order</h3>
+                    </div>
+
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/ECommOrder/UpdateOrderStatus">
+                        <div class="card card-default">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                @*Order*@
+                                <div class="row">
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Order No</label>
+                                            <input type="text" readonly class="form-control" value="@dtOrder.Rows[0]["OrderNo"]">
+                                            <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtOrder.Rows[0]["Id"]">
+                                        </div>
+
+                                    </div>
+                                    <!-- /.col -->
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Order Total</label>
+                                            <input type="text" readonly class="form-control" value="@dtOrder.Rows[0]["OrderTotal"]">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Order Date</label>
+                                            <input type="text" readonly class="form-control" value="@Convert.ToDateTime(dtOrder.Rows[0]["OrderDate"].ToString())">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                @*Billing Address*@
+                                <div class="card card-info">
+
+
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Billing Address</h3>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Name</label>
+                                            <input type="text" readonly class="form-control" id="Name" name="Name" value="@dtBillAddress.Rows[0]["Name"]">
+                                        </div>
+
+                                    </div>
+                                    <!-- /.col -->
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Company Name</label>
+                                            <input type="text" readonly class="form-control" value="@dtBillAddress.Rows[0]["CompanyName"]">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Address</label>
+                                            <input type="text" readonly class="form-control" value="@dtBillAddress.Rows[0]["Address"]">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>City</label>
+                                            <input type="text" readonly class="form-control" id="City" name="City" value="@dtBillAddress.Rows[0]["City"]">
+                                        </div>
+
+                                    </div>
+                                    <!-- /.col -->
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Email Address</label>
+                                            <input type="text" readonly class="form-control" value="@dtBillAddress.Rows[0]["EmailAddress"]">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Number</label>
+                                            <input type="text" readonly class="form-control" value="@dtBillAddress.Rows[0]["Number"]">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                @*Shipping Address*@
+                                <div class="card card-info">
+
+
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Shipping Address</h3>
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Name</label>
+                                            <input type="text" readonly class="form-control" id="Name" name="Name" value="@dtShipAddress.Rows[0]["Name"]">
+                                        </div>
+
+                                    </div>
+                                    <!-- /.col -->
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Company Name</label>
+                                            <input type="text" readonly class="form-control" value="@dtShipAddress.Rows[0]["CompanyName"]">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Address</label>
+                                            <input type="text" readonly class="form-control" value="@dtShipAddress.Rows[0]["Address"]">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                @*Order Details*@
+                                <div class="card card-info">
+
+
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Order Details</h3>
+                                    </div>
+                                </div>
+                                <section class="content">
+                                    <div class="container-fluid">
+                                        <div class="row">
+                                            <div class="col-12">
+
+                                                <div class="card">
+
+                                                    <!-- /.card-header -->
+                                                    <div class="card-body">
+
+                                                        <table id="example2" class="table table-bordered table-hover">
+                                                            <thead class="text-center">
+                                                                <tr>
+                                                                    <th class="text-left">Sr #</th>
+                                                                    <th class="text-left">Item Name</th>
+                                                                    <th class="text-left">Sale Price</th>
+                                                                    <th class="text-left">Quantity</th>
+                                                                    <th class="text-left">Item Amount</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody class="text-center" id="tbCmsType">
+                                                                @foreach (System.Data.DataRow drDetails in dtOrderDetails.Rows)
+                                                                {
+                                                                    <tr>
+                                                                        <td class="text-left">@Counter</td>
+
+                                                                        <td class="text-left">@drDetails["ItemName"].ToString()</td>
+                                                                        <td class="text-left">@drDetails["SalePrice"].ToString()</td>
+                                                                        <td class="text-left">@drDetails["Quantity"].ToString()</td>
+                                                                        <td class="text-left">@drDetails["ItemTotal"].ToString()</td>
+
+
+
+                                                                    </tr>
+                                                                    Counter++;
+
+                                                                }
+
+
+                                                            </tbody>
+                                                        </table>
+
+                                                    </div>
+                                                    <!-- /.card-body -->
+                                                </div>
+                                                <!-- /.card -->
+                                                <!-- /.card -->
+
+                                            </div>
+                                            <!-- /.col -->
+                                        </div>
+                                        <!-- /.row -->
+                                    </div>
+                                    <!-- /.container-fluid -->
+                                </section>
+
+                                @*Status*@
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-3 col-form-label">Order Status</label>
+                                    <div class="col-sm-9">
+                                        <select name="Status" id="Status" class="form-control">
+
+                                            <option value="">Select Status</option>
+                                            @if (dtOrder.Rows[0]["Status"].ToString() == "1")
+                                            {
+                                                <option selected value="1">Processing</option>
+                                                <option value="2">Delivered</option>
+                                                <option value="3">On Hold</option>
+                                                <option value="4">Cancelled</option>
+                                                <option value="5">Refunded</option>
+                                            }
+                                            
+                                            @if (dtOrder.Rows[0]["Status"].ToString() == "2")
+                                            {
+                                                <option value="1">Processing</option>
+                                                <option selected value="2">Delivered</option>
+                                                <option value="3">On Hold</option>
+                                                <option value="4">Cancelled</option>
+                                                <option value="5">Refunded</option>
+                                            }
+                                            
+                                            @if (dtOrder.Rows[0]["Status"].ToString() == "3")
+                                            {
+                                                <option value="1">Processing</option>
+                                                <option value="2">Delivered</option>
+                                                <option selected value="3">On Hold</option>
+                                                <option value="4">Cancelled</option>
+                                                <option value="5">Refunded</option>
+                                            }
+                                           
+                                            @if (dtOrder.Rows[0]["Status"].ToString() == "4")
+                                            {
+                                                <option value="1">Processing</option>
+                                                <option value="2">Delivered</option>
+                                                <option value="3">On Hold</option>
+                                                <option selected value="4">Cancelled</option>
+                                                <option value="5">Refunded</option>
+                                            }
+                                           
+                                            @if (dtOrder.Rows[0]["Status"].ToString() == "5")
+                                            {
+                                                <option value="1">Processing</option>
+                                                <option value="2">Delivered</option>
+                                                <option value="3">On Hold</option>
+                                                <option value="4">Cancelled</option>
+                                                <option selected value="5">Refunded</option>
+                                            }
+                                            else
+                                            {
+
+                                                <option value="-1">In-Active</option>
+                                                
+                                            }
+
+
+
+                                        </select>
+                                    </div>
+                                </div>
+
+
+
+
+
+
+                                <div class="card-footer">
+
+                                    <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+
+                                    <button type="button" class="btn btn-default float-right">Cancel</button>
+                                </div>
+
+                            </div>
+                            </div>
+                    </form>
+                </div>
+
+
+
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+
+
+    }
+</div>
+@{
+    Html.RenderPartial("footer");
+}

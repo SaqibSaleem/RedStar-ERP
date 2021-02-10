@@ -29,9 +29,20 @@ namespace EComApplicationSuperMax.Controllers
 
             return View();
         }
-        public ActionResult Register()
+        public ActionResult Register(string id = null)
         {
-            ViewBag.Message = "Your contact page.";
+            if (id == "1")
+            {
+                ViewData["Error"] = "Invalid Email or password";
+            }
+            else if (id == "3")
+            {
+                ViewData["Error"] = "Your account is locked";
+            }
+            else
+            {
+                ViewData["Error"] = "";
+            }
             return View();
         }
         [HttpPost]
@@ -85,12 +96,12 @@ namespace EComApplicationSuperMax.Controllers
                 }
                 else
                 {
-                    return RedirectToAction("Login/1", "Home");
+                    return RedirectToAction("Register/1", "Home");
                 }
             }
             else
             {
-                return RedirectToAction("Login/1", "Home");
+                return RedirectToAction("Register/1", "Home");
             }
 
 

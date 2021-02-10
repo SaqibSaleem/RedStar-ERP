@@ -20,5 +20,6 @@ namespace InventoryBO
         public int ItemId { get; set; }
         public string ItemName { get; set; }
         public double SalePrice { get; set; }
+        public string Note { get; set; }
     }
 }

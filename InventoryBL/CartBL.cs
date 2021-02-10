@@ -171,7 +171,7 @@ namespace InventoryBL
             }
             return lst;
         }
-        public List<OrderBO> SaveOrderDetail(OrderBO objOrderBO, DataTable OrderDetail)
+        public List<OrderBO> SaveOrderDetail(OrderBO objOrderBO, DataTable OrderDetail,BilligAddressBO objBilligAddressBO,ShippingAddressBO objShippingAddressBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -186,6 +186,22 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objOrderBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objOrderBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            // Billing Address
+            sqlCmd.Parameters.AddWithValue("@BillName", objBilligAddressBO.BillName);
+            sqlCmd.Parameters.AddWithValue("@BillLastName", objBilligAddressBO.BillLastName);
+            sqlCmd.Parameters.AddWithValue("@BillCompanyName", objBilligAddressBO.BillCompanyName);
+            sqlCmd.Parameters.AddWithValue("@BillAddress", objBilligAddressBO.BillAddress);
+            sqlCmd.Parameters.AddWithValue("@BillCity", objBilligAddressBO.BillCity);
+            sqlCmd.Parameters.AddWithValue("@BillEmailAddress", objBilligAddressBO.BillEmailAddress);
+            sqlCmd.Parameters.AddWithValue("@BillNumber", objBilligAddressBO.BillNumber);
+            // Shipping Address
+            sqlCmd.Parameters.AddWithValue("@ShipName", objShippingAddressBO.ShipName);
+            sqlCmd.Parameters.AddWithValue("@ShipLastName", objShippingAddressBO.ShipLastName);
+            sqlCmd.Parameters.AddWithValue("@ShipCompanyName", objShippingAddressBO.ShipCompanyName);
+            sqlCmd.Parameters.AddWithValue("@ShipAddress", objShippingAddressBO.ShipAddress);
+            sqlCmd.Parameters.AddWithValue("@ShipCity", objShippingAddressBO.ShipCity);
+            sqlCmd.Parameters.AddWithValue("@ShipNotes", objShippingAddressBO.ShipNotes);
+
             sqlCmd.Parameters.AddWithValue("@typeOrderDetail", OrderDetail);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<OrderBO> lst = new List<OrderBO>();
@@ -200,6 +216,78 @@ namespace InventoryBL
                         sStatus = dr["Status"].ToString(),
                     });
                 }
+            }
+            return lst;
+        }
+        public List<OrderBO> LoadOrder()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_order_load";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<OrderBO> lst = new List<OrderBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new OrderBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        OrderDate =Convert.ToDateTime(dr["OrderDate"].ToString()),
+                        OrderNo = dr["OrderNo"].ToString(),
+                        OrderTotal =Convert.ToDouble(dr["OrderTotal"].ToString()),
+                        sStatus =dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataSet LoadOrderById(OrderBO objOrderBOBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_order_load_by_id";
+            sqlCmd.Parameters.AddWithValue("@Id", objOrderBOBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+        public List<OrderBO> UpdateOrderStatus(OrderBO pObjOrderBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_order_status_update";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjOrderBO.Id);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjOrderBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", pObjOrderBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", pObjOrderBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<OrderBO> lst = new List<OrderBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new OrderBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        sStatus = dr["Status"].ToString(),
+                    });
+                }
+
             }
             return lst;
         }
