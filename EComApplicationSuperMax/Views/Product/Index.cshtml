@@ -86,7 +86,7 @@
                                         <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
                                             <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
                                                 <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                    <img src="@dr["Picture"]" class="img-fluid">
+                                                    <img src="@dr["Picture"]" width="277" height="156">
                                                 </a>
                                                 <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
                                                     QUICK VIEW
@@ -562,7 +562,7 @@
                 </div>
             </div>*@
             </div>
-            
+
             <div class="container container-lg-custom">
                 <div class="row text-center mb-4">
                     <div class="col">
@@ -579,7 +579,7 @@
                                 foreach (System.Data.DataRow dr in dtCategory.Rows)
                                 {
                                     <div>
-                                        <a href="shop-3-columns-left-sidebar.html">
+                                        <a href="~/Product/ProductsByCategory/@dr["Id"]">
                                             <div class="d-flex flex-column align-items-center justify-content-center bg-dark py-5">
                                                 <h4 class="font-alternative text-color-light font-weight-bold text-5 mb-0">@dr["ParentCategoryName"]</h4>
                                                 <span class="text-color-grey text-0">10 PRODUCTS</span>
@@ -951,21 +951,494 @@
                 </div>
             </div>
         </div>*@
-            <hr class="opacity-5">
+
             <div class="container container-lg-custom">
-                <div class="row justify-content-center align-items-center pt-4 pb-2 mt-4 appear-animation" data-appear-animation="fadeInLeftShorter" data-appear-animation-delay="400">
-                    @if (dtBrands.Rows.Count > 0)
-                    {
-                        foreach (System.Data.DataRow dr in dtBrands.Rows)
-                        {
-                            <div class="col-4 col-md-1-5 text-center" style="margin-left:60px">
-                                <img src="~/@dr["Picture"]"  width="240" alt="@dr["Name"]" class="img-fluid">
+                <div class="row text-center mb-4">
+                    <div class="col">
+                        <div class="overflow-hidden mb-0">
+                            <h2 class="font-weight-extra-bold text-5 mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Brands</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
+                    <div class="col">
+                        <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
+                            @if (dtBrands.Rows.Count > 0)
+                            {
+                                foreach (System.Data.DataRow dr in dtBrands.Rows)
+                                {
+                                    <div class="product">
+                                        <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                            <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                                <a href="~/Product/Product_Detail/@dr["Id"]">
+                                                    <img src="@dr["Picture"]" width="277" height="156">
+                                                </a>
+                                               
+                                              
+                                            </div>
+                                        </div>
+                                       
+                                       
+                                       
+                                    </div>
+                                }
+                            }
+
+                            @*<div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-2.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
                             </div>
-                        }
-                    }
-                   
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Leather Belt</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$29.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$19.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-3.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Jack Sandals</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$40.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$30.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-4.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Vintage Hat</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$99.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$79.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-5.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Timez Watch</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$199.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$119.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-6.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Clauren Bag</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$299.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$289.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-7.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Classik Sunglasses</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$199.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$99.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-8.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">High Heels Shoes</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$99.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$79.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-9.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Dual Color Jacket</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$399.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$299.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-10.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Fashion Shoes</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$69.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$50.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-11.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Klerk Hand Bag</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$199.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$189.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-12.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Unisex Hat</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$59.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$39.00</strong>
+                            </span>
+                        </div>*@
+                        </div>
+                    </div>
+                </div>
+                @*<div class="row text-center mb-4">
+                <div class="col">
+                    <div class="overflow-hidden mb-0">
+                        <h2 class="font-weight-extra-bold text-5 mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Best Selling Products</h2>
+                    </div>
                 </div>
             </div>
+            <div class="row mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
+                <div class="col">
+                    <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-5.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Timez Watch</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$199.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$119.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-6.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Clauren Bag</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$299.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$289.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-7.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Classik Sunglasses</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$199.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$99.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-8.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">High Heels Shoes</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$99.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$79.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-9.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Dual Color Jacket</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$399.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$299.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-10.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Fashion Shoes</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$69.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$50.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-11.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Klerk Hand Bag</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$199.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$189.00</strong>
+                            </span>
+                        </div>
+                        <div class="product">
+                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                    <a href="shop-product-detail-right-sidebar.html">
+                                        <img src="~/img/products/product-12.jpg" class="img-fluid" alt="">
+                                    </a>
+                                    <a href="#" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100">
+                                        QUICK VIEW
+                                    </a>
+                                    <a href="#" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                        <i class="lnr lnr-heart font-weight-bold"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="shop-3-columns-left-sidebar.html" class="text-color-grey text-color-hover-primary text-small line-height-1">CATEGORY</a>
+                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">Unisex Hat</a></h3>
+                            <span class="old-price font-alternative text-line-trough text-2">
+                                <strong class="text-color-grey font-weight-normal">$59.00</strong>
+                            </span>
+                            <span class="price font-alternative text-4 ml-1">
+                                <strong class="text-color-dark font-weight-semibold">$39.00</strong>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+            </div>
+           
         </section>
         <section class="section bg-dark-4 py-5">
             <div class="container container-lg-custom">

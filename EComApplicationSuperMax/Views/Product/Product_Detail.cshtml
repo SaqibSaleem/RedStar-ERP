@@ -242,13 +242,7 @@
                             </ul>
                             <div class="tab-content" id="contentTabProductDetail">
                                 <div class="tab-pane fade pt-4 pb-4 show active" id="productDetailDesc" role="tabpanel" aria-labelledby="productDetailDescTab">
-                                    <p class="text-color-light-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                                    <ul class="list list-unstyled text-color-light-3 pl-5">
-                                        <li class="mb-2"><i class="fas fa-check-circle text-color-dark mr-2"></i> Lorem ipsum dolor sit amet</li>
-                                        <li class="mb-2"><i class="fas fa-check-circle text-color-dark mr-2"></i> Nulla volutpat aliquam velit </li>
-                                        <li class="mb-2"><i class="fas fa-check-circle text-color-dark mr-2"></i> Consectetur adipiscing elit</li>
-                                    </ul>
-                                    <p class="text-color-light-3 mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                                    <p class="text-color-light-3">@dtProductDetail.Rows[0]["Description"].ToString().</p>
                                 </div>
                                 <div class="tab-pane fade pt-4 pb-4" id="productDetailMoreInfo" role="tabpanel" aria-labelledby="productDetailMoreInfoTab">
                                     <table class="table">
@@ -449,7 +443,7 @@
                             <div class="product portfolio-item portfolio-item-style-2">
                                 <div class="image-frame image-frame-style-1 image-frame-effect-2 mb-3">
                                     <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
-                                        <a href="shop-product-detail-right-sidebar.html">
+                                        <a href="~/shop-product-detail-right-sidebar.html">
                                             <img src="~/img/products/product-3.jpg" class="img-fluid" alt="">
                                         </a>
                                         <span class="image-frame-action">

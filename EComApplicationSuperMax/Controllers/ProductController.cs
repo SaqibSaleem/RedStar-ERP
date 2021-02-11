@@ -133,6 +133,15 @@ namespace EComApplicationSuperMax.Controllers
             objCartBL.SaveOrderDetail(OrderBO, dtOrderDetail,objBilligAddressBO,objShippingAddressBO);
             return View();
         }
+        public ActionResult ProductsByCategory(string id)
+        {
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.Id = Convert.ToInt32(id);
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.ProductsByCategory(objItemBO);
+            ViewData["ProductsByCategory"] = ds;
+            return View();
+        }
 
     }
 }
