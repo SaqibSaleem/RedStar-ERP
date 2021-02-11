@@ -46,6 +46,7 @@ namespace InventoryBO
         public int AvailableForECom { set; get; }
         public double PerUnitPrice { set; get; }
         public double QuantityBoxLitre { set; get; }
+        public int FeaturedForECom { set; get; }
 
     }
 }

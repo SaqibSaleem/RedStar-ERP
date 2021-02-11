@@ -192,7 +192,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@AvailableForECom", objItemBO.AvailableForECom);
             sqlCmd.Parameters.AddWithValue("@PerUnitPrice", objItemBO.PerUnitPrice);
             sqlCmd.Parameters.AddWithValue("@QuantityBoxLitre", objItemBO.QuantityBoxLitre);
-
+            sqlCmd.Parameters.AddWithValue("@FeaturedForECom", objItemBO.FeaturedForECom);
             sqlCmd.Parameters.AddWithValue("@type_item_store", dtStore);
             sqlCmd.Parameters.AddWithValue("@type_item_vendor", dtVendor);
             sqlCmd.Parameters.AddWithValue("@type_item_attribute", dtAttribute);
@@ -248,7 +248,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@AvailableForECom", objItemBO.AvailableForECom);
             sqlCmd.Parameters.AddWithValue("@PerUnitPrice", objItemBO.PerUnitPrice);
             sqlCmd.Parameters.AddWithValue("@QuantityBoxLitre", objItemBO.QuantityBoxLitre);
-
+            sqlCmd.Parameters.AddWithValue("@FeaturedForECom", objItemBO.FeaturedForECom);
             sqlCmd.Parameters.AddWithValue("@type_item_store", dtStore);
             sqlCmd.Parameters.AddWithValue("@type_item_vendor", dtVendor);
             sqlCmd.Parameters.AddWithValue("@type_item_attribute", dtAttribute);
