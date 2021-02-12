@@ -142,6 +142,27 @@ namespace EComApplicationSuperMax.Controllers
             ViewData["ProductsByCategory"] = ds;
             return View();
         }
+        // Product Review
+        [HttpPost]
+        public ActionResult SaveReview(FormCollection collection)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../Home/Register");
+            }
+            RatingBO objRatingBO = new RatingBO();
+            objRatingBO.UserId = Convert.ToInt32(Session["UserId"]);
+            objRatingBO.ItemId = Convert.ToInt32(collection["ReviewId"]);
+            objRatingBO.Review = collection["Review"];
+            objRatingBO.Name = collection["Name"];
+            objRatingBO.EmailAddress = collection["EmailAddress"];
+            objRatingBO.Status = 0;
+            objRatingBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            objRatingBO.CreatedDate = System.DateTime.Now;
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            return Json(objECommInventoryBL.SaveReview(objRatingBO), JsonRequestBehavior.AllowGet);
+
+        }
 
     }
 }

@@ -89,6 +89,7 @@
     <Compile Include="OrderBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PurchaseOrderBO.cs" />
+    <Compile Include="RatingBO.cs" />
     <Compile Include="SaleOrderBO.cs" />
     <Compile Include="SaleOrderDetail.cs" />
     <Compile Include="ShippingAddressBO.cs" />

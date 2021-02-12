@@ -4,6 +4,7 @@
     System.Data.DataTable dtProductDetail = dsProductDetailLookup.Tables[0];
     System.Data.DataTable dtCategory = dsProductDetailLookup.Tables[1];
     System.Data.DataTable dtFeatureProducts = dsProductDetailLookup.Tables[2];
+    System.Data.DataTable dtItemReview = dsProductDetailLookup.Tables[3];
     <div role="main" class="main">
         <div class="container container-lg-custom">
             <div class="row">
@@ -191,7 +192,7 @@
                                     <a class="nav-link font-weight-bold" id="productDetailMoreInfoTab" data-toggle="tab" href="#productDetailMoreInfo" role="tab" aria-controls="productDetailMoreInfo">MORE INFO</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link font-weight-bold" id="productDetailReviewsTab" data-toggle="tab" href="#productDetailReviews" role="tab" aria-controls="productDetailReviews">REVIEWS (3)</a>
+                                    <a class="nav-link font-weight-bold" id="productDetailReviewsTab" data-toggle="tab" href="#productDetailReviews" role="tab" aria-controls="productDetailReviews">REVIEWS</a>
                                 </li>
                             </ul>
                             <div class="tab-content" id="contentTabProductDetail">
@@ -218,73 +219,40 @@
                                 </div>
                                 <div class="tab-pane fade pt-4 pb-4" id="productDetailReviews" role="tabpanel" aria-labelledby="productDetailReviewsTab">
                                     <ul class="comments">
-                                        <li>
-                                            <div class="comment">
-                                                <div class="d-none d-sm-block">
-                                                    <img class="avatar rounded-circle" alt="" src="~/img/authors/author-2.jpg">
-                                                </div>
-                                                <div class="comment-block">
-                                                    <span class="comment-by">
-                                                        <span class="comment-rating">
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star text-color-dark"></i>
-                                                        </span>
-                                                        <strong class="comment-author text-color-dark">Robert Doe</strong>
-                                                        <span class="comment-date border-right-0 text-color-light-3">MARCH 5, 2020 at 2:28 pm</span>
-                                                    </span>
-                                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam viverra euismod odio, gravida pellentesque urna varius vitae, gravida pellentesque urna varius vitae. </p>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="comment">
-                                                <div class="d-none d-sm-block">
-                                                    <img class="avatar rounded-circle" alt="" src="~/img/authors/author-1.jpg">
-                                                </div>
-                                                <div class="comment-block">
-                                                    <span class="comment-by">
-                                                        <span class="comment-rating">
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star-half text-color-dark"></i>
-                                                        </span>
-                                                        <strong class="comment-author text-color-dark">John Doe</strong>
-                                                        <span class="comment-date border-right-0 text-color-light-3">MARCH 5, 2020 at 2:28 pm</span>
-                                                    </span>
-                                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam viverra euismod odio, gravida pellentesque urna varius vitae, gravida pellentesque urna varius vitae. </p>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="comment">
-                                                <div class="d-none d-sm-block">
-                                                    <img class="avatar rounded-circle" alt="" src="~/img/authors/author-3.jpg">
-                                                </div>
-                                                <div class="comment-block">
-                                                    <span class="comment-by">
-                                                        <span class="comment-rating">
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                            <i class="fas fa-star text-color-dark mr-1"></i>
-                                                        </span>
-                                                        <strong class="comment-author text-color-dark">Jessica Doe</strong>
-                                                        <span class="comment-date border-right-0 text-color-light-3">MARCH 5, 2020 at 2:28 pm</span>
-                                                    </span>
-                                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam viverra euismod odio, gravida pellentesque urna varius vitae, gravida pellentesque urna varius vitae. </p>
-                                                </div>
-                                            </div>
-                                        </li>
+                                        @if (dtItemReview.Rows.Count > 0)
+                                        {
+                                            foreach (System.Data.DataRow dr in dtItemReview.Rows)
+                                            {
+                                                <li>
+                                                    <div class="comment">
+                                                        <div class="d-none d-sm-block">
+                                                            <img class="avatar rounded-circle" alt="" src="~/img/authors/author-2.jpg">
+                                                        </div>
+                                                        <div class="comment-block">
+                                                            <span class="comment-by">
+                                                                <span class="comment-rating">
+                                                                    <i class="fas fa-star text-color-dark mr-1"></i>
+                                                                    <i class="fas fa-star text-color-dark mr-1"></i>
+                                                                    <i class="fas fa-star text-color-dark mr-1"></i>
+                                                                    <i class="fas fa-star text-color-dark mr-1"></i>
+                                                                    <i class="fas fa-star text-color-dark"></i>
+                                                                </span>
+                                                                <strong class="comment-author text-color-dark">@dr["Name"]</strong>
+                                                                <span class="comment-date border-right-0 text-color-light-3">@dr["CreatedDate"]</span>
+                                                            </span>
+                                                            <p>@dr["Review"]</p>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                            }
+                                        }
+
+
                                     </ul>
                                     <div class="row mt-4 pt-2">
                                         <div class="col">
                                             <h2 class="font-weight-bold text-3 mb-3">LEAVE A REVIEW</h2>
-                                            <form class="form-style-2" action="#" method="post">
+                                            <form class="form-style-2" action="#" id="ReviewForm" method="post">
                                                 <div class="form-row">
                                                     <div class="form-group">
                                                         <div class="rating p-1">
@@ -308,20 +276,21 @@
                                                 </div>
                                                 <div class="form-row">
                                                     <div class="form-group col">
-<textarea class="form-control bg-light-5 border-0 rounded-0" placeholder="Review" rows="6" name="review" required></textarea>
+                                                        <textarea class="form-control bg-light-5 border-0 rounded-0" placeholder="Review" rows="6" name="Review" id="Review" required></textarea>
                                                     </div>
                                                 </div>
                                                 <div class="form-row">
                                                     <div class="form-group col-md-6">
-                                                        <input type="text" value="" class="form-control border-0 rounded-0" name="name" placeholder="Name" required>
+                                                        <input type="text" value="" class="form-control border-0 rounded-0" name="Name" id="Name" placeholder="Name" required>
+                                                        <input type="hidden" name="ReviewId" id="ReviewId" value="@dtProductDetail.Rows[0]["Id"].ToString()" />
                                                     </div>
                                                     <div class="form-group col-md-6">
-                                                        <input type="email" value="" class="form-control border-0 rounded-0" name="email" placeholder="E-mail" required>
+                                                        <input type="email" value="" class="form-control border-0 rounded-0" id="EmailAddress" name="EmailAddress" placeholder="E-mail" required>
                                                     </div>
                                                 </div>
                                                 <div class="form-row mt-2">
                                                     <div class="col">
-                                                        <input type="submit" value="POST REVIEW" class="btn btn-primary btn-rounded btn-h-2 btn-v-2 font-weight-bold">
+                                                        <input type="submit" id="SaveReview" value="POST REVIEW" class="btn btn-primary btn-rounded btn-h-2 btn-v-2 font-weight-bold">
                                                     </div>
                                                 </div>
                                             </form>
@@ -489,6 +458,44 @@
             slideSpeed: 2000,
         });
 
+    });
+    $("#SaveReview").click(function () {
+        $.ajax({
+                    type: "POST",
+                    url: '/Product/SaveReview',
+                    data: $("#ReviewForm").serialize(),
+                    success: function (response) {
+                        var html = '';
+                        var Counter = 1;
+                        $.each(response, function (key, item) {
+                            alert("Your Review is submitted successfully");
+                            @*html += '<tr>';
+                            html += '<td>' + Counter + '</td>';
+                            html += '<td>' + item.ReligionName + '</td>';
+                            html += '<td>' + item.Description + '</td>';
+                            html += '<td>' + item.sStatus + '</td>';
+                            html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                            @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                            html += '</td>';
+                            Counter++;*@
+                        });
+
+                        //$('#tbCmsType').html(html);
+
+                        
+                    }
+                });
     });
 
 </script>
