@@ -26,7 +26,7 @@ namespace InventoryBO
         public int DiscountId { set; get; }
         public string DiscountType { set; get; }
         public double DiscountValue { set; get; }
-        public int DiscPerFlat { set; get; }
+        public double DiscPerFlat { set; get; }
         public double TotalAmount { set; get; }
         public double NetAmount { set; get; }
         public int Status { set; get; }
