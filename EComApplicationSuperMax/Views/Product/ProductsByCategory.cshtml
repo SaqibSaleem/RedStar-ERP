@@ -1,0 +1,105 @@
+﻿@if (ViewData["ProductsByCategory"] != null)
+{
+    System.Data.DataSet dsProductsByCategoryLookup = ViewData["ProductsByCategory"] as System.Data.DataSet;
+    System.Data.DataTable dtProductCategory = dsProductsByCategoryLookup.Tables[0];
+
+    <div role="main" class="main">
+        <section class="page-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="breadcrumb">
+                            <li><a href="index.html">Home</a></li>
+                            <li class="active">Shop</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1 class="font-weight-bold">4 Columns</h1>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="container container-lg-custom mb-4">
+            <ul class="nav sort-source mb-3" data-sort-id="products" data-option-key="filter" data-plugin-options="{'layoutMode': 'fitRows', 'filter': '*'}">
+                <li class="nav-item" data-option-value="*"><a class="nav-link active" href="#">SHOW ALL</a></li>
+                <li class="nav-item" data-option-value=".accessories"><a class="nav-link text-uppercase" href="#">accessories</a></li>
+                <li class="nav-item" data-option-value=".clothes"><a class="nav-link text-uppercase" href="#">clothes</a></li>
+                <li class="nav-item" data-option-value=".hats"><a class="nav-link text-uppercase" href="#">hats</a></li>
+                <li class="nav-item" data-option-value=".shoes"><a class="nav-link text-uppercase" href="#">shoes</a></li>
+            </ul>
+            <div class="sort-destination-loader sort-destination-loader-showing">
+                <div class="portfolio-list sort-destination" data-sort-id="products">
+                    @if (dtProductCategory.Rows.Count > 0)
+                    {
+                        foreach (System.Data.DataRow dr in dtProductCategory.Rows)
+                        {
+                            <div class="col-sm-6 col-md-3 p-0 isotope-item clothes">
+                                <div class="product portfolio-item portfolio-item-style-2">
+                                    <div class="image-frame image-frame-style-1 image-frame-effect-2 mb-3">
+                                        <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
+                                            <a href="shop-product-detail-right-sidebar.html">
+                                                <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                            </a>
+                                            <span class="image-frame-action">
+                                                <a href="#" class="btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-fs-2">ADD TO CART</a>
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <div class="product-info d-flex flex-column flex-lg-row justify-content-between">
+                                        <div class="product-info-title">
+                                            <h3 class="text-color-default text-2 line-height-1 mb-1"><a href="shop-product-detail-right-sidebar.html">@dr["Name"]</a></h3>
+                                            <span class="price font-primary text-4"><strong class="text-color-dark">@dr["SalePrice"]</strong></span>
+                                            <span class="old-price font-primary text-line-trough text-1"><strong class="text-color-default"></strong></span>
+                                        </div>
+                                        <div class="product-info-rate d-flex">
+                                            <i class="fas fa-star text-color-default mr-1"></i>
+                                            <i class="fas fa-star text-color-default mr-1"></i>
+                                            <i class="fas fa-star text-color-default mr-1"></i>
+                                            <i class="fas fa-star text-color-default mr-1"></i>
+                                            <i class="fas fa-star text-color-default"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                        </div>
+            </div>
+        </div>
+        <section class="section bg-dark-4 py-5">
+            <div class="container container-lg-custom">
+                <div class="row align-items-center">
+                    <div class="col-lg-2">
+                        <h2 class="font-weight-bold text-color-light text-4-5 mb-0">Newsletter</h2>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <p class="mb-0">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidun.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <form class="newsletter-form" action="https://www.okler.net/previews/ezy/2.1.0/php/newsletter-subscribe.php" method="POST">
+                            <div class="newsletter-form-success alert alert-success d-none">
+                                <strong>Success!</strong> You've been added to our email list.
+                            </div>
+                            <div class="newsletter-form-error alert alert-danger d-none">
+                                <strong>Error!</strong> There was an error to add your email.
+                            </div>
+                            <div class="input-group bg-light rounded">
+                                <input type="email" class="newsletter-email form-control border-0 rounded" placeholder="Enter Email address" aria-label="Enter Email address" required>
+                                <span class="input-group-btn p-1">
+                                    <button class="btn btn-primary font-weight-semibold btn-h-2 rounded h-100 font-alternative text-1" type="submit">SUBSCRIBE</button>
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+}
+
+
+
+@{ Html.RenderPartial("Footer"); }
