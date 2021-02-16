@@ -23,7 +23,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10088;
+            objSecZoneGateBO.FormId = 70084;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -92,7 +92,11 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             GRNOrderBO.MonthNo = Convert.ToInt32(collection["MonthNo"]);
             GRNOrderBO.FinancialYearId = 1;
             GRNOrderBO.FinanicialYearNo = 2021;
-
+            GRNOrderBO.DemandNoteNo = collection["DemandNoteNo"];
+            GRNOrderBO.DemandNoteId = Convert.ToInt32(collection["DemandNoteId"]);
+            GRNOrderBO.Note = collection["Note"];
+            GRNOrderBO.ModeOfPayment = collection["ModeOfPayment"];
+            GRNOrderBO.ReferenceNo = collection["ReferenceNo"];
             if (collection["Status"] == null)
             {
                 GRNOrderBO.Status = 0;
@@ -144,7 +148,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             }
             GRNOrderBL objGRNOrderBL = new GRNOrderBL();
             objGRNOrderBL.SaveGRNOrderDetail(GRNOrderBO, dtGRNOrderDetail);
-            return View();
+            return RedirectToAction("Index", "GRNOrder");
         }
         public ActionResult PrintGRNOrderDetails(string id)
         {

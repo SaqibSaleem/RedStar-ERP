@@ -33,5 +33,10 @@ namespace InventoryBO
         public int PurchaseOrderId { set; get; }
         public string PurchaseOrderNo { set; get; }
         public DateTime PurchaseOrderDate { set; get; }
+        public string ReferenceNo { set; get; }
+        public string Note { set; get; }
+        public string ModeOfPayment { set; get; }
+        public int DemandNoteId { get; set; }
+        public string DemandNoteNo { get; set; }
     }
 }
