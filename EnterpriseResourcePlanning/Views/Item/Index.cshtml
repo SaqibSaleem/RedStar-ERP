@@ -1,8 +1,44 @@
 ﻿@if (ViewData["dtItem"] != null)
 {
-    System.Data.DataTable dtItem = ViewData["dtItem"] as System.Data.DataTable;
+    System.Data.DataSet dtItem = ViewData["dtItem"] as System.Data.DataSet;
+    System.Data.DataTable dtItemdt = dtItem.Tables[0];
+    System.Data.DataTable dtTotalRecord = dtItem.Tables[1];
     var Counter = 1;
-    <div class="content-wrapper">
+    int TotalReocrd = Convert.ToInt32(dtTotalRecord.Rows[0]["TotalRecord"]);
+    int ReocrodPerPage = 30;
+    var TotalPages = TotalReocrd / ReocrodPerPage;
+    int StartIndex = 0;
+    int CurrentPage = 0;
+    int PreviousCurrentPage = 0;
+    int NextCurrentPage = 0;
+    if (Request.QueryString["cR"]==null)
+    {
+        CurrentPage = 0;
+        NextCurrentPage = 0;
+
+    }
+    else
+    {
+        CurrentPage =Convert.ToInt32(Request.QueryString["cR"]);
+        PreviousCurrentPage = CurrentPage - 1;
+        NextCurrentPage = CurrentPage + 1;
+    }
+    int PreviousIndex = 0;
+    int NextIndex = 0;
+    int CurrentIndenx = 0;
+    if (Request.QueryString["id"]!=null)
+    {
+        CurrentIndenx = Convert.ToInt32(Request.QueryString["id"]);
+        PreviousIndex = Convert.ToInt32(Request.QueryString["id"]) - ReocrodPerPage;
+        NextIndex= Convert.ToInt32(Request.QueryString["id"]) + ReocrodPerPage;
+    }
+    else if (Convert.ToInt32(Request.QueryString["id"]) == ReocrodPerPage)
+    {
+        PreviousIndex = 0;
+    }
+
+
+        <div class="content-wrapper">
 
         <!-- Content Header (Page header) -->
         <section class="content-header">
@@ -58,49 +94,95 @@
 
                                 <!-- /.card-header -->
                                 <div class="card-body">
+                                    <form method="POST" action="~/Item?id=0&cR=1">
+                                        <table id="example2" class="table table-bordered table-hover">
+                                            <thead>
 
-                                    <table id="example2" class="table table-bordered table-hover">
-                                        <thead>
-                                            <tr>
-                                                <th>Sr #</th>
-                                                <th>Code</th>
-                                                <th>Item Name</th>
-                                                <th>Purchase Price</th>
-                                                <th>Sale Price</th>
+                                                <tr>
+                                                    <td><strong>Search</strong> </td>
+                                                    <td colspan="8"><input type="text" class="form-control" name="txtSearchKeyWord" /> </td>
+                                                    <td>
 
-                                                <th>Brand</th>
-                                                <th>Category</th>
-                                                <th>Type</th>
-                                                <th>Status</th>
+                                                        <button type="submit" class="btn btn-primary">Search</button>
+                                                        <input type="hidden" name="id" value="0" />
+                                                        <input type="hidden" name="cR" value="1" />
 
-                                                <th>Manage</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="tbCmsType">
-                                            @foreach (System.Data.DataRow drItem in (dtItem as System.Data.DataTable).Rows)
-                                            {
-                                            <tr>
-                                                <td>@Counter</td>
-                                                <td>@drItem["Code"].ToString()</td>
-                                                <td>@drItem["Name"].ToString()</td>
-                                                <td>@drItem["PurchasePrice"].ToString()</td>
-                                                <td>@drItem["SalePrice"].ToString()</td>
+                                                    </td>
+                                                </tr>
 
-                                                <td>@drItem["BrandName"].ToString()</td>
-                                                <td>@drItem["CategoryName"].ToString()</td>
+                                                <tr>
+                                                    <th>Sr #</th>
+                                                    <th>Code</th>
+                                                    <th>Item Name</th>
+                                                    <th>Purchase Price</th>
+                                                    <th>Sale Price</th>
 
-                                                <td>@drItem["ItemTypeName"].ToString()</td>
-                                                <td>@drItem["Status"].ToString()</td>
-                                                <td>
-                                                    <a href="Item/EditItem/@drItem["Id"].ToString()">Edit</a> &nbsp;
-                                                    <a href="#" onclick="DeleteRecord(@drItem["Id"].ToString())">Delete</a>
-                                                </td>
-                                            </tr>
-                                                Counter = Counter + 1;
-                                            }
-                                        </tbody>
-                                    </table>
+                                                    <th>Brand</th>
+                                                    <th>Category</th>
+                                                    <th>Type</th>
+                                                    <th>Status</th>
 
+                                                    <th>Manage</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tbCmsType">
+                                                @foreach (System.Data.DataRow drItem in (dtItemdt as System.Data.DataTable).Rows)
+                                                {
+                                                    <tr>
+                                                        <td>@Counter</td>
+                                                        <td>@drItem["Code"].ToString()</td>
+                                                        <td>@drItem["Name"].ToString()</td>
+                                                        <td>@drItem["PurchasePrice"].ToString()</td>
+                                                        <td>@drItem["SalePrice"].ToString()</td>
+
+                                                        <td>@drItem["BrandName"].ToString()</td>
+                                                        <td>@drItem["CategoryName"].ToString()</td>
+
+                                                        <td>@drItem["ItemTypeName"].ToString()</td>
+                                                        <td>@drItem["Status"].ToString()</td>
+                                                        <td>
+                                                            <a href="Item/EditItem/@drItem["Id"].ToString()">Edit</a> &nbsp;
+                                                            <a href="#" onclick="DeleteRecord(@drItem["Id"].ToString())">Delete</a>
+                                                        </td>
+                                                    </tr>
+                                                    Counter = Counter + 1;
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </form>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <ul class="pagination flex-wrap">
+                                                @if (PreviousIndex < 0)
+                                                {
+                                                    <li class="page-item disabled "><a class="page-link disabled" href="~/Item/?id=@PreviousIndex&cR=@PreviousCurrentPage">Previous</a></li>
+                                                }
+                                                else
+                                                {
+                                                    <li class="page-item"><a class="page-link" href="~/Item/?id=@PreviousIndex&cR=@PreviousCurrentPage">Previous</a></li>
+                                                }
+
+                                                @for (int i = 1; i <= TotalPages; i = i + 1)
+                                                {
+                                                    if (CurrentPage == i)
+                                                    {
+                                                        <li class="page-item active"><a class="page-link" href="~/Item/?id=@StartIndex&cR=@i">@i</a></li>
+                                                    }
+                                                    else
+                                                    {
+                                                        if (i == 20)
+                                                        {
+
+                                                        }
+                                                        <li class="page-item"><a class="page-link" href="~/Item/?id=@StartIndex&cR=@i">@i</a></li>
+                                                    }
+                                                    StartIndex = StartIndex + ReocrodPerPage;
+                                                }
+
+                                                <li class="page-item"><a class="page-link" href="~/Item/?id=@NextIndex&cR=@NextCurrentPage">Next</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
                                 </div>
                                 <!-- /.card-body -->
                             </div>
@@ -118,10 +200,10 @@
 
     </div>
 }
-    @{
-        Html.RenderPartial("footer");
-    }
-    <script>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
     var tRowCounter = 1;
     var tRowVendorCounter = 1;
     var tRowAttributeCounter = 1;
@@ -180,23 +262,17 @@
     }
         $(document).ready(function () {
             $('#example2').DataTable({
-                dom: 'Bfrtip',
-                buttons: [
-                    'copyHtml5',
-                    'excelHtml5',
-                    'csvHtml5',
-                    'pdfHtml5'
-                ],
-                "paging": true,
+             
+                "paging": false,
                 "lengthChange": true,
-                "searching": true,
-                "ordering": true,
+                "searching": false,
+                "ordering": false,
                 "info": true,
                 "autoWidth": false,
                 "responsive": true,
 
             });
-       
+
 
         $body = $("body");
         $(document).on({
@@ -206,7 +282,7 @@
          //LoadData();
 
 
-  
+
     });
 
 
@@ -364,4 +440,4 @@
         $('#cmbStore').val('-1');
     }
 
-    </script>
+</script>

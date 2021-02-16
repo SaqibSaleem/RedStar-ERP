@@ -66,6 +66,22 @@ namespace InventoryBL
             return dt;
             
         }
+        public DataSet LoadItemPagging(int StartIndex,int TotalRecord,string sKeyword)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet dt = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_load_item_pagging";
+            sqlCmd.Parameters.AddWithValue("@StartIndex", StartIndex);
+            sqlCmd.Parameters.AddWithValue("@TotalRecord", TotalRecord);
+
+            sqlCmd.Parameters.AddWithValue("@sKeyWord", sKeyword);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return dt;
+
+        }
         public List<ItemBO> SaveItem(ItemBO objItemBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
