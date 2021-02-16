@@ -313,9 +313,12 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objStoreRequisitionBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@TotalQty", objStoreRequisitionBO.TotalQty);
+            sqlCmd.Parameters.AddWithValue("@JobNo", objStoreRequisitionBO.JobNo);
+            sqlCmd.Parameters.AddWithValue("@Note", objStoreRequisitionBO.Note);
+            //sqlCmd.Parameters.AddWithValue("@DepartmentId", objStoreRequisitionBO.DepartmentId);
+            //sqlCmd.Parameters.AddWithValue("@DepartmentName", objStoreRequisitionBO.DepartmentName);
             sqlCmd.Parameters.AddWithValue("@typeStoreRequisitiondetail", dtPurchaseOrderDetail);
-            sqlCmd.Parameters.AddWithValue("@DepartmentId", objStoreRequisitionBO.DepartmentId);
-            sqlCmd.Parameters.AddWithValue("@DepartmentName", objStoreRequisitionBO.DepartmentName);
+            
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<StoreRequisitionBO> lst = new List<StoreRequisitionBO>();
             objMSSQLDBHandler.Close();
@@ -327,23 +330,7 @@ namespace InventoryBL
                     lst.Add(new StoreRequisitionBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        OrderDate = Convert.ToDateTime(dr["OrderDate"].ToString()),
-                        EmployeeId = Convert.ToInt32(dr["EmployeeId"].ToString()),
-                        FullName = dr["FullName"].ToString(),
-                        BillNo = dr["BillNo"].ToString(),
-                        DiscountId = Convert.ToInt32(dr["DiscountId"].ToString()),
-                        DiscountType = dr["DiscountType"].ToString(),
-                        DiscountValue = Convert.ToDecimal(dr["DiscountValue"].ToString()),
-                        OrderTotal = Convert.ToDecimal(dr["OrderTotal"].ToString()),
-                        DiscountTotal = Convert.ToDecimal(dr["DiscountTotal"].ToString()),
-                        SalesTax = Convert.ToDecimal(dr["SalesTax"].ToString()),
-                        FurtherTax = Convert.ToDecimal(dr["FurtherTax"].ToString()),
-                        NetAmount = Convert.ToDecimal(dr["NetAmount"].ToString()),
-                        YearNo = Convert.ToInt32(dr["YearNo"].ToString()),
-                        MonthNo = Convert.ToInt32(dr["MonthNo"].ToString()),
-                        FinancialYearId = Convert.ToInt32(dr["FinancialYearId"].ToString()),
-                        FinanicialYearNo = Convert.ToInt32(dr["FinanicialYearNo"].ToString()),
-                        sStatus = dr["Status"].ToString(),
+                        
                     });
                 }
 

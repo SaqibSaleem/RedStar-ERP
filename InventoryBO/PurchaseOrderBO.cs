@@ -34,6 +34,5 @@ namespace InventoryBO
         public string Note { set; get; }
         public string ModeOfPayment { set; get; }
         public string JobNo { set; get; }
-
     }
 }

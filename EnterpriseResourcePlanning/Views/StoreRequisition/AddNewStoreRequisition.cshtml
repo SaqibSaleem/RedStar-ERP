@@ -51,82 +51,98 @@
                                     <!-- /.card-header -->
                                     <!-- form start -->
 
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label>Requisition Date</label>
-                                                    <input type="hidden" class="form-control" id="hdId" name="hdId">
-                                                    <input type="date" class="form-control" id="OrderDate" name="OrderDate">
-                                                </div>
-
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Requisition Date</label>
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                                <input type="date" class="form-control" id="OrderDate" name="OrderDate">
                                             </div>
-                                            <!-- /.col -->
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label>Requisition No</label>
-                                                    <input type="text" class="form-control" id="BillNo" name="BillNo" placeholder="Requisition No">
-                                                </div>
 
+                                        </div>
+                                        <!-- /.col -->
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Requisition No</label>
+                                                <input type="text" class="form-control" id="BillNo" name="BillNo" placeholder="Requisition No">
                                             </div>
-                                            <div class="col-md-3">
-                                                <label>Department</label>
-                                                <div class="col-sm-10">
-                                                    <select class="form-control" name="DepartmentId" id="DepartmentId">
-                                                        <option value="-1">Select Department</option>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label>Department</label>
+                                            <div class="col-sm-10">
+                                                <select name="DepartmentId" id="DepartmentId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="-1">Select Department</option>
 
 
-                                                        @if (dtDepartment.Rows.Count > 0)
+                                                    @if (dtDepartment.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtDepartment.Rows)
                                                         {
-                                                            foreach (System.Data.DataRow dr in dtDepartment.Rows)
-                                                            {
-                                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
-                                                            }
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
                                                         }
+                                                    }
 
-                                                    </select>
-                                                    <input type="hidden" name="DepartmentName" id="DepartmentName" />
-                                                </div>
+                                                </select>
+                                                <input type="hidden" name="DepartmentName" id="DepartmentName" />
                                             </div>
-                                           
-                                            <!-- /.col -->
                                         </div>
 
-                                        <div class="row">
-                                            <div class="col-md-3">
-                                                <label>Employee</label>
-                                                <div class="col-sm-10">
-                                                    <select class="form-control" name="EmployeeId" id="EmployeeId">
-                                                        <option value="-1">Select Employee</option>
-
-
-                                                        @if (dtEmployee.Rows.Count > 0)
-                                                        {
-                                                            foreach (System.Data.DataRow dr in dtEmployee.Rows)
-                                                            {
-                                                                <option value="@dr["Id"].ToString()">@dr["FullName"].ToString()</option>
-                                                            }
-                                                        }
-
-                                                    </select>
-                                                    <input type="hidden" name="FullName" id="FullName" />
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label>Status</label>
-                                                    <input type="checkbox" class="form-control" id="Status" name="Status" checked>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                
-
-
-
-
+                                        <!-- /.col -->
                                     </div>
+
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label>Employee</label>
+                                            <div class="col-sm-10">
+                                                <select name="EmployeeId" id="EmployeeId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="-1">Select Employee</option>
+
+
+                                                    @if (dtEmployee.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtEmployee.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["FullName"].ToString()</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="FullName" id="FullName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Job No</label>
+                                                <input type="text" class="form-control" id="JobNo" name="JobNo" placeholder="Job No">
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Status</label>
+                                                <input type="checkbox" class="form-control" id="Status" name="Status" checked>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <!-- /.col -->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Notes</label>
+                                                <textarea rows="3" type="text" class="form-control" id="Note" name="Note" placeholder="Some Note"></textarea>
+                                            </div>
+
+                                        </div>
+                                        <!-- /.col -->
+                                    </div>
+
+
+
+                                </div>
                                     <!-- /.card-body -->
                                     <!-- /.card-footer -->
 
@@ -154,9 +170,10 @@
                                     <table id="purchaseorder" class="table table-bordered table-hover">
                                         <thead>
                                             <tr>
-                                                <th>Item</th>
-                                                <th>Quantity</th>
-                                                
+                                                <th>Item Code<span style="color:red">*</span></th>
+                                                <th class="IN">Item Name</th>
+                                                <th>Quantity<span style="color:red">*</span></th>
+
                                                 <th></th>
 
                                             </tr>
@@ -165,7 +182,7 @@
                                         <tbody id="tbpurchaseorder">
                                             <tr>
                                                 <td>
-                                                    <select name="cmbItem" id="cmbItem" class="form-control">
+                                                    <select name="cmbItem" id="cmbItem" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="">Select Item</option>
 
                                                         @if (dtItem.Rows.Count > 0)
@@ -176,12 +193,25 @@
                                                             }
                                                         }
                                                     </select>
+                                                    <input type="hidden" name="ICode" id="ICode" />
                                                 </td>
+                                                <td class="IN">
+                                                    <select name="ItemName" id="ItemName" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                        <option value="">Select Item</option>
+
+                                                        @if (dtItem.Rows.Count > 0)
+                                                        {
+                                                            foreach (System.Data.DataRow dr in dtItem.Rows)
+                                                            {
+                                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                    <input type="hidden" name="IName" id="IName" />
+                                                </td>
+
                                                 <td>
                                                     <input type="number" name="txtQty" id="txtQty" class="form-control" />
-                                                </td>
-                                                <td>
-                                                    <input type="hidden" name="txtDiscount" id="txtDiscount" class="form-control" />
                                                 </td>
                                                 <td>
                                                     <button type="button" name="btnAdd" id="btnAdd" class="btn btn-primary">Add</button>
@@ -321,7 +351,14 @@
         $(sRowId).remove();
     }
      $(document).ready(function () {
+         $(":input").inputmask();
+         //Initialize Select2 Elements
+         $('.select2').select2()
 
+         //Initialize Select2 Elements
+         $('.select2bs4').select2({
+             theme: 'bootstrap4'
+         })
          $("#EmployeeId").change(function () {
              $("#FullName").val($("#EmployeeId option:selected").text());
         }).change();
@@ -373,7 +410,7 @@
          $("#btnAdd").click(function () {
              var ItemId = $("#cmbItem").val();
              var Qty = parseFloat($("#txtQty").val());
-             var Discount = $("#txtDiscount").val();
+             var Discount = "";
              var ItemPrice = $("#SalePrice").val();
              var Total = ItemPrice * Qty;
              var TaxRate = $("#TaxRate").val();
@@ -442,6 +479,14 @@
                 $(element).removeClass('is-invalid');
             }
         });
+         $("#ItemName").change(function () {
+             $("#IName").val($("#ItemName option:selected").text());
+             var ItemIID = $("#ItemName").val();
+             var ItemNo = $("#IName").val();
+             $("#cmbItem").val(ItemIID).change();
+             SearchData(JsonResponse, ItemNo);
+
+         });
     });
 
 
@@ -472,3 +517,14 @@
 
 
 </script>
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+
+    .error {
+        color: red;
+    }
+</style>
