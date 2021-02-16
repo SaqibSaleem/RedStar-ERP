@@ -265,21 +265,25 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@VendorId", objPurchaseOrderBO.VendorId);
             sqlCmd.Parameters.AddWithValue("@VendorName", objPurchaseOrderBO.VendorName);
             sqlCmd.Parameters.AddWithValue("@BillNo", objPurchaseOrderBO.BillNo);
-            sqlCmd.Parameters.AddWithValue("@DiscountId", objPurchaseOrderBO.DiscountId);
-            sqlCmd.Parameters.AddWithValue("@DiscountType", objPurchaseOrderBO.DiscountType);
-           sqlCmd.Parameters.AddWithValue("@DiscountValue", objPurchaseOrderBO.DiscountValue);
-            sqlCmd.Parameters.AddWithValue("@OrderTotal", objPurchaseOrderBO.OrderTotal);
-            sqlCmd.Parameters.AddWithValue("@DiscountTotal", objPurchaseOrderBO.DiscountTotal);
-            sqlCmd.Parameters.AddWithValue("@SalesTax", objPurchaseOrderBO.SalesTax);
-            sqlCmd.Parameters.AddWithValue("@FurtherTax", objPurchaseOrderBO.FurtherTax);
-            sqlCmd.Parameters.AddWithValue("@NetAmount", objPurchaseOrderBO.NetAmount);
             sqlCmd.Parameters.AddWithValue("@YearNo", objPurchaseOrderBO.YearNo);
             sqlCmd.Parameters.AddWithValue("@MonthNo", objPurchaseOrderBO.MonthNo);
             sqlCmd.Parameters.AddWithValue("@FinancialYearId", objPurchaseOrderBO.FinancialYearId);
             sqlCmd.Parameters.AddWithValue("@FinanicialYearNo", objPurchaseOrderBO.FinanicialYearNo);
+
+            //sqlCmd.Parameters.AddWithValue("@OrderTotal", objPurchaseOrderBO.OrderTotal);
+            //sqlCmd.Parameters.AddWithValue("@DiscountTotal", objPurchaseOrderBO.DiscountTotal);
+            //sqlCmd.Parameters.AddWithValue("@SalesTax", objPurchaseOrderBO.SalesTax);
+            //sqlCmd.Parameters.AddWithValue("@FurtherTax", objPurchaseOrderBO.FurtherTax);
+            //sqlCmd.Parameters.AddWithValue("@NetAmount", objPurchaseOrderBO.NetAmount);
+            
+            
             sqlCmd.Parameters.AddWithValue("@Status", objPurchaseOrderBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objPurchaseOrderBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objPurchaseOrderBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@ReferenceNo", objPurchaseOrderBO.ReferenceNo);
+            sqlCmd.Parameters.AddWithValue("@Note", objPurchaseOrderBO.Note);
+            sqlCmd.Parameters.AddWithValue("@ModeOfPayment", objPurchaseOrderBO.ModeOfPayment);
+            sqlCmd.Parameters.AddWithValue("@JobNo", objPurchaseOrderBO.JobNo);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@typepruchaseorderdetail", dtPurchaseOrderDetail);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
@@ -293,23 +297,7 @@ namespace InventoryBL
                     lst.Add(new PurchaseOrderBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        OrderDate = Convert.ToDateTime(dr["OrderDate"].ToString()),
-                        VendorId = Convert.ToInt32(dr["VendorId"].ToString()),
-                        VendorName = dr["VendorName"].ToString(),
-                        BillNo = dr["BillNo"].ToString(),
-                        DiscountId = Convert.ToInt32(dr["DiscountId"].ToString()),
-                        DiscountType = dr["DiscountType"].ToString(),
-                        DiscountValue = Convert.ToDecimal(dr["DiscountValue"].ToString()),
-                        OrderTotal = Convert.ToDecimal(dr["OrderTotal"].ToString()),
-                        DiscountTotal = Convert.ToDecimal(dr["DiscountTotal"].ToString()),
-                        SalesTax = Convert.ToDecimal(dr["SalesTax"].ToString()),
-                        FurtherTax = Convert.ToDecimal(dr["FurtherTax"].ToString()),
-                        NetAmount = Convert.ToDecimal(dr["NetAmount"].ToString()),
-                        YearNo = Convert.ToInt32(dr["YearNo"].ToString()),
-                        MonthNo = Convert.ToInt32(dr["MonthNo"].ToString()),
-                        FinancialYearId = Convert.ToInt32(dr["FinancialYearId"].ToString()),
-                        FinanicialYearNo = Convert.ToInt32(dr["FinanicialYearNo"].ToString()),
-                        sStatus = dr["Status"].ToString(),
+                        
                     });
                 }
 

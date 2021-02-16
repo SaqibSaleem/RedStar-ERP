@@ -30,5 +30,10 @@ namespace InventoryBO
         public int ModifiedBy { set; get; }
         public DateTime ModifiedDate { set; get; }
         public string sStatus { set; get; }
+        public string ReferenceNo { set; get; }
+        public string Note { set; get; }
+        public string ModeOfPayment { set; get; }
+        public string JobNo { set; get; }
+
     }
 }
