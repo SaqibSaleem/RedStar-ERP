@@ -35,5 +35,7 @@ namespace InventoryBO
         public List<StoreRequisitionDetailBO> StoreReqDetail { set; get; }
         public int DepartmentId { set; get; }
         public string DepartmentName { set; get; }
+        public string JobNo { set; get; }
+        public string Note { set; get; }
     }
 }
