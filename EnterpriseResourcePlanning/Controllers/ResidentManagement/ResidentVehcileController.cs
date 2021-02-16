@@ -131,6 +131,18 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             objResidentVehicleInfoBO.CardExpiryDate =Convert.ToDateTime(collection["txtDomesticStaffSecExpiry"]);
             objResidentVehicleInfoBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             objResidentVehicleInfoBO.ModifiedDate = System.DateTime.Now;
+            if (collection["txtRemarks"] == null || collection["txtRemarks"] == "")
+            {
+                objResidentVehicleInfoBO.RemarksStatus = 0;
+                objResidentVehicleInfoBO.Remarks = "";
+            }
+            else
+            {
+                objResidentVehicleInfoBO.RemarksStatus = 1;
+                objResidentVehicleInfoBO.Remarks = collection["txtRemarks"];
+
+            }
+
             ResidentVehicleInfoBL objreligionBL = new ResidentVehicleInfoBL();
             objreligionBL.UpdateVerification(objResidentVehicleInfoBO);
             return RedirectToAction("VehicleVerification", "ResidentVehcile");
