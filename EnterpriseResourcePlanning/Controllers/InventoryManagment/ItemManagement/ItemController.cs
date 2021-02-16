@@ -16,7 +16,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
     public class ItemController : Controller
     {
         // GET: Item
-        public ActionResult Index()
+        public ActionResult Index(string id, FormCollection collection)
         {
             if (Session["UserId"] == null)
             {
@@ -40,30 +40,23 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                 ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
-
-            //// Get Store
-            //StoreBL storeBL = new StoreBL();
-            //DataTable dtStore = storeBL.LoadActiveStores();
-            //ViewData["StoreInfo"] = dtStore;
-            //// Get Brand
-            //BrandBL brandBL = new BrandBL();
-            //DataTable dtBrand = brandBL.LoadActiveBrand();
-            //ViewData["BrandInfo"] = dtBrand;
-            //// Get Category
-            //CategoryBL categoryBL = new CategoryBL();
-            //DataTable dtCategory = categoryBL.LoadActiveCategory();
-            //ViewData["CategoryInfo"] = dtCategory;
-            //// Get ItemType
-            //ItemTypeBL itemTypeBL = new ItemTypeBL();
-            //DataTable dtItemType = itemTypeBL.LoadActiveItemType();
-            //ViewData["ItemTypeInfo"] = dtItemType;
-            //// Get Attribute
-            //AttributeBL attributeBL = new AttributeBL();
-            //DataTable dtAttribute = attributeBL.LoadActiveAttribute();
-            //ViewData["AttributeInfo"] = dtAttribute;
+            int StartIndex = 0;
+            if(id==null)
+            {
+                StartIndex = 0;
+            }
+            else
+            {
+                StartIndex = Convert.ToInt32(id);
+            }
             ItemBL objItemBL = new ItemBL();
-            DataTable dtItem = new DataTable();
-            dtItem = objItemBL.LoadItemDT();
+            DataSet dtItem = new DataSet();
+            string sKeyWord = "";
+            if (collection["txtSearchKeyWord"] != null)
+            {
+                sKeyWord = collection["txtSearchKeyWord"];
+            }
+                dtItem = objItemBL.LoadItemPagging(StartIndex, 30, sKeyWord);
             ViewData["dtItem"] = dtItem;
             return View();
         }
