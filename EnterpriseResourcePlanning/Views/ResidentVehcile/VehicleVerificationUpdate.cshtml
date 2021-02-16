@@ -5,6 +5,7 @@
         System.Data.DataSet dsEmployeeLookup = ViewData["ResidentVehicleVerify"] as System.Data.DataSet;
         System.Data.DataTable dtVehicleVarification = dsEmployeeLookup.Tables[0];
         System.Data.DataTable dtResVehicleStatus= dsEmployeeLookup.Tables[1];
+        System.Data.DataTable dtResVehicleRemarks = dsEmployeeLookup.Tables[2];
         <section class="content-header">
             <div class="container-fluid">
 
@@ -133,29 +134,55 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Status</label><span style="color:red">*</span>
-                                                                         <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
 
-                                                                             <option value="">Select Option</option>
-                                                                             @if (dtResVehicleStatus.Rows.Count > 0)
-                                                                             {
-                                                                                 foreach (System.Data.DataRow drResVehicleStatus in (dtResVehicleStatus as System.Data.DataTable).Rows)
-                                                                                 {
-                                                                                     if (hrvarification["Status"].ToString() == drResVehicleStatus["StatusValue"].ToString())
-                                                                                     {
-                                                                                         <option selected value="@drResVehicleStatus["StatusValue"].ToString()">@drResVehicleStatus["Name"].ToString()</option>
-                                                                                     }
-                                                                                     else
-                                                                                     {
-                                                                                         <option value="@drResVehicleStatus["StatusValue"].ToString()">@drResVehicleStatus["Name"].ToString()</option>
-                                                                                     }
-                                                                                 }
-                                                                             }
-                                                                          
-                                                                         </select>
+                                                        <option value="">Select Option</option>
+                                                        @if (dtResVehicleStatus.Rows.Count > 0)
+                                                        {
+                                                            foreach (System.Data.DataRow drResVehicleStatus in (dtResVehicleStatus as System.Data.DataTable).Rows)
+                                                            {
+                                                                if (hrvarification["Status"].ToString() == drResVehicleStatus["StatusValue"].ToString())
+                                                                {
+                                                                    <option selected value="@drResVehicleStatus["StatusValue"].ToString()">@drResVehicleStatus["Name"].ToString()</option>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <option value="@drResVehicleStatus["StatusValue"].ToString()">@drResVehicleStatus["Name"].ToString()</option>
+                                                                }
+                                                            }
+                                                        }
+
+                                                    </select>
 
                                                 </div>
                                             </div>
 
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label>Remarks History</label>
+                                                    @if (dtResVehicleRemarks.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow drResVehicleRemarks in (dtResVehicleRemarks as System.Data.DataTable).Rows)
+                                                        {
+                                                            <p>@drResVehicleRemarks["Remarks"].ToString()</p>
+                                                            <br />
+                                                            @drResVehicleRemarks["UserName"].ToString() 
+                                                           
+                                                        //    @drResVehicleRemarks["CreatedDate"].ToString()
+                                                        }
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label>Remarks</label>
+                                                    <textarea class="form-control" name="txtRemarks"></textarea>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="row">
                                             <!-- /.col -->
@@ -168,7 +195,7 @@
                                                     }
                                                     else
                                                     {
-                                                    <img style="margin-left:30px" src="@hrvarification["VehicleDocument"]" width="75" height="75" />
+                                                        <img style="margin-left:30px" src="@hrvarification["VehicleDocument"]" width="75" height="75" />
                                                     }
                                                 </div>
 

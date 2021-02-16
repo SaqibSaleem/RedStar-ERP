@@ -359,6 +359,9 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@ExpiryDate", pObjReligionBO.CardExpiryDate);
             
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@Remarks", pObjReligionBO.Remarks);
+            sqlCmd.Parameters.AddWithValue("@RemarksStatus", pObjReligionBO.RemarksStatus);
+
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
             objMSSQLDBHandler.Close();
