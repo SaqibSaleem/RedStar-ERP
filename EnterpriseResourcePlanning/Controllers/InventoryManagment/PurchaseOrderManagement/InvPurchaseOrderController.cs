@@ -22,7 +22,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 60086;
+            objSecZoneGateBO.FormId = 10086;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -151,7 +151,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
             PurchaseOrderBO.YearNo = Convert.ToInt32(collection["YearNo"]);
             PurchaseOrderBO.MonthNo = Convert.ToInt32(collection["MonthNo"]);
             PurchaseOrderBO.FinancialYearId =1;
-            PurchaseOrderBO.FinanicialYearNo = 2021;
+            PurchaseOrderBO.FinanicialYearNo = Convert.ToInt32(collection["YearNo"]);
             PurchaseOrderBO.ReferenceNo = collection["ReferenceNo"];
             PurchaseOrderBO.Note = collection["Note"];
             PurchaseOrderBO.ModeOfPayment = collection["ModeOfPayment"];
