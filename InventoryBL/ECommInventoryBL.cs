@@ -48,5 +48,110 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public List<RatingBO> SaveReview(RatingBO pObjRatingBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_review_insert";
+            sqlCmd.Parameters.AddWithValue("@UserId", pObjRatingBO.UserId);
+            sqlCmd.Parameters.AddWithValue("@ItemId", pObjRatingBO.ItemId);
+            sqlCmd.Parameters.AddWithValue("@Review", pObjRatingBO.Review);
+            sqlCmd.Parameters.AddWithValue("@EmailAddress", pObjRatingBO.EmailAddress);
+            sqlCmd.Parameters.AddWithValue("@Name", pObjRatingBO.Name);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjRatingBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", pObjRatingBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", pObjRatingBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<RatingBO> lst = new List<RatingBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new RatingBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString())
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<RatingBO> UpdateReview(RatingBO pObjRatingBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_review_update";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjRatingBO.Id);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjRatingBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", pObjRatingBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", pObjRatingBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<RatingBO> lst = new List<RatingBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new RatingBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        sStatus = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<RatingBO> LoadReview()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_review_load";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<RatingBO> lst = new List<RatingBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new RatingBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Name = dr["Name"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        EmailAddress = dr["EmailAddress"].ToString(),
+                        Review = dr["Review"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataTable LoadReviewLookup(RatingBO pObjRatingBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_usp_comm_review_load_lookup";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjRatingBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
     }
 }

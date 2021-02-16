@@ -229,6 +229,7 @@
     <Compile Include="Controllers\InventoryManagment\ItemManagement\InvItemPicturesController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemPictureController.cs" />
+    <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemReviewController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemTypeManagement\ItemTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\KeyAccountManagerManagement\AccountManagerController.cs" />
     <Compile Include="Controllers\InventoryManagment\OrderManagement\ECommOrderController.cs" />
@@ -534,6 +535,8 @@
     <Content Include="Views\InvItemPictures\Index.cshtml" />
     <Content Include="Views\ECommOrder\Index.cshtml" />
     <Content Include="Views\ECommOrder\EditOrder.cshtml" />
+    <Content Include="Views\ItemReview\Index.cshtml" />
+    <Content Include="Views\ItemReview\UpdateReview.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
