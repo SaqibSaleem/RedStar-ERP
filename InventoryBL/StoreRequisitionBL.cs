@@ -151,8 +151,8 @@ namespace InventoryBL
                             Id = Convert.ToInt32(drDetail["Id"].ToString()),
                             ItemId = Convert.ToInt32(drDetail["ItemId"].ToString()),
                             ItemName = drDetail["ItemName"].ToString(),
-                            Quantity = Convert.ToDouble(drDetail["Quantity"].ToString())
-
+                            Quantity = Convert.ToDouble(drDetail["Quantity"].ToString()),
+                            
                         });
                     }
                 }
@@ -176,7 +176,7 @@ namespace InventoryBL
                 objStoreRequisitionLstBO.FinanicialYearNo = Convert.ToInt32(ds.Tables[0].Rows[0]["FinanicialYearNo"].ToString());
                 objStoreRequisitionLstBO.Status = Convert.ToInt32(ds.Tables[0].Rows[0]["Status"].ToString());
                 objStoreRequisitionLstBO.TotalQty = Convert.ToDouble(ds.Tables[0].Rows[0]["TotalQty"].ToString());
-
+                objStoreRequisitionLstBO.JobNo = ds.Tables[0].Rows[0]["JobNo"].ToString();
                 objStoreRequisitionLstBO.StoreReqDetail = lstDetail;
                 lst.Add(objStoreRequisitionLstBO);
 
@@ -220,6 +220,7 @@ namespace InventoryBL
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
                         ItemName = dr["ItemId"].ToString(),
                         Quantity = Convert.ToDouble(dr["Quantity"].ToString()),
+                        JobNo = dr["JobNo"].ToString()
 
                     });
                 }

@@ -87,6 +87,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.StoreRequisi
             StoreRequisitionIssueItemBO.RequistionId = Convert.ToInt32(collection["RequistionId"]);
             StoreRequisitionIssueItemBO.RequistionNo = collection["RequistionNo"];
             StoreRequisitionIssueItemBO.BillNo = collection["BillNo"];
+            StoreRequisitionIssueItemBO.JobNo = collection["JobNo"];
+            StoreRequisitionIssueItemBO.Note = collection["Note"];
             StoreRequisitionIssueItemBO.DiscountId = 1;
             StoreRequisitionIssueItemBO.DiscountType = collection["DiscountType"];
             StoreRequisitionIssueItemBO.DiscountValue = Convert.ToDecimal(collection["DiscountValue"]);

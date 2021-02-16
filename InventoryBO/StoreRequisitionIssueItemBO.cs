@@ -34,5 +34,7 @@ namespace InventoryBO
         public DateTime ModifiedDate { set; get; }
         public string sStatus { set; get; }
         public double TotalQty { set; get; }
+        public string JobNo { set; get; }
+        public string Note { set; get; }
     }
 }
