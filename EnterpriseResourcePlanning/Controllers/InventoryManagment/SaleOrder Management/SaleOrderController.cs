@@ -63,8 +63,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             SaleOrderBO.CustomerId = Convert.ToInt32(collection["CustomerId"]); //2
             SaleOrderBO.CustomerName = collection["CustomerName"]; //3
             SaleOrderBO.BillNo = collection["BillNo"]; //4
-            SaleOrderBO.YearNo = 2021;
-            SaleOrderBO.MonthNo = 01;
+            SaleOrderBO.YearNo = Convert.ToDateTime(collection["OrderDate"]).Year;
+            SaleOrderBO.MonthNo = Convert.ToDateTime(collection["OrderDate"]).Month;
             SaleOrderBO.FinancialYearId = 1;
             SaleOrderBO.FinanicialYearNo = 2021;
 
@@ -131,6 +131,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             return View();
         }
 
-
+        public ActionResult LoadSaleOrderForRemoteByCustomerId(SaleOrderBO pObjSaleOrderBO)
+        {
+            SaleOrderBL objSaleOrderBL = new SaleOrderBL();
+            return Json(objSaleOrderBL.LoadSaleOrderForRemoteByCustomerId(pObjSaleOrderBO), JsonRequestBehavior.AllowGet);
+        }
     }
 }
