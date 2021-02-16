@@ -22,7 +22,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.Specificatio
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10098;
+            objSecZoneGateBO.FormId = 90090;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -41,8 +41,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.Specificatio
 
 
             ItemSpecificationBL objItemSpecificationBL = new ItemSpecificationBL();
-            DataTable dt = objItemSpecificationBL.LoadActiveItemSpecification();
-            ViewData["ItemSpecification"] = dt;
+            DataSet ds = objItemSpecificationBL.LoadActiveItemSpecification();
+            ViewData["ItemSpecification"] = ds;
 
            
             return View();
@@ -67,6 +67,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.Specificatio
             }
             ItemSpecificationBO.ItemId = Convert.ToInt32(collection["ItemId"]);
             ItemSpecificationBO.ItemName = collection["ItemName"];
+            ItemSpecificationBO.SpecificationId = Convert.ToInt32(collection["SpecificationId"]);
+            ItemSpecificationBO.SpecificationName = collection["SpecificationName"];
             ItemSpecificationBO.Name = collection["Name"];
             ItemSpecificationBO.Description = collection["Description"];
             ItemSpecificationBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
@@ -107,6 +109,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.Specificatio
             }
             ItemSpecificationBO.ItemId = Convert.ToInt32(collection["ItemId"]);
             ItemSpecificationBO.ItemName = collection["ItemName"];
+            ItemSpecificationBO.SpecificationId = Convert.ToInt32(collection["SpecificationId"]);
+            ItemSpecificationBO.SpecificationName = collection["SpecificationName"];
             ItemSpecificationBO.Name = collection["Name"];
             ItemSpecificationBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             ItemSpecificationBO.Description = collection["Description"];

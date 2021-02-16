@@ -35,6 +35,8 @@ namespace InventoryBL
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
                         Description = dr["Description"].ToString(),
                         Name = dr["Name"].ToString(),
+                        SpecificationName = dr["SpecificationName"].ToString(),
+                        SpecificationId = Convert.ToInt32(dr["SpecificationId"].ToString()),
                     });
                 }
 
@@ -56,6 +58,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objItemSpecificationBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objItemSpecificationBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@Description", objItemSpecificationBO.Description);
+            sqlCmd.Parameters.AddWithValue("@SpecificationId", objItemSpecificationBO.SpecificationId);
+            sqlCmd.Parameters.AddWithValue("@SpecificationName", objItemSpecificationBO.SpecificationName);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ItemSpecificationBO> lst = new List<ItemSpecificationBO>();
@@ -73,6 +77,8 @@ namespace InventoryBL
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
                         Description = dr["Description"].ToString(),
                         Name = dr["Name"].ToString(),
+                        SpecificationName = dr["SpecificationName"].ToString(),
+                        SpecificationId = Convert.ToInt32(dr["SpecificationId"].ToString()),
                     });
                 }
 
@@ -94,7 +100,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objItemSpecificationBO.ModifiedBy);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objItemSpecificationBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@Description", objItemSpecificationBO.Description);
-
+            sqlCmd.Parameters.AddWithValue("@SpecificationId", objItemSpecificationBO.SpecificationId);
+            sqlCmd.Parameters.AddWithValue("@SpecificationName", objItemSpecificationBO.SpecificationName);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ItemSpecificationBO> lst = new List<ItemSpecificationBO>();
@@ -112,6 +119,8 @@ namespace InventoryBL
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
                         Description = dr["Description"].ToString(),
                         Name = dr["Name"].ToString(),
+                        SpecificationName = dr["SpecificationName"].ToString(),
+                        SpecificationId = Convert.ToInt32(dr["SpecificationId"].ToString()),
                     });
                 }
 
@@ -172,23 +181,26 @@ namespace InventoryBL
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
                         Description = dr["Description"].ToString(),
                         Name = dr["Name"].ToString(),
-                        
+                        SpecificationName = dr["SpecificationName"].ToString(),
+                        SpecificationId = Convert.ToInt32(dr["SpecificationId"].ToString()),
+
                     });
                 }
 
             }
             return lst;
         }
-        public DataTable LoadActiveItemSpecification()
+        public DataSet LoadActiveItemSpecification()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
-            DataTable dt = new DataTable();
+            DataSet ds = new DataSet();
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_inv_item_specification_lookup";
-            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
             objMSSQLDBHandler.Close();
-            return dt;
+            return ds;
+            
         }
     }
 }

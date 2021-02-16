@@ -49,67 +49,85 @@
                                     <!-- /.card-header -->
                                     <!-- form start -->
 
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-md-4">
-                                                <label>Requistion No</label>
-                                                <div class="col-sm-10">
-                                                    <select class="form-control" name="RequistionId" id="RequistionId">
-                                                        <option value="-1">Select Requistion</option>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <label>Requistion No</label>
+                                            <div class="col-sm-10">
+                                                <select name="RequistionId" id="RequistionId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="">Select Requistion</option>
 
 
-                                                        @if (dtStoreRequisition.Rows.Count > 0)
+                                                    @if (dtStoreRequisition.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtStoreRequisition.Rows)
                                                         {
-                                                            foreach (System.Data.DataRow dr in dtStoreRequisition.Rows)
-                                                            {
-                                                                <option value="@dr["Id"].ToString()">@dr["BillNo"].ToString()</option>
-                                                            }
+                                                            <option value="@dr["Id"].ToString()">@dr["BillNo"].ToString()</option>
                                                         }
+                                                    }
 
-                                                    </select>
-                                                    <input type="hidden" name="RequistionNo" id="RequistionNo" />
-                                                </div>
+                                                </select>
+                                                <input type="hidden" name="RequistionNo" id="RequistionNo" />
                                             </div>
-
-                                            <!-- /.col -->
-
-                                            <div class="col-md-4">
-                                                <label>Employee</label>
-                                                <div class="col-sm-10">
-                                                    <select class="form-control" name="EmployeeId" id="EmployeeId">
-                                                        <option value="-1">Select Employee</option>
-
-
-                                                        @if (dtEmployee.Rows.Count > 0)
-                                                        {
-                                                            foreach (System.Data.DataRow dr in dtEmployee.Rows)
-                                                            {
-                                                                <option value="@dr["Id"].ToString()">@dr["FullName"].ToString()</option>
-                                                            }
-                                                        }
-
-                                                    </select>
-                                                    <input type="hidden" name="FullName" id="FullName" />
-                                                </div>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                    <label>Status</label>
-                                                    <input type="checkbox" class="form-control" id="Status" name="Status" checked>
-                                                    <input type="hidden" class="form-control" id="hdId" name="hdId">
-                                                </div>
-
-                                            </div>
-                                            <!-- /.col -->
                                         </div>
 
+                                        <!-- /.col -->
+
+                                        <div class="col-md-3">
+                                            <label>Employee</label>
+                                            <div class="col-sm-10">
+                                                <select name="EmployeeId" id="EmployeeId" class="form-control">
+                                                    <option value="">Select Employee</option>
 
 
+                                                    @if (dtEmployee.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtEmployee.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["FullName"].ToString()</option>
+                                                        }
+                                                    }
 
+                                                </select>
+                                                <input type="hidden" name="FullName" id="FullName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>Job No</label>
+                                                <input readonly type="text" class="form-control" id="JobNo" name="JobNo">
+                                            </div>
 
+                                        </div>
 
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>Status</label>
+                                                <input type="checkbox" class="form-control" id="Status" name="Status" checked>
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                            </div>
 
+                                        </div>
+                                        <!-- /.col -->
                                     </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Note</label>
+                                                <textarea rows="3" type="text" class="form-control" id="Note" name="Note" placeholder="Notes"></textarea>
+                                            </div>
+
+                                        </div>
+                                        <!-- /.col -->
+                                        <!-- /.col -->
+                                    </div>
+
+
+
+
+
+
+                                </div>
                                     <!-- /.card-body -->
                                     <!-- /.card-footer -->
 
@@ -127,58 +145,7 @@
                             </div>
                         </div>
                     </div>
-                    <!--<div class="row">
-                        <div class="col-12">
-                            <div class="card">
-
-                                <!-- /.card-header -->
-                    <!--<div class="card-body">
-
-                        <table id="purchaseorder" class="table table-bordered table-hover">
-                            <thead>
-                                <tr>
-                                    <th>Item</th>
-                                    <th>Quantity</th>
-
-                                    <th></th>
-
-                                </tr>
-
-                            </thead>
-                            <tbody id="tbpurchaseorder">
-                                <tr>
-                                    <td>-->
-                    @*<select name="cmbItem" id="cmbItem" class="form-control">
-                            <option value="">Select Item</option>
-
-                            @if (dtItem.Rows.Count > 0)
-                            {
-                                foreach (System.Data.DataRow dr in dtItem.Rows)
-                                {
-                                    <option value="@dr["Id"].ToString()">@dr["Code"].ToString()</option>
-                                }
-                            }
-                        </select>*@
-                    @*</td>
-                                        <td>
-                                            <input type="number" name="txtQty" id="txtQty" class="form-control" />
-                                        </td>
-                                        <td>
-                                            <input type="hidden" name="txtDiscount" id="txtDiscount" class="form-control" />
-                                        </td>
-                                        <td>
-                                            <button type="button" name="btnAdd" id="btnAdd" class="btn btn-primary">Add</button>
-                                        </td>
-                                    </tr>
-
-                                </tbody>
-                            </table>
-
-                        </div>-->*@
-                    <!-- /.card-body -->
-                    <!--</div>
-                        </div>
-                    </div>-->
+                   
 
                     <div class="row">
                         <div class="col-12">
@@ -280,7 +247,14 @@
 <script>
     var TotalQty = 0;
     $(document).ready(function () {
+        $(":input").inputmask();
+        //Initialize Select2 Elements
+        $('.select2').select2()
 
+        //Initialize Select2 Elements
+        $('.select2bs4').select2({
+            theme: 'bootstrap4'
+        })
         $("#EmployeeId").change(function () {
             $("#FullName").val($("#EmployeeId option:selected").text());
         }).change();
@@ -318,6 +292,7 @@
                         $("#FinanicialYearNo").val(item.FinanicialYearNo);
                         $("#TotalQty").val(item.TotalQty);
                         $("#FullName").val(item.FullName);
+                        $("#JobNo").val(item.JobNo);
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
                         }
@@ -375,3 +350,14 @@
 
     });
 </script>
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+
+    .error {
+        color: red;
+    }
+</style>

@@ -18,5 +18,7 @@ namespace InventoryBO
         public DateTime ModifiedDate { set; get; }
         public string sStatus { set; get; }
         public string Description { set; get; }
+        public int SpecificationId { get; set; }
+        public string SpecificationName { get; set; }
     }
 }
