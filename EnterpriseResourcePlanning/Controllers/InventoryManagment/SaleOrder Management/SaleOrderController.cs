@@ -65,6 +65,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             SaleOrderBO.BillNo = collection["BillNo"]; //4
             SaleOrderBO.YearNo = Convert.ToDateTime(collection["OrderDate"]).Year;
             SaleOrderBO.MonthNo = Convert.ToDateTime(collection["OrderDate"]).Month;
+            SaleOrderBO.Note = collection["Note"];
             SaleOrderBO.FinancialYearId = 1;
             SaleOrderBO.FinanicialYearNo = 2021;
 
