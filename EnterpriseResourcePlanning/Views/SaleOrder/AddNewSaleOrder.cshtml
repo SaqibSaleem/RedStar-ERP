@@ -47,65 +47,79 @@
                                     <!-- /.card-header -->
                                     <!-- form start -->
 
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                    <label>Order Date<span style="color:red">*</span></label>
-                                                    <input type="hidden" class="form-control" id="hdId" name="hdId">
-                                                    <input type="date" class="form-control" id="OrderDate" name="OrderDate">
-                                                </div>
-
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Order Date<span style="color:red">*</span></label>
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                                <input type="date" class="form-control" id="OrderDate" name="OrderDate">
                                             </div>
-                                            <!-- /.col -->
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                    <label>Bill No<span style="color:red">*</span></label>
-                                                    <input type="text" class="form-control" id="BillNo" name="BillNo" placeholder="Bill No">
-                                                </div>
 
+                                        </div>
+                                        <!-- /.col -->
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Bill No<span style="color:red">*</span></label>
+                                                <input type="text" class="form-control" id="BillNo" name="BillNo" placeholder="Bill No">
                                             </div>
-                                            <div class="col-md-4">
-                                                <label>Customer<span style="color:red">*</span></label>
-                                                <div class="col-sm-10">
-                                                    <select name="CustomerId" id="CustomerId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="">Select Customer</option>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label>Customer<span style="color:red">*</span></label>
+                                            <div class="col-sm-10">
+                                                <select name="CustomerId" id="CustomerId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="">Select Customer</option>
 
 
-                                                        @if (dtCustomer.Rows.Count > 0)
+                                                    @if (dtCustomer.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtCustomer.Rows)
                                                         {
-                                                            foreach (System.Data.DataRow dr in dtCustomer.Rows)
-                                                            {
-                                                                <option value="@dr["Id"].ToString()">@dr["CustomerName"].ToString()</option>
-                                                            }
+                                                            <option value="@dr["Id"].ToString()">@dr["CustomerName"].ToString()</option>
                                                         }
+                                                    }
 
-                                                    </select>
-                                                    <input type="hidden" name="CustomerName" id="CustomerName" />
-                                                </div>
+                                                </select>
+                                                <input type="hidden" name="CustomerName" id="CustomerName" />
                                             </div>
-
-                                            <!-- /.col -->
                                         </div>
 
+                                        <!-- /.col -->
+                                    </div>
 
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
-                                                    <div class="col-sm-8" style="margin-left:30px">
-                                                        <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
-                                                    </div>
-                                                </div>
-
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Order Date<span style="color:red">*</span></label>
+                                                <textarea rows="3"  class="form-control" id="Note" name="Note" placeholder="Some Notes"></textarea>
                                             </div>
 
                                         </div>
+                                        <!-- /.col -->
+                                      
+                                        
 
+                                        <!-- /.col -->
+                                    </div>
 
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
+                                                <div class="col-sm-8" style="margin-left:30px">
+                                                    <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
+                                                </div>
+                                            </div>
 
+                                        </div>
 
                                     </div>
+
+
+
+
+                                </div>
                                     <!-- /.card-body -->
                                     <!-- /.card-footer -->
 
@@ -194,7 +208,7 @@
                         </div>
                     </div>
 
-                    <div class="row">
+                    <div class="row" >
                         <div class="col-12">
                             <div class="card">
 
@@ -204,7 +218,7 @@
                                     <table id="purchaseorderdetail" class="table table-bordered table-hover">
                                         <thead>
                                             <tr>
-                                            <tr>
+                                            <tr hidden>
                                                 <th>Item Code</th>
                                                 <th>Item Name</th>
                                                 <th>Quantity</th>
@@ -261,7 +275,7 @@
                     <!-- /.row -->
                     @*Item Form Start*@
                     <div class="row">
-                        <div class="col-12">
+                        <div class="col-12" hidden>
 
                             <div class="card card-info">
 

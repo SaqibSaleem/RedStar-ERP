@@ -222,6 +222,7 @@
     <Compile Include="Controllers\InventoryManagment\CategoryManagement\InvCategoryController.cs" />
     <Compile Include="Controllers\InventoryManagment\CustomerManagement\CustomerController.cs" />
     <Compile Include="Controllers\InventoryManagment\CustomerManagement\CustomerTypeController.cs" />
+    <Compile Include="Controllers\InventoryManagment\DemandNoteManagement\DemandNoteController.cs" />
     <Compile Include="Controllers\InventoryManagment\DiscountTypeManagement\DiscountTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\GatePassManagement\GatePassController.cs" />
     <Compile Include="Controllers\InventoryManagment\GatePassManagement\InvVehicleController.cs" />
@@ -537,6 +538,9 @@
     <Content Include="Views\ECommOrder\EditOrder.cshtml" />
     <Content Include="Views\ItemReview\Index.cshtml" />
     <Content Include="Views\ItemReview\UpdateReview.cshtml" />
+    <Content Include="Views\DemandNote\Index.cshtml" />
+    <Content Include="Views\DemandNote\AddNewDemandNote.cshtml" />
+    <Content Include="Views\DemandNote\PrintDemandNoteDetails.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

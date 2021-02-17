@@ -33,6 +33,6 @@ namespace InventoryBO
         public DateTime ModifiedDate { set; get; }
         public string sStatus { set; get; }
         public List<SaleOrderDetail> saleorderdetail { set; get; }
-       
+        public string Note { get; set; }
     }
 }

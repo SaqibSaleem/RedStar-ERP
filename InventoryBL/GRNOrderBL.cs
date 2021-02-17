@@ -72,6 +72,11 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@Status", objGRNOrderBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objGRNOrderBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objGRNOrderBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@DemandNoteId", objGRNOrderBO.DemandNoteId);
+            sqlCmd.Parameters.AddWithValue("@DemandNoteNo", objGRNOrderBO.DemandNoteNo);
+            sqlCmd.Parameters.AddWithValue("@ReferenceNo", objGRNOrderBO.ReferenceNo);
+            sqlCmd.Parameters.AddWithValue("@ModeOfPayment", objGRNOrderBO.ModeOfPayment);
+            sqlCmd.Parameters.AddWithValue("@Note", objGRNOrderBO.Note);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@typeGRNOrderDetail", dtGRNOrderDetail);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
@@ -85,23 +90,6 @@ namespace InventoryBL
                     lst.Add(new GRNOrderBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        OrderDate = Convert.ToDateTime(dr["OrderDate"].ToString()),
-                        VendorId = Convert.ToInt32(dr["VendorId"].ToString()),
-                        VendorName = dr["VendorName"].ToString(),
-                        BillNo = dr["BillNo"].ToString(),
-                        DiscountId = Convert.ToInt32(dr["DiscountId"].ToString()),
-                        DiscountType = dr["DiscountType"].ToString(),
-                        DiscountValue = Convert.ToDecimal(dr["DiscountValue"].ToString()),
-                        OrderTotal = Convert.ToDecimal(dr["OrderTotal"].ToString()),
-                        DiscountTotal = Convert.ToDecimal(dr["DiscountTotal"].ToString()),
-                        SalesTax = Convert.ToDecimal(dr["SalesTax"].ToString()),
-                        FurtherTax = Convert.ToDecimal(dr["FurtherTax"].ToString()),
-                        NetAmount = Convert.ToDecimal(dr["NetAmount"].ToString()),
-                        YearNo = Convert.ToInt32(dr["YearNo"].ToString()),
-                        MonthNo = Convert.ToInt32(dr["MonthNo"].ToString()),
-                        FinancialYearId = Convert.ToInt32(dr["FinancialYearId"].ToString()),
-                        FinanicialYearNo = Convert.ToInt32(dr["FinanicialYearNo"].ToString()),
-                        sStatus = dr["Status"].ToString(),
                     });
                 }
 

@@ -62,6 +62,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@CustomerId", objSaleOrderBO.CustomerId);
             sqlCmd.Parameters.AddWithValue("@CustomerName", objSaleOrderBO.CustomerName);
             sqlCmd.Parameters.AddWithValue("@BillNo", objSaleOrderBO.BillNo);
+            sqlCmd.Parameters.AddWithValue("@Note", objSaleOrderBO.Note);
             sqlCmd.Parameters.AddWithValue("@YearNo", objSaleOrderBO.YearNo);
             sqlCmd.Parameters.AddWithValue("@MonthNo", objSaleOrderBO.MonthNo);
             sqlCmd.Parameters.AddWithValue("@FinancialYearId", objSaleOrderBO.FinancialYearId);
