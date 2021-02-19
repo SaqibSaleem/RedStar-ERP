@@ -33,7 +33,7 @@ namespace InventoryBL
                         sStatus = dr["Status"].ToString(),
                         ItemName = dr["ItemName"].ToString(),
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
-                        Description = dr["Description"].ToString(),
+                        TagName = dr["TagName"].ToString(),
                         Name = dr["Name"].ToString(),
                     });
                 }
@@ -56,6 +56,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objItemTagBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objItemTagBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@Description", objItemTagBO.Description);
+            sqlCmd.Parameters.AddWithValue("@TagId", objItemTagBO.TagId);
+            sqlCmd.Parameters.AddWithValue("@TagName", objItemTagBO.TagName);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ItemTagBO> lst = new List<ItemTagBO>();
@@ -71,7 +73,7 @@ namespace InventoryBL
                         sStatus = dr["Status"].ToString(),
                         ItemName = dr["ItemName"].ToString(),
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
-                        Description = dr["Description"].ToString(),
+                        TagName = dr["TagName"].ToString(),
                         Name = dr["Name"].ToString(),
                     });
                 }
@@ -94,7 +96,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objItemTagBO.ModifiedBy);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objItemTagBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@Description", objItemTagBO.Description);
-
+            sqlCmd.Parameters.AddWithValue("@TagId", objItemTagBO.TagId);
+            sqlCmd.Parameters.AddWithValue("@TagName", objItemTagBO.TagName);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ItemTagBO> lst = new List<ItemTagBO>();
@@ -110,7 +113,7 @@ namespace InventoryBL
                         sStatus = dr["Status"].ToString(),
                         ItemName = dr["ItemName"].ToString(),
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
-                        Description = dr["Description"].ToString(),
+                        TagName = dr["TagName"].ToString(),
                         Name = dr["Name"].ToString(),
                     });
                 }
@@ -170,7 +173,8 @@ namespace InventoryBL
                         Status = Convert.ToInt32(dr["Status"].ToString()),
                         ItemName = dr["ItemName"].ToString(),
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
-                        Description = dr["Description"].ToString(),
+                        TagName = dr["TagName"].ToString(),
+                        TagId = Convert.ToInt32(dr["TagId"].ToString()),
                         Name = dr["Name"].ToString(),
 
                     });
@@ -179,16 +183,16 @@ namespace InventoryBL
             }
             return lst;
         }
-        public DataTable LoadActiveItemTag()
+        public DataSet LoadActiveItemTag()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
-            DataTable dt = new DataTable();
+            DataSet ds = new DataSet();
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_inv_item_tag_lookup";
-            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
             objMSSQLDBHandler.Close();
-            return dt;
+            return ds;
         }
     }
 }

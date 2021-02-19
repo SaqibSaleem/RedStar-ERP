@@ -22,7 +22,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.TagManagemen
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10099;
+            objSecZoneGateBO.FormId = 90091;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -40,8 +40,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.TagManagemen
             }
 
             ItemTagBL objItemTagBL = new ItemTagBL();
-            DataTable dt = objItemTagBL.LoadActiveItemTag();
-            ViewData["ItemTag"] = dt;
+            DataSet ds = objItemTagBL.LoadActiveItemTag();
+            ViewData["ItemTag"] = ds;
 
             return View();
         }
@@ -65,6 +65,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.TagManagemen
             }
             ItemTagBO.ItemId = Convert.ToInt32(collection["ItemId"]);
             ItemTagBO.ItemName = collection["ItemName"];
+            ItemTagBO.TagId = Convert.ToInt32(collection["TagId"]);
+            ItemTagBO.TagName = collection["TagName"];
             ItemTagBO.Name = collection["Name"];
             ItemTagBO.Description = collection["Description"];
             ItemTagBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
@@ -109,7 +111,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.TagManagemen
             ItemTagBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             ItemTagBO.Description = collection["Description"];
             ItemTagBO.ModifiedDate = System.DateTime.Now;
-
+            ItemTagBO.TagId = Convert.ToInt32(collection["TagId"]);
+            ItemTagBO.TagName = collection["TagName"];
             ItemTagBL ItemTagBL = new ItemTagBL();
             return Json(ItemTagBL.UpdateItemTag(ItemTagBO), JsonRequestBehavior.AllowGet);
         }
