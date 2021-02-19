@@ -23,7 +23,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.DemandNoteMa
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 140089;
+            objSecZoneGateBO.FormId = 10104;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -53,6 +53,24 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.DemandNoteMa
             {
                 return RedirectToAction("../User");
             }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10104;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+
             DemandNoteBL DemandNoteBL = new DemandNoteBL();
             DataSet dt = DemandNoteBL.LoadDemandNoteLookup();
             ViewData["DemandNoteLookUp"] = dt;

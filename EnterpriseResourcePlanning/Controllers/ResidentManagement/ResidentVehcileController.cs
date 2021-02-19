@@ -13,7 +13,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
     public class ResidentVehcileController : Controller
     {
         // GET: ResidentVehcile
-        public ActionResult Index()
+        public ActionResult Index(string id, FormCollection collection)
         {
             if (Session["UserId"] == null)
             {
@@ -40,7 +40,16 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             ResidentVehcileEntryBL objResidentVehcileEntryBL = new ResidentVehcileEntryBL();
             ResidentVechileEntryBO objResidentVechileEntryBO = new ResidentVechileEntryBO();
             objResidentVechileEntryBO.EntryDateTime = System.DateTime.Now;
-            DataTable dt = objResidentVehcileEntryBL.GetVehicleEntryLog(objResidentVechileEntryBO);
+            int StartIndex = 0;
+            if (id == null)
+            {
+                StartIndex = 0;
+            }
+            else
+            {
+                StartIndex = Convert.ToInt32(id);
+            }
+            DataSet dt = objResidentVehcileEntryBL.GetVehicleEntryLogPagingDashboard(objResidentVechileEntryBO,StartIndex, 10, collection["txtKeyword"]);
             ViewData["VehicleLog"] = dt;
             return View();
         }
@@ -186,6 +195,32 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             //ViewData["ResidentVehicleVerification"] = dsResidentVehicleInfoBL; 
             return View();
         }
-
+        public ActionResult LoadVehicleBlacklist(string Id)
+        {
+            ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+            VehicleBlackList objVehicleBlackList = new VehicleBlackList();
+            objVehicleBlackList.VehicleNo = Id;
+            return Json(objResidentVehicleInfoBL.LoadVehicleBlackList(objVehicleBlackList), JsonRequestBehavior.AllowGet);
+            
+        }
+        public ActionResult SaveVehicleBlacklist(VehicleBlackList pObjVehicleBlackList)
+        {
+            pObjVehicleBlackList.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            pObjVehicleBlackList.ModifiedBy = Convert.ToInt32(Session["UserId"]);
+            pObjVehicleBlackList.CreatedDate = System.DateTime.Now;
+            pObjVehicleBlackList.ModifiedDate = System.DateTime.Now;
+            pObjVehicleBlackList.BlackListDate = System.DateTime.Now;
+            ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+           int AffectedRow= objResidentVehicleInfoBL.SaveVehicleBlackList(pObjVehicleBlackList);
+            if(AffectedRow>0)
+            {
+                pObjVehicleBlackList.Id = 1;
+            }
+            else
+            {
+                pObjVehicleBlackList.Id = 0;
+            }
+            return Json(pObjVehicleBlackList, JsonRequestBehavior.AllowGet);
+        }
     }
 }

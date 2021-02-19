@@ -1,7 +1,92 @@
 ﻿@{
-    var blnStatus = true;
-    var EmployeeCounter = 1;
-    
+
+    System.Data.DataSet dsVehicleLogDashboard = ViewData["VehicleLog"] as System.Data.DataSet;
+
+    System.Data.DataTable dtVehicleLog = dsVehicleLogDashboard.Tables[0];
+    System.Data.DataTable dtVehicleLogKPI = dsVehicleLogDashboard.Tables[1];
+    System.Data.DataTable dtVehicleTypeKPI = dsVehicleLogDashboard.Tables[2];
+    System.Data.DataTable dtResTypeKPI = dsVehicleLogDashboard.Tables[3];
+    var sVehicleType = "";
+    var sVehcileTypeCount = "";
+    var sResType = "";
+    var sResTypeCount = "";
+    int iLoopCounter = 0;
+    foreach (System.Data.DataRow dr in dtVehicleTypeKPI.Rows)
+    {
+        if (iLoopCounter == 0)
+        {
+            sVehicleType = "\'" + dr["VehicleTypeName"].ToString() + "\'";
+            sVehcileTypeCount = dr["TotalVehicle"].ToString();
+        }
+        else
+        {
+            //sVehicleType = sVehicleType+ String.Join(",'", dr["VehicleTypeName"].ToString(),"'");
+            sVehicleType = sVehicleType + ",'" + dr["VehicleTypeName"].ToString()+ "'";
+            sVehcileTypeCount = sVehcileTypeCount + ","+dr["TotalVehicle"].ToString();
+        }
+        iLoopCounter = iLoopCounter + 1;
+    }
+    iLoopCounter = 0;
+
+    foreach (System.Data.DataRow dr in dtResTypeKPI.Rows)
+    {
+        if (iLoopCounter == 0)
+        {
+            sResType = "\'" + dr["ResidentPropertyTypeName"].ToString() + "\'";
+            sResTypeCount = dr["TotalVehicle"].ToString();
+        }
+        else
+        {
+            //sVehicleType = sVehicleType+ String.Join(",'", dr["VehicleTypeName"].ToString(),"'");
+            sResType = sResType + ",'" + dr["ResidentPropertyTypeName"].ToString() + "'";
+            sResTypeCount = sResTypeCount + "," + dr["TotalVehicle"].ToString();
+        }
+        iLoopCounter = iLoopCounter + 1;
+    }
+
+    var sInVehicle = String.Format("{0:N0}", Convert.ToDouble(dtVehicleLogKPI.Rows[0]["InVehicle"].ToString()));
+    var sOutVehicle = String.Format("{0:N0}", Convert.ToDouble(dtVehicleLogKPI.Rows[0]["OutVehicle"].ToString()));
+    var sBlackList = String.Format("{0:N0}", Convert.ToDouble(dtVehicleLogKPI.Rows[0]["BlackListVeh"].ToString()));
+
+    var sUnderObservationList = String.Format("{0:N0}", Convert.ToDouble(dtVehicleLogKPI.Rows[0]["UnderObservation"].ToString()));
+    var sNotOut = String.Format("{0:N0}", Convert.ToDouble(dtVehicleLogKPI.Rows[0]["NotOut"].ToString()));
+
+
+    int ReocrodPerPage = 10;
+
+    int CurrentPage = 0;
+    int PreviousCurrentPage = 0;
+    int NextCurrentPage = 0;
+    if (Request.QueryString["cR"] == null)
+    {
+        CurrentPage = 1;
+        NextCurrentPage = 1;
+
+    }
+    else
+    {
+        CurrentPage = Convert.ToInt32(Request.QueryString["cR"]);
+        PreviousCurrentPage = CurrentPage - 1;
+        NextCurrentPage = CurrentPage + 1;
+    }
+    int PreviousIndex = 0;
+    int NextIndex = 0;
+    int CurrentIndenx = 0;
+    if (Request.QueryString["id"] == null)
+    {
+        NextIndex = ReocrodPerPage;
+        NextCurrentPage = 1;
+    }
+    else if (Request.QueryString["id"] != null)
+    {
+        CurrentIndenx = Convert.ToInt32(Request.QueryString["id"]);
+        PreviousIndex = Convert.ToInt32(Request.QueryString["id"]) - ReocrodPerPage;
+        NextIndex = Convert.ToInt32(Request.QueryString["id"]) + ReocrodPerPage;
+
+
+    }
+    var EmployeeCounter = CurrentIndenx + 1;
+
 }
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
@@ -10,7 +95,7 @@
 
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>Vehicle Entry/Exit Logs</h1>
+                    <h1>Vehicle Logs Dashboard</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
@@ -31,7 +116,7 @@
                     @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
                     {
                         <div class="card card-info">
-                           
+
 
                             <!-- /.card-header -->
                             <!-- form start -->
@@ -48,49 +133,289 @@
 
                             <!-- /.card-header -->
                             <div class="card-body">
+                                <form method="post" action="~/ResidentVehcile">
+                                    <table id="search" class="table table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <td><strong>Start Date</strong></td>
+                                                <td><input type="date" class="form-control" name="txtStartDate" /> </td>
+                                                <td><strong>Start Time</strong></td>
+                                                <td><input type="time" class="form-control" name="txtStartTime" /> </td>
 
+                                                <td>
+
+                                                    <button type="submit" class="btn btn-primary" name="btnSearchDate">Search</button>
+                                               
+
+                                                </td>
+                                                <td><input type="text" class="form-control" name="txtKeyword" placeholder="Vehicle No/Vehicle Type/House No" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>End Date</strong></td>
+                                                <td><input type="date" class="form-control" name="txtEndDate" /> </td>
+                                                <td><strong>End Time</strong></td>
+                                                <td><input type="time" class="form-control" name="txtEndTime" /> </td>
+                                                <td></td>
+                                                <td>
+                                                    <strong>Blacklist</strong>
+                                                    <input type="radio" name="chkRadio" value="2" />
+                                                    &nbsp;
+                                                    <strong>Under Observation</strong>
+                                                    <input type="radio" name="chkRadio" value="3" />
+                                                    &nbsp;
+                                                    <strong>Whitelist</strong>
+                                                    <input type="radio" name="chkRadio" value="1" />
+                                                    &nbsp;
+                                                    <button type="submit" class="btn btn-primary" name="btnSearch">Search Keyword</button>
+                                                </td>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </form>
+
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-3 col-6">
+                                        <!-- small box -->
+                                        <div class="small-box bg-info">
+                                            <div class="inner">
+                                                <h3>
+                                                    @sInVehicle
+                                                    /
+                                                    @sOutVehicle
+                                                </h3>
+
+                                                <p>Total Vehicle In/Out</p>
+                                            </div>
+                                            <div class="icon">
+                                                <i class="ion ion-bag"></i>
+                                            </div>
+                                            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                        </div>
+                                    </div>
+                                    <!-- ./col -->
+                                    <div class="col-lg-3 col-6">
+                                        <!-- small box -->
+                                        <div class="small-box bg-success">
+                                            <div class="inner">
+                                                <h3>@sNotOut</h3>
+
+                                                <p>Out Vehicle Missing</p>
+                                            </div>
+                                            <div class="icon">
+                                                <i class="ion ion-stats-bars"></i>
+                                            </div>
+                                            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                        </div>
+                                    </div>
+                                    <!-- ./col -->
+                                    <div class="col-lg-3 col-6">
+                                        <!-- small box -->
+                                        <div class="small-box bg-warning">
+                                            <div class="inner">
+                                                <h3>@sUnderObservationList</h3>
+                                                <p>Under Observation Vehicle</p>
+
+                                            </div>
+                                            <div class="icon">
+                                                <i class="ion ion-person-add"></i>
+                                            </div>
+                                            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                        </div>
+                                    </div>
+                                    <!-- ./col -->
+                                    <div class="col-lg-3 col-6">
+                                        <!-- small box -->
+                                        <div class="small-box bg-danger">
+                                            <div class="inner">
+                                                <h3>@sBlackList</h3>
+
+                                                <p>Black List Vehicle</p>
+                                            </div>
+                                            <div class="icon">
+                                                <i class="ion ion-pie-graph"></i>
+                                            </div>
+                                            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                        </div>
+                                    </div>
+                                    <!-- ./col -->
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 col-lg-6">
+                                    <div class="card card-danger">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Vehicle Log Vehicle Type</h3>
+
+                                            <div class="card-tools">
+                                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                                    <i class="fas fa-minus"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <canvas id="pieChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                                        </div>
+                                        <!-- /.card-body -->
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-6">
+                                    <div class="card card-info">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Vehicle Log Resident Type</h3>
+
+                                            <div class="card-tools">
+                                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                                    <i class="fas fa-minus"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <canvas id="pieChartresident" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                                        </div>
+                                        <!-- /.card-body -->
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="card-body">
+                                <h3>Vehicle Log </h3>
                                 <table id="example2" class="table table-bordered table-hover">
                                     <thead>
+
                                         <tr>
                                             <th>Sr #</th>
                                             <th>Vehicle No</th>
                                             <th>Resident No</th>
-                                            <th>Date Time</th>
+                                            <th>Entry Time</th>
+                                            <th>Type</th>
                                             <th>In/Out</th>
-                                           
-                                            <th>Manage</th>
+                                            <th>Exit Time</th>
+                                            <th>Detail</th>
+                                            <th>Black List/Under Observation</th>
                                         </tr>
                                     </thead>
                                     <tbody id="tbCmsType">
                                         @if (ViewData["VehicleLog"] != null)
                                         {
-                                            System.Data.DataTable dtVehicleLog = ViewData["VehicleLog"] as System.Data.DataTable;
+
                                             foreach (System.Data.DataRow drVehicleLog in (dtVehicleLog as System.Data.DataTable).Rows)
                                             {
-                                               
-                                                
+
+
                                         <tr>
                                             <td>@EmployeeCounter</td>
                                             <td>@drVehicleLog["VehicleNo"]</td>
                                             <td>@drVehicleLog["ResidentNo"]</td>
-                                            <td>@drVehicleLog["EntryDateTime"]</td>
+                                            <td>@drVehicleLog["Entry Time"]</td>
+                                            <td>@drVehicleLog["VehicleTypeName"]</td>
                                             <td>@drVehicleLog["EntryInOut"]</td>
-                                           
-                                            <td><a href="ResidentVehcile/VehicleLogDetails/@drVehicleLog["Id"]">Details</a></td>
+                                            <td>@drVehicleLog["ExitTime"]</td>
+                                            
+
+
+                                            <td>
+                                                <a href="~/ResidentVehcile/VehicleLogDetails/@drVehicleLog["Id"]">Detail</a>
+                                            </td>
+                                            <td>
+                                                <a onclick="LoadVehicleData('@drVehicleLog["VehicleNo"]')" data-toggle="modal" data-target="#modal-xl" href="~/ResidentVehcile/VehicleLogDetails/@drVehicleLog["VehicleNo"]">@drVehicleLog["VehicleStatus"]</a>
+                                            </td>
+
                                         </tr>
-                                               
+
                                                 EmployeeCounter = EmployeeCounter + 1;
                                             }
                                         }
-                                            </tbody>
+                                    </tbody>
                                 </table>
 
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <ul class="pagination flex-wrap">
+                                        @if (CurrentIndenx == 0 || CurrentIndenx < 0)
+                                        {
+                                            <li class="page-item disabled"><a class="page-link" href="~/ResidentVehcile/?id=@PreviousIndex&cR=@PreviousCurrentPage">Previous</a></li>
+                                        }
+                                        else
+                                        {
+                                            <li class="page-item"><a class="page-link" href="~/ResidentVehcile/?id=@PreviousIndex&cR=@PreviousCurrentPage">Previous</a></li>
+                                        }
+                                        <li class="page-item"><a class="page-link" href="~/ResidentVehcile/?id=@NextIndex&cR=@NextCurrentPage">Next</a></li>
+
+
+
+
+                                    </ul>
+                                </div>
                             </div>
                             <!-- /.card-body -->
                         </div>
                         <!-- /.card -->
                         <!-- /.card -->
                     }
+                </div>
+                <div class="modal fade" id="modal-xl">
+                    <div class="modal-dialog" style="max-width:700px">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title">Vehicle Black List / Under Observation</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <form class="form-horizontal" method="post" id="typeform">
+                                    <div class="card-body">
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Vehicle Number</label>
+                                            <div class="col-sm-10">
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                                <input type="text" disabled class="form-control" id="txtVehicleNo" name="txtVehicleNo" placeholder="Vehicle Number">
+
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Reason</label>
+                                            <div class="col-sm-10">
+                                                <textarea class="form-control" id="txtReason" name="txtReason"></textarea>
+ 
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Status</label>
+                                            <div class="col-sm-10">
+                                                
+                                                <select class="form-control" name="cmbVehicleStatus" id="cmbVehicleStatus">
+                                                    <option value="-1">Select Status</option>
+                                                    <option value="1">White List</option>
+                                                    <option value="2">Black List</option>
+                                                    <option value="3">Under Observation</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!-- /.card-body -->
+                                   
+                                    <!-- /.card-footer -->
+                                </form>
+                            </div>
+                            <div class="modal-footer justify-content-between">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary" onclick="SaveBlackListVehicle()">Save</button>
+
+                            </div>
+                        </div>
+                        <!-- /.modal-content -->
+                    </div>
+                    <!-- /.modal-dialog -->
                 </div>
                 <!-- /.col -->
             </div>
@@ -104,79 +429,197 @@
     Html.RenderPartial("footer");
 }
 <script>
+    function LoadVehicleData(sVehicleNo) {
+       // alert(sVehicleNo);
+      //  sVehicleNo = "LEE-6929";
+        $("#txtVehicleNo").val(sVehicleNo);
 
-        function DeleteRecord(Id) {
-            var result = confirm("Are you sure want to delete?");
-            if (result) {
-                //Logic to delete the item
-
-                $('#example2').dataTable().fnClearTable();
-                $('#example2').dataTable().fnDestroy();
-                $.ajax({
-                    type: "GET",
-                    url: '/Group/DeleteGroup/' + Id,
-                    contentType: "application/json;charset=utf-8",
-                    dataType: "json",
-                    success: function (response) {
-                        LoadData();
-                    }
+        $.ajax({
+            type: "GET",
+            url: '/ResidentVehcile/LoadVehicleBlacklist/' + sVehicleNo,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    $("#txtReason").val(item.Reason);
+                    $("#cmbVehicleStatus").val(item.Status);
+ //                   alert(item.Reason);
+                    //  $("#chkStatus").ch
                 });
-
+                ;
             }
-        }
-        function EditRecord(Id) {
-            $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
+        });
 
+       
+    }
+    function SaveBlackListVehicle() {
+        var VehicleNo = $("#txtVehicleNo").val();
+        
+        var Reason = $("#txtReason").val();
+        var Status = $("#cmbVehicleStatus").val();
+        var formData = new FormData();
+        formData.append("VehicleNo", VehicleNo);
+        formData.append("Status", Status);
+        formData.append("Reason", Reason);
+        $('#modal-xl').modal('toggle');
+        $.ajax({
+            type: "POST",
+            url: '/ResidentVehcile/SaveVehicleBlacklist/',
+            cache: false,
+            contentType: false,
+            processData: false,
+            data: formData,
+
+            success: function (response) {
+                location.reload(true);
+               // alert(response);
+
+                /*$.each(response, function (key, item) {
+                    alert(item.Id);
+                    if (item.Id > 0) {
+ 
+                        location.reload(true);
+                    }
+                    //                   alert(item.Reason);
+                    //  $("#chkStatus").ch
+                });*/
+                
+            }
+        });
+ //       formData.append("Status", $("input[name='Status']:checked").val());
+    }
+    function DeleteRecord(Id) {
+        var result = confirm("Are you sure want to delete?");
+        if (result) {
+            //Logic to delete the item
+
+            $('#example2').dataTable().fnClearTable();
+            $('#example2').dataTable().fnDestroy();
             $.ajax({
                 type: "GET",
-                url: '/Group/EditGroup/' + Id,
+                url: '/Group/DeleteGroup/' + Id,
                 contentType: "application/json;charset=utf-8",
                 dataType: "json",
                 success: function (response) {
-                    $.each(response, function (key, item) {
-                        $("#hdId").val(item.Id);
-                        $("#txtCode").val(item.Code);
-                        $("#txtTypeName").val(item.Name);
-                        $("#txtDescription").html(item.Description);
-
-                        if (item.Status == 1) {
-                            $("#chkStatus").prop("checked", true);
-                        }
-                        else {
-                            $("#chkStatus").prop("checked", false);
-                        }
-
-                      //  $("#chkStatus").ch
-                    });
-;                }
+                    LoadData();
+                }
             });
+
         }
+    }
+    function EditRecord(Id) {
+        $("#btnSaveUpdate").text("Update");
+        $("#hdHeading").text("Edit Type");
+
+        $.ajax({
+            type: "GET",
+            url: '/Group/EditGroup/' + Id,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    $("#hdId").val(item.Id);
+                    $("#txtCode").val(item.Code);
+                    $("#txtTypeName").val(item.Name);
+                    $("#txtDescription").html(item.Description);
+
+                    if (item.Status == 1) {
+                        $("#chkStatus").prop("checked", true);
+                    }
+                    else {
+                        $("#chkStatus").prop("checked", false);
+                    }
+
+                    //  $("#chkStatus").ch
+                });
+                ;
+            }
+        });
+    }
     $(document).ready(function () {
+
+
+        var donutData = {
+            labels: [
+                @Html.Raw(sVehicleType)
+            ],
+            datasets: [
+                {
+                    data: [@sVehcileTypeCount],
+                    backgroundColor: ['#f56954', '#00a65a', '#f39c12', '#00c0ef', '#3c8dbc', '#5f1717', '#0d9986', '#0d9986', '#bddf04', '#6b01cc', '#ccaa01', '#ccaa01', '#ff0d0d', '#ff0d0d', '#ffe52e', '#ffe52e', '#0d0d0d'],
+                }
+            ]
+        }
+        var donutResData = {
+            labels: [
+                @Html.Raw(sResType)
+            ],
+            datasets: [
+                {
+                    data: [@sResTypeCount],
+                    backgroundColor: ['#f56954', '#00a65a', '#f39c12', '#dd0707', '#3c8dbc', '#5f1717', '#0d9986'],
+                }
+            ]
+        }
+        var pieChartCanvas = $('#pieChart').get(0).getContext('2d')
+        var pieData = donutData;
+        var pieOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+        }
+        //Create pie or douhnut chart
+        // You can switch between pie and douhnut using the method below.
+        var pieChart = new Chart(pieChartCanvas, {
+            type: 'pie',
+            data: pieData,
+            options: pieOptions
+        })
+
+        var pieResTypeChartCanvas = $('#pieChartresident').get(0).getContext('2d');
+   //     var pieResTypeChartCanvas = $('#pieChartresident').get(0).getContext('2d')
+        var canvas = document.getElementById("pieChartresident");
+        var pieResData = donutResData;
+
+        //Create pie or douhnut chart
+        // You can switch between pie and douhnut using the method below.
+        var pieResChart = new Chart(pieResTypeChartCanvas, {
+            type: 'pie',
+            data: pieResData,
+            options: pieOptions
+        })
+
+        canvas.onclick = function (evt) {
+            //alert("test");
+            var activePoints = pieResChart.getElementsAtEvent(evt);
+            if (activePoints[0]) {
+                var chartData = activePoints[0]['_chart'].config.data;
+                var idx = activePoints[0]['_index'];
+
+                var label = chartData.labels[idx];
+                var value = chartData.datasets[0].data[idx];
+                var color = chartData.datasets[0].backgroundColor[idx]; //Or any other data you wish to take from the clicked slice
+
+                alert(label + ' ' + value + ' ' + color); //Or any other function you want to execute. I sent the data to the server, and used the response i got from the server to create a new chart in a Bootstrap modal.
+            }
+        }
         $body = $("body");
 
         $(document).on({
             ajaxStart: function () { $body.addClass("loading"); },
             ajaxStop: function () { $body.removeClass("loading"); }
         });
-            $('#example2').DataTable({
-                dom: 'Bfrtip',
-                buttons: [
-                    'copyHtml5',
-                    'excelHtml5',
-                    'csvHtml5',
-                    'pdfHtml5'
-                ],
-                "paging": true,
-                "lengthChange": true,
-                "searching": true,
-                "ordering": true,
-                "info": true,
-                "autoWidth": false,
-                "responsive": true,
+        $('#example2').DataTable({
 
-            });
+            "paging": false,
+            "lengthChange": true,
+            "searching": false,
+            "ordering": true,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true,
 
         });
+
+    });
 
 </script>

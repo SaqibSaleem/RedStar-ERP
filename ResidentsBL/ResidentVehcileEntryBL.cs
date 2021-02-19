@@ -6,10 +6,20 @@ using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
 using ResidentbBO;
+using Dapper;
 namespace ResidentsBL
 {
     public class ResidentVehcileEntryBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+
+        }
         public int SaveResidentVehcileEntry(ResidentVechileEntryBO pObjResidentVechileEntryBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -73,6 +83,25 @@ namespace ResidentsBL
                 return dt;
             }
             return dt;
+        }
+        public List<ResidentVechileEntryBO> GetVehicleEntryLogList(ResidentVechileEntryBO pObjResidentVechileEntryBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameters = new DynamicParameters();
+                parameters.Add("@EntryExitDate", pObjResidentVechileEntryBO.EntryDateTime);
+                //DataTable dt=       co( "usp_hr_load_Zone");
+                IList<ResidentVechileEntryBO> VehcileLogList = SqlMapper.Query<ResidentVechileEntryBO>(
+                                  con, "usp_load_resident_vehicle_entryexit_log", parameters).ToList();
+                con.Close();
+                return VehcileLogList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         }
         public List<ResidentVechileEntryBO> SaveResidentVehcileEntryAPI(ResidentVechileEntryBO pObjResidentVechileEntryBO)
         {
@@ -149,5 +178,43 @@ namespace ResidentsBL
         //    }
         //    return lst;
         //}
+
+        public DataTable GetVehicleEntryLogPaging(ResidentVechileEntryBO pObjResidentVechileEntryBO,Int64 StartIndenx,int TotalRecord,string sKeyword)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_load_resident_vehicle_entryexit_log_paging";
+            sqlCmd.Parameters.AddWithValue("@StartIndex", StartIndenx);
+            sqlCmd.Parameters.AddWithValue("@TotalRecord", TotalRecord);
+            sqlCmd.Parameters.AddWithValue("@sKeyWord", sKeyword);
+
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                return dt;
+            }
+            return dt;
+        }
+
+        public DataSet GetVehicleEntryLogPagingDashboard(ResidentVechileEntryBO pObjResidentVechileEntryBO, Int64 StartIndenx, int TotalRecord, string sKeyword)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet dt = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_load_resident_vehicle_entryexit_log_dashboard";
+            sqlCmd.Parameters.AddWithValue("@StartIndex", StartIndenx);
+            sqlCmd.Parameters.AddWithValue("@TotalRecord", TotalRecord);
+            sqlCmd.Parameters.AddWithValue("@sKeyWord", sKeyword);
+
+            dt = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            
+            return dt;
+        }
     }
 }

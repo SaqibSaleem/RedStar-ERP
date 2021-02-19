@@ -6,12 +6,38 @@ using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
 using ResidentbBO;
+using Dapper;
 namespace ResidentsBL
 {
     public class ResidentRegisterBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+
+        }
         public List<ResidentRegisterBO> LoadResidentRegister()
         {
+            try
+            {
+                connection();
+                con.Open();
+                //DataTable dt=       co( "usp_hr_load_Zone");
+                IList<ResidentRegisterBO> EmpList = SqlMapper.Query<ResidentRegisterBO>(
+                                  con, "usp_resident_register_load").ToList();
+                con.Close();
+                return EmpList.ToList();
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+            /*
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
@@ -56,7 +82,7 @@ namespace ResidentsBL
                 }
 
             }
-            return lst;
+            return lst;*/
         }
         public int SaveResidentRegister(ResidentRegisterBO objResidentRegisterBO,DataTable dtResidentVehicle,DataTable dtResidentDomesticStaff)
         {

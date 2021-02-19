@@ -6,11 +6,20 @@ using System.Data.SqlClient;
 using System.Data;
 using ResidentbBO;
 using DBConnect.Models.DL.DataAccess;
-
+using Dapper;
 namespace ResidentsBL
 {
     public class ResidentVehicleInfoBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+
+        }
         public List<ResidentVehicleInfoBO> LoadResidentVehicleInfo()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -76,7 +85,7 @@ namespace ResidentsBL
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ResidentVehicleInfoBO> lst = new List<ResidentVehicleInfoBO>();
             objMSSQLDBHandler.Close();
-            
+
             return dt;
         }
         public List<ResidentVehicleInfoBO> UpdateResidentVehicleInfo(ResidentVehicleInfoBO objResidentVehicleInfoBO)
@@ -357,7 +366,7 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", pObjReligionBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@StickerNo", pObjReligionBO.StickerNo);
             sqlCmd.Parameters.AddWithValue("@ExpiryDate", pObjReligionBO.CardExpiryDate);
-            
+
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@Remarks", pObjReligionBO.Remarks);
             sqlCmd.Parameters.AddWithValue("@RemarksStatus", pObjReligionBO.RemarksStatus);
@@ -392,6 +401,52 @@ namespace ResidentsBL
 
             objMSSQLDBHandler.Close();
             return ds;
+        }
+        public List<VehicleBlackList> LoadVehicleBlackList(VehicleBlackList pObjVehicleBlackList)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@VehicleNo", pObjVehicleBlackList.VehicleNo);
+
+                IList<VehicleBlackList> EmpList = SqlMapper.Query<VehicleBlackList>(
+                                  con, "usp_load_vehicle_blacklist_by_vehicleNo",parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return EmpList.ToList();
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
+        public int SaveVehicleBlackList(VehicleBlackList pObjVehicleBlackList)
+        {
+            int rowAffected = 0;
+            try
+            {
+                
+                connection();
+                con.Open();
+                DynamicParameters parameters = new DynamicParameters();
+                parameters.Add("@VehicleNo", pObjVehicleBlackList.VehicleNo);
+                parameters.Add("@BlackListDate", pObjVehicleBlackList.BlackListDate);
+                parameters.Add("@Status", pObjVehicleBlackList.Status);
+                parameters.Add("@CreatedDate", pObjVehicleBlackList.CreatedDate);
+                parameters.Add("@CreatedBy", pObjVehicleBlackList.CreatedBy);
+                parameters.Add("@Reason", pObjVehicleBlackList.Reason);
+                rowAffected = con.Execute("usp_insert_vehicle_blacklist", parameters, commandType: CommandType.StoredProcedure);
+                // con.Execute("usp_sec_insert_zone", pObjSecZoneBO, commandType: CommandType.StoredProcedure);
+                con.Close();
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+            return rowAffected;
         }
     }
 }

@@ -83,6 +83,7 @@
     <Compile Include="ResidentVehicleInfoBO.cs" />
     <Compile Include="ResSecFormBO.cs" />
     <Compile Include="SportsClubBO.cs" />
+    <Compile Include="VehicleBlackList.cs" />
     <Compile Include="VehicleTypeBO.cs" />
   </ItemGroup>
   <ItemGroup>
