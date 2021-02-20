@@ -231,5 +231,51 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             }
             return Json(pObjVehicleBlackList, JsonRequestBehavior.AllowGet);
         }
+        // Get All BlackListed Vehicles
+        public ActionResult BlackListedVehicle()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            return View();
+        }
+        public ActionResult GetAllVehicleBlackList()
+        {
+            VehicleBlackList objVehicleBlackList = new VehicleBlackList();
+            objVehicleBlackList.Status = 2;
+            ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+            return Json(objResidentVehicleInfoBL.GetAllVehicleBlackList(objVehicleBlackList), JsonRequestBehavior.AllowGet);
+        }
+        // Vehicles Under Observation
+        public ActionResult ObervationVehicles()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            return View();
+        }
+        public ActionResult GetAllVehicleUnderObervation()
+        {
+            VehicleBlackList objVehicleBlackList = new VehicleBlackList();
+            objVehicleBlackList.Status = 3;
+            ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+            return Json(objResidentVehicleInfoBL.GetAllVehicleBlackList(objVehicleBlackList), JsonRequestBehavior.AllowGet);
+        }
+        // Resident Vehicle Not Exit
+        public ActionResult VehiclesNotExit()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            return View();
+        }
+        public ActionResult GetResidentVechileNotExit()
+        {
+            ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+            return Json(objResidentVehicleInfoBL.GetResidentVechileNotExit(), JsonRequestBehavior.AllowGet);
+        }
     }
 }

@@ -14,7 +14,6 @@ namespace ResidentbBO
         public int Status { set; get; }
         public DateTime CreatedDate { set; get; }
         public int CreatedBy { set; get; }
-
         public DateTime ModifiedDate { set; get; }
         public int ModifiedBy { set; get; }
         public string Reason { set; get; }

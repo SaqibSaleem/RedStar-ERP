@@ -541,6 +541,9 @@
     <Content Include="Views\DemandNote\Index.cshtml" />
     <Content Include="Views\DemandNote\AddNewDemandNote.cshtml" />
     <Content Include="Views\DemandNote\PrintDemandNoteDetails.cshtml" />
+    <Content Include="Views\ResidentVehcile\BlackListedVehicle.cshtml" />
+    <Content Include="Views\ResidentVehcile\ObervationVehicles.cshtml" />
+    <Content Include="Views\ResidentVehcile\VehiclesNotExit.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

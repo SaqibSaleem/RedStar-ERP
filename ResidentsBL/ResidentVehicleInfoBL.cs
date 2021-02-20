@@ -448,5 +448,47 @@ namespace ResidentsBL
             }
             return rowAffected;
         }
+        // Load BlackListed Vehicles
+        public List<VehicleBlackList> GetAllVehicleBlackList(VehicleBlackList objVehicleBlackList)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Status", objVehicleBlackList.Status);
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<VehicleBlackList> VehicleBlackListList = con.Query<VehicleBlackList>("usp_load_vehicle_blacklist_by_status", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return VehicleBlackListList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        // Exit Vehicles
+        public List<ResidentVechileEntryBO> GetResidentVechileNotExit()
+        {
+            try
+            {
+                connection();
+                con.Open();
+                //DataTable dt=       co( "usp_hr_load_Zone");
+                IList<ResidentVechileEntryBO> ExitVehicleList = SqlMapper.Query<ResidentVechileEntryBO>(
+                                  con, "usp_load_vehicle_not_out").ToList();
+                con.Close();
+                return ExitVehicleList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
     }
 }
