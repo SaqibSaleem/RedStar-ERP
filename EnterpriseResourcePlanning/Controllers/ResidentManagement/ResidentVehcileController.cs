@@ -49,7 +49,16 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             {
                 StartIndex = Convert.ToInt32(id);
             }
-            DataSet dt = objResidentVehcileEntryBL.GetVehicleEntryLogPagingDashboard(objResidentVechileEntryBO,StartIndex, 10, collection["txtKeyword"]);
+            string sKeyword = "";
+            if (collection["txtKeyword"] == null)
+            {
+                sKeyword = "n/a";
+            }
+            else
+            {
+                sKeyword = collection["txtKeyword"];
+            }
+            DataSet dt = objResidentVehcileEntryBL.GetVehicleEntryLogPagingDashboard(objResidentVechileEntryBO,StartIndex, 10, sKeyword);
             ViewData["VehicleLog"] = dt;
             return View();
         }
