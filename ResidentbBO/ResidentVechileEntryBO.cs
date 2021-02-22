@@ -23,5 +23,8 @@ namespace ResidentbBO
         public byte[] CNICImage { set; get; }
         public int VehicleTypeId { set; get; }
         public string VehicleTypeName { set; get; }
+        public DateTime EntryTime { set; get; }
+        public DateTime ExitTime { set; get; }
+        public string VehicleStatus { set; get; }
     }
 }

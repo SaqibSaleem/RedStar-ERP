@@ -5,12 +5,12 @@
 
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>Under Observation Vehicles</h1>
+                    <h1>Under Observation Vehicle</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="~/">Home</a></li>
-                        <li class="breadcrumb-item active">Under Observation Vehicles</li>
+                        <li class="breadcrumb-item active">Add New Under Observation Vehicle</li>
                     </ol>
                 </div>
             </div>
@@ -29,7 +29,7 @@
                             @if (Session["AddRight"] as String == "True")
                             {
                                 <div class="card-header">
-                                    <a href="#">  <h3 class="card-title" id="hdHeading">Under Observation Vehicles</h3></a>
+                                    <a href="#" data-toggle="modal" data-target="#modal-xl">  <h3 class="card-title" id="hdHeading">Under Observation Vehicles</h3></a>
                                 </div>
                             }
 
@@ -54,12 +54,12 @@
                                         <tr>
                                             <th>Sr #</th>
                                             <th>Vehicle No</th>
+                                            <th>Date</th>
                                             <th>Reason</th>
                                             <th>Manage</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="tbCmsType">
-                                    </tbody>
+                                    <tbody id="tbCmsType"></tbody>
                                 </table>
 
                             </div>
@@ -74,6 +74,63 @@
             <!-- /.row -->
         </div>
         <!-- /.container-fluid -->
+        <div class="modal fade" id="modal-xl">
+            <div class="modal-dialog" style="max-width:700px">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">Vehicle Black List / Under Observation</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form class="form-horizontal" method="post" id="typeform">
+                            <div class="card-body">
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">Vehicle Number</label>
+                                    <div class="col-sm-10">
+                                        <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                        <input type="text" class="form-control" id="txtVehicleNo" name="txtVehicleNo" placeholder="Vehicle Number">
+
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">Reason</label>
+                                    <div class="col-sm-10">
+                                        <textarea class="form-control" id="txtReason" name="txtReason"></textarea>
+
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-2 col-form-label">Status</label>
+                                    <div class="col-sm-10">
+
+                                        <select class="form-control" name="cmbVehicleStatus" id="cmbVehicleStatus">
+                                            <option value="-1">Select Status</option>
+                                            <option value="1">White List</option>
+                                            <option value="2">Black List</option>
+                                            <option value="3">Under Observation</option>
+
+                                        </select>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <!-- /.card-body -->
+                            <!-- /.card-footer -->
+                        </form>
+                    </div>
+                    <div class="modal-footer justify-content-between">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" onclick="SaveBlackListVehicle()">Save</button>
+
+                    </div>
+                </div>
+                <!-- /.modal-content -->
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
     </section>
     <!-- /.content -->
 </div>
@@ -81,6 +138,65 @@
     Html.RenderPartial("footer");
 }
 <script>
+    function LoadVehicleData(sVehicleNo) {
+        //alert(sVehicleNo);
+        //  sVehicleNo = "LEE-6929";
+        $("#txtVehicleNo").val(sVehicleNo);
+
+        $.ajax({
+            type: "GET",
+            url: '/ResidentVehcile/LoadVehicleBlacklist/' + sVehicleNo,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    $("#txtReason").val(item.Reason);
+                    $("#cmbVehicleStatus").val(item.Status);
+                    //                   alert(item.Reason);
+                    //  $("#chkStatus").ch
+                });
+                ;
+            }
+        });
+
+
+    }
+    function SaveBlackListVehicle() {
+        var VehicleNo = $("#txtVehicleNo").val();
+
+        var Reason = $("#txtReason").val();
+        var Status = $("#cmbVehicleStatus").val();
+        var formData = new FormData();
+        formData.append("VehicleNo", VehicleNo);
+        formData.append("Status", Status);
+        formData.append("Reason", Reason);
+        $('#modal-xl').modal('toggle');
+        $.ajax({
+            type: "POST",
+            url: '/ResidentVehcile/SaveVehicleBlacklist/',
+            cache: false,
+            contentType: false,
+            processData: false,
+            data: formData,
+
+            success: function (response) {
+                LoadData();
+                // alert(response);
+
+                /*$.each(response, function (key, item) {
+                    alert(item.Id);
+                    if (item.Id > 0) {
+
+                        location.reload(true);
+                    }
+                    //                   alert(item.Reason);
+                    //  $("#chkStatus").ch
+                });*/
+
+            }
+        });
+        //       formData.append("Status", $("input[name='Status']:checked").val());
+    }
     function LoadData() {
         
             $.ajax({
@@ -90,29 +206,26 @@
                 success: function (response) {
                     var html = '';
                     var Counter = 1;
+                    $('#example2').dataTable().fnClearTable();
+                    $('#example2').dataTable().fnDestroy();
                     $.each(response, function (key, item) {
 
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
                         html += '<td>' + item.VehicleNo + '</td>';
+                        var completedStartDate = new Date(parseInt(item.BlackListDate.replace("/Date(", "").replace(")/")));
+
+                        var iMonthNo = parseInt(completedStartDate.getMonth()) + 1;
+                        //   alert(completedStartDate);
+                        html += '<td>' + completedStartDate.getDate() + '/' + iMonthNo + '/' + completedStartDate.getFullYear() + '</td>';
 
                         html += '<td>' + item.Reason + '</td>';
                         html += '<td>';
-                       @if (Session["EditRight"] as String == "True")
-                         {
-                              <text>
-                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
-                                </text>
-                        }
-                        @if (Session["DeleteRight"] as String == "True")
-                         {
-                              <text>
-                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                </text>
-                        }
+                        html += '<a onclick="LoadVehicleData(\'' + item.VehicleNo + '\')" data-toggle="modal" data-target="#modal-xl" href="~/ResidentVehcile/VehicleLogDetails/' + item.VehicleNo + '">' + item.sStatus + '</a>';
                         html += '</td>';
+                     
                             Counter++;
-                        });
+                        }); 
 
                     $('#tbCmsType').html(html);
                     $('#example2').DataTable({

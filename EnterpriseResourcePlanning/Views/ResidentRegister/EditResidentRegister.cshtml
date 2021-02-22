@@ -456,9 +456,13 @@
                                                                         <select class="form-control" name="cmbEmployeementType[]" id="cmbEmployeementType">
                                                                             <option value="-1">Select Employeement Type</option>
 
-                                                                            @foreach (System.Data.DataRow drStaff in (dtEmployeementType as System.Data.DataTable).Rows)
+                                                                            @foreach (System.Data.DataRow drStaff in dtEmployeementType.Rows)
                                                                             {
-                                                                                if (dtDomesticStaff.Rows[0]["EmployeementTypeId"].ToString() == drStaff["Id"].ToString())
+                                                                                if (drResidentStaff["EmployeementTypeId"] == DBNull.Value || drStaff["Id"]==DBNull.Value)
+                                                                                {
+                                                                                    <option value="@drStaff["Id"].ToString()">@drStaff["Name"].ToString()</option>
+                                                                                }
+                                                                                if (drResidentStaff["EmployeementTypeId"].ToString() == drStaff["Id"].ToString())
                                                                                 {
                                                                                     <option selected value="@drStaff["Id"].ToString()">@drStaff["Name"].ToString()</option>
                                                                                 }

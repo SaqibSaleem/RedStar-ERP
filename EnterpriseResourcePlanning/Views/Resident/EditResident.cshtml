@@ -179,36 +179,39 @@
                                         </div>
                                         <div class="form-group row">
 
+                                            
                                             <div class="col-sm-2">
-
+                                                <label for="inputEmail3" class="col-form-label">Status</label>
                                             </div>
-                                            <div class="col-sm-4">
+                                           
+                                                <div class="col-sm-4">
 
-                                            </div>
-                                            @if (dtResidentProperty.Rows[0]["Status"].ToString() == "1")
-                                            {
-                                                <label for="inputEmail3" class="col-sm-2 col-form-label">Active</label>
-                                            }
-                                            else if (dtResidentProperty.Rows[0]["Status"].ToString() == "-1")
-                                            {
-                                                <label for="inputEmail3" class="col-sm-2 col-form-label">Deleted</label>
-                                            }
-                                            else if (dtResidentProperty.Rows[0]["Status"].ToString() == "0")
-                                            {
-                                                <label for="inputEmail3" class="col-sm-2 col-form-label">Inactive</label>
-                                            }
+                                                    <select class="form-control" name="cmbResStatus" id="cmbResStatus">
+                                                        <option value="">Select Status</option>
+                                                        @if (dtResidentProperty.Rows[0]["Status"].ToString() == "1")
+                                                        {
+                                                            <option selected value="1">Occupied</option>
+                                                            <option value="2">Vacant</option>
+                                                            <option value="3">Locked</option>
+                                                        }
+                                                        else if (dtResidentProperty.Rows[0]["Status"].ToString() == "2")
+                                                        {
+                                                            <option value="1">Occupied</option>
+                                                            <option selected value="2">Vacant</option>
+                                                            <option value="3">Locked</option>
+                                                        }
+                                                        else if (dtResidentProperty.Rows[0]["Status"].ToString() == "3")
+                                                        {
+                                                            <option value="1">Occupied</option>
+                                                            <option value="2">Vacant</option>
+                                                            <option selected value="3">Locked</option>
+                                                        }
+                                                    </select>
 
-                                            <div class="col-sm-4">
-                                                @if (dtResidentProperty.Rows[0]["Status"].ToString() == "1")
-                                                {
-                                                    <input checked type="checkbox" class="form-check-input" id="chkStatus" name="Status">
-                                                }
-                                                else
-                                                {
-                                                    <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
-                                                }
 
-                                            </div>
+                                                </div>
+                                              <div class="col-sm-4">
+                                                  </div>
                                         </div>
 
 

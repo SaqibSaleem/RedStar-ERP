@@ -6,10 +6,20 @@ using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
 using ResidentbBO;
+using Dapper;
 namespace ResidentsBL
 {
     public class ResidentBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+
+        }
         public List<ResidentBO> LoadResident()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -89,8 +99,8 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@ResidentNo", pObjResidentBO.ResidentNo);
             sqlCmd.Parameters.AddWithValue("@Description", pObjResidentBO.Description);
             sqlCmd.Parameters.AddWithValue("@Status", pObjResidentBO.Status);
-            sqlCmd.Parameters.AddWithValue("@CreatedBy", pObjResidentBO.CreatedBy);
-            sqlCmd.Parameters.AddWithValue("@CreatedDate", pObjResidentBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", pObjResidentBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", pObjResidentBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@ResidentPropertyTypeId", pObjResidentBO.ResidentPropertyTypeId);
             sqlCmd.Parameters.AddWithValue("@ResidentPropertyTypeName", pObjResidentBO.ResidentPropertyTypeName);
             sqlCmd.Parameters.AddWithValue("@FirstName", pObjResidentBO.FirstName);
@@ -295,6 +305,24 @@ namespace ResidentsBL
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             return dt;
+        }
+
+        public List<ResidentBO> LoadResidentList()
+        {
+            try
+            {
+                connection();
+            
+                //DataTable dt=       co( "usp_hr_load_Zone");
+                IList<ResidentBO> ExitVehicleList = SqlMapper.Query<ResidentBO>(
+                                  con, "usp_resident_load").ToList();
+                con.Close();
+                return ExitVehicleList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         }
     }
 }

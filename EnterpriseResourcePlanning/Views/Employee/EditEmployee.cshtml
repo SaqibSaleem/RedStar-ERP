@@ -781,9 +781,9 @@
                                                                                 {
                                                                                     <option value="Permanent">Permanent</option>
                                                                                 }
-                                                                                @if (dthrEmployee.Rows[0]["JobStatus"].ToString() == "Temprory")
+                                                                                @if (dthrEmployee.Rows[0]["JobStatus"].ToString() == "Temporary")
                                                                                 {
-                                                                                    <option value="Temprory" selected>Temprory</option>
+                                                                                    <option value="Temprory" selected>Temporary</option>
                                                                                 }
                                                                                 else
                                                                                 {
@@ -1202,7 +1202,7 @@
                                                                                             {
                                                                                         <tr id="@drRefference["Id"].ToString()">
                                                                                             <td>
-                                                                                            <input type="text" name="hdRefId[]" value="@drRefference["Id"].ToString()" />
+                                                                                            <input type="hidden" name="hdRefId[]" value="@drRefference["Id"].ToString()" />
                                                                                             <input type="text" class="form-control" name="txtRName[]" value="@drRefference["ReferenceName"].ToString()" /></td>
                                                                                             <td><input type="text" class="form-control" name="txtRAddress[]" value="@drRefference["Address"].ToString()" /></td>
                                                                                             <td><input type="text" class="form-control" name="txtRMobile[]" value="@drRefference["MobileNumber"].ToString()" /></td>

@@ -58,7 +58,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             {
                 sKeyword = collection["txtKeyword"];
             }
-            DataSet dt = objResidentVehcileEntryBL.GetVehicleEntryLogPagingDashboard(objResidentVechileEntryBO,StartIndex, 10, sKeyword);
+            DataSet dt = objResidentVehcileEntryBL.GetVehicleEntryLogPagingDashboard(objResidentVechileEntryBO,StartIndex, 50, sKeyword);
             ViewData["VehicleLog"] = dt;
             return View();
         }
@@ -276,6 +276,39 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
         {
             ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
             return Json(objResidentVehicleInfoBL.GetResidentVechileNotExit(), JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult GetResidentVechileByKeyword(FormCollection collection)
+        {
+            ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+            string sKeyword = collection["sKeyword"];
+          
+            string StartDate = collection["KeyStartDate"];
+            string EndDate = collection["KeyEndDate"];
+            string StartTime= collection["KeyStartTime"];
+            string EndTime = collection["KeyEndTime"];
+
+            if (StartDate=="")
+            {
+                StartDate = "2021-02-01";
+            }
+           if(EndDate=="")
+            {
+                EndDate = Convert.ToString(System.DateTime.Now);
+            }
+            if(StartTime=="")
+            {
+                StartTime = "00:00:00";
+            }
+            if(EndTime=="")
+            {
+                EndTime = "23:59:00";
+            }
+            return Json(objResidentVehicleInfoBL.GetResidentVechileByKeyword(sKeyword, Convert.ToDateTime(StartDate),Convert.ToDateTime(EndDate), Convert.ToDateTime(StartTime), Convert.ToDateTime(EndTime)), JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult GetBlackWhiteUnderObservationList()
+        {
+            ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+            return Json(objResidentVehicleInfoBL.GetBlackWhiteUnderObservationList(), JsonRequestBehavior.AllowGet);
         }
     }
 }

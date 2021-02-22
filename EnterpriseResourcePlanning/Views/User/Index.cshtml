@@ -6,6 +6,7 @@
 
 <div class="login-box">
     <div class="login-logo">
+        <img class="mb-4" src="~/dist/img/logologin.png" alt="" width="150">
         @if (ViewData["AppSettingLogin"] != null)
         {
             System.Data.DataTable dtAppSetting = ViewData["AppSettingLogin"] as System.Data.DataTable;
@@ -17,8 +18,10 @@
                 }
             }
         }
-                </div>
+    </div>
     <!-- /.login-logo -->
+    
+
     <div class="card">
         <div class="card-body login-card-body">
             <p class="login-box-msg">Sign in to start your session</p>
@@ -28,6 +31,7 @@
                 <label style="color:red"> @ViewBag.NotValidUser</label>
             }
             <form action="../User/Index" method="post">
+
                 <div class="input-group mb-3">
                     <input type="text" class="form-control" placeholder="Username" id="txtUserName" name="txtUserName">
                     <div class="input-group-append">
@@ -47,11 +51,11 @@
                 <div class="row">
                     <div class="col-8">
                         <!--<div class="icheck-primary">
-        <input type="checkbox" id="remember">
-        <label for="remember">
-            Remember Me
-        </label>
-    </div>-->
+                            <input type="checkbox" id="remember">
+                            <label for="remember">
+                                Remember Me
+                            </label>
+                        </div>-->
                     </div>
                     <!-- /.col -->
                     <div class="col-4">

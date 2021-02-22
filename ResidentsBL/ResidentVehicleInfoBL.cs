@@ -490,5 +490,53 @@ namespace ResidentsBL
                 throw;
             }
         }
+        public List<ResidentVechileEntryBO> GetResidentVechileByKeyword(string pSkeyword,DateTime pStartDate,DateTime pEndDate,DateTime pStartTime,DateTime pEndTime)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@StartIndex", 0);
+                parameter.Add("@TotalRecord", 50);
+                parameter.Add("@sKeyWord", pSkeyword);
+                parameter.Add("@StartDate", pStartDate);
+                parameter.Add("@EndDate", pEndDate);
+                parameter.Add("@StartTime", pStartTime);
+                parameter.Add("@EndTime", pEndTime);
+            
+                IList<ResidentVechileEntryBO> EmpList = SqlMapper.Query<ResidentVechileEntryBO>(
+                                  con, "usp_load_resident_vehicle_entryexit_log_dashboard_search", parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return EmpList.ToList();
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
+        public List<VehicleBlackList> GetBlackWhiteUnderObservationList()
+        {
+            try
+            {
+                connection();
+                con.Open();
+             
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<VehicleBlackList> VehicleBlackListList = con.Query<VehicleBlackList>("usp_load_vehicle_blacklist", commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return VehicleBlackListList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
     }
 }

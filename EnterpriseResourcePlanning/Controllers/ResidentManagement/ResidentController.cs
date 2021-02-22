@@ -77,7 +77,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
         public ActionResult LoadResident()
         {
             ResidentBL residentBL = new ResidentBL();
-            return Json(residentBL.LoadResident(), JsonRequestBehavior.AllowGet);
+            return Json(residentBL.LoadResidentList(), JsonRequestBehavior.AllowGet);
         }
         [HttpGet]
         public ActionResult LoadResidentById(string id)
@@ -179,19 +179,20 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
         public ActionResult UpdateResident(FormCollection collection)
         {
             ResidentBO objResidentBO = new ResidentBO();
-            objResidentBO.Id = Convert.ToInt32(collection["hdId"]);
+            objResidentBO.Id = Convert.ToInt32(collection["hdId"].Replace(",", ""));
             objResidentBO.ResidentNo = collection["ResidentNo"];
             objResidentBO.Description = "N/A";
             objResidentBO.ResidentPropertyTypeId = Convert.ToInt32(collection["ResidentPropertyTypeId"]);
             objResidentBO.ResidentPropertyTypeName = collection["ResidentPropertyTypeName"];
-            if (collection["Status"] == null)
+            if (collection["cmbResStatus"] == null)
             {
                 objResidentBO.Status = 0;
             }
-            else if (collection["Status"].ToString() == "on")
+            else
             {
-                objResidentBO.Status = 1;
+                objResidentBO.Status = Convert.ToInt32(collection["cmbResStatus"].ToString());
             }
+
             objResidentBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             objResidentBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             objResidentBO.CreatedDate = System.DateTime.Now;

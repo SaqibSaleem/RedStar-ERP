@@ -18,6 +18,6 @@ namespace ResidentbBO
         public int ModifiedBy { set; get; }
         public string Reason { set; get; }
 
-
+        public string sStatus { set; get; }
     }
 }
