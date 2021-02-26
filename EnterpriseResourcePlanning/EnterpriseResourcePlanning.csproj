@@ -544,6 +544,7 @@
     <Content Include="Views\ResidentVehcile\BlackListedVehicle.cshtml" />
     <Content Include="Views\ResidentVehcile\ObervationVehicles.cshtml" />
     <Content Include="Views\ResidentVehcile\VehiclesNotExit.cshtml" />
+    <Content Include="Views\ResidentVehcile\VehicleInOutLog.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

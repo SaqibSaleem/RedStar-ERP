@@ -12,6 +12,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
 {
     public class ResidentVehcileController : Controller
     {
+
         // GET: ResidentVehcile
         public ActionResult Index(string id, FormCollection collection)
         {
@@ -309,6 +310,48 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
         {
             ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
             return Json(objResidentVehicleInfoBL.GetBlackWhiteUnderObservationList(), JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult VehicleInOutLog(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10063;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            ResidentVehicleInfoBL objResidentVehcileEntryBL = new ResidentVehicleInfoBL();
+           // ResidentVechileEntryBO objResidentVechileEntryBO = new ResidentVechileEntryBO();
+           // objResidentVechileEntryBO.EntryDateTime = System.DateTime.Now;
+            int StartIndex = 0;
+            if (id == null)
+            {
+                StartIndex = 0;
+            }
+            else
+            {
+                StartIndex = Convert.ToInt32(id);
+            }
+            //  DataSet dt = objResidentVehcileEntryBL.GetResidentVechileInOutLog( StartIndex, 50);
+            //  ViewData["VehicleLog"] = dt;
+            List<ResidentVechileEntryBO> objResidentVechileEntryBO = objResidentVehcileEntryBL.GetResidentVechileInOutLog(StartIndex, 50);
+            return View(objResidentVechileEntryBO);
         }
     }
 }

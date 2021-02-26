@@ -182,7 +182,7 @@
                                             <div class="icon">
                                                 <i class="ion ion-bag"></i>
                                             </div>
-                                            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                            <a href="~/ResidentVehcile/VehicleInOutLog/0" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
                                         </div>
                                     </div>
                                     <!-- ./col -->
@@ -446,7 +446,7 @@
     function LoadVehicleByKeyword() {
         $("#load").addClass("loading");
         $("#divPage").hide();
-       
+
         // alert(sVehicleNo);
         //  sVehicleNo = "LEE-6929";
         var sKeyword = $("#txtKeyword").val();
@@ -455,7 +455,7 @@
 
         var KeyStartTime = $("#txtStartTime").val();
         var KeyEndTime = $("#txtEndTime").val();
-       
+
         var formData = new FormData();
         formData.append("sKeyword", sKeyword);
         formData.append("KeyStartDate", KeyStartDate);
@@ -490,46 +490,6 @@
                     var iMonthNo = parseInt(completedStartDate.getMonth()) + 1;
 
                     var comStartMin = "";
-                    var comStartHour = ""; 
-                    var comStartSec = "";
-                    if (completedStartDate.getMinutes() < 10) {
-                        comStartMin = "0" + completedStartDate.getMinutes();
-                    }
-                    else {
-                        comStartMin = completedStartDate.getMinutes();
-                    }
-                    if (completedStartDate.getHours() < 10) {
-                        comStartHour = "0" + completedStartDate.getHours();
-                    }
-                    else {
-                        comStartHour = completedStartDate.getHours();
-                    }
-                    if (completedStartDate.getSeconds() < 10) {
-                        comStartSec = "0" + completedStartDate.getSeconds();
-                    }
-                    else {
-                        comStartSec = completedStartDate.getSeconds();
-                    }
-                    
-                    var sStartTime = comStartHour + ":" + comStartMin + ":" + comStartSec;
-
-
-                    //   alert(completedStartDate);
-                    if (completedStartDate.getDate() == 1 && iMonthNo == 1 && completedStartDate.getFullYear()) {
-                        html += '<td></td>';
-                    }
-                    else {
-                        html += '<td>' + completedStartDate.getDate() + '/' + iMonthNo + '/' + completedStartDate.getFullYear() + ' ' + sStartTime +'</td>';
-                    }
-
-                 //   html += '<td>' + item.EntryTime + '</td>';
-                    html += '<td>' + item.VehicleTypeName + '</td>';
-                    html += '<td>' + item.EntryInOut + '</td>';
-
-                    var completedEndDate = new Date(parseInt(item.ExitTime.replace("/Date(", "").replace(")/")));
-                    var iMonthNo = parseInt(completedEndDate.getMonth()) + 1;
-
-                    var comStartMin = "";
                     var comStartHour = "";
                     var comStartSec = "";
                     if (completedStartDate.getMinutes() < 10) {
@@ -553,22 +513,62 @@
 
                     var sStartTime = comStartHour + ":" + comStartMin + ":" + comStartSec;
 
+
                     //   alert(completedStartDate);
-                    if (completedEndDate.getDate() == 1 && iMonthNo == 1 && completedEndDate.getFullYear()) {
+                    if (completedStartDate.getDate() == 1 && iMonthNo == 1 && completedStartDate.getFullYear()) {
                         html += '<td></td>';
                     }
                     else {
-                        html += '<td>' + completedEndDate.getDate() + '/' + iMonthNo + '/' + completedEndDate.getFullYear() + ' ' + sStartTime+'</td>';
+                        html += '<td>' + completedStartDate.getDate() + '/' + iMonthNo + '/' + completedStartDate.getFullYear() + ' ' + sStartTime + '</td>';
                     }
 
-                 //   html += '<td>' + item.ExitTime + '</td>';
+                    //   html += '<td>' + item.EntryTime + '</td>';
+                    html += '<td>' + item.VehicleTypeName + '</td>';
+                    html += '<td>' + item.EntryInOut + '</td>';
+                    var completedEndDate = new Date(parseInt(item.ExitTime.replace("/Date(", "").replace(")/")));
+                        var iMonthNo = parseInt(completedEndDate.getMonth()) + 1;
+
+                        var comStartMin = "";
+                        var comStartHour = "";
+                        var comStartSec = "";
+                        if (completedStartDate.getMinutes() < 10) {
+                            comStartMin = "0" + completedStartDate.getMinutes();
+                        }
+                        else {
+                            comStartMin = completedStartDate.getMinutes();
+                        }
+                        if (completedStartDate.getHours() < 10) {
+                            comStartHour = "0" + completedStartDate.getHours();
+                        }
+                        else {
+                            comStartHour = completedStartDate.getHours();
+                        }
+                        if (completedStartDate.getSeconds() < 10) {
+                            comStartSec = "0" + completedStartDate.getSeconds();
+                        }
+                        else {
+                            comStartSec = completedStartDate.getSeconds();
+                        }
+
+                        var sStartTime = comStartHour + ":" + comStartMin + ":" + comStartSec;
+
+                        //   alert(completedStartDate);
+                        if (completedEndDate.getDate() == 1 && iMonthNo == 1 && completedEndDate.getFullYear()) {
+                            html += '<td></td>';
+                        }
+                        else {
+                            html += '<td>' + completedEndDate.getDate() + '/' + iMonthNo + '/' + completedEndDate.getFullYear() + ' ' + sStartTime + '</td>';
+                        }
+
+                    
+                    //   html += '<td>' + item.ExitTime + '</td>';
                     html += '<td>';
-                    html += '<a href="ResidentVehcile/VehicleLogDetails/' + item.Id+'">Detail</a>';
+                    html += '<a href="ResidentVehcile/VehicleLogDetails/' + item.Id + '">Detail</a>';
                     html += '</td>';
 
                     html += '<td>';
-                    html += '<a onclick="LoadVehicleData(\'' + item.VehicleNo + '\')" data-toggle="modal" data-target="#modal-xl" href="~/ResidentVehcile/VehicleLogDetails/' + item.VehicleNo + '">' + item.VehicleStatus+'</a>';
-                    html+='</td > ';
+                    html += '<a onclick="LoadVehicleData(\'' + item.VehicleNo + '\')" data-toggle="modal" data-target="#modal-xl" href="~/ResidentVehcile/VehicleLogDetails/' + item.VehicleNo + '">' + item.VehicleStatus + '</a>';
+                    html += '</td > ';
                     html += '</tr>';
                     Counter++;
                 });
@@ -588,11 +588,11 @@
                     "info": true,
                     "autoWidth": false,
                     "responsive": true,
+                    "pageLength": 50
 
                 });
             }
         });
-
 
     }
     function SaveBlackListVehicle() {

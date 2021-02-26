@@ -41,7 +41,9 @@
     <!-- Google Font: Source Sans Pro -->
 
     <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/3/jquery.inputmask.bundle.js"></script>
+    <script src="~/plugins/summernote/summernote-bs4.min.js"></script>
 
+    <script src="~/dist/ckeditor.js"></script>
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.6.2/css/buttons.dataTables.min.css">
     <link href="http://code.jquery.com/ui/1.9.2/themes/smoothness/jquery-ui.css" rel="stylesheet" />
@@ -52,7 +54,7 @@
             height: 100%;
             position: fixed;
             z-index: 9999;
-            background: url("dist/img/loading.gif") no-repeat center center rgba(0,0,0,0.25)
+            background: url("../dist/img/loading.gif") no-repeat center center rgba(0,0,0,0.25)
         }
 
         label.error {
@@ -69,9 +71,7 @@
         }
     </style>
 
-    <script src="~/plugins/summernote/summernote-bs4.min.js"></script>
 
-    <script src="~/dist/ckeditor.js"></script>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
     <div id="load"></div>
@@ -92,7 +92,7 @@
                 <span class="brand-text font-weight-light">@Session["WebTitle"]</span>
             </a>
             <!-- Sidebar -->
-            <div class="sidebar">
+            <div class="sidebar" id="divSideMenu">
                 <!-- Sidebar user panel (optional) -->
                 <div class="user-panel mt-3 pb-3 mb-3 d-flex">
                     <div class="image">
@@ -145,8 +145,8 @@
                                                 {
                                                     if (drSecurityForms["FormName"].ToString() == ViewData["leftmenu"].ToString())
                                                     {
-                                                        <li class="nav-item">
-                                                            <a href="~/@drSecurityForms["FormName"]" class="nav-link active">
+                                                        <li class="nav-item" id="@drSecurityForms["FormName"].ToString()">
+                                                            <a href="~/@drSecurityForms["FormName"]" class="nav-link active pre-scrollable">
                                                                 <i class="far fa-circle nav-icon"></i>
                                                                 <p>@drSecurityForms["FormTitle"]</p>
                                                             </a>
@@ -154,7 +154,7 @@
                                                     }
                                                     else
                                                     {
-                                                        <li class="nav-item">
+                                                        <li class="nav-item" id="@drSecurityForms["FormName"].ToString()">
                                                             <a href="~/@drSecurityForms["FormName"]" class="nav-link">
                                                                 <i class="far fa-circle nav-icon"></i>
                                                                 <p>@drSecurityForms["FormTitle"]</p>
@@ -181,7 +181,7 @@
                                             {
                                                 if (Convert.ToInt32(drSecurityForms["ModuleId"].ToString()) == Convert.ToInt32(drSecurityModule["Id"].ToString()))
                                                 {
-                                                    <li class="nav-item">
+                                                    <li class="nav-item" id="@drSecurityForms["FormName"].ToString()">
                                                         <a href="~/@drSecurityForms["FormName"]" class="nav-link">
                                                             <i class="far fa-circle nav-icon"></i>
                                                             <p>@drSecurityForms["FormTitle"]</p>
@@ -216,6 +216,20 @@
 
 
         <!-- page script -->
+       <script>
 
+           $(document).ready(function () {
+
+               $(".sidebar").scroll(function () {
+                   alert("test");
+               });
+            
+              // $('#divSideMenu').animate({
+              //     
+              //     scrollTop: $("#ResidentVehcile").offset().top
+              /// }, 2000);
+           })
+
+       </script>
 </body>
 </html>

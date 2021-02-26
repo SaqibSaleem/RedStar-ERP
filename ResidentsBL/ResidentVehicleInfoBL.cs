@@ -427,7 +427,7 @@ namespace ResidentsBL
             int rowAffected = 0;
             try
             {
-                
+
                 connection();
                 con.Open();
                 DynamicParameters parameters = new DynamicParameters();
@@ -448,6 +448,30 @@ namespace ResidentsBL
             }
             return rowAffected;
         }
+
+        public int DeleteResidentVehicle(ResidentVechileEntryBO pObjResidentVechileEntryBO)
+        {
+            int rowAffected = 0;
+            try
+            {
+
+                connection();
+                con.Open();
+                DynamicParameters parameters = new DynamicParameters();
+                parameters.Add("@Id", pObjResidentVechileEntryBO.Id);
+                rowAffected = con.Execute("usp_delete_resident_vehicle", parameters, commandType: CommandType.StoredProcedure);
+                // con.Execute("usp_sec_insert_zone", pObjSecZoneBO, commandType: CommandType.StoredProcedure);
+                con.Close();
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+            return rowAffected;
+        }
+
+
         // Load BlackListed Vehicles
         public List<VehicleBlackList> GetAllVehicleBlackList(VehicleBlackList objVehicleBlackList)
         {
@@ -535,6 +559,28 @@ namespace ResidentsBL
             }
             catch (Exception)
             {
+                throw;
+            }
+        }
+        public List<ResidentVechileEntryBO> GetResidentVechileInOutLog(int StartIndex,int EndIndex)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@StartIndex", StartIndex);
+                parameter.Add("@TotalRecord", EndIndex);
+               
+
+                IList<ResidentVechileEntryBO> EmpList = SqlMapper.Query<ResidentVechileEntryBO>(
+                                  con, "usp_load_resident_vehicle_inout_log_paging", parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return EmpList.ToList();
+            }
+            catch (Exception)
+            {
+                con.Close();
                 throw;
             }
         }

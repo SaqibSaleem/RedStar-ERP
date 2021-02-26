@@ -538,5 +538,31 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             return RedirectToAction("Index", "ResidentRegister");
 
         }
+
+        public ActionResult DeleteResidentVehicleById(FormCollection collection)
+        {
+            List<ResidentVechileEntryBO> lst = new List<ResidentVechileEntryBO>();
+            ResidentVechileEntryBO objResidentVechileEntryBO = new ResidentVechileEntryBO();
+            objResidentVechileEntryBO.Id =Convert.ToInt32(collection["Id"]);
+            ResidentVehicleInfoBL objResidentVehicleInfoBL = new ResidentVehicleInfoBL();
+           int AffectedRow= objResidentVehicleInfoBL.DeleteResidentVehicle(objResidentVechileEntryBO);
+            if(AffectedRow>0)
+            {
+                lst.Add(new ResidentVechileEntryBO
+                {
+                    Id = 1
+                });
+            }
+            else
+            {
+                lst.Add(new ResidentVechileEntryBO
+                {
+                    Id = 0
+                });
+            }
+            return Json(lst, JsonRequestBehavior.AllowGet);
+
+
+        }
     }
 }

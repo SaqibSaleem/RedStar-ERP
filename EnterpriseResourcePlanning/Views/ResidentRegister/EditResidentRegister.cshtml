@@ -209,7 +209,7 @@
                                                                 <option selected value="3">Locked</option>
                                                             }
                                                         </select>
-                                                       
+
 
 
                                                     </div>
@@ -219,7 +219,7 @@
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    @if (drResidentRegister["ResidentDocType"] == DBNull.Value || drResidentRegister["ResidentDocType"].ToString()== "NoUpdate")
+                                                    @if (drResidentRegister["ResidentDocType"] == DBNull.Value || drResidentRegister["ResidentDocType"].ToString() == "NoUpdate")
                                                     {
                                                         <img src="~/dist/img/NoImage.jpg" width="75" height="75" />
                                                     }
@@ -231,7 +231,7 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    @if (drResidentRegister["TanentAgreement"] == DBNull.Value || drResidentRegister["TanentAgreement"].ToString()== "NoUpdate")
+                                                    @if (drResidentRegister["TanentAgreement"] == DBNull.Value || drResidentRegister["TanentAgreement"].ToString() == "NoUpdate")
                                                     {
                                                         <img src="~/dist/img/NoImage.jpg" width="75" height="75" />
                                                     }
@@ -287,7 +287,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                     
+
                                         <div class="row">
                                             <div class="col-12">
                                                 <div class="card">
@@ -337,7 +337,7 @@
                                                                         </td>
                                                                         <td><input class="form-control" type="text" name="txtStickerNo[]" id="txtStickerNo" value="@drResidentVehicle["StickerNo"]" /></td>
                                                                         <td>
-                                                                            <button id="btnRemoveVehcileType" type="button" class="btn  btn-danger" onclick="RemoveVehcileRow(@VehicleCounter)">Remove</button>
+                                                                            <button id="btnRemoveVehcileType" type="button" class="btn  btn-danger" onclick="RemoveVehcileRow(@VehicleCounter,@drResidentVehicle["Id"].ToString())">Remove</button>
                                                                             <input type="hidden" name="txtResidentVehicleId[]" id="txtResidentVehicleId" value="@drResidentVehicle["Id"]" />
                                                                         </td>
                                                                     </tr>
@@ -362,13 +362,70 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
 
+                                                    <label>Employeement Type</label>
+
+                                                    <select class="form-control" name="cmbEmployeementType" id="cmbEmployeementType">
+                                                        <option value="-1">Select Employeement Type</option>
+                                                        @if (dtEmployeementType.Rows.Count > 0)
+                                                        {
+                                                            foreach (System.Data.DataRow dr in dtEmployeementType.Rows)
+                                                            {
+                                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                            }
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="EmployeementTypeName" id="EmployeementTypeName" />
+                                                    <span style="color:red" id="msgEmployeementType"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Name</label>
+                                                    <input type="text" class="form-control" id="txtDomesticStaffName" name="txtDomesticStaffName" placeholder="Name">
+                                                    <span style="color:red" id="msgName"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>CNIC</label>
+                                                    <input type="text" class="form-control" id="txtDomesticStaffNameCNIC" name="txtDomesticStaffNameCNIC" placeholder="CNIC" data-inputmask="'mask': '99999-9999999-9'">
+                                                    <span style="color:red" id="msgCNIC"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Security Pass Number</label>
+                                                    <input type="text" class="form-control" id="txtDomesticStaffSecPassNo" name="txtDomesticStaffSecPassNo" placeholder="Security Pass No">
+                                                    <span style="color:red" id="msgSecPassNo"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>Security Pass Expiry</label>
+                                                    <input type="date" class="form-control" id="txtDomesticStaffSecExpiry" name="txtDomesticStaffSecExpiry" placeholder="Security Pass No">
+                                                    <input type="date" class="form-control" id="CurrentDate" name="CurrentDate">
+                                                    <span style="color:red" id="msgPassExpDate"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label>&nbsp;</label>
+                                                    <button type="button" class="form-control btn btn-primary" id="btnAddDomesticStaff">Add </button>
+                                                </div>
+                                            </div>
+
+                                        </div>
                                         <!--<div class="row">
-        <div class="col-md-3">
-            <label>Employeement Type</label>
-            <div class="col-sm-10">
-                <select class="form-control" name="cmbEmployeementType" id="cmbEmployeementType">
-                    <option value="-1">Select Employeement Type</option>-->
+    <div class="col-md-3">
+        <label>Employeement Type</label>
+        <div class="col-sm-10">
+            <select class="form-control" name="cmbEmployeementType" id="cmbEmployeementType">
+                <option value="-1">Select Employeement Type</option>-->
                                         @*@foreach (System.Data.DataRow drStaff in (dtEmployeementType as System.Data.DataTable).Rows)
         {
             if (dtDomesticStaff.Rows[0]["EmployeementTypeId"].ToString() == drStaff["Id"].ToString())
@@ -482,6 +539,7 @@
                                                                     <td><input class="form-control" type="text" name="txtStaffCardNo[]" id="txtStaffCardNo" value="@drResidentStaff["SecCardNo"]" /></td>
                                                                     <td><input class="form-control" type="date" name="txtStaffCardExpiry[]" id="txtStaffCardExpiry" value="@Convert.ToDateTime(drResidentStaff["CardExpiryDate"]).ToString("yyyy-MM-dd")" /></td>
                                                                     <td>
+                                                                        <button id="btnRemoveD" type="button" class="btn  btn-danger" onclick="RemoveVehcileRow(@VehicleCounter,0)">Remove</button>
                                                                         <input type="hidden" name="txtResidentStaffId[]" id="txtResidentStaffId" value="@drResidentStaff["Id"]" />
                                                                     </td>
                                                                 </tr>
@@ -567,9 +625,10 @@
         }).change();
         $("#cmbVehicleTypeMain").change(function () {
             $("#VehicleTextTypeNameMain").val($("#cmbVehicleTypeMain option:selected").text());
+           // alert($("#VehicleTextTypeNameMain").val());
         }).change();
 
-
+    
         $("#chkOwnerAsResident").click(function () {
 
             //alert($("#cmbEmployeementType").val());
@@ -657,9 +716,9 @@
                
                 var sVehcTypeHtml = '<tr id="tr' + RowVehicleId + '">';
                 sVehcTypeHtml += '<td>' + VechileTypeCounter + '</td>';
-                sVehcTypeHtml += '<td> <input type="hidden" value="0" name="txtResidentVehicleId[]" id="txtResidentVehicleId"><input type="hidden" name="txttbVehicleId[]" value=' + $("#cmbVehicleTypeMain").val() + '><input type="hidden" name="VehicleTypeName[]" value=' + $("#VehicleTypeNameMain").val() + '>' + $("#VehicleTextTypeNameMain").val() + '</td>';
+                sVehcTypeHtml += '<td> <input type="hidden" value="0" name="txtResidentVehicleId[]" id="txtResidentVehicleId"><input type="hidden" name="txttbVehicleId[]" value=' + $("#cmbVehicleTypeMain").val() + '><input type="hidden" name="VehicleTypeName[]" value=' + $("#VehicleTextTypeNameMain").val() + '>' + $("#VehicleTextTypeNameMain").val() + '</td>';
                 sVehcTypeHtml += '<td><input type="hidden" name="txtStickerNo[]" value=' + $("#SecurityStickerNbr").val() + '>' + $("#SecurityStickerNbr").val() + '</td>';
-                sVehcTypeHtml += '<td><button id="btnRemoveVehcileType" type="button" class="btn  btn-danger"  onclick="RemoveVehcileRow(' + RowVehicleId + ')">Remove</button></td>';
+                sVehcTypeHtml += '<td><button id="btnRemoveVehcileType" type="button" class="btn  btn-danger"  onclick="RemoveVehcileRow(' + RowVehicleId + ',0)">Remove</button></td>';
                
                 sVehcTypeHtml += '</tr>';
                 $("#tbvehicleinfodetail").append(sVehcTypeHtml);
@@ -1112,8 +1171,29 @@
         //   || (Number(value) >= Number(params));
 
     }
-    function RemoveVehcileRow(RemoveRowId) {
-        var sRowId = "#tr" + RemoveRowId;
-        $(sRowId).remove();
+    function RemoveVehcileRow(RemoveRowId, RecordId) {
+        var result = confirm("Are you sure want to delete?");
+        if (result) {
+
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: '/ResidentRegister/DeleteResidentVehicleById',
+                data: {
+                    Id: RecordId
+                },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+                        var sRowId = "#tr" + RemoveRowId;
+                        $(sRowId).remove();
+                        //alert(item.Id);
+                    });
+
+                }
+            });
+           
+           
+        }
+        
     }
 </script>

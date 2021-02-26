@@ -1,4 +1,5 @@
-﻿<div class="content-wrapper">
+﻿
+<div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
         <div class="container-fluid">
@@ -54,6 +55,7 @@
                                         <tr>
                                             <th>Sr #</th>
                                             <th>Resident No</th>
+                                            <th>Entry Date</th>
                                             <th>Vehicle No</th>
                                             <th>Vehicle Type</th>
                                             <th>Manage</th>
@@ -91,15 +93,56 @@
                 success: function (response) {
                     var html = '';
                     var Counter = 1;
+                    $("#load").removeClass("loading");
                     $.each(response, function (key, item) {
 
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
                         html += '<td>' + item.ResidentNo + '</td>';
+
+                        var completedStartDate = new Date(parseInt(item.EntryDateTime.replace("/Date(", "").replace(")/")));
+                        var iMonthNo = parseInt(completedStartDate.getMonth()) + 1;
+
+                        var comStartMin = "";
+                        var comStartHour = "";
+                        var comStartSec = "";
+                        if (completedStartDate.getMinutes() < 10) {
+                            comStartMin = "0" + completedStartDate.getMinutes();
+                        }
+                        else {
+                            comStartMin = completedStartDate.getMinutes();
+                        }
+                        if (completedStartDate.getHours() < 10) {
+                            comStartHour = "0" + completedStartDate.getHours();
+                        }
+                        else {
+                            comStartHour = completedStartDate.getHours();
+                        }
+                        if (completedStartDate.getSeconds() < 10) {
+                            comStartSec = "0" + completedStartDate.getSeconds();
+                        }
+                        else {
+                            comStartSec = completedStartDate.getSeconds();
+                        }
+
+                        var sStartTime = comStartHour + ":" + comStartMin + ":" + comStartSec;
+
+
+                        //   alert(completedStartDate);
+                        if (completedStartDate.getDate() == 1 && iMonthNo == 1 && completedStartDate.getFullYear()) {
+                            html += '<td></td>';
+                        }
+                        else {
+                            html += '<td>' + completedStartDate.getDate() + '/' + iMonthNo + '/' + completedStartDate.getFullYear() + ' ' + sStartTime + '</td>';
+                        }
+
+
+
+
                         html += '<td>' + item.VehicleNo + '</td>';
                         html += '<td>' + item.VehicleTypeName + '</td>';
 
-                       
+
                         html += '<td>';
                         html += '<a href="VehicleLogDetails/' + item.Id+'">Detail</a>';
                         html += '</td>';
@@ -122,7 +165,7 @@
                         "info": true,
                         "autoWidth": false,
                         "responsive": true,
-
+                        "pageLength": 50
                     });
                 }
             });
@@ -176,13 +219,10 @@
         });
     }
     $(document).ready(function () {
+        $("#load").addClass("loading");
 
-        $body = $("body");
         LoadData();
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
-        });
+
 
 
     });

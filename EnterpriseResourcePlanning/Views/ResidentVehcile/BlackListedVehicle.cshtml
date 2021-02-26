@@ -144,6 +144,7 @@
                 url: '/ResidentVehcile/GetAllVehicleBlackList',
                 data: $(this).serialize(),
                 success: function (response) {
+                    $("#load").removeClass("loading");
                     var html = '';
                     var Counter = 1;
                     $('#example2').dataTable().fnClearTable();
@@ -180,7 +181,7 @@
                         "info": true,
                         "autoWidth": false,
                         "responsive": true,
-
+                        "pageLength": 50
                     });
                 }
             });
@@ -273,6 +274,7 @@
             contentType: "application/json;charset=utf-8",
             dataType: "json",
             success: function (response) {
+               
                 $.each(response, function (key, item) {
                     $("#hdId").val(item.Id);
                     $("#txtCode").val(item.Code);
@@ -293,12 +295,9 @@
         });
     }
     $(document).ready(function () {
-        $body = $("body");
+        $("#load").addClass("loading");
         LoadData();
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
-        });
+        
        
 
     });

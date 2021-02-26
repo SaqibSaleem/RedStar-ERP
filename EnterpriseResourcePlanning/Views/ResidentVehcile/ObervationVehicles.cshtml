@@ -198,7 +198,7 @@
         //       formData.append("Status", $("input[name='Status']:checked").val());
     }
     function LoadData() {
-        
+        $("#load").addClass("loading");
             $.ajax({
                 type: "GET",
                 url: '/ResidentVehcile/GetAllVehicleUnderObervation',
@@ -206,6 +206,7 @@
                 success: function (response) {
                     var html = '';
                     var Counter = 1;
+                    $("#load").removeClass("loading");
                     $('#example2').dataTable().fnClearTable();
                     $('#example2').dataTable().fnDestroy();
                     $.each(response, function (key, item) {
@@ -243,7 +244,7 @@
                         "info": true,
                         "autoWidth": false,
                         "responsive": true,
-
+                        "pageLength": 50
                     });
                 }
             });
