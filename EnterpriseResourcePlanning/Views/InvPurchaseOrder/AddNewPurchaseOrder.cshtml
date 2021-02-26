@@ -6,6 +6,7 @@
         System.Data.DataTable dtDiscount = dsPurchaseOrderLookUp.Tables[1];
         System.Data.DataTable dtFinanicialYear = dsPurchaseOrderLookUp.Tables[2];
         System.Data.DataTable dtItem = dsPurchaseOrderLookUp.Tables[3];
+        System.Data.DataTable dtComputerNo = dsPurchaseOrderLookUp.Tables[4];
         <!-- Content Header (Page header) -->
         <section class="content-header">
             <div class="container-fluid">
@@ -50,6 +51,15 @@
                                     <!-- form start -->
 
                                 <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label>Computer Number</label>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            @dtComputerNo.Rows[0][0].ToString()
+                                        </div>
+                                    </div>
                                     <div class="row">
                                         <div class="col-md-4">
                                             <div class="form-group">

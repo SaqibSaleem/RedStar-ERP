@@ -546,6 +546,7 @@
     <Content Include="Views\ResidentVehcile\VehiclesNotExit.cshtml" />
     <Content Include="Views\ResidentVehcile\VehicleInOutLog.cshtml" />
     <Content Include="Views\GRNOrder\EditGRNOrder.cshtml" />
+    <Content Include="Views\InvPurchaseOrder\EditPurchaseOrder.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
