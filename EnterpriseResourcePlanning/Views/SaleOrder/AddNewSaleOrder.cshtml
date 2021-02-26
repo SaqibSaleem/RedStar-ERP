@@ -1,9 +1,10 @@
 ﻿<div class="content-wrapper">
     @if (ViewData["SaleOrderInfo"] != null)
     {
-        System.Data.DataSet dsGRNOrderLookUp = ViewData["SaleOrderInfo"] as System.Data.DataSet;
-        System.Data.DataTable dtCustomer = dsGRNOrderLookUp.Tables[0];
-        System.Data.DataTable dtItem = dsGRNOrderLookUp.Tables[1];
+        System.Data.DataSet dsSaleOrderInfoLookUp = ViewData["SaleOrderInfo"] as System.Data.DataSet;
+        System.Data.DataTable dtCustomer = dsSaleOrderInfoLookUp.Tables[0];
+        System.Data.DataTable dtItem = dsSaleOrderInfoLookUp.Tables[1];
+        System.Data.DataTable dtComputerNo = dsSaleOrderInfoLookUp.Tables[2];
         <!-- Content Header (Page header) -->
         <section class="content-header">
             <div class="container-fluid">
@@ -50,6 +51,15 @@
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-md-4">
+                                            <label>Computer Number</label>
+
+                                        </div>
+                                        <div class="col-md-4">
+                                            @dtComputerNo.Rows[0][0].ToString()
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Order Date<span style="color:red">*</span></label>
                                                 <input type="hidden" class="form-control" id="hdId" name="hdId">
@@ -92,14 +102,11 @@
                                         <div class="col-md-12">
                                             <div class="form-group">
                                                 <label>Note</label>
-                                                <textarea rows="3"  class="form-control" id="Note" name="Note" placeholder="Some Notes"></textarea>
+                                                <textarea rows="3" class="form-control" id="Note" name="Note" placeholder="Some Notes"></textarea>
                                             </div>
 
                                         </div>
                                         <!-- /.col -->
-                                      
-                                        
-
                                         <!-- /.col -->
                                     </div>
 

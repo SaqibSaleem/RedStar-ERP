@@ -199,6 +199,18 @@ namespace InventoryBL
             }
             return lst;
         }
+        public DataSet LoadPSaleOrderLookupForEdit(SaleOrderBO objSaleOrderBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_sale_order_lookup_load_for_edit";
+            sqlCmd.Parameters.AddWithValue("@Id", objSaleOrderBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
 
     }
 }
