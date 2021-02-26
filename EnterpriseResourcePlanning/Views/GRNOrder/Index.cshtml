@@ -68,6 +68,8 @@
                                         <thead>
                                             <tr>
                                                 <th>Sr #</th>
+                                                <th>Comp No</th>
+                                                <th>Order No</th>
                                                 <th>Purchase Order No</th>
                                                 <th>Vendor</th>
                                                 <th>Status</th>
@@ -122,6 +124,8 @@
 
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
+                        html += '<td>' + item.Id + '</td>';
+                        html += '<td>' + item.BillNo + '</td>';
                         html += '<td>' + item.PurchaseOrderNo + '</td>';
                         html += '<td>' + item.VendorName + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
@@ -133,6 +137,7 @@
                         html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
                                 </text>
                         }
+                        html += ' <a href="GRNOrder/EditGRNOrder/' + item.Id + '")>Edit</a>';
                         html += ' <a href="GRNOrder/PrintGRNOrderDetails/' + item.Id + '">Print</a>';
                         html += '</td>';
                             Counter++;

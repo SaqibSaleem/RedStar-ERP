@@ -68,6 +68,7 @@
                                         <thead>
                                             <tr>
                                                 <th>Sr #</th>
+                                                <th>Comp No</th>
                                                 <th>Bill No</th>
                                                 <th>Customer Name</th>
                                                 <th>Status</th>
@@ -122,6 +123,7 @@
 
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
+                        html += '<td>' + item.Id + '</td>';
                         html += '<td>' + item.BillNo + '</td>';
                         html += '<td>' + item.CustomerName + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
@@ -134,6 +136,7 @@
                                 </text>
                         }*@
                         html += ' <a href="SaleOrder/PrintSaleOrderDetails/' + item.Id + '">Print</a>';
+                        html += ' <a href="SaleOrder/EditSaleOrder/' + item.Id + '">Print</a>';
                         html += '</td>';
                             Counter++;
                         });

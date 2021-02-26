@@ -6,6 +6,8 @@
         System.Data.DataTable dtPurchaseOrder = dsGRNOrderLookUp.Tables[1];
         System.Data.DataTable dtItem = dsGRNOrderLookUp.Tables[2];
         System.Data.DataTable dtDemand = dsGRNOrderLookUp.Tables[3];
+        System.Data.DataTable dtWarehouse= dsGRNOrderLookUp.Tables[4];
+        System.Data.DataTable dtComputerNo = dsGRNOrderLookUp.Tables[5];
         <!-- Content Header (Page header) -->
         <section class="content-header">
             <div class="container-fluid">
@@ -50,6 +52,15 @@
                                     <!-- form start -->
 
                                 <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <label>Computer Number</label>
+                                            
+                                        </div>
+                                        <div class="col-md-4">
+                                            @dtComputerNo.Rows[0][0].ToString()
+                                        </div>
+                                    </div>
                                     <div class="row">
                                         <div class="col-md-4">
                                             <label>Purchase Order</label>
@@ -157,7 +168,25 @@
                                                 </select>
                                             </div>
                                         </div>
+                                        <div class="col-md-4">
+                                            <label>Warehouse</label>
+                                            <div class="col-sm-10">
+                                                <select name="cmbWareHouse" id="cmbWareHouse" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="">Select Warehouse</option>
 
+
+                                                    @if (dtWarehouse.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtWarehouse.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="Warehouse" id="Warehouse" />
+                                            </div>
+                                        </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
@@ -484,6 +513,10 @@
         }).change();
         $("#DemandNoteId").change(function () {
             $("#DemandNoteNo").val($("#DemandNoteId option:selected").text());
+        }).change();
+        $("#cmbWareHouse").change(function ()
+        {
+            $("#Warehouse").val($("#cmbWareHouse option:selected"));
         }).change();
 
         $("#cmbItem").change(function () {

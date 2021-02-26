@@ -545,6 +545,7 @@
     <Content Include="Views\ResidentVehcile\ObervationVehicles.cshtml" />
     <Content Include="Views\ResidentVehcile\VehiclesNotExit.cshtml" />
     <Content Include="Views\ResidentVehcile\VehicleInOutLog.cshtml" />
+    <Content Include="Views\GRNOrder\EditGRNOrder.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

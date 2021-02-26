@@ -8,7 +8,7 @@ namespace InventoryBO
     public class GRNOrderBO
     {
         public int Id { set; get; }
-        public DateTime OrderDate { get; set; }
+        public DateTime? OrderDate { get; set; }
         public int VendorId { get; set; }
         public string VendorName { get; set; }
         public string BillNo { get; set; }
@@ -38,5 +38,8 @@ namespace InventoryBO
         public string ModeOfPayment { set; get; }
         public int DemandNoteId { get; set; }
         public string DemandNoteNo { get; set; }
+
+        public int WareHoueId { get; set; }
+        public string WareHouseName { get; set; }
     }
 }

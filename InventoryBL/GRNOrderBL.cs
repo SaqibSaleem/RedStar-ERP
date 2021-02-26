@@ -51,6 +51,18 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public DataSet LoadGRNOrderLookupForEdit(GRNOrderBO objGRNOrderBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_grn_order_lookup_load_for_edit";
+            sqlCmd.Parameters.AddWithValue("@Id", objGRNOrderBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
         public List<GRNOrderBO> SaveGRNOrderDetail(GRNOrderBO objGRNOrderBO, DataTable dtGRNOrderDetail)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -79,6 +91,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@Note", objGRNOrderBO.Note);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@typeGRNOrderDetail", dtGRNOrderDetail);
+            sqlCmd.Parameters.AddWithValue("@WareHouseId", objGRNOrderBO.WareHoueId);
+            sqlCmd.Parameters.AddWithValue("@WareHouseName", objGRNOrderBO.WareHouseName);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<GRNOrderBO> lst = new List<GRNOrderBO>();
             objMSSQLDBHandler.Close();
@@ -94,6 +108,43 @@ namespace InventoryBL
                 }
 
             }
+            return lst;
+        }
+        public List<GRNOrderBO> UpdateGRNOrderDetail(GRNOrderBO objGRNOrderBO, DataTable dtGRNOrderDetail)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_grn_order_update";
+            
+            sqlCmd.Parameters.AddWithValue("@Id", objGRNOrderBO.Id);
+            sqlCmd.Parameters.AddWithValue("@OrderDate", objGRNOrderBO.OrderDate);
+            sqlCmd.Parameters.AddWithValue("@VendorId", objGRNOrderBO.VendorId);
+            sqlCmd.Parameters.AddWithValue("@VendorName", objGRNOrderBO.VendorName);
+            sqlCmd.Parameters.AddWithValue("@PurchaseOrderId", objGRNOrderBO.PurchaseOrderId);
+            sqlCmd.Parameters.AddWithValue("@PurchaseOrderNo", objGRNOrderBO.PurchaseOrderNo);
+            sqlCmd.Parameters.AddWithValue("@BillNo", objGRNOrderBO.BillNo);
+            sqlCmd.Parameters.AddWithValue("@YearNo", objGRNOrderBO.YearNo);
+            sqlCmd.Parameters.AddWithValue("@MonthNo", objGRNOrderBO.MonthNo);
+            sqlCmd.Parameters.AddWithValue("@FinancialYearId", objGRNOrderBO.FinancialYearId);
+            sqlCmd.Parameters.AddWithValue("@FinanicialYearNo", objGRNOrderBO.FinanicialYearNo);
+            sqlCmd.Parameters.AddWithValue("@Status", objGRNOrderBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", objGRNOrderBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", objGRNOrderBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@DemandNoteId", objGRNOrderBO.DemandNoteId);
+            sqlCmd.Parameters.AddWithValue("@DemandNoteNo", objGRNOrderBO.DemandNoteNo);
+            sqlCmd.Parameters.AddWithValue("@ReferenceNo", objGRNOrderBO.ReferenceNo);
+            sqlCmd.Parameters.AddWithValue("@ModeOfPayment", objGRNOrderBO.ModeOfPayment);
+            sqlCmd.Parameters.AddWithValue("@Note", objGRNOrderBO.Note);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@typeGRNOrderDetail", dtGRNOrderDetail);
+            sqlCmd.Parameters.AddWithValue("@WareHouseId", objGRNOrderBO.WareHoueId);
+            sqlCmd.Parameters.AddWithValue("@WareHouseName", objGRNOrderBO.WareHouseName);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<GRNOrderBO> lst = new List<GRNOrderBO>();
+            objMSSQLDBHandler.Close();
+            
             return lst;
         }
         public DataSet PrintGRNOrderDetails(GRNOrderBO objGRNOrderBOBO)

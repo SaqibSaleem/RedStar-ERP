@@ -79,6 +79,37 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             ViewData["GRNOrderInfo"] = dsGRNOrder;
             return View();
         }
+        public ActionResult EditGRNOrder(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10088;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            GRNOrderBO objGRNOrderBO = new GRNOrderBO();
+            objGRNOrderBO.Id = Convert.ToInt32(id);
+            // GRN Order LookUp
+            GRNOrderBL objGRNOrderBL = new GRNOrderBL();
+            DataSet dsGRNOrder = objGRNOrderBL.LoadGRNOrderLookupForEdit(objGRNOrderBO);
+            ViewData["GRNOrderInfo"] = dsGRNOrder;
+            return View();
+        }
         public ActionResult SaveGRNOrderDetail(FormCollection collection)
         {
             GRNOrderBO GRNOrderBO = new GRNOrderBO();
@@ -117,6 +148,19 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             GRNOrderBO.DemandNoteNo = collection["DemandNoteNo"];
             GRNOrderBO.DemandNoteId = Convert.ToInt32(collection["DemandNoteId"]);
             }
+
+
+            if (collection["cmbWareHouse"] == null || collection["cmbWareHouse"] == "")
+            {
+                GRNOrderBO.WareHouseName = "";
+                GRNOrderBO.WareHoueId = 0;
+            }
+            else
+            {
+                GRNOrderBO.WareHouseName = collection["Warehouse"];
+                GRNOrderBO.WareHoueId = Convert.ToInt32(collection["cmbWareHouse"]);
+            }
+
             GRNOrderBO.Note = collection["Note"];
             GRNOrderBO.ModeOfPayment = collection["ModeOfPayment"];
             GRNOrderBO.ReferenceNo = collection["ReferenceNo"];
@@ -184,6 +228,130 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             }
             GRNOrderBL objGRNOrderBL = new GRNOrderBL();
             objGRNOrderBL.SaveGRNOrderDetail(GRNOrderBO, dtGRNOrderDetail);
+            return RedirectToAction("Index", "GRNOrder");
+        }
+        public ActionResult UpdateGRNOrderDetail(FormCollection collection)
+        {
+            GRNOrderBO GRNOrderBO = new GRNOrderBO();
+            GRNOrderBO.Id= Convert.ToInt32(collection["hdOrderId"]);
+            GRNOrderBO.OrderDate = Convert.ToDateTime(collection["OrderDate"]); //1
+            if (collection["VendorId"] == null)
+            {
+                GRNOrderBO.VendorId = 0;
+                GRNOrderBO.VendorName = "";
+            }
+            else
+            {
+                GRNOrderBO.VendorId = Convert.ToInt32(collection["VendorId"]); //2
+                GRNOrderBO.VendorName = collection["VendorName"]; //3
+            }
+            GRNOrderBO.PurchaseOrderNo = collection["PurchaseOrderNo"]; //3
+            if (collection["PurchaseOrderId"] == null || collection["PurchaseOrderId"] == "")
+            {
+                GRNOrderBO.PurchaseOrderId = 0;
+            }
+            else
+            {
+                GRNOrderBO.PurchaseOrderId = Convert.ToInt32(collection["PurchaseOrderId"]); //2
+            }
+
+            GRNOrderBO.BillNo = collection["BillNo"]; //4
+            GRNOrderBO.YearNo = Convert.ToDateTime(collection["OrderDate"]).Year;
+            GRNOrderBO.MonthNo = Convert.ToDateTime(collection["OrderDate"]).Month;
+            GRNOrderBO.FinancialYearId = 1;
+            GRNOrderBO.FinanicialYearNo = 2021;
+            if (collection["DemandNoteId"] == null || collection["DemandNoteId"] == "")
+            {
+                GRNOrderBO.DemandNoteNo = "";
+                GRNOrderBO.DemandNoteId = 0;
+            }
+            else
+            {
+                GRNOrderBO.DemandNoteNo = collection["DemandNoteNo"];
+                GRNOrderBO.DemandNoteId = Convert.ToInt32(collection["DemandNoteId"]);
+            }
+
+
+            if (collection["cmbWareHouse"] == null || collection["cmbWareHouse"] == "")
+            {
+                GRNOrderBO.WareHouseName = "";
+                GRNOrderBO.WareHoueId = 0;
+            }
+            else
+            {
+                GRNOrderBO.WareHouseName = collection["Warehouse"];
+                GRNOrderBO.WareHoueId = Convert.ToInt32(collection["cmbWareHouse"]);
+            }
+
+            GRNOrderBO.Note = collection["Note"];
+            GRNOrderBO.ModeOfPayment = collection["ModeOfPayment"];
+            GRNOrderBO.ReferenceNo = collection["ReferenceNo"];
+            if (collection["Status"] == null)
+            {
+                GRNOrderBO.Status = 0;
+            }
+            else if (collection["Status"].ToString() == "on")
+            {
+                GRNOrderBO.Status = 1;
+            }
+            GRNOrderBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            GRNOrderBO.CreatedDate = System.DateTime.Now;
+            GRNOrderBL GRNOrderBL = new GRNOrderBL();
+
+            DataTable dtGRNOrderDetail = new DataTable();
+            dtGRNOrderDetail.Columns.Add("GRNDetailId", typeof(int));
+            dtGRNOrderDetail.Columns.Add("ItemId", typeof(int));
+            dtGRNOrderDetail.Columns.Add("Quantity", typeof(double));
+            dtGRNOrderDetail.Columns.Add("Price", typeof(double));
+            dtGRNOrderDetail.Columns.Add("TotalPrice", typeof(double));
+            dtGRNOrderDetail.Columns.Add("Discount", typeof(double));
+            dtGRNOrderDetail.Columns.Add("TotalAmount", typeof(int));
+            dtGRNOrderDetail.Columns.Add("NetAmount", typeof(int));
+            if (collection["txtdItemId[]"] != null)
+            {
+                string[] arrGRNDetailId = collection["hdDetailId[]"].Split(',');
+                string[] arrItemId = collection["txtdItemId[]"].Split(',');
+
+                string[] arrQty = collection["txtdQty[]"].Split(',');
+                string[] arrPrice = collection["txtItemPrice[]"].Split(',');
+                string[] arrDiscount = collection["TxtDiscount[]"].Split(',');
+                string[] arrTotal = collection["txtTotal[]"].Split(',');
+                string[] arrNetAmount = collection["txtNetAmount[]"].Split(',');
+                for (int i = 0; i < arrItemId.Length; i++)
+                {
+                    double dDiscount = 0;
+                    if (arrDiscount[i].ToString() == "")
+                    {
+                        dDiscount = 0;
+                    }
+                    else
+                    {
+                        dDiscount = Convert.ToDouble(arrDiscount[i].ToString());
+                    }
+                    double dDetailDiscount = 0;
+                    if (arrDiscount[i].ToString() == "")
+                    {
+                        dDetailDiscount = 0;
+
+                    }
+                    else
+                    {
+                        dDetailDiscount = Convert.ToDouble(arrDiscount[i].ToString());
+                    }
+                    dtGRNOrderDetail.Rows.Add(
+                          Convert.ToInt32(arrGRNDetailId[i].ToString()),
+                        Convert.ToInt32(arrItemId[i].ToString()),
+                        Convert.ToDouble(arrQty[i].ToString()),
+                        Convert.ToDouble(arrPrice[i].ToString()),
+                       dDetailDiscount, 1,
+                        Convert.ToDouble(arrTotal[i].ToString()),
+                        Convert.ToDouble(arrNetAmount[i].ToString())
+
+                        );
+                }
+            }
+            GRNOrderBL objGRNOrderBL = new GRNOrderBL();
+            objGRNOrderBL.UpdateGRNOrderDetail(GRNOrderBO, dtGRNOrderDetail);
             return RedirectToAction("Index", "GRNOrder");
         }
         public ActionResult PrintGRNOrderDetails(string id)
