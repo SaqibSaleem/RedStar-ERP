@@ -4,6 +4,7 @@
         System.Data.DataSet dsGatePassInfo = ViewData["GatePassInfo"] as System.Data.DataSet;
         System.Data.DataTable dtVehicle = dsGatePassInfo.Tables[0];
         System.Data.DataTable dtItem = dsGatePassInfo.Tables[1];
+        System.Data.DataTable dtSaleOrder = dsGatePassInfo.Tables[2];
         <!-- Content Header (Page header) -->
         <section class="content-header">
             <div class="container-fluid">
@@ -47,77 +48,99 @@
                                     <!-- /.card-header -->
                                     <!-- form start -->
 
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <label>Vehicle</label>
-                                                <div class="col-sm-10">
-                                                    <select name="VehicleId" id="VehicleId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="-1">Select Vehicle</option>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label>Sale Order No</label>
+                                            <div class="col-sm-10">
+                                                <select name="SaleOrderId" id="SaleOrderId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="">Select Sale Order</option>
 
 
-                                                        @if (dtVehicle.Rows.Count > 0)
+                                                    @if (dtSaleOrder.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtSaleOrder.Rows)
                                                         {
-                                                            foreach (System.Data.DataRow dr in dtVehicle.Rows)
-                                                            {
-                                                                <option value="@dr["Id"].ToString()">@dr["VehcileNo"].ToString()</option>
-                                                            }
+                                                            <option value="@dr["Id"].ToString()">@dr["BillNo"].ToString()</option>
                                                         }
+                                                    }
 
-                                                    </select>
-                                                    <input type="hidden" name="VehicleNo" id="VehicleNo" />
-                                                </div>
+                                                </select>
+                                                <input type="hidden" name="SaleOrderNo" id="SaleOrderNo" />
                                             </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    <label>Driver Name</label>
-                                                    <input type="text" class="form-control" id="DriverName" name="DriverName" placeholder="Driver Name">
-                                                </div>
-
-                                            </div>
-
-                                            <!-- /.col -->
                                         </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    <label>GatePass Date</label>
-                                                    <input type="hidden" class="form-control" id="hdId" name="hdId">
-                                                    <input type="date" class="form-control" id="GatePassDate" name="GatePassDate">
-                                                </div>
+                                        <!-- /.col -->
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label>Vehicle</label>
+                                            <div class="col-sm-10">
+                                                <select name="VehicleId" id="VehicleId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="-1">Select Vehicle</option>
 
+
+                                                    @if (dtVehicle.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtVehicle.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["VehcileNo"].ToString()</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="VehicleNo" id="VehicleNo" />
                                             </div>
-                                            <!-- /.col -->
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    <label>GatePass No</label>
-                                                    <input type="text" class="form-control" id="GatePassNo" name="GatePassNo" placeholder="GatePass No">
-                                                </div>
-
-                                            </div>
-
-
-                                            <!-- /.col -->
                                         </div>
-
-
-                                        <div class="row">
-                                            <div class="col-md-3">
-                                                <div class="form-group">
-                                                    <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
-                                                    <div class="col-sm-8" style="margin-left:30px">
-                                                        <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
-                                                    </div>
-                                                </div>
-
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Driver Name</label>
+                                                <input type="text" class="form-control" id="DriverName" name="DriverName" placeholder="Driver Name">
                                             </div>
 
                                         </div>
 
+                                        <!-- /.col -->
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>GatePass Date</label>
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                                <input type="date" class="form-control" id="GatePassDate" name="GatePassDate">
+                                            </div>
+
+                                        </div>
+                                        <!-- /.col -->
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>GatePass No</label>
+                                                <input type="text" class="form-control" id="GatePassNo" name="GatePassNo" placeholder="GatePass No">
+                                            </div>
+
+                                        </div>
 
 
+                                        <!-- /.col -->
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
+                                                <div class="col-sm-8" style="margin-left:30px">
+                                                    <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
+                                                </div>
+                                            </div>
+
+                                        </div>
 
                                     </div>
+
+
+
+
+                                </div>
                                     <!-- /.card-body -->
                                     <!-- /.card-footer -->
 
@@ -388,6 +411,9 @@
 
         $("#VehicleId").change(function () {
             $("#VehicleNo").val($("#VehicleId option:selected").text());
+        }).change();
+        $("#SaleOrderId").change(function () {
+            $("#SaleOrderNo").val($("#SaleOrderId option:selected").text());
         }).change();
        
 

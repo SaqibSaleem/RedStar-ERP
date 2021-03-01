@@ -69,6 +69,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@Status", objGatePassBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objGatePassBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objGatePassBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@SaleOrderId", objGatePassBO.SaleOrderId);
+            sqlCmd.Parameters.AddWithValue("@SaleOrderNo", objGatePassBO.SaleOrderNo);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@typeGatePassDetail", dtGatePassDetail);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
