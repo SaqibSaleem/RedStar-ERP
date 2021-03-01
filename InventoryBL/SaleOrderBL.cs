@@ -70,6 +70,9 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@Status", objSaleOrderBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objSaleOrderBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objSaleOrderBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@WarehouseId", objSaleOrderBO.WarehouseId);
+            sqlCmd.Parameters.AddWithValue("@WarehouseName", objSaleOrderBO.WarehouseName);
+            sqlCmd.Parameters.AddWithValue("@LocalExport", objSaleOrderBO.LocalExport);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@typeSaleOrderDetail", dtSaleOrderDetail);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);

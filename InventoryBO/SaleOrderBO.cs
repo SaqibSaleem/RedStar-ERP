@@ -34,5 +34,8 @@ namespace InventoryBO
         public string sStatus { set; get; }
         public List<SaleOrderDetail> saleorderdetail { set; get; }
         public string Note { get; set; }
+        public int WarehouseId { get; set; }
+        public string WarehouseName { get; set; }
+        public string LocalExport { get; set; }
     }
 }

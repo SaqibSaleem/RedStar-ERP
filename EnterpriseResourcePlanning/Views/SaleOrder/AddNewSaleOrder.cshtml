@@ -5,6 +5,7 @@
         System.Data.DataTable dtCustomer = dsSaleOrderInfoLookUp.Tables[0];
         System.Data.DataTable dtItem = dsSaleOrderInfoLookUp.Tables[1];
         System.Data.DataTable dtComputerNo = dsSaleOrderInfoLookUp.Tables[2];
+        System.Data.DataTable dtWareHouse = dsSaleOrderInfoLookUp.Tables[3];
         <!-- Content Header (Page header) -->
         <section class="content-header">
             <div class="container-fluid">
@@ -59,7 +60,7 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="form-group">
                                                 <label>Order Date<span style="color:red">*</span></label>
                                                 <input type="hidden" class="form-control" id="hdId" name="hdId">
@@ -68,14 +69,14 @@
 
                                         </div>
                                         <!-- /.col -->
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="form-group">
                                                 <label>Bill No<span style="color:red">*</span></label>
                                                 <input type="text" class="form-control" id="BillNo" name="BillNo" placeholder="Bill No">
                                             </div>
 
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <label>Customer<span style="color:red">*</span></label>
                                             <div class="col-sm-10">
                                                 <select name="CustomerId" id="CustomerId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
@@ -92,17 +93,59 @@
 
                                                 </select>
                                                 <input type="hidden" name="CustomerName" id="CustomerName" />
-                                                <input type="hidden" name="txtCustomerId" id="txtCustomerId" />
-                                                <input type="hidden" name="txtCustomerDiscount" id="txtCustomerDiscount" />
-                                                <input type="hidden" name="txtFlatPer" id="txtFlatPer" />
                                             </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>Discount Value (%)</label>
+                                                <input type="text" readonly class="form-control" id="txtDiscountValue" name="txtDiscountValue" placeholder="Discount Value">
+                                            </div>
+
                                         </div>
 
                                         <!-- /.col -->
                                     </div>
-
                                     <div class="row">
-                                        <div class="col-md-12">
+                                        <!-- /.col -->
+
+                                        <div class="col-md-4">
+                                            <label>Warehouse</label>
+                                            <div class="col-sm-10">
+                                                <select name="WarehouseId" id="WarehouseId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="">Select Warehouse</option>
+
+
+                                                    @if (dtWareHouse.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtWareHouse.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="WarehouseName" id="WarehouseName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Local/Export<span style="color:red">*</span></label>
+                                            <select name="LocalExport" id="LocalExport" class="form-control">
+                                                <option value="">Select Local or Export</option>
+                                                <option value="Local">Local</option>
+                                                <option value="Export">Export</option>
+
+
+                                            </select>
+                                        </div>
+
+                                    </div>
+
+                                        <!-- /.col -->
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-8">
                                             <div class="form-group">
                                                 <label>Note</label>
                                                 <textarea rows="3" class="form-control" id="Note" name="Note" placeholder="Some Notes"></textarea>
@@ -447,6 +490,9 @@
         $("#CustomerId").change(function () {
             $("#CustomerName").val($("#CustomerId option:selected").text());
         }).change();
+        $("#WarehouseId").change(function () {
+            $("#WarehouseName").val($("#WarehouseId option:selected").text());
+        }).change();
        
 
         
@@ -556,9 +602,8 @@
                 success: function (response) {
                     $.each(response, function (key, item) {
 
-                        $("#txtCustomerId").val(item.Id);
-                        $("#txtCustomerDiscount").val(item.Discount);
-                        $("#txtFlatPer").val(item.FlatPer);
+                        
+                        $("#txtDiscountValue").val(item.DiscountValue);
                         
                     });
                     ;

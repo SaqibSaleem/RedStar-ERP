@@ -3,7 +3,7 @@
     System.Data.DataSet dsCustomerLookup = ViewData["Customer"] as System.Data.DataSet;
     System.Data.DataTable dtCustomerType = dsCustomerLookup.Tables[0];
     System.Data.DataTable dtKeyManager = dsCustomerLookup.Tables[1];
-    System.Data.DataTable dtDiscountType = dsCustomerLookup.Tables[2];
+   
     
     <div class="content-wrapper">
         <!-- Content Header (Page header) -->
@@ -159,23 +159,11 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-md-6">
-                                                <label>Discount Type</label>
-                                                <div class="col-sm-10">
-                                                    <select name="DiscountTypeId" id="DiscountTypeId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="">Select Discount Type</option>
-
-
-                                                        @if (dtDiscountType.Rows.Count > 0)
-                                                        {
-                                                            foreach (System.Data.DataRow dr in dtDiscountType.Rows)
-                                                            {
-                                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
-                                                            }
-                                                        }
-
-                                                    </select>
-                                                    <input type="hidden" name="DiscountTypeName" id="DiscountTypeName" />
+                                                <div class="form-group">
+                                                    <label>Discount Value (%)</label>
+                                                    <input type="number" class="form-control" id="DiscountValue" name="DiscountValue">
                                                 </div>
+
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
@@ -323,9 +311,6 @@
         }).change();
         $("#KeyAccountManagerId").change(function () {
             $("#KeyAccountManagerName").val($("#KeyAccountManagerId option:selected").text());
-        }).change();
-        $("#DiscountTypeId").change(function () {
-            $("#DiscountTypeName").val($("#DiscountTypeId option:selected").text());
         }).change();
 
 
@@ -532,8 +517,7 @@
                         $("#CustomerTypeName").val(item.CustomerTypeName);
                         $("#KeyAccountManagerId").val(item.KeyAccountManagerId);
                         $("#KeyAccountManagerName").val(item.KeyAccountManagerName);
-                        $("#DiscountTypeId").val(item.DiscountTypeId);
-                        $("#DiscountTypeName").val(item.DiscountTypeName);
+                        $("#DiscountValue").val(item.DiscountValue);
                         $("#CreditLimit").val(item.CreditLimit);
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
@@ -582,7 +566,7 @@
         $('#btnSaveUpdate').text('Save');
         $('#CustomerTypeId').val('');
         $('#KeyAccountManagerId').val('');
-        $('#DiscountTypeId').val('');
+        $('#DiscountValue').val(null);
         $('#CreditLimit').val(null);
     }
 
