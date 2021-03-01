@@ -172,9 +172,13 @@
                                         <div class="small-box bg-info">
                                             <div class="inner">
                                                 <h3>
-                                                    @sInVehicle
+                                                    <span id="spIn">
+                                                        @sInVehicle
+                                                    </span>
                                                     /
-                                                    @sOutVehicle
+                                                    <span id="spOut">
+                                                        @sOutVehicle
+                                                    </span>
                                                 </h3>
 
                                                 <p>Total Vehicle In/Out</p>
@@ -190,7 +194,11 @@
                                         <!-- small box -->
                                         <div class="small-box bg-success">
                                             <div class="inner">
-                                                <h3>@sNotOut</h3>
+                                                <h3>
+                                                    <span id="spNotOut">
+                                                        @sNotOut
+                                                    </span>
+                                                    </h3>
 
                                                 <p>Out Vehicle Missing</p>
                                             </div>
@@ -205,7 +213,9 @@
                                         <!-- small box -->
                                         <div class="small-box bg-warning">
                                             <div class="inner">
-                                                <h3>@sUnderObservationList</h3>
+                                                <h3>
+                                                    <span id="spUnderOb">@sUnderObservationList</span>
+                                                </h3>
                                                 <p>Under Observation Vehicle</p>
 
                                             </div>
@@ -220,7 +230,11 @@
                                         <!-- small box -->
                                         <div class="small-box bg-danger">
                                             <div class="inner">
-                                                <h3>@sBlackList</h3>
+                                                <h3>
+                                                    <span class="spBlackList">
+                                                        @sBlackList
+                                                    </span>
+                                                    </h3>
 
                                                 <p>Black List Vehicle</p>
                                             </div>
@@ -303,10 +317,30 @@
                                             <td>@EmployeeCounter</td>
                                             <td>@drVehicleLog["VehicleNo"]</td>
                                             <td>@drVehicleLog["ResidentNo"]</td>
-                                            <td>@drVehicleLog["Entry Time"]</td>
+                                            <td>
+                                                @if (drVehicleLog["Entry Time"].ToString() != "")
+                                                {
+                                                    @Convert.ToDateTime(drVehicleLog["Entry Time"]).ToString("dd-MM-yyyy HH:mm:ss");
+                                                }
+                                                else
+                                                {
+                                                    @drVehicleLog["Entry Time"].ToString();
+                                                }
+                                                                                    </td>
                                             <td>@drVehicleLog["VehicleTypeName"]</td>
                                             <td>@drVehicleLog["EntryInOut"]</td>
-                                            <td>@drVehicleLog["ExitTime"]</td>
+                                            <td>
+
+                                                @if (drVehicleLog["ExitTime"].ToString() != "")
+                                                {
+                                                    @Convert.ToDateTime(drVehicleLog["ExitTime"]).ToString("dd-MM-yyyy HH:mm:ss");
+                                                }
+                                                else
+                                                {
+                                                    @drVehicleLog["ExitTime"].ToString();
+                                                }
+                                           
+                                            </td>
                                             
 
 
@@ -473,104 +507,133 @@
             processData: false,
             data: formData,
             success: function (response) {
+                // response= JSON.parse(response);
                 var html = '';
                 var Counter = 1;
                 $('html, body').animate({
                     scrollTop: $("#divLog").offset().top
                 }, 2000);
                 $("#load").removeClass("loading");
-                //alert(response);
-                $.each(response, function (key, item) {
+                var obj = response[0];
+                console.log(obj.VResidentPropertyTypeDashboard);
+                var objKPI = response[0];
 
-                    html += '<tr>';
-                    html += '<td>' + Counter + '</td>';
-                    html += '<td>' + item.VehicleNo + '</td>';
-                    html += '<td>' + item.ResidentNo + '</td>';
-                    var completedStartDate = new Date(parseInt(item.EntryTime.replace("/Date(", "").replace(")/")));
-                    var iMonthNo = parseInt(completedStartDate.getMonth()) + 1;
+                $("#spIn").html((response[0].VDashboardKPI[0].InVehicle));
+                $("#spOut").html((response[0].VDashboardKPI[0].OutVehicle));
+                $("#spNotOut").html((response[0].VDashboardKPI[0].NotOut));
+                $("#spUnderOb").html((response[0].VDashboardKPI[0].UnderObservation));
+                $("#spBlackList").html((response[0].VDashboardKPI[0].BlackListVeh));
+   //             $.each(response[0].VDashboardKPI, function (key, item) {
+    //                $("#spIn").html("2");
+     //           }
+                $.each(obj.VResidentVehicleEntryBO, function (key, item) {
+                    //alert(item.length);
+                //    for (var i = 0; i < item.length; i++) {
+                     
 
-                    var comStartMin = "";
-                    var comStartHour = "";
-                    var comStartSec = "";
-                    if (completedStartDate.getMinutes() < 10) {
-                        comStartMin = "0" + completedStartDate.getMinutes();
-                    }
-                    else {
-                        comStartMin = completedStartDate.getMinutes();
-                    }
-                    if (completedStartDate.getHours() < 10) {
-                        comStartHour = "0" + completedStartDate.getHours();
-                    }
-                    else {
-                        comStartHour = completedStartDate.getHours();
-                    }
-                    if (completedStartDate.getSeconds() < 10) {
-                        comStartSec = "0" + completedStartDate.getSeconds();
-                    }
-                    else {
-                        comStartSec = completedStartDate.getSeconds();
-                    }
+                        html += '<tr>';
+                        html += '<td>' + Counter + '</td>';
+                        html += '<td>' + item.VehicleNo + '</td>';
+                        html += '<td>' + item.ResidentNo + '</td>';
+                  //      console.log(item[i].EntryTime);
+                        //if (item[i].EntryTime != "undefined") {
 
-                    var sStartTime = comStartHour + ":" + comStartMin + ":" + comStartSec;
+                        //    //  alert(item[i].EntryTime);
+                            var completedStartDate = new Date(parseInt(item.EntryTime.replace("/Date(", "").replace(")/")));
+                            var iMonthNo = parseInt(completedStartDate.getMonth()) + 1;
+
+                            var comStartMin = "";
+                            var comStartHour = "";
+                            var comStartSec = "";
+                            if (completedStartDate.getMinutes() < 10) {
+                                comStartMin = "0" + completedStartDate.getMinutes();
+                            }
+                            else {
+                                comStartMin = completedStartDate.getMinutes();
+                            }
+                            if (completedStartDate.getHours() < 10) {
+                                comStartHour = "0" + completedStartDate.getHours();
+                            }
+                            else {
+                                comStartHour = completedStartDate.getHours();
+                            }
+                            if (completedStartDate.getSeconds() < 10) {
+                                comStartSec = "0" + completedStartDate.getSeconds();
+                            }
+                            else {
+                                comStartSec = completedStartDate.getSeconds();
+                            }
+
+                            var sStartTime = comStartHour + ":" + comStartMin + ":" + comStartSec;
 
 
-                    //   alert(completedStartDate);
-                    if (completedStartDate.getDate() == 1 && iMonthNo == 1 && completedStartDate.getFullYear()) {
-                        html += '<td></td>';
-                    }
-                    else {
-                        html += '<td>' + completedStartDate.getDate() + '/' + iMonthNo + '/' + completedStartDate.getFullYear() + ' ' + sStartTime + '</td>';
-                    }
+                            //   alert(completedStartDate);
+                            if (completedStartDate.getDate() == 1 && iMonthNo == 1 && completedStartDate.getFullYear()) {
+                                html += '<td></td>';
+                            }
+                            else {
+                                html += '<td>' + completedStartDate.getDate() + '/' + iMonthNo + '/' + completedStartDate.getFullYear() + ' ' + sStartTime + '</td>';
+                            }
 
-                    //   html += '<td>' + item.EntryTime + '</td>';
-                    html += '<td>' + item.VehicleTypeName + '</td>';
-                    html += '<td>' + item.EntryInOut + '</td>';
-                    var completedEndDate = new Date(parseInt(item.ExitTime.replace("/Date(", "").replace(")/")));
-                        var iMonthNo = parseInt(completedEndDate.getMonth()) + 1;
+                        //}
+                        //else {
+                       // html += '<td>' + item.EntryTime+'</td>';
+                      //  }
+                        //   html += '<td>' + item.EntryTime + '</td>';
+                        html += '<td>' + item.VehicleTypeName + '</td>';
+                        html += '<td>' + item.EntryInOut + '</td>';
+                            var completedEndDate = new Date(parseInt(item.ExitTime.replace("/Date(", "").replace(")/")));
+                            var iMonthNo = parseInt(completedEndDate.getMonth()) + 1;
 
-                        var comStartMin = "";
-                        var comStartHour = "";
-                        var comStartSec = "";
-                        if (completedStartDate.getMinutes() < 10) {
-                            comStartMin = "0" + completedStartDate.getMinutes();
-                        }
-                        else {
-                            comStartMin = completedStartDate.getMinutes();
-                        }
-                        if (completedStartDate.getHours() < 10) {
-                            comStartHour = "0" + completedStartDate.getHours();
-                        }
-                        else {
-                            comStartHour = completedStartDate.getHours();
-                        }
-                        if (completedStartDate.getSeconds() < 10) {
-                            comStartSec = "0" + completedStartDate.getSeconds();
-                        }
-                        else {
-                            comStartSec = completedStartDate.getSeconds();
-                        }
+                            var comStartMin = "";
+                            var comStartHour = "";
+                            var comStartSec = "";
+                            if (completedStartDate.getMinutes() < 10) {
+                                comStartMin = "0" + completedStartDate.getMinutes();
+                            }
+                            else {
+                                comStartMin = completedStartDate.getMinutes();
+                            }
+                            if (completedStartDate.getHours() < 10) {
+                                comStartHour = "0" + completedStartDate.getHours();
+                            }
+                            else {
+                                comStartHour = completedStartDate.getHours();
+                            }
+                            if (completedStartDate.getSeconds() < 10) {
+                                comStartSec = "0" + completedStartDate.getSeconds();
+                            }
+                            else {
+                                comStartSec = completedStartDate.getSeconds();
+                            }
 
-                        var sStartTime = comStartHour + ":" + comStartMin + ":" + comStartSec;
+                            var sStartTime = comStartHour + ":" + comStartMin + ":" + comStartSec;
 
-                        //   alert(completedStartDate);
-                        if (completedEndDate.getDate() == 1 && iMonthNo == 1 && completedEndDate.getFullYear()) {
-                            html += '<td></td>';
-                        }
-                        else {
-                            html += '<td>' + completedEndDate.getDate() + '/' + iMonthNo + '/' + completedEndDate.getFullYear() + ' ' + sStartTime + '</td>';
-                        }
+                            //   alert(completedStartDate);
+                            if (completedEndDate.getDate() == 1 && iMonthNo == 1 && completedEndDate.getFullYear()) {
+                                html += '<td></td>';
+                            }
+                            else {
+                                html += '<td>' + completedEndDate.getDate() + '/' + iMonthNo + '/' + completedEndDate.getFullYear() + ' ' + sStartTime + '</td>';
+                            }
 
+
+                            //   html += '<td>' + item.ExitTime + '</td>';
+                            html += '<td>';
+                        //}
+                        //else {
+                     //   html += '<td><td></td>';
+                       // }
+                        html += '<a href="ResidentVehcile/VehicleLogDetails/' + item.Id + '">Detail</a>';
+                        html += '</td>';
+
+                        html += '<td>';
+                        html += '<a onclick="LoadVehicleData(\'' + item.VehicleNo + '\')" data-toggle="modal" data-target="#modal-xl" href="~/ResidentVehcile/VehicleLogDetails/' + item.VehicleNo + '">' + item.VehicleStatus + '</a>';
+                        html += '</td > ';
+                        html += '</tr>';
+                        Counter++;
+                   // }
                     
-                    //   html += '<td>' + item.ExitTime + '</td>';
-                    html += '<td>';
-                    html += '<a href="ResidentVehcile/VehicleLogDetails/' + item.Id + '">Detail</a>';
-                    html += '</td>';
-
-                    html += '<td>';
-                    html += '<a onclick="LoadVehicleData(\'' + item.VehicleNo + '\')" data-toggle="modal" data-target="#modal-xl" href="~/ResidentVehcile/VehicleLogDetails/' + item.VehicleNo + '">' + item.VehicleStatus + '</a>';
-                    html += '</td > ';
-                    html += '</tr>';
-                    Counter++;
                 });
                 $('#tbCmsType').html(html);
                 $('#example2').DataTable({

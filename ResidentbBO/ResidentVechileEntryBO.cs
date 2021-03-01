@@ -27,4 +27,30 @@ namespace ResidentbBO
         public DateTime ExitTime { set; get; }
         public string VehicleStatus { set; get; }
     }
+    public class VehicleDashboardKPI
+    {
+        public int InVehicle { set; get; }
+        public int OutVehicle { set; get; }
+        public int BlackListVeh { set; get; }
+        public int UnderObservation { set; get; }
+        public int NotOut { set; get; }
+    }
+    public class VehicleTypeDasboardBO
+    {
+        public string VehicleTypeName { set; get; }
+        public int TotalVehicle { set; get; }
+    }
+
+    public class ResidentPropertyTypeDashboard
+    {
+        public string ResidentPropertyTypeName { set; get; }
+        public int TotalVehicle { set; get; }
+    }
+    public class VehicleSearchRecord
+    {
+        public List<ResidentVechileEntryBO> VResidentVehicleEntryBO { get; set; }
+        public List<VehicleDashboardKPI> VDashboardKPI { get; set; }
+        public List<VehicleTypeDasboardBO> VVehicleTypeDasboardBO { get; set; }
+        public List<ResidentPropertyTypeDashboard> VResidentPropertyTypeDashboard { get; set; }
+    }
 }

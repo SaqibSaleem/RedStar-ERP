@@ -514,7 +514,7 @@ namespace ResidentsBL
                 throw;
             }
         }
-        public List<ResidentVechileEntryBO> GetResidentVechileByKeyword(string pSkeyword,DateTime pStartDate,DateTime pEndDate,DateTime pStartTime,DateTime pEndTime)
+        public IEnumerable<VehicleSearchRecord> GetResidentVechileByKeyword(string pSkeyword,DateTime pStartDate,DateTime pEndDate,DateTime pStartTime,DateTime pEndTime)
         {
             try
             {
@@ -528,11 +528,22 @@ namespace ResidentsBL
                 parameter.Add("@EndDate", pEndDate);
                 parameter.Add("@StartTime", pStartTime);
                 parameter.Add("@EndTime", pEndTime);
-            
-                IList<ResidentVechileEntryBO> EmpList = SqlMapper.Query<ResidentVechileEntryBO>(
-                                  con, "usp_load_resident_vehicle_entryexit_log_dashboard_search", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+                //IList<VehicleSearchRecord> EmpList = SqlMapper.QueryMultiple<VehicleSearchRecord>(
+                //                  con, "usp_load_resident_vehicle_entryexit_log_dashboard_search", parameter, commandType: CommandType.StoredProcedure).ToList();
+                //
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_load_resident_vehicle_entryexit_log_dashboard_search", parameter, commandType: CommandType.StoredProcedure);
+                VehicleSearchRecord ObjMaster = new VehicleSearchRecord();
+                ObjMaster.VResidentVehicleEntryBO = objDetails.Read<ResidentVechileEntryBO>().ToList();
+                ObjMaster.VDashboardKPI = objDetails.Read<VehicleDashboardKPI>().ToList();
+                ObjMaster.VVehicleTypeDasboardBO = objDetails.Read<VehicleTypeDasboardBO>().ToList();
+                ObjMaster.VResidentPropertyTypeDashboard = objDetails.Read<ResidentPropertyTypeDashboard>().ToList();
+
+                List<VehicleSearchRecord> CustomerObj = new List<VehicleSearchRecord>();
+                //Add list of records into MasterDetails list  
+                CustomerObj.Add(ObjMaster);
                 con.Close();
-                return EmpList.ToList();
+                return CustomerObj;
             }
             catch (Exception)
             {
