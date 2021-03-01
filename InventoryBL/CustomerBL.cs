@@ -44,6 +44,9 @@ namespace InventoryBL
                         KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
                         ContactPerson = dr["ContactPerson"].ToString(),
                         CustomerCode = dr["CustomerCode"].ToString(),
+                        DiscountTypeId =Convert.ToInt32(dr["DiscountTypeId"].ToString()),
+                        CreditLimit =Convert.ToDouble(dr["CreditLimit"].ToString()),
+                        DiscountTypeName = dr["DiscountTypeName"].ToString()
                     });
                 }
 
@@ -74,6 +77,9 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@Status", objCustomerBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objCustomerBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objCustomerBO.CreatedDate);
+            sqlCmd.Parameters.AddWithValue("@DiscountTypeId", objCustomerBO.DiscountTypeId);
+            sqlCmd.Parameters.AddWithValue("@DiscountTypeName", objCustomerBO.DiscountTypeName);
+            sqlCmd.Parameters.AddWithValue("@CreditLimit", objCustomerBO.CreditLimit);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<CustomerBO> lst = new List<CustomerBO>();
@@ -100,6 +106,9 @@ namespace InventoryBL
                         KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
                         ContactPerson = dr["ContactPerson"].ToString(),
                         CustomerCode = dr["CustomerCode"].ToString(),
+                        DiscountTypeId = Convert.ToInt32(dr["DiscountTypeId"].ToString()),
+                        CreditLimit = Convert.ToDouble(dr["CreditLimit"].ToString()),
+                        DiscountTypeName = dr["DiscountTypeName"].ToString()
                     });
                 }
 
@@ -130,7 +139,9 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@Status", objCustomerBO.Status);
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objCustomerBO.ModifiedBy);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objCustomerBO.ModifiedDate);
-
+            sqlCmd.Parameters.AddWithValue("@DiscountTypeId", objCustomerBO.DiscountTypeId);
+            sqlCmd.Parameters.AddWithValue("@DiscountTypeName", objCustomerBO.DiscountTypeName);
+            sqlCmd.Parameters.AddWithValue("@CreditLimit", objCustomerBO.CreditLimit);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<CustomerBO> lst = new List<CustomerBO>();
@@ -157,6 +168,9 @@ namespace InventoryBL
                         KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
                         ContactPerson = dr["ContactPerson"].ToString(),
                         CustomerCode = dr["CustomerCode"].ToString(),
+                        DiscountTypeId = Convert.ToInt32(dr["DiscountTypeId"].ToString()),
+                        CreditLimit = Convert.ToDouble(dr["CreditLimit"].ToString()),
+                        DiscountTypeName = dr["DiscountTypeName"].ToString()
                     });
                 }
 
@@ -226,6 +240,9 @@ namespace InventoryBL
                         KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
                         ContactPerson = dr["ContactPerson"].ToString(),
                         CustomerCode = dr["CustomerCode"].ToString(),
+                        DiscountTypeId = Convert.ToInt32(dr["DiscountTypeId"].ToString()),
+                        CreditLimit = Convert.ToDouble(dr["CreditLimit"].ToString()),
+                        DiscountTypeName = dr["DiscountTypeName"].ToString()
                     });
                 }
 
@@ -278,6 +295,9 @@ namespace InventoryBL
                         KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
                         ContactPerson = dr["ContactPerson"].ToString(),
                         CustomerCode = dr["CustomerCode"].ToString(),
+                        DiscountTypeId = Convert.ToInt32(dr["DiscountTypeId"].ToString()),
+                        CreditLimit = Convert.ToDouble(dr["CreditLimit"].ToString()),
+                        DiscountTypeName = dr["DiscountTypeName"].ToString()
                     });
                 }
 

@@ -27,5 +27,8 @@ namespace InventoryBO
         public string KeyAccountManagerName { set; get; }
         public string CustomerCode { get; set; }
         public string ContactPerson { get; set; }
+        public int DiscountTypeId { get; set; }
+        public string DiscountTypeName { get; set; }
+        public double CreditLimit { get; set; }
     }
 }
