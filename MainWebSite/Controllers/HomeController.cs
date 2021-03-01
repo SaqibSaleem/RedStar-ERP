@@ -14,9 +14,15 @@ namespace MainWebSite.Controllers
     {
         public ActionResult Index()
         {
-            ContentBL objContentBL = new ContentBL();
-            DataTable dtCms = objContentBL.LoadHomePageLookup();
-            ViewData["HomePageContent"] = dtCms;
+            //   ContentBL objContentBL = new ContentBL();
+            //  DataTable dtCms = objContentBL.LoadHomePageLookup();
+            // ViewData["HomePageContent"] = dtCms;
+            // return View();
+            return RedirectToAction("UnderConstruction");
+        }
+        public ActionResult UnderConstruction()
+        {
+
             return View();
         }
         public ActionResult Login(string id = null)

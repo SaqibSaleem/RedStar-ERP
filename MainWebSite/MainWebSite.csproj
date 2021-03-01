@@ -193,6 +193,8 @@
     <Content Include="Views\Home\PageContent.cshtml" />
     <Content Include="Views\Resident\AddSecondaryResident.cshtml" />
     <Content Include="Views\Home\FAQ.cshtml" />
+    <Content Include="Views\Home\UnderConstruction.cshtml" />
+    <Content Include="Views\Shared\_LayoutUnder.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

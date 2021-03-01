@@ -21,7 +21,7 @@ namespace EnterpriseResourcePlanning.Reports
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            /*
+            
             ReportDocument objReportDocument = new ReportDocument();
             objReportDocument.Load(Path.Combine(Server.MapPath("~/Reports"), "rptEmployeeDailyAttendance.rpt"));
             
@@ -65,12 +65,12 @@ namespace EnterpriseResourcePlanning.Reports
             objReportDocument.Database.Tables[0].SetDataSource(dtCompany);
             objReportDocument.Database.Tables[1].SetDataSource(dtAttendance);
 
-            //CrystalReportViewer2.ReportSource = objReportDocument;
-            //CrystalReportViewer2.RefreshReport();
+            CrystalReportViewer3.ReportSource = objReportDocument;
+            CrystalReportViewer3.RefreshReport();
 
             // objReportDocument.PrintOptions.PrinterName = "LC";
             // objReportDocument.PrintToPrinter(1, false, 0, 0);// PrintToPrinter(1, false, 0, 0);
-            */
+
         }
 
         protected void CrystalReportViewer1_Init(object sender, EventArgs e)
