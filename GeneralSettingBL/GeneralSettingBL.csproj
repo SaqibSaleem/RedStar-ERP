@@ -76,6 +76,8 @@
     <Compile Include="CompanyBL.cs" />
     <Compile Include="CountryBL.cs" />
     <Compile Include="DeviceManipulator.cs" />
+    <Compile Include="EcommAppSettingBL.cs" />
+    <Compile Include="ECommHeaderSliderImageBL.cs" />
     <Compile Include="FactoryBL.cs" />
     <Compile Include="FinancialYearBL.cs" />
     <Compile Include="HeaderSliderImageBL.cs" />

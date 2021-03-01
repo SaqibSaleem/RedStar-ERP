@@ -206,6 +206,7 @@
     <Compile Include="Controllers\GeneralSettingManagement\AppSettingManagement\AppSettingFormController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\CityManagement\CityController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\CountryManagement\CountryController.cs" />
+    <Compile Include="Controllers\GeneralSettingManagement\ECommSettingManagement\ECommAppSettingController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\FinancialYearManagement\FinancialYearController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\NotificationTypeManagement\NotificationTypeController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\StateManagement\StateController.cs" />
@@ -284,6 +285,7 @@
     <Compile Include="Controllers\Setting\CmsContentController.cs" />
     <Compile Include="Controllers\Setting\DocumentController.cs" />
     <Compile Include="Controllers\Setting\DocumentTypeController.cs" />
+    <Compile Include="Controllers\Setting\ECommHeaderSliderImageController.cs" />
     <Compile Include="Controllers\Setting\FactoryController.cs" />
     <Compile Include="Controllers\Setting\HeaderSliderImageController.cs" />
     <Compile Include="Controllers\Setting\MessageEmailController.cs" />
@@ -548,6 +550,8 @@
     <Content Include="Views\GRNOrder\EditGRNOrder.cshtml" />
     <Content Include="Views\InvPurchaseOrder\EditPurchaseOrder.cshtml" />
     <Content Include="Views\SaleOrder\EditSaleOrder.cshtml" />
+    <Content Include="Views\ECommAppSetting\Index.cshtml" />
+    <Content Include="Views\ECommHeaderSliderImage\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

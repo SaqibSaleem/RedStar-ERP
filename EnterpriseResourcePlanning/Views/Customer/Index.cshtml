@@ -3,6 +3,7 @@
     System.Data.DataSet dsCustomerLookup = ViewData["Customer"] as System.Data.DataSet;
     System.Data.DataTable dtCustomerType = dsCustomerLookup.Tables[0];
     System.Data.DataTable dtKeyManager = dsCustomerLookup.Tables[1];
+   
     
     <div class="content-wrapper">
         <!-- Content Header (Page header) -->
@@ -155,6 +156,23 @@
                                             <div class="col-sm-9">
                                                 <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
                                             </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Discount Value (%)</label>
+                                                    <input type="number" class="form-control" id="DiscountValue" name="DiscountValue">
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Credit Limit</label>
+                                                    <input type="number" class="form-control" id="CreditLimit" name="CreditLimit">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
                                         </div>
 
                                     </div>
@@ -499,6 +517,8 @@
                         $("#CustomerTypeName").val(item.CustomerTypeName);
                         $("#KeyAccountManagerId").val(item.KeyAccountManagerId);
                         $("#KeyAccountManagerName").val(item.KeyAccountManagerName);
+                        $("#DiscountValue").val(item.DiscountValue);
+                        $("#CreditLimit").val(item.CreditLimit);
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
                         }
@@ -546,6 +566,8 @@
         $('#btnSaveUpdate').text('Save');
         $('#CustomerTypeId').val('');
         $('#KeyAccountManagerId').val('');
+        $('#DiscountValue').val(null);
+        $('#CreditLimit').val(null);
     }
 
 

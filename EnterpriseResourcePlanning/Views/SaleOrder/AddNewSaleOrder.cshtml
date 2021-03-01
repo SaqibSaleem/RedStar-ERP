@@ -5,6 +5,7 @@
         System.Data.DataTable dtCustomer = dsSaleOrderInfoLookUp.Tables[0];
         System.Data.DataTable dtItem = dsSaleOrderInfoLookUp.Tables[1];
         System.Data.DataTable dtComputerNo = dsSaleOrderInfoLookUp.Tables[2];
+        System.Data.DataTable dtWareHouse = dsSaleOrderInfoLookUp.Tables[3];
         <!-- Content Header (Page header) -->
         <section class="content-header">
             <div class="container-fluid">
@@ -59,7 +60,7 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="form-group">
                                                 <label>Order Date<span style="color:red">*</span></label>
                                                 <input type="hidden" class="form-control" id="hdId" name="hdId">
@@ -68,14 +69,14 @@
 
                                         </div>
                                         <!-- /.col -->
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="form-group">
                                                 <label>Bill No<span style="color:red">*</span></label>
                                                 <input type="text" class="form-control" id="BillNo" name="BillNo" placeholder="Bill No">
                                             </div>
 
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <label>Customer<span style="color:red">*</span></label>
                                             <div class="col-sm-10">
                                                 <select name="CustomerId" id="CustomerId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
@@ -94,12 +95,57 @@
                                                 <input type="hidden" name="CustomerName" id="CustomerName" />
                                             </div>
                                         </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>Discount Value (%)</label>
+                                                <input type="text" readonly class="form-control" id="txtDiscountValue" name="txtDiscountValue" placeholder="Discount Value">
+                                            </div>
+
+                                        </div>
 
                                         <!-- /.col -->
                                     </div>
-
                                     <div class="row">
-                                        <div class="col-md-12">
+                                        <!-- /.col -->
+
+                                        <div class="col-md-4">
+                                            <label>Warehouse</label>
+                                            <div class="col-sm-10">
+                                                <select name="WarehouseId" id="WarehouseId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="">Select Warehouse</option>
+
+
+                                                    @if (dtWareHouse.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow dr in dtWareHouse.Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="WarehouseName" id="WarehouseName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Local/Export<span style="color:red">*</span></label>
+                                            <select name="LocalExport" id="LocalExport" class="form-control">
+                                                <option value="">Select Local or Export</option>
+                                                <option value="Local">Local</option>
+                                                <option value="Export">Export</option>
+
+
+                                            </select>
+                                        </div>
+
+                                    </div>
+
+                                        <!-- /.col -->
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-8">
                                             <div class="form-group">
                                                 <label>Note</label>
                                                 <textarea rows="3" class="form-control" id="Note" name="Note" placeholder="Some Notes"></textarea>
@@ -156,7 +202,9 @@
                                             <tr>
                                                 <th>Item Code<span style="color:red">*</span></th>
                                                 <th class="IN">Item Name</th>
+                                                <th>BarCode</th>
                                                 <th>Quantity<span style="color:red">*</span></th>
+                                                <th>Price</th>
                                                 <th>Discount %</th>
 
                                                 <th></th>
@@ -167,7 +215,7 @@
                                         <tbody id="tbpurchaseorder">
                                             <tr>
                                                 <td>
-                                                    <select name="cmbItem" id="cmbItem" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select name="cmbItem" id="cmbItem" class="form-control " data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="">Select Item</option>
 
                                                         @if (dtItem.Rows.Count > 0)
@@ -181,7 +229,7 @@
                                                     <input type="hidden" name="ICode" id="ICode" />
                                                 </td>
                                                 <td class="IN">
-                                                    <select name="ItemName" id="ItemName" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select name="ItemName" id="ItemName" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="">Select Item</option>
 
                                                         @if (dtItem.Rows.Count > 0)
@@ -194,9 +242,25 @@
                                                     </select>
                                                     <input type="hidden" name="IName" id="IName" />
                                                 </td>
+                                                <td class="IN">
+                                                    <select name="BarCodeId" id="BarCodeId" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                        <option value="">Select Item</option>
 
+                                                        @if (dtItem.Rows.Count > 0)
+                                                        {
+                                                            foreach (System.Data.DataRow dr in dtItem.Rows)
+                                                            {
+                                                                <option value="@dr["Id"].ToString()">@dr["BarCode"].ToString()</option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                    <input type="hidden" name="BarCodeName" id="BarCodeName" />
+                                                </td>
                                                 <td>
                                                     <input type="number" name="txtQty" id="txtQty" class="form-control" />
+                                                </td>
+                                                <td>
+                                                    <input readonly type="number" name="txtprice" id="txtprice" class="form-control" />
                                                 </td>
                                                 <td>
                                                     <input type="number" name="txtDiscount" id="txtDiscount" class="form-control" />
@@ -225,7 +289,7 @@
                                     <table id="purchaseorderdetail" class="table table-bordered table-hover">
                                         <thead>
                                             <tr>
-                                            <tr hidden>
+                                            <tr>
                                                 <th>Item Code</th>
                                                 <th>Item Name</th>
                                                 <th>Quantity</th>
@@ -426,38 +490,12 @@
         $("#CustomerId").change(function () {
             $("#CustomerName").val($("#CustomerId option:selected").text());
         }).change();
+        $("#WarehouseId").change(function () {
+            $("#WarehouseName").val($("#WarehouseId option:selected").text());
+        }).change();
        
 
-        $("#cmbItem").change(function () {
-            var ItemId = $("#cmbItem").val();
-            $.ajax({
-                type: "GET",
-                url: '/Item/LoadItemById/' + ItemId,
-                contentType: "application/json;charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    $.each(response, function (key, item) {
-                        
-                        $("#hdId").val(item.Id);
-                        $("#Code").val(item.Code);
-                        $("#Name").val(item.Name);
-                        $("#BarCode").val(item.BarCode);
-                        $("#SalePrice").val(item.SalePrice);
-                        $("#TaxValue").val(item.TaxValue);
-                        $("#PurchasePrice").val(item.PurchasePrice);
-                        $("#NetPrice").val(item.NetPrice);
-                        $("#TaxRate").val(item.TaxRate);
-                        $("#MinStockValue").val(item.MinStockValue);
-                        
-
-
-                    });
-                    ;
-                }
-            });
-
-            //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
-        }).change();
+        
         $("#ItemName").change(function () {
             var ItemId = $("#ItemName").val();
             $.ajax({
@@ -478,8 +516,95 @@
                         $("#NetPrice").val(item.NetPrice);
                         $("#TaxRate").val(item.TaxRate);
                         $("#MinStockValue").val(item.MinStockValue);
+                        $("#txtprice").val(item.SalePrice);
+                        $("#cmbItem").val(item.Id);
+                        $("#ICode").val(item.Code);
+                        $("#BarCodeId").val(item.Id);
+                        $("#BarCodeName").val(item.BarCode);
+                    });
+                    ;
+                }
+            });
 
+            //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+        }).change();
+        $("#cmbItem").change(function () {
+            var ItemId = $("#cmbItem").val();
+            $.ajax({
+                type: "GET",
+                url: '/Item/LoadItemById/' + ItemId,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
 
+                        $("#hdId").val(item.Id);
+                        $("#Code").val(item.Code);
+                        $("#Name").val(item.Name);
+                        $("#BarCode").val(item.BarCode);
+                        $("#SalePrice").val(item.SalePrice);
+                        $("#TaxValue").val(item.TaxValue);
+                        $("#PurchasePrice").val(item.PurchasePrice);
+                        $("#NetPrice").val(item.NetPrice);
+                        $("#TaxRate").val(item.TaxRate);
+                        $("#MinStockValue").val(item.MinStockValue);
+                        $("#BarCodeId").val(item.Id);
+                        $("#BarCodeName").val(item.BarCode);
+                        $("#ItemName").val(item.Id);
+                        $("#IName").val(item.Name);
+                        $("#txtprice").val(item.SalePrice);
+                    });
+                    ;
+                }
+            });
+
+            //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+        }).change();
+        $("#BarCodeId").change(function () {
+            var ItemId = $("#BarCodeId").val();
+            $.ajax({
+                type: "GET",
+                url: '/Item/LoadItemById/' + ItemId,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        $("#hdId").val(item.Id);
+                        $("#Code").val(item.Code);
+                        $("#Name").val(item.Name);
+                        $("#BarCode").val(item.BarCode);
+                        $("#SalePrice").val(item.SalePrice);
+                        $("#TaxValue").val(item.TaxValue);
+                        $("#PurchasePrice").val(item.PurchasePrice);
+                        $("#NetPrice").val(item.NetPrice);
+                        $("#TaxRate").val(item.TaxRate);
+                        $("#MinStockValue").val(item.MinStockValue);
+                        $("#cmbItem").val(item.Id);
+                        $("#ICode").val(item.Code);
+                        $("#ItemName").val(item.Id);
+                        $("#IName").val(item.Name);
+                        $("#txtprice").val(item.SalePrice);
+                    });
+                    ;
+                }
+            });
+
+            //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+        }).change();
+        $("#CustomerId").change(function () {
+            var CustomerId = $("#CustomerId").val();
+            $.ajax({
+                type: "GET",
+                url: '/Customer/LoadCustomerById/' + CustomerId,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        
+                        $("#txtDiscountValue").val(item.DiscountValue);
+                        
                     });
                     ;
                 }
@@ -508,7 +633,6 @@
             var NetAmount = Total - GetDiscount;
             var cCode = $("#Code").val();
             var nName = $("#Name").val();
-
             GrandTotal = GrandTotal + Total;
             DiscountTotal = DiscountTotal + GetDiscount;
             var Html = '<tr id="tr' + RowId + '">';

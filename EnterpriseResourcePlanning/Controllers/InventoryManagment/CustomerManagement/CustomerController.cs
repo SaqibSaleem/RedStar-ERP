@@ -76,6 +76,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             CustomerBO.PermanentAddress = collection["PermanentAddress"];
             CustomerBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             CustomerBO.CreatedDate = System.DateTime.Now;
+            CustomerBO.DiscountValue = Convert.ToDouble(collection["DiscountValue"]);
+            CustomerBO.CreditLimit = Convert.ToDouble(collection["CreditLimit"]);
             CustomerBL CustomerBL = new CustomerBL();
             return Json(CustomerBL.SaveCustomer(CustomerBO), JsonRequestBehavior.AllowGet);
         }
@@ -125,7 +127,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             CustomerBO.PermanentAddress = collection["PermanentAddress"];
             CustomerBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             CustomerBO.ModifiedDate = System.DateTime.Now;
-
+            CustomerBO.DiscountValue = Convert.ToDouble(collection["DiscountValue"]);
+            CustomerBO.CreditLimit = Convert.ToDouble(collection["CreditLimit"]);
             CustomerBL CustomerBL = new CustomerBL();
             return Json(CustomerBL.UpdateCustomer(CustomerBO), JsonRequestBehavior.AllowGet);
         }
