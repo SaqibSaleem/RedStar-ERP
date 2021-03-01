@@ -242,7 +242,10 @@ namespace InventoryBL
                         CustomerCode = dr["CustomerCode"].ToString(),
                         DiscountTypeId = Convert.ToInt32(dr["DiscountTypeId"].ToString()),
                         CreditLimit = Convert.ToDouble(dr["CreditLimit"].ToString()),
-                        DiscountTypeName = dr["DiscountTypeName"].ToString()
+                        DiscountTypeName = dr["DiscountTypeName"].ToString(),
+                        Discount =Convert.ToDouble(dr["Discount"].ToString()),
+                        FlatPer =Convert.ToInt32(dr["FlatPer"].ToString()),
+                       
                     });
                 }
 

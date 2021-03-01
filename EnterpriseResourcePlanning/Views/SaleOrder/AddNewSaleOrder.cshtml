@@ -92,6 +92,9 @@
 
                                                 </select>
                                                 <input type="hidden" name="CustomerName" id="CustomerName" />
+                                                <input type="hidden" name="txtCustomerId" id="txtCustomerId" />
+                                                <input type="hidden" name="txtCustomerDiscount" id="txtCustomerDiscount" />
+                                                <input type="hidden" name="txtFlatPer" id="txtFlatPer" />
                                             </div>
                                         </div>
 
@@ -536,6 +539,27 @@
                         $("#ItemName").val(item.Id);
                         $("#IName").val(item.Name);
                         $("#txtprice").val(item.SalePrice);
+                    });
+                    ;
+                }
+            });
+
+            //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+        }).change();
+        $("#CustomerId").change(function () {
+            var CustomerId = $("#CustomerId").val();
+            $.ajax({
+                type: "GET",
+                url: '/Customer/LoadCustomerById/' + CustomerId,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        $("#txtCustomerId").val(item.Id);
+                        $("#txtCustomerDiscount").val(item.Discount);
+                        $("#txtFlatPer").val(item.FlatPer);
+                        
                     });
                     ;
                 }

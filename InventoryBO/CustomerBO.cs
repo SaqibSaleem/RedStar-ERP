@@ -30,5 +30,7 @@ namespace InventoryBO
         public int DiscountTypeId { get; set; }
         public string DiscountTypeName { get; set; }
         public double CreditLimit { get; set; }
+        public int FlatPer { get; set; }
+        public double Discount { get; set; }
     }
 }
