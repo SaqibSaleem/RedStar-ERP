@@ -47,7 +47,15 @@ namespace EComApplicationSuperMax.Controllers
             CartBO objCartBO = new CartBO();
             objCartBO.ItemId = Convert.ToInt32(collection["hdId"]);
             objCartBO.UserId = Convert.ToInt32(Session["UserId"]);
-            objCartBO.Quantity = Convert.ToInt32(collection["quantity"]);
+            if (collection["quantity"] == null)
+            {
+                objCartBO.Quantity = 1;
+            }
+            else
+            {
+                objCartBO.Quantity = Convert.ToInt32(collection["quantity"]);
+            }
+            
             objCartBO.Status = 1;
             objCartBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             objCartBO.CreatedDate = System.DateTime.Now;
@@ -184,6 +192,15 @@ namespace EComApplicationSuperMax.Controllers
             CartBL objCartBL = new CartBL();
             return Json(objCartBL.SaveCart(objCartBO), JsonRequestBehavior.AllowGet);
 
+        }
+        public ActionResult ProductsByBrands(string id)
+        {
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.Id = Convert.ToInt32(id);
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.ProductsByBrands(objItemBO);
+            ViewData["ProductsByBrands"] = ds;
+            return View();
         }
 
     }
