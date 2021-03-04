@@ -2,11 +2,15 @@
     Layout = "~/Views/Shared/_LayoutPrint.cshtml";
 }
 @if (ViewData["dsSaleOrder"] != null)
-{
-    System.Data.DataSet dsSaleOrder = ViewData["dsSaleOrder"] as System.Data.DataSet;
-    System.Data.DataTable dtOrder = dsSaleOrder.Tables[0];
-    System.Data.DataTable dtOrderDetails = dsSaleOrder.Tables[1];
-    int Counter = 1;
+    {
+        System.Data.DataSet dsSaleOrder = ViewData["dsSaleOrder"] as System.Data.DataSet;
+        System.Data.DataTable dtOrder = dsSaleOrder.Tables[0];
+        System.Data.DataTable dtOrderDetails = dsSaleOrder.Tables[1];
+        int Counter = 1;
+        double dGroudTotal = 0;
+        double dDiscount = 0;
+        double dNetTotal = 0;
+        double dQty = 0;
     <div class="wrapper">
         <!-- Content Header (Page header) -->
         <sction class="invoice">
@@ -33,6 +37,21 @@
             </div>
             <div class="row invoice-info">
                 <div class="col-lg-2 col-md-2  invoice-col">
+                    <strong>Computer No:</strong>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                   @dtOrder.Rows[0]["Id"].ToString()
+
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <strong>Customer</strong>
+                </div>
+                <div class="col-lg-2 col-md-2">
+                    @dtOrder.Rows[0]["CustomerName"].ToString()
+                </div>
+            </div>
+            <div class="row invoice-info">
+                <div class="col-lg-2 col-md-2  invoice-col">
                     <strong>DATE:</strong>
                 </div>
                 <div class="col-lg-4 col-md-4">
@@ -48,17 +67,17 @@
             </div>
             <div class="row invoice-info">
                 <div class="col-lg-2 col-md-2  invoice-col">
-                    <strong>Vendor:</strong>
+                    <strong>Warehouse:</strong>
                 </div>
                 <div class="col-lg-4 col-md-4">
-                    @dtOrder.Rows[0]["CustomerName"].ToString()
+                    @dtOrder.Rows[0]["WarehouseName"].ToString()
 
                 </div>
                 <div class="col-lg-4 col-md-4">
-
+                    <strong>Local/Export:</strong>
                 </div>
                 <div class="col-lg-2 col-md-2">
-
+                    @dtOrder.Rows[0]["LocalExport"].ToString()
                 </div>
             </div>
             @*<div class="row">
@@ -93,30 +112,79 @@
                                         <thead class="text-center">
                                             <tr>
                                                 <th class="text-left">Sr #</th>
+                                                <th class="text-left">Item Code</th>
                                                 <th class="text-left">Item Name</th>
-                                                <th class="text-left">Net Amount</th>
-                                                <th class="text-left">Total Amount</th>
+                                                <th class="text-right">Price</th>
+                                                <th class="text-right">Qty</th>
+                                                <th class="text-right">Disc %</th>
+                                                <th class="text-right">Discount</th>
+                                                <th class="text-right">Net Amount</th>
+
                                             </tr>
                                         </thead>
                                         <tbody class="text-center" id="tbCmsType">
                                             @foreach (System.Data.DataRow drDetails in dtOrderDetails.Rows)
                                             {
-                                            <tr>
-                                                <td class="text-left">@Counter</td>
+                                                <tr>
+                                                    <td class="text-left">@Counter</td>
+                                                    <td class="text-left">@drDetails["ItemName"].ToString()</td>
+                                                    <td class="text-left">@drDetails["ItemName"].ToString()</td>
+                                                    <td class="text-right">
+                                                        @string.Format("{0:N2}",Convert.ToDouble(drDetails["SalePrice"].ToString()))
+                                                       
+                                                    </td>
+                                                    <td class="text-right">
+                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["Quantity"].ToString()))
+                                                       
+                                                    </td>
+                                                    <td class="text-right">@drDetails["DiscPerFlat"].ToString()</td>
+                                                    <td class="text-right">
+                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["DiscountValue"].ToString()))
+                                                       
+                                                    </td>
+                                                    <td class="text-right">
+                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["NetAmount"].ToString()))
+                                                       
+                                                    </td>
 
-                                                <td class="text-left">@drDetails["ItemName"].ToString()</td>
-                                                <td class="text-left">@drDetails["NetAmount"].ToString()</td>
-                                                <td class="text-left">@drDetails["TotalAmount"].ToString()</td>
 
 
 
-                                            </tr>
+                                                </tr>
+                                                dGroudTotal = dGroudTotal + Convert.ToDouble(drDetails["SalePrice"].ToString());
+                                                dDiscount= dDiscount + Convert.ToDouble(drDetails["DiscountValue"].ToString());
+                                                dQty= dQty+ Convert.ToDouble(drDetails["Quantity"].ToString());
+                                                dNetTotal= dNetTotal+ Convert.ToDouble(drDetails["NetAmount"].ToString());
                                                 Counter++;
 
                                             }
-                                            
 
 
+                                            <tr>
+                                                <td class="text-left" colspan="3">
+
+                                                    <strong>Grand Total</strong>
+                                                </td>
+                                           
+                                                <td class="text-right">
+                                                    <strong>@string.Format("{0:N2}", dGroudTotal)</strong>
+                                                 
+
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong>@string.Format("{0:N2}", dQty)</strong>
+                                                </td>
+                                                <td class="text-right"></td>
+                                                <td class="text-right">
+                                                    <strong>@string.Format("{0:N2}", dDiscount)</strong>
+                                                   
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong>@string.Format("{0:N2}", dNetTotal)</strong>
+                                                  
+                                                </td>
+
+                                            </tr>
 
                                         </tbody>
                                     </table>

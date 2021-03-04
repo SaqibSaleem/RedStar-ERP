@@ -58,6 +58,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objBrandBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@Picture", objBrandBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@IsEcom", objBrandBO.EcomStatus);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<BrandBO> lst = new List<BrandBO>();
             objMSSQLDBHandler.Close();
@@ -99,6 +100,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objBrandBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@Picture", objBrandBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@IsEcom", objBrandBO.EcomStatus);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<BrandBO> lst = new List<BrandBO>();
             objMSSQLDBHandler.Close();

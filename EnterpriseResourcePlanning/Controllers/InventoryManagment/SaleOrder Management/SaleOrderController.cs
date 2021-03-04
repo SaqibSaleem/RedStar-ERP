@@ -79,30 +79,37 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
         }
         public ActionResult SaveSaleOrderDetail(FormCollection collection)
         {
-            SaleOrderBO SaleOrderBO = new SaleOrderBO();
-            SaleOrderBO.OrderDate = Convert.ToDateTime(collection["OrderDate"]); //1
-            SaleOrderBO.CustomerId = Convert.ToInt32(collection["CustomerId"]); //2
-            SaleOrderBO.CustomerName = collection["CustomerName"]; //3
-            SaleOrderBO.BillNo = collection["BillNo"]; //4
-            SaleOrderBO.YearNo = Convert.ToDateTime(collection["OrderDate"]).Year;
-            SaleOrderBO.MonthNo = Convert.ToDateTime(collection["OrderDate"]).Month;
-            SaleOrderBO.Note = collection["Note"];
-            SaleOrderBO.WarehouseId =Convert.ToInt32(collection["WarehouseId"]);
-            SaleOrderBO.WarehouseName = collection["WarehouseName"];
-            SaleOrderBO.LocalExport = collection["LocalExport"];
-            SaleOrderBO.FinancialYearId = 1;
-            SaleOrderBO.FinanicialYearNo = 2021;
-
+            SaleOrderBO saleOrderBO = new SaleOrderBO();
+            saleOrderBO.OrderDate = Convert.ToDateTime(collection["OrderDate"]); //1
+            saleOrderBO.CustomerId = Convert.ToInt32(collection["CustomerId"]); //2
+            saleOrderBO.CustomerName = collection["CustomerName"]; //3
+            saleOrderBO.BillNo = collection["BillNo"]; //4
+            saleOrderBO.YearNo = Convert.ToDateTime(collection["OrderDate"]).Year;
+            saleOrderBO.MonthNo = Convert.ToDateTime(collection["OrderDate"]).Month;
+            saleOrderBO.Note = collection["Note"];
+            saleOrderBO.WarehouseId =Convert.ToInt32(collection["WarehouseId"]);
+            saleOrderBO.WarehouseName = collection["WarehouseName"];
+            saleOrderBO.LocalExport = collection["LocalExport"];
+            saleOrderBO.FinancialYearId = 1;
+            saleOrderBO.FinanicialYearNo = System.DateTime.Now.Year;
+           
+            saleOrderBO.DiscountType = "Per";
+            saleOrderBO.DiscountValue = Convert.ToDecimal(collection["txtDiscountValue"]);
+            saleOrderBO.OrderTotal = Convert.ToDecimal(collection["txtGrandTotal"]);
+            saleOrderBO.DiscountTotal = Convert.ToDecimal(collection["txtDiscountTotal"]);
+            saleOrderBO.SalesTax = Convert.ToDecimal(collection["txtTaxValue"]); 
+            saleOrderBO.FurtherTax = Convert.ToDecimal(collection["txtFurtherTax"]);
+            saleOrderBO.NetAmount = Convert.ToDecimal(collection["txtNetAmount"]);
             if (collection["Status"] == null)
             {
-                SaleOrderBO.Status = 0;
+                saleOrderBO.Status = 0;
             }
             else if (collection["Status"].ToString() == "on")
             {
-                SaleOrderBO.Status = 1;
+                saleOrderBO.Status = 1;
             }
-            SaleOrderBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
-            SaleOrderBO.CreatedDate = System.DateTime.Now;
+            saleOrderBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            saleOrderBO.CreatedDate = System.DateTime.Now;
             SaleOrderBL SaleOrderBL = new SaleOrderBL();
 
             DataTable dtSaleOrderDetail = new DataTable();
@@ -111,6 +118,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             dtSaleOrderDetail.Columns.Add("Price", typeof(double));
             dtSaleOrderDetail.Columns.Add("TotalPrice", typeof(double));
             dtSaleOrderDetail.Columns.Add("Discount", typeof(double));
+            dtSaleOrderDetail.Columns.Add("DiscountValue", typeof(double));
             dtSaleOrderDetail.Columns.Add("TotalAmount", typeof(int));
             dtSaleOrderDetail.Columns.Add("NetAmount", typeof(int));
 
@@ -118,6 +126,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             string[] arrQty = collection["txtdQty[]"].Split(',');
             string[] arrPrice = collection["txtItemPrice[]"].Split(',');
             string[] arrDiscount = collection["TxtDiscount[]"].Split(',');
+            string[] arrDiscountVal = collection["TxtDiscountValue[]"].Split(',');
             string[] arrTotal = collection["txtTotal[]"].Split(',');
             string[] arrNetAmount = collection["txtNetAmount[]"].Split(',');
             for (int i = 0; i < arrItemId.Length; i++)
@@ -131,19 +140,29 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
                 {
                     dDiscount = Convert.ToDouble(arrDiscount[i]);
                 }
+                double dDiscountValue = 0;
+                if (arrDiscountVal[i] == "")
+                {
+                    dDiscountValue = 0;
+                }
+                else
+                {
+                    dDiscountValue = Convert.ToDouble(arrDiscountVal[i]);
+                }
                 dtSaleOrderDetail.Rows.Add(
 
                     Convert.ToInt32(arrItemId[i].ToString()),
                     Convert.ToDouble(arrQty[i].ToString()),
                     Convert.ToDouble(arrPrice[i].ToString()),
-                    dDiscount, 1,
+                     Convert.ToDouble(arrPrice[i].ToString()),
+                    dDiscount, dDiscountValue,
                     Convert.ToDouble(arrTotal[i].ToString()),
                     Convert.ToDouble(arrNetAmount[i].ToString())
 
                     );
             }
             SaleOrderBL objSaleOrderBL = new SaleOrderBL();
-            objSaleOrderBL.SaveSaleOrderDetail(SaleOrderBO, dtSaleOrderDetail);
+            objSaleOrderBL.SaveSaleOrderDetail(saleOrderBO, dtSaleOrderDetail);
             return RedirectToAction("Index", "SaleOrder");
         }
         public ActionResult PrintSaleOrderDetails(string id)

@@ -515,7 +515,7 @@
                 }, 2000);
                 $("#load").removeClass("loading");
                 var obj = response[0];
-                console.log(obj.VResidentPropertyTypeDashboard);
+             //   console.log(obj.VResidentPropertyTypeDashboard);
                 var objKPI = response[0];
 
                 $("#spIn").html((response[0].VDashboardKPI[0].InVehicle));
@@ -526,10 +526,51 @@
    //             $.each(response[0].VDashboardKPI, function (key, item) {
     //                $("#spIn").html("2");
      //           }
+                var sVehicleType = "";
+                var sVehicleTypeTotal = "";
+                $.each(obj.VVehicleTypeDasboardBO, function (key, item) {
+                  //  alert(item.VehicleTypeName);
+                    sVehicleType =sVehicleType+item.VehicleTypeName+",";
+                    sVehicleTypeTotal = sVehicleTypeTotal + item.TotalVehicle + "," ;
+                });
+                sVehicleType = sVehicleType.replace(/,\s*$/, "");
+                sVehicleTypeTotal = sVehicleTypeTotal.replace(/,\s*$/, "");
+              //  alert(sVehicleType);
+              //  alert(sVehicleTypeTotal);
+               // console.log(sVehicleTypeTotal);
+                 var donutData = {
+                        labels: [
+                            sVehicleType
+                        ],
+                        datasets: [
+                            {
+                                data: [sVehicleTypeTotal],
+                                //backgroundColor: ['#f56954', '#00a65a', '#f39c12', '#00c0ef', '#3c8dbc', '#5f1717', '#0d9986'],
+                            }
+                        ]
+                }
+               
+//, '#0d9986', '#bddf04', '#6b01cc', '#ccaa01', '#ccaa01', '#ff0d0d', '#ff0d0d', '#ffe52e', '#ffe52e', '#0d0d0d'
+                var pieChartCanvas = $('#pieChart').get(0).getContext('2d')
+
+
+                var canvasVehicle = document.getElementById("pieChart");
+                var pieData = donutData;
+                var pieOptions = {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                }
+                //Create pie or douhnut chart
+                // You can switch between pie and douhnut using the method below.
+                var pieChart = new Chart(pieChartCanvas, {
+                    type: 'pie',
+                    data: pieData,
+                    options: pieOptions
+                })
                 $.each(obj.VResidentVehicleEntryBO, function (key, item) {
                     //alert(item.length);
                 //    for (var i = 0; i < item.length; i++) {
-                     
+
 
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
@@ -633,7 +674,7 @@
                         html += '</tr>';
                         Counter++;
                    // }
-                    
+
                 });
                 $('#tbCmsType').html(html);
                 $('#example2').DataTable({
@@ -822,18 +863,13 @@
                 var value = chartData.datasets[0].data[idx];
                 var color = chartData.datasets[0].backgroundColor[idx]; //Or any other data you wish to take from the clicked slice
                 $("#txtKeyword").val(label);
-             
+
                 LoadVehicleByKeyword();
                 $("#txtKeyword").val('');
                 //alert(label); //Or any other function you want to execute. I sent the data to the server, and used the response i got from the server to create a new chart in a Bootstrap modal.
             }
         }
-        $body = $("body");
-
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
-        });
+       
         $('#example2').DataTable({
 
             "paging": false,

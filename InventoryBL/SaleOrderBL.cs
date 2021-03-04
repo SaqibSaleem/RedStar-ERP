@@ -75,6 +75,13 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@LocalExport", objSaleOrderBO.LocalExport);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@typeSaleOrderDetail", dtSaleOrderDetail);
+            sqlCmd.Parameters.AddWithValue("@DiscountType", objSaleOrderBO.DiscountType);
+            sqlCmd.Parameters.AddWithValue("@DiscountValue", objSaleOrderBO.DiscountValue);
+            sqlCmd.Parameters.AddWithValue("@OrderTotal", objSaleOrderBO.OrderTotal);
+            sqlCmd.Parameters.AddWithValue("@DiscountTotal", objSaleOrderBO.DiscountTotal);
+            sqlCmd.Parameters.AddWithValue("@NetAmount", objSaleOrderBO.NetAmount);
+            sqlCmd.Parameters.AddWithValue("@SaleTax", objSaleOrderBO.SalesTax);
+            sqlCmd.Parameters.AddWithValue("@FurtherTax", objSaleOrderBO.FurtherTax);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<SaleOrderBO> lst = new List<SaleOrderBO>();
             objMSSQLDBHandler.Close();

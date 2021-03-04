@@ -130,7 +130,7 @@
                                         <div class="col-md-4">
                                         <div class="form-group">
                                             <label>Local/Export<span style="color:red">*</span></label>
-                                            <select name="LocalExport" id="LocalExport" class="form-control">
+                                            <select name="LocalExport" id="LocalExport" class="form-control" searchable="Search here..">
                                                 <option value="">Select Local or Export</option>
                                                 <option value="Local">Local</option>
                                                 <option value="Export">Export</option>
@@ -185,7 +185,7 @@
                             <div class="card card-info">
 
                                 <div class="card-header">
-                                    <h3 class="card-title" id="hdHeading">GRN Order Detail</h3>
+                                    <h3 class="card-title" id="hdHeading">Sale Order Detail</h3>
                                 </div>
                             </div>
                         </div>
@@ -215,7 +215,7 @@
                                         <tbody id="tbpurchaseorder">
                                             <tr>
                                                 <td>
-                                                    <select name="cmbItem" id="cmbItem" class="form-control " data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select name="cmbItem" id="cmbItem"  class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="">Select Item</option>
 
                                                         @if (dtItem.Rows.Count > 0)
@@ -229,7 +229,7 @@
                                                     <input type="hidden" name="ICode" id="ICode" />
                                                 </td>
                                                 <td class="IN">
-                                                    <select name="ItemName" id="ItemName" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select name="ItemName" id="ItemName" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="">Select Item</option>
 
                                                         @if (dtItem.Rows.Count > 0)
@@ -243,7 +243,7 @@
                                                     <input type="hidden" name="IName" id="IName" />
                                                 </td>
                                                 <td class="IN">
-                                                    <select name="BarCodeId" id="BarCodeId" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select name="BarCodeId" id="BarCodeId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="">Select Item</option>
 
                                                         @if (dtItem.Rows.Count > 0)
@@ -297,8 +297,9 @@
                                                 <th hidden>Total Amount</th>
                                                 <th hidden>Tax Rate</th>
                                                 <th hidden>Tax Value</th>
-                                                <th hidden>Discount</th>
-                                                <th hidden>Net Amount</th>
+                                                <th>Discount %</th>
+                                                <th>Discount Amt</th>
+                                                <th>Net Amount</th>
                                                 <th></th>
 
                                             </tr>
@@ -309,23 +310,23 @@
                                     <table class="table table-bordered table-hover">
                                         <tr>
                                             <td>Grand Total</td>
-                                            <td><input readonly type="text" name="txtGrandTotal" id="txtGrandTotal" /></td>
+                                            <td><input class="form-control" step="0.01" readonly type="number" name="txtGrandTotal" id="txtGrandTotal" /></td>
                                         </tr>
                                         <tr>
                                             <td>Item Discount</td>
-                                            <td><input readonly type="text" name="txtDiscountTotal" id="txtDiscountTotal" /></td>
+                                            <td><input class="form-control"  readonly type="number" name="txtDiscountTotal" id="txtDiscountTotal" /></td>
                                         </tr>
                                         <tr>
                                             <td>Tax Value</td>
-                                            <td><input readonly type="text" name="txtTaxValue" id="txtTaxValue" /></td>
+                                            <td><input class="form-control" step="0.01" readonly type="number" name="txtTaxValue" id="txtTaxValue" /></td>
                                         </tr>
                                         <tr>
                                             <td>Further Tax</td>
-                                            <td><input readonly type="text" name="txtFurtherTax" id="txtFurtherTax" /></td>
+                                            <td><input class="form-control" step="0.01" readonly type="number" name="txtFurtherTax" id="txtFurtherTax" /></td>
                                         </tr>
                                         <tr>
                                             <td>Net Amount</td>
-                                            <td><input readonly type="text" name="txtNetAmount" id="txtNetAmount" /></td>
+                                            <td><input class="form-control" min="0" max="10000000" step="0.01" readonly type="number" name="txtNetAmount" id="txtNetAmount" /></td>
                                         </tr>
                                     </table>
 
@@ -464,28 +465,43 @@
 <script>
     var GrandTotal = 0;
     var DiscountTotal = 0;
-
+    var dGNetTotalAmount = 0;
     function RemoveRow(RemoveRowId) {
         var sRowId = "#tr" + RemoveRowId;
         var sGrandTotalId = "#trTxtGrandTotal" + RemoveRowId;
         var dGrandTotalAmount = $(sGrandTotalId).val();
         GrandTotal = GrandTotal - dGrandTotalAmount;
-        var dDiscountTotal = "#trTxtdDiscount" + RemoveRowId;
+        var dDiscountTotal = "#TxtDiscountValue" + RemoveRowId;
         var sDiscountTotal = $(dDiscountTotal).val();
+        //alert(DiscountTotal);
         DiscountTotal = DiscountTotal - sDiscountTotal;
+        //alert(DiscountTotal);
         $("#txtGrandTotal").val(GrandTotal);
-        $("txtdDiscountTotal").val(DiscountTotal);
+        $("#txtDiscountTotal").val(DiscountTotal);
+        var dNewNetTotal = GrandTotal - DiscountTotal;
+        $("#txtNetAmount").val(dNewNetTotal);
         $(sRowId).remove();
     }
     $(document).ready(function () {
+
+        
+        //$("#BillNo").autocomplete({
+        //    source: availableTags
+        //});
         $(":input").inputmask();
         //Initialize Select2 Elements
-        $('.select2').select2()
-
+        //$('#cmbItem').select2()
+        $('#cmbItem').select2({
+            selectOnClose: true
+        });
+        $('#ItemName').select2({
+            selectOnClose: true
+        });
+        $('#BarCodeId').select2({
+            selectOnClose: true
+        });
         //Initialize Select2 Elements
-        $('.select2bs4').select2({
-            theme: 'bootstrap4'
-        })
+       
 
         $("#CustomerId").change(function () {
             $("#CustomerName").val($("#CustomerId option:selected").text());
@@ -505,7 +521,8 @@
                 dataType: "json",
                 success: function (response) {
                     $.each(response, function (key, item) {
-
+                        $("#cmbItem").val(item.Id);
+                        $("#BarCodeId").val(item.Id);
                         $("#hdId").val(item.Id);
                         $("#Code").val(item.Code);
                         $("#Name").val(item.Name);
@@ -517,9 +534,9 @@
                         $("#TaxRate").val(item.TaxRate);
                         $("#MinStockValue").val(item.MinStockValue);
                         $("#txtprice").val(item.SalePrice);
-                        $("#cmbItem").val(item.Id);
+                      
                         $("#ICode").val(item.Code);
-                        $("#BarCodeId").val(item.Id);
+                      
                         $("#BarCodeName").val(item.BarCode);
                     });
                     ;
@@ -530,6 +547,7 @@
         }).change();
         $("#cmbItem").change(function () {
             var ItemId = $("#cmbItem").val();
+            
             $.ajax({
                 type: "GET",
                 url: '/Item/LoadItemById/' + ItemId,
@@ -537,7 +555,8 @@
                 dataType: "json",
                 success: function (response) {
                     $.each(response, function (key, item) {
-
+                        $("#ItemName").val(item.Id);
+                        $("#BarCodeId").val(item.Id);
                         $("#hdId").val(item.Id);
                         $("#Code").val(item.Code);
                         $("#Name").val(item.Name);
@@ -550,11 +569,11 @@
                         $("#MinStockValue").val(item.MinStockValue);
                         $("#BarCodeId").val(item.Id);
                         $("#BarCodeName").val(item.BarCode);
-                        $("#ItemName").val(item.Id);
+                     //   $("#ItemName").val(item.Id);
                         $("#IName").val(item.Name);
                         $("#txtprice").val(item.SalePrice);
                     });
-                    ;
+                   
                 }
             });
 
@@ -562,14 +581,18 @@
         }).change();
         $("#BarCodeId").change(function () {
             var ItemId = $("#BarCodeId").val();
+            
             $.ajax({
                 type: "GET",
                 url: '/Item/LoadItemById/' + ItemId,
                 contentType: "application/json;charset=utf-8",
                 dataType: "json",
                 success: function (response) {
+                   
                     $.each(response, function (key, item) {
-
+                        alert(item.Id);
+                        $("#ItemName").val(item.Id);
+                        $("#cmbItem").val(item.Id);
                         $("#hdId").val(item.Id);
                         $("#Code").val(item.Code);
                         $("#Name").val(item.Name);
@@ -604,7 +627,7 @@
 
                         
                         $("#txtDiscountValue").val(item.DiscountValue);
-                        
+                        $("#txtDiscount").val(item.DiscountValue);
                     });
                     ;
                 }
@@ -613,11 +636,7 @@
             //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
         }).change();
 
-        $body = $("body");
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
-        });
+      
         var RowId = 1;
 
         $("#btnAdd").click(function () {
@@ -635,6 +654,7 @@
             var nName = $("#Name").val();
             GrandTotal = GrandTotal + Total;
             DiscountTotal = DiscountTotal + GetDiscount;
+            dGNetTotalAmount = dGNetTotalAmount + NetAmount;
             var Html = '<tr id="tr' + RowId + '">';
             Html += '<td>' + cCode + '<input type="hidden" name="txtdItemId[]" value=' + ItemId + '></td>';
             Html += '<td>' + nName + '<input type="hidden" name="txtName[]" id="txtName" value=' + nName + '></td>';
@@ -643,8 +663,9 @@
             Html += '<td hidden>' + Total + '<input type="hidden" id="trTxtGrandTotal' + RowId + '" name="txtTotal[]" value=' + Total + '> </td>';
             Html += '<td hidden>' + TaxRate + '<input type="hidden" name="txtTaxRate[]" value=' + TaxRate + '> </td>';
             Html += '<td hidden>' + TaxValue + '<input type="hidden" name="txtTaxValue[]" value=' + TaxValue + '> </td>';
-            Html += '<td hidden>' + Discount + '<input type="hidden" id="trTxtdDiscount' + RowId + '" name="TxtDiscount[]" value=' + Discount + '></td>';
-            Html += '<td hidden>' + NetAmount + '<input type="hidden" name="txtNetAmount[]" value=' + NetAmount + '> </td>';
+            Html += '<td>' + Discount + '<input type="hidden" id="trTxtdDiscount' + RowId + '" name="TxtDiscount[]" value=' + Discount + '></td>';
+            Html += '<td>' + GetDiscount + '<input type="hidden" id="TxtDiscountValue' + RowId + '" name="TxtDiscountValue[]" value=' + GetDiscount + '></td>';
+            Html += '<td>' + NetAmount + '<input type="hidden" name="txtNetAmount[]" value=' + NetAmount + '> </td>';
             Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button></td>';
             Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
 
@@ -656,7 +677,7 @@
             $("#txtDiscountTotal").val(DiscountTotal);
             $("#txtTaxValue").val(TaxValue);
             $("#txtFurtherTax").val(TaxRate);
-            $("#txtNetAmount").val(NetAmount);
+            $("#txtNetAmount").val(dGNetTotalAmount);
             RowId = RowId + 1;
 
         });

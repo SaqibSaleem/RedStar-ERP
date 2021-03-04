@@ -80,6 +80,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.BrandManagem
             {
                 objBrandBO.Status = 1;
             }
+            if (collection["chkEcom"] == null)
+            {
+                objBrandBO.EcomStatus = 0;
+            }
+            else if (collection["chkEcom"].ToString() == "on")
+            {
+                objBrandBO.EcomStatus = 1;
+            }
+            
             objBrandBO.CreatedBy = Convert.ToInt32(Session["UserId"]); ;
             objBrandBO.CreatedDate = System.DateTime.Now;
             objBrandBO.ModifiedBy = Convert.ToInt32(Session["UserId"]); ;
@@ -143,6 +152,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.BrandManagem
             else if (collection["Status"].ToString() == "on")
             {
                 objBrandBO.Status = 1;
+            }
+            if (collection["chkEcom"] == null)
+            {
+                objBrandBO.EcomStatus = 0;
+            }
+            else if (collection["chkEcom"].ToString() == "on")
+            {
+                objBrandBO.EcomStatus = 1;
             }
             objBrandBO.CreatedBy = Convert.ToInt32(Session["UserId"]); ;
             objBrandBO.CreatedDate = System.DateTime.Now;
