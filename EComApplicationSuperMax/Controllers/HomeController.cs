@@ -15,6 +15,7 @@ namespace EComApplicationSuperMax.Controllers
         {
             UserBL objUserBL = new UserBL();
             DataSet ds = objUserBL.LoadECommActiveAppSetting();
+            ViewData["FooterCat"] = ds;
             if (ds.Tables[0].Rows.Count > 0)
             {
                 if (ds.Tables[0].Rows[0]["Status"].ToString() == "1")
@@ -23,7 +24,15 @@ namespace EComApplicationSuperMax.Controllers
                     Session["ECommWebTitle"] = ds.Tables[0].Rows[0]["AppTitle"].ToString();
                     Session["ECommCopyRight"] = ds.Tables[0].Rows[0]["CopyRights"].ToString();
                     Session["ECommSlider"] = ds.Tables[1].Rows[0]["ImagePath"].ToString();
-                    
+                    Session["FaceBook"] = ds.Tables[0].Rows[0]["FaceBook"].ToString();
+                    Session["Instagram"] = ds.Tables[0].Rows[0]["Instagram"].ToString();
+                    Session["Twitter"] = ds.Tables[0].Rows[0]["Twitter"].ToString();
+                    Session["Address"] = ds.Tables[0].Rows[0]["Address"].ToString();
+                    Session["Phone"] = ds.Tables[0].Rows[0]["Phone"].ToString();
+                    Session["EmailAddress"] = ds.Tables[0].Rows[0]["EmailAddress"].ToString();
+                    Session["Timing"] = ds.Tables[0].Rows[0]["Timing"].ToString();
+
+
                 }
                 
             }

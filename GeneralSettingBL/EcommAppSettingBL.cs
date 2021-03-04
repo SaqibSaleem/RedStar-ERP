@@ -34,6 +34,9 @@ namespace GeneralSettingBL
                         AppLogo = dr["AppLogo"].ToString(),
                         AppFVIcon = dr["AppFVIcon"].ToString(),
                         CopyRights = dr["CopyRights"].ToString(),
+                        FaceBook = dr["FaceBook"].ToString(),
+                        Instagram = dr["Instagram"].ToString(),
+                        Twitter = dr["Twitter"].ToString(),
                         sStatus = dr["Status"].ToString(),
 
                     });
@@ -66,7 +69,10 @@ namespace GeneralSettingBL
                         AppLogo = dr["AppLogo"].ToString(),
                         AppFVIcon = dr["AppFVIcon"].ToString(),
                         CopyRights = dr["CopyRights"].ToString(),
-                        Status = Convert.ToInt32(dr["Status"].ToString())
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                        FaceBook = dr["FaceBook"].ToString(),
+                        Instagram = dr["Instagram"].ToString(),
+                        Twitter = dr["Twitter"].ToString(),
                     });
                 }
 
@@ -88,6 +94,9 @@ namespace GeneralSettingBL
             sqlCmd.Parameters.AddWithValue("@Status", objAppSettingBO.Status);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objAppSettingBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objAppSettingBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@FaceBook", objAppSettingBO.FaceBook);
+            sqlCmd.Parameters.AddWithValue("@Instagram", objAppSettingBO.Instagram);
+            sqlCmd.Parameters.AddWithValue("@Twitter", objAppSettingBO.Twitter);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();

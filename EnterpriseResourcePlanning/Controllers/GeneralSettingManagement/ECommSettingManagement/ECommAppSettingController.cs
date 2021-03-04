@@ -111,6 +111,9 @@ namespace EnterpriseResourcePlanning.Controllers.GeneralSettingManagement.ECommS
             AppSettingBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             AppSettingBO.ModifiedDate = System.DateTime.Now;
             AppSettingBO.AppTitle = collection["AppTitle"];
+            AppSettingBO.FaceBook = collection["FaceBook"];
+            AppSettingBO.Instagram = collection["Instagram"];
+            AppSettingBO.Twitter = collection["Twitter"];
             if (collection["Status"] == null)
             {
                 AppSettingBO.Status = 0;
