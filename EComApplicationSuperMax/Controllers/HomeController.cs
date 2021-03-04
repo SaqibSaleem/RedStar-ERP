@@ -13,6 +13,28 @@ namespace EComApplicationSuperMax.Controllers
     {
         public ActionResult Index()
         {
+            UserBL objUserBL = new UserBL();
+            DataSet ds = objUserBL.LoadECommActiveAppSetting();
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                if (ds.Tables[0].Rows[0]["Status"].ToString() == "1")
+                {
+                    Session["ECommWebLogo"] = ds.Tables[0].Rows[0]["AppLogo"].ToString();
+                    Session["ECommWebTitle"] = ds.Tables[0].Rows[0]["AppTitle"].ToString();
+                    Session["ECommCopyRight"] = ds.Tables[0].Rows[0]["CopyRights"].ToString();
+                    Session["ECommSlider"] = ds.Tables[1].Rows[0]["ImagePath"].ToString();
+                    
+                }
+                
+            }
+            else
+            {
+                Session["ECommWebLogo"] = "";
+                Session["ECommWebTitle"] = "";
+                Session["ECommCopyRight"] = "";
+                Session["ECommSlider"] = "";
+            }
+
             return View();
         }
 

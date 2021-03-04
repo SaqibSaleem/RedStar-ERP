@@ -40,7 +40,7 @@ namespace EnterpriseResourcePlanning.Controllers
                 Session["WebTitle"] = "";
                 Session["WebCopyRights"] = "";
             }
-                SecZoneGateBL SecZoneGateBL = new SecZoneGateBL();
+            SecZoneGateBL SecZoneGateBL = new SecZoneGateBL();
             DataTable dt = SecZoneGateBL.LoadActiveAppSetting();
             ViewData["AppSetting"] = dt;
             ViewData["UserName"] = Session["UserName"].ToString();

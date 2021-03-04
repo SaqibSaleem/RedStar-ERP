@@ -169,5 +169,18 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return dt;
         }
+        public DataSet LoadECommActiveAppSetting()
+        {
+            DataSet ds = new DataSet();
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_app_setting_LookUp";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+            
+        }
     }
 }

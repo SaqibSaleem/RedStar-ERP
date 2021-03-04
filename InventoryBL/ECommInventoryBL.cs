@@ -153,5 +153,50 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return dt;
         }
+        public List<ItemBO> LoadItemQuickView(ItemBO objItemBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_Ecomm_Product_Detail_quick_view";
+            sqlCmd.Parameters.AddWithValue("@Id", objItemBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            List<ItemBO> lst = new List<ItemBO>();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ItemBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Code = dr["Code"].ToString(),
+                        Name = dr["Name"].ToString(),
+                        Picture = dr["Picture"].ToString(),
+                        SalePrice =Convert.ToDouble(dr["SalePrice"].ToString()),
+                        sStatus =dr["Status"].ToString(),
+                        Description = dr["Description"].ToString()
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataSet ProductsByBrands(ItemBO objItemBO)
+        {
+            DataSet ds = new DataSet();
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_Ecomm_Products_By_Brand";
+            sqlCmd.Parameters.AddWithValue("@Id", objItemBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }

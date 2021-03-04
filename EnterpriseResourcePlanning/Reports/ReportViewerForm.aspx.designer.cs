@@ -28,6 +28,6 @@ namespace EnterpriseResourcePlanning.Reports {
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::CrystalDecisions.Web.CrystalReportViewer CrystalReportViewer3;
+        //protected global::CrystalDecisions.Web.CrystalReportViewer CrystalReportViewer3;
     }
 }
