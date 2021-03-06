@@ -50,11 +50,12 @@
                             </div>
                         </div>
                         <div class="header-column justify-content-end">
-                            <form class="search-form d-none d-md-block" method="GET">
+                            <form class="search-form d-none d-md-block" id="SearchForm" method="post" action="~/Product/ProductsSearch">
+                                <div class="mobile-search-toggle"></div>
                                 <div class="input-group">
-                                    <input type="text" name="s" placeholder="Search..." aria-label="Search...">
+                                    <input type="text" name="txtSearch" id="txtSearch" placeholder="Search..." aria-label="Search...">
                                     <span class="input-group-btn">
-                                        <button class="btn" type="submit"><i class="lnr lnr-magnifier"></i></button>
+                                        <button class="btn" id="Search" name="Search" @*href="~/Product/ProductsSearch"*@ type="submit"><i class="lnr lnr-magnifier"></i></button>
                                     </span>
                                 </div>
                             </form>
@@ -69,15 +70,7 @@
                                 <a href="#" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">@Session["UserName"]</a>
                             }
 
-                            <form class="search-form-mobile d-md-none" method="GET">
-                                <div class="mobile-search-toggle"><i class="lnr lnr-magnifier"></i></div>
-                                <div class="input-group">
-                                    <input type="text" name="s" placeholder="Search..." aria-label="Search...">
-                                    <span class="input-group-btn">
-                                        <button class="btn" type="submit"><i class="lnr lnr-magnifier"></i></button>
-                                    </span>
-                                </div>
-                            </form>
+                            
                             <div class="mini-cart order-4 mr-3 mr-sm-0">
                                 <span class="font-weight-bold font-primary d-none d-sm-block">Cart / <span id="CartTotal" class="cart-total">$0.00</span></span>
                                 <div class="mini-cart-icon">
@@ -853,7 +846,7 @@
 </body>
 
 <!-- Mirrored from www.okler.net/previews/ezy/2.1.0/shop-1.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 29 Jan 2021 14:16:52 GMT -->
-</html>l>
+</html>
 <script>
     //$(document).ready(function () {
         
@@ -868,5 +861,21 @@
     //    });
 
     //});
-    
+    //$("#Search").click(function () {
+    //    alert();
+    //    var Name = $("#txtSearch").val();
+    //    $.ajax({
+    //        type: "GET",
+    //        url: '/Product/ProductsSearch/' + Name,
+    //        data: $("#SearchForm").serialize(),
+    //        success: function (response) {
+    //            var html = '';
+    //            var Counter = 1;
+    //            $.each(response, function (key, item) {
+    //                alert("Your Email is submitted successfully");
+
+    //            });
+    //        }
+    //    });
+    //});
 </script>

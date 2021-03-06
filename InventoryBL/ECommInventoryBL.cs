@@ -198,5 +198,18 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public DataSet ProductsSearch(ItemBO objItemBO)
+        {
+            DataSet ds = new DataSet();
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_Ecomm_Products_By_Search";
+            sqlCmd.Parameters.AddWithValue("@Name", objItemBO.Name);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }

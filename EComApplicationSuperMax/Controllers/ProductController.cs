@@ -202,6 +202,29 @@ namespace EComApplicationSuperMax.Controllers
             ViewData["ProductsByBrands"] = ds;
             return View();
         }
+        [HttpPost]
+        public ActionResult ProductsSearch(FormCollection collection)
+        {
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.Name = collection["txtSearch"];
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.ProductsSearch(objItemBO);
+            ViewData["ProductsBySearch"] = ds;
+            return View();
+        }
+        [HttpGet]
+        public ActionResult WishList()
+        {
+            return View();
+        }
+        public ActionResult Shop()
+        {
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.LoadIndexLookup();
+            ViewData["Index"] = ds;
+            return View();
+        }
+
 
     }
 }
