@@ -97,6 +97,7 @@
     <Compile Include="ShippingAddressBO.cs" />
     <Compile Include="SpecificationBO.cs" />
     <Compile Include="StoreBO.cs" />
+    <Compile Include="StoreLocatorBO.cs" />
     <Compile Include="StoreRequisitionBO.cs" />
     <Compile Include="StoreRequisitionDetailBO.cs" />
     <Compile Include="StoreRequisitionIssueItemBO.cs" />
