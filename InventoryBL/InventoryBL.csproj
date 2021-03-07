@@ -75,6 +75,7 @@
     <Compile Include="BrandBL.cs" />
     <Compile Include="CartBL.cs" />
     <Compile Include="CategoryBL.cs" />
+    <Compile Include="ContactMessageBL.cs" />
     <Compile Include="CustomerBL.cs" />
     <Compile Include="CustomerTypeBL.cs" />
     <Compile Include="DemandNoteBL.cs" />
@@ -93,6 +94,7 @@
     <Compile Include="SaleOrderBL.cs" />
     <Compile Include="SpecificationBL.cs" />
     <Compile Include="StoreBL.cs" />
+    <Compile Include="StoreLocatorBL.cs" />
     <Compile Include="StoreRequisitionBL.cs" />
     <Compile Include="StoreRequisitionIssueItemBL.cs" />
     <Compile Include="TagBL.cs" />

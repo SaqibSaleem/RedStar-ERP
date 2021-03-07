@@ -137,6 +137,52 @@ namespace EComApplicationSuperMax.Controllers
 
 
         }
+        [HttpPost]
+        public ActionResult UpdateUser(FormCollection collection)
+        {
+            UserBO objUserBO = new UserBO();
+            objUserBO.Id = Convert.ToInt32(collection["hdId"]);
+            objUserBO.FirstName = collection["FirstName"];
+            objUserBO.LastName = collection["LastName"];
+            objUserBO.EmailAddress = collection["EmailAddress"];
+            objUserBO.UserName = collection["UserName"];
+            objUserBO.Password = collection["Password"];
+            objUserBO.ProfilePicture = "Url";
+            objUserBO.Role = 1;
+            objUserBO.Status = 1;
+            objUserBO.ModifiedBy =Convert.ToInt32(Session["UserId"]);
+            objUserBO.ModifiedDate = System.DateTime.Now;
+            UserBL objUserBL = new UserBL();
+            objUserBL.UpdateUser(objUserBO);
+            return RedirectToAction("Index", "Home");
+        }
+        public ActionResult UpdateUserView(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../Home/Register");
+            }
+            UserBO objUserBO = new UserBO();
+            objUserBO.Id = Convert.ToInt32(id);
+            UserBL objUserBL = new UserBL();
+            DataSet ds = objUserBL.LoadUserById(objUserBO);
+            ViewData["User"] = ds;
+            return View();
+        }
+        // Contact Us Page Message
+        public ActionResult AddContactMessage(FormCollection collection)
+        {
+            ContactMessageBO objContactMessageBO = new ContactMessageBO();
+            objContactMessageBO.EmailAddress = collection["EmailAddress"];
+            objContactMessageBO.Name = collection["Name"];
+            objContactMessageBO.Subject = collection["Subject"];
+            objContactMessageBO.Message = collection["Message"];
+            objContactMessageBO.Status = 1;
+            objContactMessageBO.CreatedDate = System.DateTime.Now;
+            ContactMessageBL objContactMessageBL = new ContactMessageBL();
+            return Json(objContactMessageBL.SaveContactMessage(objContactMessageBO), JsonRequestBehavior.AllowGet);
+
+        }
 
     }
 }

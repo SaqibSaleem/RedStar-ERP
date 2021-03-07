@@ -291,6 +291,7 @@
     <Compile Include="Controllers\Setting\HeaderSliderImageController.cs" />
     <Compile Include="Controllers\Setting\MessageEmailController.cs" />
     <Compile Include="Controllers\Setting\PaymentTypeController.cs" />
+    <Compile Include="Controllers\Setting\StoreLocatorController.cs" />
     <Compile Include="Controllers\ShiftManagement\EmployeeShiftController.cs" />
     <Compile Include="Controllers\ShiftManagement\ShiftController.cs" />
     <Compile Include="Controllers\SkillManagement\SkillController.cs" />
@@ -553,7 +554,6 @@
     <Content Include="Views\SaleOrder\EditSaleOrder.cshtml" />
     <Content Include="Views\ECommAppSetting\Index.cshtml" />
     <Content Include="Views\ECommHeaderSliderImage\Index.cshtml" />
-    <Content Include="Views\ResidentDashboard\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -182,5 +182,41 @@ namespace InventoryBL
             return ds;
             
         }
+        public DataTable UpdateUser(UserBO pObjUserBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_users_update";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjUserBO.Id);
+            sqlCmd.Parameters.AddWithValue("@FirstName", pObjUserBO.FirstName);
+            sqlCmd.Parameters.AddWithValue("@LastName", pObjUserBO.LastName);
+            sqlCmd.Parameters.AddWithValue("@EmailAddress", pObjUserBO.EmailAddress);
+            sqlCmd.Parameters.AddWithValue("@UserName", pObjUserBO.UserName);
+            sqlCmd.Parameters.AddWithValue("@Password", pObjUserBO.Password);
+            sqlCmd.Parameters.AddWithValue("@Role", pObjUserBO.Role);
+            sqlCmd.Parameters.AddWithValue("@ProfilePicture", pObjUserBO.ProfilePicture);
+            sqlCmd.Parameters.AddWithValue("@Status", pObjUserBO.Status);
+            sqlCmd.Parameters.AddWithValue("@ModifiedBy", pObjUserBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@ModifiedDate", pObjUserBO.ModifiedDate);
+            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
+        public DataSet LoadUserById(UserBO objUserBO)
+        {
+            DataSet ds = new DataSet();
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_users_load_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", objUserBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }

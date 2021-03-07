@@ -107,9 +107,10 @@
                                             <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
                                                 <a href="~/Product/Product_Detail/@dr["Id"]">
                                                     <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                                    <input type="hidden" id="quickid" name="quickid" value="@dr["Id"]" />
                                                 </a>
                                                 <span class="image-frame-action">
-                                                    <a href="~/Product/AddCart/@dr["Id"]" class="btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-fs-2">ADD TO CART</a>
+                                                    <a href="#" id="qcart" class="btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-fs-2">ADD TO CART</a>
                                                 </span>
                                             </span>
                                         </div>
@@ -203,3 +204,25 @@
 
 
 @{ Html.RenderPartial("Footer"); }
+<script>
+
+
+    $("#qcart").click(function () {
+
+        var Id = $("#quickid").val();
+        alert(Id);
+            $.ajax({
+                type: "POST",
+                url: '/Product/AddqCart/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    //$('#exampleModal').modal('toggle');
+                    $.each(response, function (key, item) {
+                    });
+                    ;
+                }
+            });
+        });
+
+</script>

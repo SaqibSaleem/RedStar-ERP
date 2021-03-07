@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no">
 
     <link href="https://fonts.googleapis.com/css?family=Montserrat:100,300,400,500,600,700,800,900%7CPoppins:100,200,300,400,500,600,700,800" rel="stylesheet" type="text/css">
-
+    
     <link rel="stylesheet" href="~/vendor/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="~/vendor/fontawesome-free/css/all.min.css">
     <link rel="stylesheet" href="~/vendor/animate/animate.min.css">
@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="~/vendor/rs-plugin/css/navigation.css">
     <link href="~/master/style-switcher/bootstrap-colorpicker/css/bootstrap-colorpicker.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/skins/default.css">
-    
+
     <link rel="~/stylesheet" href="~/css/custom.css">
 
     <script src="~/vendor/modernizr/modernizr.min.js"></script>
@@ -67,10 +67,14 @@
                             }
                             else
                             {
-                                <a href="#" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">@Session["UserName"]</a>
+                                <ul>
+                                    <li><a href="#" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">@Session["UserName"]</a></li>
+                                    <li><a href="~/Home/UpdateUserView/@Session["UserId"]" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">Profile</a></li>
+                                </ul>
+                                
                             }
 
-                            
+
                             <div class="mini-cart order-4 mr-3 mr-sm-0">
                                 <span class="font-weight-bold font-primary d-none d-sm-block">Cart / <span id="CartTotal" class="cart-total">$0.00</span></span>
                                 <div class="mini-cart-icon">
@@ -79,7 +83,7 @@
                                 </div>
                                 <div class="mini-cart-content">
                                     <div class="inner-wrapper bg-light rounded">
-                                       
+
                                         <div class="mini-cart-actions">
                                             <div class="row">
                                                 <div class="col pr-1">

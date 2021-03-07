@@ -1,0 +1,250 @@
+﻿@if (ViewData["User"] != null)
+{
+    System.Data.DataSet dsUserLookup = ViewData["User"] as System.Data.DataSet;
+    System.Data.DataTable dtUser = dsUserLookup.Tables[0];
+
+    <div role="main" class="main">
+        <section class="page-header mb-0">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="breadcrumb">
+                            <li><a href="index.html">Home</a></li>
+
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1 class="font-weight-bold">User / Profile</h1>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container container-lg-custom">
+                <div class="row">
+                   
+                    <div class="col-md-6 col-lg-7 col-xl-8 pt-3">
+                        <span class="top-sub-title">Profile</span>
+                        <form id="RegisterForm" method="post" action="~/Home/UpdateUser">
+                            <div class="form-row">
+                                <div class="form-group col-lg-6">
+                                    <label class="text-color-dark" for="shopLoginRegisterName">FIRST NAME:</label>
+                                    <input type="text"  value="@dtUser.Rows[0]["FirstName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="FirstName" id="FirstName">
+                                    <input type="hidden" id="hdId" name="hdId" value="@dtUser.Rows[0]["Id"].ToString()" />
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <label class="text-color-dark" for="shopLoginRegisterEmail">LAST NAME:</label>
+                                    <input type="text"  value="@dtUser.Rows[0]["LastName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="LastName" id="LastName">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-lg-6">
+                                    <label class="text-color-dark" for="shopLoginRegisterUsername">EMAIL ADDRESS:</label>
+                                    <input type="email"  value="@dtUser.Rows[0]["EmailAddress"].ToString()" class="form-control bg-light-5 border-0 rounded" name="EmailAddress" id="EmailAddress">
+                                    <span id="msgEmailAddress" style="color:red"></span>
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <label class="text-color-dark" for="shopLoginRegisterPhone">USERNAME:</label>
+                                    <input type="text"  value="@dtUser.Rows[0]["UserName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="UserName" id="UserName">
+                                    <span id="msgUserName" style="color:red"></span>
+                                </div>
+                            </div>
+                            <div class="form-row mb-4">
+                                <div class="form-group col-lg-6">
+                                    <label class="text-color-dark" for="shopLoginRegisterPassword">PASSWORD:</label>
+                                    <input type="password"  value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="Password" id="Password">
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <label class="text-color-dark" for="shopLoginRegisterPassword2">RE-ENTER PASSWORD:</label>
+                                    <input type="password"  value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="password2" id="password2">
+                                    <span id="pass2" style="color:red"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="col text-right">
+                                    <button type="submit" class="btn btn-primary btn-rounded btn-v-3 btn-h-3 font-weight-bold">Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section bg-dark-4 py-5">
+            <div class="container container-lg-custom">
+                <div class="row align-items-center">
+                    <div class="col-md-2">
+                        <h2 class="text-color-light text-4">NEWSLETTER</h2>
+                    </div>
+                    <div class="col-md-4">
+                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidun.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <form class="newsletter-form" action="https://www.okler.net/previews/ezy/2.1.0/php/newsletter-subscribe.php" method="POST">
+                            <div class="newsletter-form-success alert alert-success d-none">
+                                <strong>Success!</strong> You've been added to our email list.
+                            </div>
+                            <div class="newsletter-form-error alert alert-danger d-none">
+                                <strong>Error!</strong> There was an error to add your email.
+                            </div>
+                            <div class="input-group bg-light rounded">
+                                <input type="email" class="newsletter-email form-control border-0 rounded" placeholder="Enter Email address" aria-label="Enter Email address" required>
+                                <span class="input-group-btn p-1">
+                                    <button class="btn btn-primary font-weight-semibold btn-h-2 rounded h-100" type="submit">SUBSCRIBE</button>
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+}
+
+
+
+
+
+@{ Html.RenderPartial("Footer"); }
+<script>
+    var blnEmailStatus = false;
+    $(document).ready(function () {
+
+
+        $("#RegisterForm").validate({
+            rules: {
+                FirstName: {
+                    required: true
+                },
+                EmailAddress: {
+                    required: true
+                },
+                UserName: {
+                    required: true
+                },
+                Password: {
+                    required: true
+                },
+                password2: {
+                    required: true
+                },
+            },
+            messages: {
+                FirstName: {
+                    required: "<div style='color:red'>Please fill this field</div>",
+                },
+                EmailAddress: {
+                    required: "<div style='color:red'>Please provide valid Email Address</div>",
+                },
+                UserName: {
+                    required: "<div style='color:red'>Please fill this field</div>",
+                },
+                Password: {
+                    required: "<div style='color:red'>Please fill this field</div>",
+                },
+                password2: {
+                    required: "<div style='color:red'>Please fill this field</div>",
+                },
+            }
+        });
+        $("#loginForm").validate({
+            rules: {
+
+                EmailAddress1: {
+                    required: true
+                },
+
+                Password: {
+                    required: true
+                },
+
+            },
+            messages: {
+
+                EmailAddress1: {
+                    required: "<div style='color:white'>Please provide valid Email Address</div>",
+                },
+
+                Password: {
+                    required: "<div style='color:white'>Please fill this field</div>",
+                },
+
+            }
+        });
+    });
+    // Check Email
+    $('#EmailAddress').change(function () {
+        CheckEmailAvailability();
+    });
+    function CheckEmailAvailability() {
+        var email = $("#EmailAddress").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Home/CheckUserInfo',
+            data: {
+                EmailAddress: email, Status: 1
+            },
+            success: function (response) {
+
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgEmailAddress").html("");
+                        blnEmailStatus = true;
+                    }
+                    else {
+                        $("#msgEmailAddress").html("Email address already exists");
+                        blnEmailStatus = false;
+                    }
+                });
+
+            }
+        });
+
+    }
+    //Check UserName
+    $('#UserName').change(function () {
+        CheckUserNameAvailability();
+    });
+    function CheckUserNameAvailability() {
+        var email = $("#UserName").val();
+        $.ajax({
+            type: 'post',
+            async: false,
+            url: '/Home/CheckUserInfo',
+            data: {
+                EmailAddress: email, Status: 2
+            },
+            success: function (response) {
+
+                $.each(response, function (key, item) {
+                    if (item.Id == 0) {
+                        $("#msgUserName").html("");
+                        blnEmailStatus = true;
+                    }
+                    else {
+                        $("#msgUserName").html("User Name already exists");
+                        blnEmailStatus = false;
+                    }
+                });
+
+            }
+        });
+
+    }
+    $('#password2').change(function () {
+        var p1 = $("#Password").val();
+        var p2 = $("#password2").val();
+        if (p1 != p2) {
+
+            $("#pass2").html("Password are not same");
+        }
+        else {
+            $("#pass2").html("");
+        }
+
+    });
+
+</script>
