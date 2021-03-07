@@ -75,6 +75,7 @@
     <Compile Include="BrandBL.cs" />
     <Compile Include="CartBL.cs" />
     <Compile Include="CategoryBL.cs" />
+    <Compile Include="ContactMessageBL.cs" />
     <Compile Include="CustomerBL.cs" />
     <Compile Include="CustomerTypeBL.cs" />
     <Compile Include="DemandNoteBL.cs" />

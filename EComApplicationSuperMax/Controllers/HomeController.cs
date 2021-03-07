@@ -169,6 +169,20 @@ namespace EComApplicationSuperMax.Controllers
             ViewData["User"] = ds;
             return View();
         }
+        // Contact Us Page Message
+        public ActionResult AddContactMessage(FormCollection collection)
+        {
+            ContactMessageBO objContactMessageBO = new ContactMessageBO();
+            objContactMessageBO.EmailAddress = collection["EmailAddress"];
+            objContactMessageBO.Name = collection["Name"];
+            objContactMessageBO.Subject = collection["Subject"];
+            objContactMessageBO.Message = collection["Message"];
+            objContactMessageBO.Status = 1;
+            objContactMessageBO.CreatedDate = System.DateTime.Now;
+            ContactMessageBL objContactMessageBL = new ContactMessageBL();
+            return Json(objContactMessageBL.SaveContactMessage(objContactMessageBO), JsonRequestBehavior.AllowGet);
+
+        }
 
     }
 }
