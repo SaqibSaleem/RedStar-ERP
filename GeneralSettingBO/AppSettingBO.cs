@@ -18,6 +18,9 @@ namespace GeneralSettingBO
         public DateTime ModifiedDate { get; set; }
         public int ModifiedBy { get; set; }
         public string sStatus { set; get; }
+        public string FaceBook { set; get; }
+        public string Instagram { set; get; }
+        public string Twitter { set; get; }
         
     }
 }

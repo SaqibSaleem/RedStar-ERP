@@ -39,7 +39,7 @@
     <div class="body">
         <header id="header" class="header-shop-1" data-plugin-options="{'stickyEnabled': true, 'stickyEnableOnBoxed': true, 'stickyEnableOnMobile': true, 'stickyStartAt': 168, 'stickySetTop': '-168px', 'stickyChangeLogo': false}">
             <div class="header-body">
-                <div class="header-top header-top-colored bg-primary"> <div class="header-top-container container container-lg-custom"> <div class="header-row"> <div class="header-column justify-content-start"> <p class="font-weight-semibold text-0-1 mb-0">A VERY CUSTOMIZABLE THEME</p> </div> <div class="header-column justify-content-end"> <ul class="nav font-weight-semibold text-0-1"> <li class="nav-item"> <a href="#" class="nav-link d-none d-sm-block">About</a> </li> <li class="nav-item d-none d-md-block"> <a href="#" class="nav-link">Our Stores</a> </li> <li class="nav-item d-none d-md-block"> <a href="blog-masonry-left-sidebar.html" class="nav-link">Blog</a> </li> <li class="nav-item d-none d-lg-block"> <a href="#" class="nav-link">Contact</a> </li> <li class="nav-item d-none d-xl-block"> <a href="#" class="nav-link">FAQ</a> </li> <li class="nav-item d-none d-xl-block"> <a href="#" class="nav-link">Newsletter</a> </li> </ul> <div class="header-top-language font-weight-semibold text-0-1 d-none d-sm-block"> <a href="#" class="nav-link dropdown-menu-toggle py-2" id="dropdownLanguage" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> Languages	<i class="fas fa-angle-down fa-sm"></i> </a> <ul class="dropdown-menu dropdown-menu-light dropdown-menu-right font-weight-normal" aria-labelledby="dropdownLanguage"> <li><a href="#" class="no-skin"><img src="~/img/blank.gif" class="flag flag-us" alt="English" /> English</a></li> <li><a href="#" class="no-skin"><img src="~/img/blank.gif" class="flag flag-es" alt="Español" /> Español</a></li> <li><a href="#" class="no-skin"><img src="~/img/blank.gif" class="flag flag-fr" alt="Française" /> Française</a></li> </ul> </div> <ul class="header-top-social-icons social-icons social-icons-transparent social-icons-icon-light social-icons-2 d-none d-lg-block ml-2"> <li class="social-icons-instagram"> <a href="https://www.instagram.com/" class="text-color-light" target="_blank" title="Instragram"><i class="fab fa-instagram"></i></a> </li> <li class="social-icons-twitter"> <a href="https://www.twitter.com/" class="text-color-light" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a> </li> <li class="social-icons-facebook"> <a href="https://www.facebook.com/" class="text-color-light" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a> </li> </ul> <ul class="list-infos ml-3"> <li class="list-info-item-increase-size"> <i class="lnr lnr-phone-handset font-weight-semibold mr-1"></i> <a href="tel:+1234567890"><strong>800 123 4567</strong></a> </li> </ul> </div> </div> </div> </div>
+                <div class="header-top header-top-colored bg-primary"> <div class="header-top-container container container-lg-custom"> <div class="header-row"> <div class="header-column justify-content-start"> <p class="font-weight-semibold text-0-1 mb-0"></p> </div> <div class="header-column justify-content-end"> <ul class="nav font-weight-semibold text-0-1"> <li class="nav-item"> <a href="#" class="nav-link d-none d-sm-block">About</a> </li> <li class="nav-item d-none d-md-block"> <a href="#" class="nav-link">Our Stores</a> </li> <li class="nav-item d-none d-md-block"> <a href="blog-masonry-left-sidebar.html" class="nav-link">Blog</a> </li> <li class="nav-item d-none d-lg-block"> <a href="#" class="nav-link">Contact</a> </li> <li class="nav-item d-none d-xl-block"> <a href="#" class="nav-link">FAQ</a> </li> <li class="nav-item d-none d-xl-block"> <a href="#" class="nav-link">Newsletter</a> </li> </ul> <div class="header-top-language font-weight-semibold text-0-1 d-none d-sm-block"> <a href="#" class="nav-link dropdown-menu-toggle py-2" id="dropdownLanguage" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true"></a></div> <ul class="header-top-social-icons social-icons social-icons-transparent social-icons-icon-light social-icons-2 d-none d-lg-block ml-2"> <li class="social-icons-instagram"> <a href="@Session["Instagram"]" class="text-color-light" target="_blank" title="Instragram"><i class="fab fa-instagram"></i></a> </li> <li class="social-icons-twitter"> <a href="@Session["Twitter"]" class="text-color-light" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a> </li> <li class="social-icons-facebook"> <a href="@Session["FaceBook"]" class="text-color-light" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a> </li> </ul> <ul class="list-infos ml-3"> <li class="list-info-item-increase-size"> <i class="lnr lnr-phone-handset font-weight-semibold mr-1"></i> <a href="tel:+1234567890"><strong>0301-7345734</strong></a> </li> </ul> </div> </div> </div> </div>
                 <div class="header-container container container-lg-custom">
                     <div class="header-row justify-content-between py-4 my-1">
                         <div class="header-column">
@@ -50,11 +50,12 @@
                             </div>
                         </div>
                         <div class="header-column justify-content-end">
-                            <form class="search-form d-none d-md-block" method="GET">
+                            <form class="search-form d-none d-md-block" id="SearchForm" method="post" action="~/Product/ProductsSearch">
+                                <div class="mobile-search-toggle"></div>
                                 <div class="input-group">
-                                    <input type="text" name="s" placeholder="Search..." aria-label="Search...">
+                                    <input type="text" name="txtSearch" id="txtSearch" placeholder="Search..." aria-label="Search...">
                                     <span class="input-group-btn">
-                                        <button class="btn" type="submit"><i class="lnr lnr-magnifier"></i></button>
+                                        <button class="btn" id="Search" name="Search" @*href="~/Product/ProductsSearch"*@ type="submit"><i class="lnr lnr-magnifier"></i></button>
                                     </span>
                                 </div>
                             </form>
@@ -69,15 +70,7 @@
                                 <a href="#" class="btn btn-link text-color-default font-weight-bold order-3 d-none d-sm-block ml-md-auto mr-2 pt-1 text-1">@Session["UserName"]</a>
                             }
 
-                            <form class="search-form-mobile d-md-none" method="GET">
-                                <div class="mobile-search-toggle"><i class="lnr lnr-magnifier"></i></div>
-                                <div class="input-group">
-                                    <input type="text" name="s" placeholder="Search..." aria-label="Search...">
-                                    <span class="input-group-btn">
-                                        <button class="btn" type="submit"><i class="lnr lnr-magnifier"></i></button>
-                                    </span>
-                                </div>
-                            </form>
+                            
                             <div class="mini-cart order-4 mr-3 mr-sm-0">
                                 <span class="font-weight-bold font-primary d-none d-sm-block">Cart / <span id="CartTotal" class="cart-total">$0.00</span></span>
                                 <div class="mini-cart-icon">
@@ -406,7 +399,7 @@
                                                             </li>
                                                             <li><a class="dropdown-item" href="index-footer-reveal.html#footer-anchor">Footer Reveal</a></li>
                                                             <li><a class="dropdown-item" href="index-footer-background.html#footer">Background</a></li>
-                                                            <li><a class="dropdown-item" href="index-footer-instagram-twitter.html#footer">Instagram / Twitter Feed</a></li>
+                                                            <li><a class="dropdown-item" href="@Session["Instagram"]">Instagram / Twitter Feed</a></li>
                                                             <li><a class="dropdown-item" href="index-footer-newsletter.html#footer">Newsletter</a></li>
                                                             <li class="dropdown-submenu">
                                                                 <a class="dropdown-item dropdown-toggle" href="#">Contact Form</a>
@@ -751,9 +744,7 @@
                                                     <li><a class="dropdown-item" href="shop-checkout.html">Checkout</a></li>
                                                 </ul>
                                             </li>
-                                            <li class="ml-auto">
-                                                <a href="#" class="dropdown-item">Outlet</a>
-                                            </li>
+                                           
                                             <li>
                                                 <a href="#" class="dropdown-item">Wishlist</a>
                                             </li>
@@ -785,21 +776,21 @@
                 <div class="row">
                     <div class="col-lg-2 align-self-center text-center mb-5 mb-lg-0">
                         <a href="index.html" class="logo">
-                            <img src="~/img/logo-simple-light.png" class="img-fluid mb-lg-5" width="92" height="35" alt="EZY Website Template">
+                            <img src="@Session["ECommWebLogo"]" class="img-fluid mb-lg-5" width="92" height="35" alt="Super MAX">
                         </a>
                     </div>
                     <div class="col-lg-3 text-center text-lg-left mb-5 mb-lg-0">
                         <h4 class="font-weight-bold text-4-5 pb-1 mb-3">Get In Touch</h4>
                         <ul class="list list-unstyled">
-                            <li class="text-color-light pb-1 mb-2"><span class="d-block font-weight-semibold line-height-1 text-color-grey">ADDRESS</span> 1234 Street Name, City, State, USA</li>
-                            <li class="text-color-light pb-1 mb-2"><span class="d-block font-weight-semibold line-height-1 text-color-grey">PHONE</span> <a href="tel:+1234567890" class="link-color-light">Toll Free (123) 456-7890</a></li>
-                            <li class="text-color-light pb-1 mb-2"><span class="d-block font-weight-semibold line-height-1 text-color-grey">EMAIL</span> <a href="https://www.okler.net/cdn-cgi/l/email-protection#87eae6eeebc7e2ffe6eaf7ebe2a9e4e8ea" class="link-color-light"><span class="__cf_email__" data-cfemail="9cf1fdf5f0dcf9e4fdf1ecf0f9b2fff3f1">[email&#160;protected]</span></a></li>
-                            <li class="text-color-light pb-1 mb-2"><span class="d-block font-weight-semibold line-height-1 text-color-grey">WORKING DAYS/HOURS</span> Mon - Sun / 9:00AM - 8:00PM</li>
+                            <li class="text-color-light pb-1 mb-2"><span class="d-block font-weight-semibold line-height-1 text-color-grey">ADDRESS</span>@Session["Address"]</li>
+                            <li class="text-color-light pb-1 mb-2"><span class="d-block font-weight-semibold line-height-1 text-color-grey">PHONE</span> <a href="tel:+1234567890" class="link-color-light">@Session["Phon"]</a></li>
+                            <li class="text-color-light pb-1 mb-2"><span class="d-block font-weight-semibold line-height-1 text-color-grey">EMAIL</span> <a href="https://www.okler.net/cdn-cgi/l/email-protection#87eae6eeebc7e2ffe6eaf7ebe2a9e4e8ea" class="link-color-light"><span class="__cf_email__" data-cfemail="9cf1fdf5f0dcf9e4fdf1ecf0f9b2fff3f1">@Session["EmailAddress"]</span></a></li>
+                            <li class="text-color-light pb-1 mb-2"><span class="d-block font-weight-semibold line-height-1 text-color-grey">WORKING DAYS/HOURS</span> @Session["Timing"]</li>
                         </ul>
                         <ul class="social-icons social-icons-icon-dark social-icons-lg">
-                            <li class="social-icons-instagram"><a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a></li>
-                            <li class="social-icons-twitter mx-2"><a href="https://www.twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a></li>
-                            <li class="social-icons-facebook"><a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                            <li class="social-icons-instagram"><a href="@Session["Instagram"]" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a></li>
+                            <li class="social-icons-twitter mx-2"><a href="@Session["Twitter"]" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a></li>
+                            <li class="social-icons-facebook"><a href="@Session["FaceBook"]" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a></li>
                         </ul>
                     </div>
                     <div class="col-lg-3 text-center text-lg-left mb-5 mb-lg-0">
@@ -818,25 +809,27 @@
                         </ul>
                     </div>
                     <div class="col-lg-3 text-center text-lg-left">
-                        <h4 class="font-weight-bold text-4-5 pb-1 mb-3">Recent Posts</h4>
+                        <h4 class="font-weight-bold text-4-5 pb-1 mb-3">Categories</h4>
                         <div class="recent-posts">
                             <ul class="list list-unstyled d-flex flex-column align-items-center align-items-lg-start">
-                                <li>
-                                    <a href="#">This is The Post Title, Example</a>
-                                    <span>April 22, 2020</span>
-                                </li>
-                                <li>
-                                    <a href="#">This is The Title, Example</a>
-                                    <span>April 21, 2020</span>
-                                </li>
-                                <li>
-                                    <a href="#">This is The Post Title</a>
-                                    <span>April 20, 2020</span>
-                                </li>
-                                <li>
-                                    <a href="#">This is The Post Title Example</a>
-                                    <span>April 19, 2020</span>
-                                </li>
+                                @if (ViewData["FooterCat"] != null)
+                                {
+                                    System.Data.DataSet dsIndexLookup = ViewData["FooterCat"] as System.Data.DataSet;
+                                    System.Data.DataTable dtCategory = dsIndexLookup.Tables[2];
+
+                                    if (dtCategory.Rows.Count > 0)
+                                    {
+                                        foreach (System.Data.DataRow dr in dtCategory.Rows)
+                                        {
+                                            <li>
+                                                <a href="#">@dr["ParentCategoryName"]</a>
+
+                                            </li>
+                                        }
+                                    }
+                                }
+
+
                             </ul>
                         </div>
                     </div>
@@ -853,7 +846,7 @@
 </body>
 
 <!-- Mirrored from www.okler.net/previews/ezy/2.1.0/shop-1.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 29 Jan 2021 14:16:52 GMT -->
-</html>l>
+</html>
 <script>
     //$(document).ready(function () {
         
@@ -868,5 +861,21 @@
     //    });
 
     //});
-    
+    //$("#Search").click(function () {
+    //    alert();
+    //    var Name = $("#txtSearch").val();
+    //    $.ajax({
+    //        type: "GET",
+    //        url: '/Product/ProductsSearch/' + Name,
+    //        data: $("#SearchForm").serialize(),
+    //        success: function (response) {
+    //            var html = '';
+    //            var Counter = 1;
+    //            $.each(response, function (key, item) {
+    //                alert("Your Email is submitted successfully");
+
+    //            });
+    //        }
+    //    });
+    //});
 </script>

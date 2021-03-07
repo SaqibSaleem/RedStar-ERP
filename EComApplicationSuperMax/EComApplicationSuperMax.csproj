@@ -132,6 +132,7 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\ECommSettingManagement\NewsLetterController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ProductController.cs" />
     <Compile Include="Global.asax.cs">
@@ -782,10 +783,14 @@
     <Content Include="Views\Product\Order.cshtml" />
     <Content Include="Views\Product\ProductsByCategory.cshtml" />
     <Content Include="Views\Product\ProductsByBrands.cshtml" />
+    <Content Include="Views\Product\ProductsSearch.cshtml" />
+    <Content Include="Views\Product\WishList.cshtml" />
+    <Content Include="Views\Product\Shop.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
+    <Folder Include="Views\NewsLetter\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />

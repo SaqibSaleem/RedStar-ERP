@@ -87,6 +87,7 @@
     <Compile Include="ItemSpecificationBO.cs" />
     <Compile Include="ItemTagBO.cs" />
     <Compile Include="ItemTypeBO.cs" />
+    <Compile Include="NewsLetterBO.cs" />
     <Compile Include="OrderBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PurchaseOrderBO.cs" />

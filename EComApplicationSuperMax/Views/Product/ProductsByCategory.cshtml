@@ -17,7 +17,7 @@
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <h1 class="font-weight-bold">Categories</h1>
+                    <h1 class="font-weight-bold">@dtProductCategory.Rows[0]["CategoryName"].ToString()</h1>
                 </div>
             </div>
         </div>
@@ -29,7 +29,7 @@
                     <div class="card">
                         <div class="card-header accordion-header" role="tab" id="categories">
                             <h5 class="mb-0">
-                                <a href="#" data-toggle="collapse" data-target="#toggleCategories" aria-expanded="false" aria-controls="toggleCategories">FASHION</a>
+                                <a href="#" data-toggle="collapse" data-target="#toggleCategories" aria-expanded="false" aria-controls="toggleCategories">Categories</a>
                             </h5>
                         </div>
                         <div id="toggleCategories" class="accordion-body collapse show" role="tabpanel" aria-labelledby="categories">
@@ -48,59 +48,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card">
-                        <div class="card-header accordion-header" role="tab" id="price">
-                            <h5 class="mb-0">
-                                <a href="#" data-toggle="collapse" data-target="#togglePrice" aria-expanded="false" aria-controls="togglePrice">PRICE</a>
-                            </h5>
-                        </div>
-                        <div id="togglePrice" class="accordion-body collapse show" role="tabpanel" aria-labelledby="price">
-                            <div class="card-body">
-                                <div class="slider-range-wrapper">
-                                    <div class="slider-range mb-3" data-plugin-slider-range></div>
-                                    <form class="d-flex align-items-center justify-content-between" method="get">
-                                        <span>
-                                            Price $<span class="price-range-low">0</span> - $<span class="price-range-high">0</span>
-                                        </span>
-                                        <input type="hidden" class="hidden-price-range-low" name="priceLow" value="" />
-                                        <input type="hidden" class="hidden-price-range-high" name="priceHigh" value="" />
-                                        <button type="submit" class="btn btn-primary btn-h-1 font-weight-bold rounded-0">FILTER</button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-header accordion-header" role="tab" id="sizes">
-                            <h5 class="mb-0">
-                                <a href="#" data-toggle="collapse" data-target="#toggleSizes" aria-expanded="false" aria-controls="toggleSizes">SIZES</a>
-                            </h5>
-                        </div>
-                        <div id="toggleSizes" class="accordion-body collapse show" role="tabpanel" aria-labelledby="sizes">
-                            <div class="card-body">
-                                <ul class="list list-inline list-filter">
-                                    <li class="list-inline-item">
-                                        <a href="#">S</a>
-                                    </li>
-                                    <li class="list-inline-item">
-                                        <a href="#" class="active">M</a>
-                                    </li>
-                                    <li class="list-inline-item">
-                                        <a href="#">L</a>
-                                    </li>
-                                    <li class="list-inline-item">
-                                        <a href="#">XL</a>
-                                    </li>
-                                    <li class="list-inline-item">
-                                        <a href="#">2XL</a>
-                                    </li>
-                                    <li class="list-inline-item">
-                                        <a href="#">3XL</a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                  
                     <div class="card">
                         <div class="card-header accordion-header" role="tab" id="brands">
                             <h5 class="mb-0">
