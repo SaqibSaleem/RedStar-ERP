@@ -34,6 +34,10 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             {
                 return RedirectToAction("../User");
             }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "ResidentDomesticStaff/DomesticStaffVerification";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
             objSecZoneGateBO.FormId = 10093;
@@ -87,7 +91,7 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             ResidentDomesticStaffBO objResidentDomesticStaffBO = new ResidentDomesticStaffBO();
             objResidentDomesticStaffBO.Id = Convert.ToInt32(id);
             ResidentDomesticStaffBL objResidentDomesticStaffBL = new ResidentDomesticStaffBL();
-            DataTable dtResidentDomesticStaffInfo = objResidentDomesticStaffBL.LoadResidenDomesticStaffUpdateLookupDT(objResidentDomesticStaffBO);
+            DataSet dtResidentDomesticStaffInfo = objResidentDomesticStaffBL.LoadResidenDomesticStaffUpdateLookupDT(objResidentDomesticStaffBO);
             ViewData["ResidentDomesticStaffVerify"] = dtResidentDomesticStaffInfo;
             return View();
         }
@@ -101,6 +105,19 @@ namespace EnterpriseResourcePlanning.Controllers.ResidentManagement
             objResidentDomesticStaffBO.Status = Convert.ToInt32(collection["Status"]);
             objResidentDomesticStaffBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             objResidentDomesticStaffBO.ModifiedDate = System.DateTime.Now;
+
+            if (collection["txtRemarks"] == null || collection["txtRemarks"] == "")
+            {
+                objResidentDomesticStaffBO.RemarksStatus = 0;
+                objResidentDomesticStaffBO.Remarks = "";
+            }
+            else
+            {
+                objResidentDomesticStaffBO.RemarksStatus = 1;
+                objResidentDomesticStaffBO.Remarks = collection["txtRemarks"];
+
+            }
+
             ResidentDomesticStaffBL objResidentDomesticStaffBL = new ResidentDomesticStaffBL();
             objResidentDomesticStaffBL.UpdateStaffVerification(objResidentDomesticStaffBO);
             return RedirectToAction("DomesticStaffVerification", "ResidentDomesticStaff");

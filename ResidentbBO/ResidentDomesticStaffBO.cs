@@ -35,5 +35,8 @@ namespace ResidentbBO
         public string Gender { set; get; }
         public string InHousePartTime { set; get; }
         public DateTime CardExpiryDate { set; get; }
+
+        public string Remarks { get; set; }
+        public int RemarksStatus { get; set; }
     }
 }

@@ -58,5 +58,6 @@ namespace HrisBO
         public int TotalPresent { set; get; }
         public int TotalAbsent { set; get; }
         public int LateSitting { set; get; }
+        public DateTime EndDate { set; get; }
     }
 }

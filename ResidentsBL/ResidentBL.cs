@@ -324,5 +324,18 @@ namespace ResidentsBL
                 throw;
             }
         }
+        public DataSet ResidentDashboard(Int64 ZoneId)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet dt = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_load_resident_dashboard_by_zoneId";
+            sqlCmd.Parameters.AddWithValue("@ZoneId", ZoneId);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
     }
 }

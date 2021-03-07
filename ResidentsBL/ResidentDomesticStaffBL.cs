@@ -213,15 +213,15 @@ namespace ResidentsBL
             objMSSQLDBHandler.Close();
             return ds;
         }
-        public DataTable LoadResidenDomesticStaffUpdateLookupDT(ResidentDomesticStaffBO objResidentDomesticStaffBO)
+        public DataSet LoadResidenDomesticStaffUpdateLookupDT(ResidentDomesticStaffBO objResidentDomesticStaffBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
-            DataTable dt = new DataTable();
+            DataSet dt = new DataSet();
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_resident_domestic_staff_varification_update_lookup";
             sqlCmd.Parameters.AddWithValue("@Id", objResidentDomesticStaffBO.Id);
-            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
 
             objMSSQLDBHandler.Close();
             return dt;
@@ -240,6 +240,8 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@SecCardNo", pObjResidentDomesticStaffBO.SecCardNo);
             sqlCmd.Parameters.AddWithValue("@CardExpiryDate", pObjResidentDomesticStaffBO.CardExpiryDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@Remarks", pObjResidentDomesticStaffBO.Remarks);
+            sqlCmd.Parameters.AddWithValue("@RemarksStatus", pObjResidentDomesticStaffBO.RemarksStatus);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ResidentDomesticStaffBO> lst = new List<ResidentDomesticStaffBO>();
             objMSSQLDBHandler.Close();
