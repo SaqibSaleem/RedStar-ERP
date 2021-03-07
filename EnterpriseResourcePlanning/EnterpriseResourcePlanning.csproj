@@ -268,6 +268,7 @@
     <Compile Include="Controllers\ResidentManagement\EmployementTypeController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentComplainController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentController.cs" />
+    <Compile Include="Controllers\ResidentManagement\ResidentDashboardController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentDomesticStaffController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentPropertyTypeController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentRegisterController.cs" />
@@ -553,7 +554,6 @@
     <Content Include="Views\SaleOrder\EditSaleOrder.cshtml" />
     <Content Include="Views\ECommAppSetting\Index.cshtml" />
     <Content Include="Views\ECommHeaderSliderImage\Index.cshtml" />
-    <Content Include="Views\StoreLocator\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

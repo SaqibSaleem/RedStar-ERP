@@ -2,8 +2,11 @@
 
     @if (ViewData["ResidentDomesticStaffVerify"] != null)
     {
-        System.Data.DataTable dtStaffVarification = ViewData["ResidentDomesticStaffVerify"] as System.Data.DataTable;
-
+        //System.Data.DataTable dtStaffVarification = ViewData["ResidentDomesticStaffVerify"] as System.Data.DataTable;
+        System.Data.DataSet dsEmployeeLookup = ViewData["ResidentDomesticStaffVerify"] as System.Data.DataSet;
+        System.Data.DataTable dtStaffVarification = dsEmployeeLookup.Tables[0];
+        System.Data.DataTable dtResVehicleStatus = dsEmployeeLookup.Tables[1];
+        System.Data.DataTable dtResVehicleRemarks = dsEmployeeLookup.Tables[2];
 
         <section class="content-header">
             <div class="container-fluid">
@@ -183,28 +186,25 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Status</label><span style="color:red">*</span>
-                                                                         <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select name="Status" id="Status" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
 
-                                                                             <option value="">Select Option</option>
-                                                                             @if (dtStaffVarification.Rows[0]["Status"].ToString() == "1")
-                                                                             {
-                                                                                 <option value="-1">Rejected</option>
-                                                                                 <option value="0">Pending</option>
-                                                                                 <option selected value="1">Approved</option>
-                                                                             }
-                                                                             else if (dtStaffVarification.Rows[0]["Status"].ToString() == "-1")
-                                                                             {
-                                                                                 <option selected value="-1">Rejected</option>
-                                                                                 <option value="0">Pending</option>
-                                                                                 <option value="1">Approved</option>
-                                                                             }
-                                                                             else if (dtStaffVarification.Rows[0]["Status"].ToString() == "0")
-                                                                             {
-                                                                                 <option value="-1">Rejected</option>
-                                                                                 <option selected value="0">Pending</option>
-                                                                                 <option value="1">Approved</option>
-                                                                             }
-                                                                         </select>
+                                                        <option value="">Select Option</option>
+                                                        @if (dtResVehicleStatus.Rows.Count > 0)
+                                                        {
+                                                            foreach (System.Data.DataRow drResVehicleStatus in (dtResVehicleStatus as System.Data.DataTable).Rows)
+                                                            {
+                                                                if (dtStaffVarification.Rows[0]["Status"].ToString() == drResVehicleStatus["StatusValue"].ToString())
+                                                                {
+                                                                    <option selected value="@drResVehicleStatus["StatusValue"].ToString()">@drResVehicleStatus["Name"].ToString()</option>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <option value="@drResVehicleStatus["StatusValue"].ToString()">@drResVehicleStatus["Name"].ToString()</option>
+                                                                }
+                                                            }
+                                                        }
+
+                                                    </select>
 
                                                 </div>
                                             </div>
@@ -212,32 +212,87 @@
 
                                         </div>
                                         <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label>Remarks History</label>
+                                                    @if (dtResVehicleRemarks.Rows.Count > 0)
+                                                    {
+                                                        foreach (System.Data.DataRow drResVehicleRemarks in (dtResVehicleRemarks as System.Data.DataTable).Rows)
+                                                        {
+                                                            <p>@drResVehicleRemarks["Remarks"].ToString()</p>
+                                                            <br />
+                                                            <span style="color:blue">Remarks By: @drResVehicleRemarks["UserName"].ToString() </span>
+                                                            <span style="color:blue">
+                                                                @drResVehicleRemarks["CreatedDate"].ToString()
+                                                            </span>
+                                                        }
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label>Remarks</label>
+                                                    <textarea class="form-control" name="txtRemarks"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
                                             <!-- /.col -->
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>CNIC Front</label>
-                                                    <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["CNICFront"]" width="75" height="75" />
+                                                    @if (dtStaffVarification.Rows[0]["CNICFront"] == DBNull.Value || dtStaffVarification.Rows[0]["CNICFront"].ToString() == "NoUpdate")
+                                                    {
+                                                        <img src="~/dist/img/NoImage.jpg" width="75" height="75" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["CNICFront"]" width="75" height="75" />
+                                                    }
                                                 </div>
 
                                             </div>
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>CNIC Back</label>
-                                                    <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["CNICBack"]" width="75" height="75" />
+                                                    @if (dtStaffVarification.Rows[0]["CNICBack"] == DBNull.Value || dtStaffVarification.Rows[0]["CNICBack"].ToString() == "NoUpdate")
+                                                    {
+                                                        <img src="~/dist/img/NoImage.jpg" width="75" height="75" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["CNICBack"]" width="75" height="75" />
+                                                    }
                                                 </div>
 
                                             </div>
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Picture</label>
-                                                    <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["Picture"]" width="75" height="75" />
+                                                    @if (dtStaffVarification.Rows[0]["Picture"] == DBNull.Value || dtStaffVarification.Rows[0]["Picture"].ToString() == "NoUpdate")
+                                                    {
+                                                        <img src="~/dist/img/NoImage.jpg" width="75" height="75" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["Picture"]" width="75" height="75" />
+                                                    }
                                                 </div>
 
                                             </div>
                                             <div class="col-md-3">
                                                 <div class="form-group">
                                                     <label>Police Noc</label>
-                                                    <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["PoliceNOC"]" width="75" height="75" />
+                                                    @if (dtStaffVarification.Rows[0]["PoliceNOC"] == DBNull.Value || dtStaffVarification.Rows[0]["PoliceNOC"].ToString() == "NoUpdate")
+                                                    {
+                                                        <img src="~/dist/img/NoImage.jpg" width="75" height="75" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img style="margin-left:30px" src="@dtStaffVarification.Rows[0]["PoliceNOC"]" width="75" height="75" />
+                                                    }
                                                 </div>
 
                                             </div>

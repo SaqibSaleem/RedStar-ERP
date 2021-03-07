@@ -1,0 +1,300 @@
+﻿@{ 
+
+    System.Data.DataSet dsResidentDashboard = ViewData["ResidentDashboard"] as System.Data.DataSet;
+
+    System.Data.DataTable dtResidentDashboardKPI = dsResidentDashboard.Tables[0];
+    System.Data.DataTable dtDomesticStaff = dsResidentDashboard.Tables[2];
+    System.Data.DataTable dtVehicleRequest = dsResidentDashboard.Tables[1];
+    var EmployeeCounter = 1;
+}
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Resident Dashboard</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                        <li class="breadcrumb-item active">Resident Dashboard</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+
+
+                            <!-- /.card-header -->
+                            <!-- form start -->
+
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    @if (Session["ViewRight"] as String == "True")
+                    {
+                        <div class="card">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                       
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-3 col-6">
+                                        <!-- small box --><a href="~/ResidentVehcile/VehicleInOutLog/0" class="small-box-footer">
+                                            <div class="small-box bg-info">
+                                                <div class="inner">
+                                                    <h3>
+                                                        <span id="spIn">
+                                                            @dtResidentDashboardKPI.Rows[0]["VehicleStickerRequest"].ToString()
+                                                        </span>
+                                                        
+                                                    </h3>
+
+                                                    <p>Vehicle Sticker Request</p>
+                                                </div>
+                                                <div class="icon">
+                                                    <i class="ion ion-bag"></i>
+                                                </div>
+                                                <a href="~/ResidentVehcile/VehicleInOutLog/0" class="small-box-footer">
+                                                    More info <i class="fas fa-arrow-circle-right"></i>
+                                                </a>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <!-- ./col -->
+                                    <div class="col-lg-3 col-6">
+                                        <!-- small box -->
+                                        <a href="~/ResidentVehcile/VehiclesNotExit" class="small-box-footer">
+                                            <div class="small-box bg-success">
+                                                <div class="inner">
+                                                    <h3>
+                                                        <span id="spNotOut">
+                                                            @dtResidentDashboardKPI.Rows[0]["DomesticStaffRequest"].ToString()
+                                                        </span>
+                                                    </h3>
+
+                                                    <p>Domestic Staff Request</p>
+                                                </div>
+                                                <div class="icon">
+                                                    <i class="ion ion-stats-bars"></i>
+                                                </div>
+                                                <a href="~/ResidentVehcile/VehiclesNotExit" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <!-- ./col -->
+                                    <div class="col-lg-3 col-6">
+                                        <!-- small box -->
+                                        <a href="~/ResidentVehcile/VehiclesNotExit" class="small-box-footer">
+                                            <div class="small-box bg-warning">
+                                                <div class="inner">
+                                                    <h3>
+                                                        <span id="spUnderOb">
+                                                            @dtResidentDashboardKPI.Rows[0]["VacantProperties"].ToString()
+
+                                                        </span>
+                                                    </h3>
+                                                    <p>Vacant Properties</p>
+
+                                                </div>
+                                                <div class="icon">
+                                                    <i class="ion ion-person-add"></i>
+                                                </div>
+                                                <a href="~/ResidentVehcile/ObervationVehicles" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <!-- ./col -->
+                                    <div class="col-lg-3 col-6">
+                                        <!-- small box -->
+                                        <a href="~/ResidentVehcile/BlackListedVehicle" class="small-box-footer">
+                                            <div class="small-box bg-danger">
+                                                <div class="inner">
+                                                    <h3>
+                                                        <span class="spBlackList">
+                                                            @dtResidentDashboardKPI.Rows[0]["LockedProperties"].ToString()
+                                                        </span>
+                                                    </h3>
+
+                                                    <p>Locked Properties</p>
+                                                </div>
+                                                <div class="icon">
+                                                    <i class="ion ion-pie-graph"></i>
+                                                </div>
+                                                <a href="~/ResidentVehcile/BlackListedVehicle" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <!-- ./col -->
+                                </div>
+
+                            </div>
+                
+                            <div class="row">
+                                <div class="col-md-12 col-lg-12">
+                                    <div class="card-body" id="divLog">
+                                        <h4>Pending Domestic Staff Request</h4>
+                                        <table id="tdDomesticStaff" class="table table-bordered table-hover">
+                                            <thead>
+
+                                                <tr>
+                                                    <th>Sr #</th>
+                                                    <th>Resident No</th>
+                                                    <th>Name</th>
+                                                    <th>Employment Type</th>
+                                                    <th>Request Date</th>
+                                                    <th>Status</th>
+                                                    <th>Manage</th>
+
+
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tbDomesticStaff">
+                                                @foreach (System.Data.DataRow drDomesticStaff in (dtDomesticStaff as System.Data.DataTable).Rows)
+                                                {
+
+                                                <tr>
+                                                    <td>@EmployeeCounter</td>
+                                                    <td>@drDomesticStaff["ResidentNo"].ToString()</td>
+                                                    <td>@drDomesticStaff["FullName"].ToString()</td>
+                                                    <td>@drDomesticStaff["EmployeementType"].ToString()</td>
+                                                    <td>@drDomesticStaff["CreatedDate"].ToString()</td>
+                                                    <td>@drDomesticStaff["sStatus"].ToString()</td>
+                                                    <td><a href="~/ResidentDomesticStaff/DomesticStaffVerificationUpdate/@drDomesticStaff["Id"].ToString()">Edit</a></td>
+                                                </tr>
+                                                    EmployeeCounter = EmployeeCounter + 1;
+                                                }
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-12 col-lg-12">
+                                    <div class="card-body" id="divLog">
+                                        <h4>Pending Vehicle Sticker Request</h4>
+                                        <table id="example2" class="table table-bordered table-hover">
+                                            <thead>
+
+                                                <tr>
+                                                    <th>Sr #</th>
+                                                    <th>Resident No</th>
+                                                    <th>Vehicle No</th>
+                                                    <th>Vehicle Type</th>
+                                                    <th>Request Date</th>
+                                                    <th>Status</th>
+                                                    <th>Manage</th>
+
+                                                </tr>
+                                            </thead>
+                                            <tbody id="tbCmsType">
+                                                @foreach (System.Data.DataRow drVehicleRequest in (dtVehicleRequest as System.Data.DataTable).Rows)
+                                                {
+
+                                                <tr>
+                                                    <td>@EmployeeCounter</td>
+                                                    <td>@drVehicleRequest["ResidentNo"].ToString()</td>
+                                                    <td>@drVehicleRequest["VehichleNo"].ToString()</td>
+                                                    <td>@drVehicleRequest["VehicleTypeName"].ToString()</td>
+                                                    <td>@drVehicleRequest["CreatedDate"].ToString()</td>
+                                                    <td>@drVehicleRequest["Status"].ToString()</td>
+                                                    <td><a href="~/ResidentDomesticStaff/DomesticStaffVerificationUpdate/@drVehicleRequest["Id"].ToString()">Edit</a></td>
+                                                </tr>
+                                                    EmployeeCounter = EmployeeCounter + 1;
+                                                }
+
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                     
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <ul class="pagination flex-wrap" id="divPage">
+                                       
+
+
+
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                        <!-- /.card -->
+                        <!-- /.card -->
+                    }
+                </div>
+             
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+@{
+    Html.RenderPartial("footer");
+
+}
+<script>
+
+    $(document).ready(function () {
+        $('#tdDomesticStaff').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'copyHtml5',
+                'excelHtml5',
+                'csvHtml5',
+                'pdfHtml5'
+            ],
+            "paging": true,
+            "lengthChange": true,
+            "searching": true,
+            "ordering": true,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true,
+
+        });
+        $('#example2').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'copyHtml5',
+                'excelHtml5',
+                'csvHtml5',
+                'pdfHtml5'
+            ],
+            "paging": true,
+            "lengthChange": true,
+            "searching": true,
+            "ordering": true,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true,
+
+        });
+        
+    });
+
+</script>

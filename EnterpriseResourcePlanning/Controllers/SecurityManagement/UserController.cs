@@ -35,7 +35,52 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
                 Session["UserId"] = dtUser.Rows[0]["Id"].ToString();
                 Session["ZoneId"] = dtUser.Rows[0]["ZoneId"].ToString();
                 Session["UserName"] = dtUser.Rows[0]["UserName"].ToString();
-                return RedirectToAction("../Home");
+
+                HttpCookie cookie;
+                cookie = Request.Cookies["StoredURLFromLastSession"];
+                if(cookie==null)
+                {
+                    if (Session["ZoneId"].ToString() == "10002")
+                    {
+                        return RedirectToAction("../ResidentDashboard");
+                    }
+                    else
+                    {
+                        return RedirectToAction("../Home");
+                    }
+                }
+                else
+                {
+                    SecZoneGate objSecZoneGateBO = new SecZoneGate();
+                    objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+                    objSecZoneGateBO.FormId = 10017;
+                    SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+                    DataTable dtSecurity = objSecZoneGateBL.LoadSecurityByZoneFormId(objSecZoneGateBO);
+                    DataSet dsLeftMenu = objSecZoneGateBL.LoadLeftMenu(objSecZoneGateBO);
+                    ViewData["dsLoadMenu"] = dsLeftMenu;
+                    ViewData["leftmenu"] = "";
+                    ViewData["leftmenuOpen"] = "";
+                    if (dsLeftMenu.Tables[2].Rows.Count > 0)
+                    {
+                        Session["WebLogo"] = dsLeftMenu.Tables[2].Rows[0]["AppLogo"].ToString();
+                        Session["WebTitle"] = dsLeftMenu.Tables[2].Rows[0]["AppTitle"].ToString();
+                        Session["WebCopyRights"] = dsLeftMenu.Tables[2].Rows[0]["CopyRights"].ToString();
+                    }
+                    else
+                    {
+                        Session["WebLogo"] = "";
+                        Session["WebTitle"] = "";
+                        Session["WebCopyRights"] = "";
+                    }
+                    SecZoneGateBL SecZoneGateBL = new SecZoneGateBL();
+                    DataTable dt = SecZoneGateBL.LoadActiveAppSetting();
+                    ViewData["AppSetting"] = dt;
+                    ViewData["UserName"] = Session["UserName"].ToString();
+                    String StoredURLFromLastSession = cookie["LastVisited"];
+                    return RedirectToAction("../"+ StoredURLFromLastSession);
+                }
+                
+              //  return RedirectToAction("../Home");
             }
             else
             {
@@ -80,7 +125,8 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
                 Session["UserId"] = dtUser.Rows[0]["Id"].ToString();
                 Session["ZoneId"] = dtUser.Rows[0]["ZoneId"].ToString();
                 Session["UserName"] = dtUser.Rows[0]["UserName"].ToString();
-                return RedirectToAction("../Home");
+              
+                //return RedirectToAction("../Home");
             }
             else
             {

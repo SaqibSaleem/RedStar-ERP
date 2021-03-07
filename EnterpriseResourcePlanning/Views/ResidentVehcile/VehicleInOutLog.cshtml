@@ -129,9 +129,10 @@
                                                 @Html.DisplayFor(modelItem => item.ResidentNo)
                                             </td>
                                             <td>
-                                                @if(item.EntryTime.ToString()!= "01/01/0001 00:00:00")
+                                                @if (item.EntryTime.ToString() != "01/01/0001 00:00:00")
                                                 {
-                                                @Html.DisplayFor(modelItem => item.EntryTime)
+                                                    @Convert.ToString(string.Format("{0:dd/MM/yyyy HH:mm:ss}", item.EntryTime))
+                                                    //  @Html.DisplayFor(modelItem => item.EntryTime.ToString("yyyy-MM-dd"))
                                                 }
 
                                             </td>
@@ -146,9 +147,10 @@
                                             <td>
                                                 @if (item.ExitTime.ToString() != "01/01/0001 00:00:00")
                                                 {
-                                                    @Html.DisplayFor(modelItem => item.ExitTime)
+                                                    @Convert.ToString(string.Format("{0:dd/MM/yyyy HH:mm:ss}", item.ExitTime))
+                                                    // @Html.DisplayFor(modelItem => item.ExitTime)
                                                 }
-                                                </td>
+                                            </td>
                                             <td>
                                                 <a href="~/ResidentVehcile/VehicleLogDetails/ @Html.DisplayFor(modelItem => item.Id)">Detail</a>
                                             </td>
