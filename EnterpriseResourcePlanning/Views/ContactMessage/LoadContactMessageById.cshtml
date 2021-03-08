@@ -1,0 +1,141 @@
+﻿@if (ViewData["Message"] != null)
+{
+    System.Data.DataSet dsMessageLookUp = ViewData["Message"] as System.Data.DataSet;
+    System.Data.DataTable dtMessage = dsMessageLookUp.Tables[0];
+
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Contact Message Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Contact Message</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Contact Message</h3>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Contact Message</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+                                <form class="form-horizontal" method="post" id="typeform" action="~/ContactMessage/UpdateContactMessage">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Name</label>
+                                                    <input type="hidden" class="form-control" id="hdId" name="hdId" value="@dtMessage.Rows[0]["Id"].ToString()">
+                                                    <input type="text" readonly class="form-control" id="OrderDate" name="OrderDate" value="@dtMessage.Rows[0]["Name"].ToString()">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Email Address<span style="color:red">*</span></label>
+                                                    <input type="text" readonly class="form-control" id="BillNo" name="BillNo" value="@dtMessage.Rows[0]["EmailAddress"].ToString()">
+                                                </div>
+
+                                            </div>
+
+
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Subject</label>
+                                                    <input type="text" readonly class="form-control" id="OrderDate" name="OrderDate" value="@dtMessage.Rows[0]["Subject"].ToString()">
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            <div class="col-md-8">
+                                                <div class="form-group">
+                                                    <label>Message<span style="color:red">*</span></label>
+                                                    <textarea type="text" readonly class="form-control" id="BillNo" rows="3" name="BillNo">@dtMessage.Rows[0]["Message"].ToString()</textarea>
+                                                </div>
+
+                                            </div>
+
+
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label>Reply</label>
+                                                    <textarea rows="3" type="text" class="form-control" id="Reply" name="Reply" placeholder="Your Reply"></textarea>
+                                                </div>
+
+                                            </div>
+                                            <!-- /.col -->
+                                            
+
+
+                                            <!-- /.col -->
+                                        </div>
+
+                                    </div>
+                                    <!-- /.card-body -->
+                                    <div class="card-footer">
+                                        @if (Session["AddRight"] as String == "True")
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                        }
+                                        <button type="submit" class="btn btn-default float-right">Cancel</button>
+                                    </div>
+                                    <!-- /.card-footer -->
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+               
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+   
+
+
+
+
+}
+
+@{
+    Html.RenderPartial("footer");
+}
