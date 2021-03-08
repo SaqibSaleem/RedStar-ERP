@@ -14,6 +14,9 @@ namespace InventoryBO
         public string Message { get; set; }
         public string sStatus { get; set; }
         public DateTime CreatedDate { get; set; }
+        public DateTime ModifiedDate { get; set; }
+        public int ModifiedBy { get; set; }
         public int Status { get; set; }
+        public string Reply { get; set; }
     }
 }

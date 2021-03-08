@@ -284,6 +284,7 @@
     <Compile Include="Controllers\SecurityManagement\ZoneController.cs" />
     <Compile Include="Controllers\Setting\AttendanceMachineController.cs" />
     <Compile Include="Controllers\Setting\CmsContentController.cs" />
+    <Compile Include="Controllers\Setting\ContactMessageController.cs" />
     <Compile Include="Controllers\Setting\DocumentController.cs" />
     <Compile Include="Controllers\Setting\DocumentTypeController.cs" />
     <Compile Include="Controllers\Setting\ECommContentController.cs" />
@@ -558,6 +559,8 @@
     <Content Include="Views\ECommHeaderSliderImage\Index.cshtml" />
     <Content Include="Views\ECommContentType\Index.cshtml" />
     <Content Include="Views\ECommContent\Index.cshtml" />
+    <Content Include="Views\ContactMessage\Index.cshtml" />
+    <Content Include="Views\ContactMessage\LoadContactMessageById.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
