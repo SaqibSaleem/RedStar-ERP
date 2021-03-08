@@ -6,6 +6,8 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using InventoryBO;
+using CmsBL;
+using CmsBO;
 
 namespace EComApplicationSuperMax.Controllers
 {
@@ -49,6 +51,9 @@ namespace EComApplicationSuperMax.Controllers
 
         public ActionResult About()
         {
+            ECommContentBL objECommContentBL = new ECommContentBL();
+            DataSet ds = objECommContentBL.LoadECommContentLookupAboutUs();
+            ViewData["AboutUsContent"] = ds;
             return View();
         }
 
