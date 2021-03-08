@@ -14,7 +14,7 @@ namespace EnterpriseResourcePlanning.Controllers.ComplaintManagement
     {
         
         // GET: Type
-        public ActionResult Index()
+       public ActionResult Index()
         {
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = 1;

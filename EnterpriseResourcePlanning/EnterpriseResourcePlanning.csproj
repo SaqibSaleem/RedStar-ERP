@@ -286,6 +286,8 @@
     <Compile Include="Controllers\Setting\CmsContentController.cs" />
     <Compile Include="Controllers\Setting\DocumentController.cs" />
     <Compile Include="Controllers\Setting\DocumentTypeController.cs" />
+    <Compile Include="Controllers\Setting\ECommContentController.cs" />
+    <Compile Include="Controllers\Setting\ECommContentTypeController.cs" />
     <Compile Include="Controllers\Setting\ECommHeaderSliderImageController.cs" />
     <Compile Include="Controllers\Setting\FactoryController.cs" />
     <Compile Include="Controllers\Setting\HeaderSliderImageController.cs" />
@@ -554,7 +556,8 @@
     <Content Include="Views\SaleOrder\EditSaleOrder.cshtml" />
     <Content Include="Views\ECommAppSetting\Index.cshtml" />
     <Content Include="Views\ECommHeaderSliderImage\Index.cshtml" />
-    <Content Include="Views\ResidentDashboard\Index.cshtml" />
+    <Content Include="Views\ECommContentType\Index.cshtml" />
+    <Content Include="Views\ECommContent\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
