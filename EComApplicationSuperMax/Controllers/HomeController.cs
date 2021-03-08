@@ -8,6 +8,7 @@ using System.Web.Mvc;
 using InventoryBO;
 using CmsBL;
 using CmsBO;
+using System.IO;
 
 namespace EComApplicationSuperMax.Controllers
 {
@@ -150,7 +151,28 @@ namespace EComApplicationSuperMax.Controllers
             objUserBO.EmailAddress = collection["EmailAddress"];
             objUserBO.UserName = collection["UserName"];
             objUserBO.Password = collection["Password"];
-            objUserBO.ProfilePicture = "Url";
+            HttpFileCollectionBase files = Request.Files;
+            if (files.Count > 0)
+            {
+                HttpPostedFileBase file = files[0];
+                string fname;
+                fname = file.FileName;
+                if (fname != "")
+                {
+                    fname = Path.Combine(Server.MapPath("~/UserProfilePicture/"), fname);
+                    var baseUrl = string.Format("{0}://{1}{2}", Request.Url.Scheme, Request.Url.Authority, Url.Content("~"));
+                    file.SaveAs(fname);
+                    objUserBO.ProfilePicture = baseUrl + "UserProfilePicture/" + file.FileName;
+                }
+                else
+                {
+                    objUserBO.ProfilePicture = "NoUpdate";
+                }
+            }
+            else
+            {
+                objUserBO.ProfilePicture = "NoUpdate";
+            }
             objUserBO.Role = 1;
             objUserBO.Status = 1;
             objUserBO.ModifiedBy =Convert.ToInt32(Session["UserId"]);

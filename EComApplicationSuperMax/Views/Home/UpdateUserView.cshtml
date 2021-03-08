@@ -27,39 +27,50 @@
                    
                     <div class="col-md-6 col-lg-7 col-xl-8 pt-3">
                         <span class="top-sub-title">Profile</span>
-                        <form id="RegisterForm" method="post" action="~/Home/UpdateUser">
+                        <form id="RegisterForm" method="post" action="~/Home/UpdateUser" enctype="multipart/form-data">
                             <div class="form-row">
                                 <div class="form-group col-lg-6">
                                     <label class="text-color-dark" for="shopLoginRegisterName">FIRST NAME:</label>
-                                    <input type="text"  value="@dtUser.Rows[0]["FirstName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="FirstName" id="FirstName">
+                                    <input type="text" value="@dtUser.Rows[0]["FirstName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="FirstName" id="FirstName">
                                     <input type="hidden" id="hdId" name="hdId" value="@dtUser.Rows[0]["Id"].ToString()" />
                                 </div>
                                 <div class="form-group col-lg-6">
                                     <label class="text-color-dark" for="shopLoginRegisterEmail">LAST NAME:</label>
-                                    <input type="text"  value="@dtUser.Rows[0]["LastName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="LastName" id="LastName">
+                                    <input type="text" value="@dtUser.Rows[0]["LastName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="LastName" id="LastName">
                                 </div>
                             </div>
                             <div class="form-row">
                                 <div class="form-group col-lg-6">
                                     <label class="text-color-dark" for="shopLoginRegisterUsername">EMAIL ADDRESS:</label>
-                                    <input type="email"  value="@dtUser.Rows[0]["EmailAddress"].ToString()" class="form-control bg-light-5 border-0 rounded" name="EmailAddress" id="EmailAddress">
+                                    <input type="email" value="@dtUser.Rows[0]["EmailAddress"].ToString()" class="form-control bg-light-5 border-0 rounded" name="EmailAddress" id="EmailAddress">
                                     <span id="msgEmailAddress" style="color:red"></span>
                                 </div>
                                 <div class="form-group col-lg-6">
                                     <label class="text-color-dark" for="shopLoginRegisterPhone">USERNAME:</label>
-                                    <input type="text"  value="@dtUser.Rows[0]["UserName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="UserName" id="UserName">
+                                    <input type="text" value="@dtUser.Rows[0]["UserName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="UserName" id="UserName">
                                     <span id="msgUserName" style="color:red"></span>
                                 </div>
                             </div>
-                            <div class="form-row mb-4">
+                            <div class="form-row">
                                 <div class="form-group col-lg-6">
                                     <label class="text-color-dark" for="shopLoginRegisterPassword">PASSWORD:</label>
-                                    <input type="password"  value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="Password" id="Password">
+                                    <input type="password" value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="Password" id="Password">
                                 </div>
                                 <div class="form-group col-lg-6">
                                     <label class="text-color-dark" for="shopLoginRegisterPassword2">RE-ENTER PASSWORD:</label>
-                                    <input type="password"  value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="password2" id="password2">
+                                    <input type="password" value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="password2" id="password2">
                                     <span id="pass2" style="color:red"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-lg-6">
+                                    <label class="text-color-dark" for="shopLoginRegisterPassword">PICTURE:</label>
+                                    <input type="file"  class="form-control bg-light-5 border-0 rounded" name="ProfilePicture" id="ProfilePicture">
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    @*<label class="text-color-dark" for="shopLoginRegisterPassword2">RE-ENTER PASSWORD:</label>
+                                    <input type="password" value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="password2" id="password2">
+                                    <span id="pass2" style="color:red"></span>*@
                                 </div>
                             </div>
                             <div class="form-row">
