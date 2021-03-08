@@ -198,5 +198,17 @@ namespace CmsBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public DataSet LoadECommContentLookupAboutUs()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_ecomm_content_load_about_us";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }
