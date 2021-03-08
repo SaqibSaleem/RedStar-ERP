@@ -45,6 +45,12 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CmsBL">
+      <HintPath>..\CmsBL\bin\CmsBL.dll</HintPath>
+    </Reference>
+    <Reference Include="CmsBO">
+      <HintPath>..\CmsBO\bin\CmsBO.dll</HintPath>
+    </Reference>
     <Reference Include="InventoryBL">
       <HintPath>..\InventoryBL\bin\InventoryBL.dll</HintPath>
     </Reference>
