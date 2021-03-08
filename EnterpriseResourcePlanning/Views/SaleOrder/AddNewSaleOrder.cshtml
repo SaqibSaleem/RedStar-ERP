@@ -244,7 +244,7 @@
                                                 </td>
                                                 <td class="IN">
                                                     <select name="BarCodeId" id="BarCodeId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="">Select Item</option>
+                                                        <option value="">Select BarCode</option>
 
                                                         @if (dtItem.Rows.Count > 0)
                                                         {
@@ -514,15 +514,27 @@
         
         $("#ItemName").change(function () {
             var ItemId = $("#ItemName").val();
+         
+            $("#load").addClass("loading");
             $.ajax({
                 type: "GET",
                 url: '/Item/LoadItemById/' + ItemId,
                 contentType: "application/json;charset=utf-8",
                 dataType: "json",
                 success: function (response) {
+                    $("#load").removeClass("loading");
                     $.each(response, function (key, item) {
                         $("#cmbItem").val(item.Id);
+                        $('#cmbItem').select2({
+
+                            selectOnClose: true
+                        });
+
                         $("#BarCodeId").val(item.Id);
+                        $('#BarCodeId').select2({
+                            selectOnClose: true
+                        });
+
                         $("#hdId").val(item.Id);
                         $("#Code").val(item.Code);
                         $("#Name").val(item.Name);
@@ -546,6 +558,8 @@
             //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
         }).change();
         $("#cmbItem").change(function () {
+      
+            $("#load").addClass("loading");
             var ItemId = $("#cmbItem").val();
             
             $.ajax({
@@ -554,9 +568,22 @@
                 contentType: "application/json;charset=utf-8",
                 dataType: "json",
                 success: function (response) {
+                    $("#load").removeClass("loading");
                     $.each(response, function (key, item) {
+                       
+                      // $('#cmbItem').val(-1);
+                       // alert(item.Id);
                         $("#ItemName").val(item.Id);
+                        $('#ItemName').select2({
+                           
+                            selectOnClose: true
+                        });
                         $("#BarCodeId").val(item.Id);
+                        $('#BarCodeId').select2({
+                            selectOnClose: true
+                        });
+                      //  $("#ItemName").val(item.Id);
+                   ///    $("#BarCodeId").val(-1);
                         $("#hdId").val(item.Id);
                         $("#Code").val(item.Code);
                         $("#Name").val(item.Name);
@@ -567,7 +594,7 @@
                         $("#NetPrice").val(item.NetPrice);
                         $("#TaxRate").val(item.TaxRate);
                         $("#MinStockValue").val(item.MinStockValue);
-                        $("#BarCodeId").val(item.Id);
+                    //    $("#BarCodeId").val(item.Id);
                         $("#BarCodeName").val(item.BarCode);
                      //   $("#ItemName").val(item.Id);
                         $("#IName").val(item.Name);
@@ -581,18 +608,26 @@
         }).change();
         $("#BarCodeId").change(function () {
             var ItemId = $("#BarCodeId").val();
-            
+            $("#load").addClass("loading");
             $.ajax({
                 type: "GET",
                 url: '/Item/LoadItemById/' + ItemId,
                 contentType: "application/json;charset=utf-8",
                 dataType: "json",
                 success: function (response) {
-                   
+                    $("#load").removeClass("loading");
                     $.each(response, function (key, item) {
-                        alert(item.Id);
-                        $("#ItemName").val(item.Id);
                         $("#cmbItem").val(item.Id);
+                        $('#cmbItem').select2({
+
+                            selectOnClose: true
+                        });
+                        $("#ItemName").val(item.Id);
+                        $('#ItemName').select2({
+                            selectOnClose: true
+                        });
+                   //     $("#ItemName").val(item.Id);
+                   //     $("#cmbItem").val(item.Id);
                         $("#hdId").val(item.Id);
                         $("#Code").val(item.Code);
                         $("#Name").val(item.Name);
@@ -617,12 +652,14 @@
         }).change();
         $("#CustomerId").change(function () {
             var CustomerId = $("#CustomerId").val();
+            $("#load").addClass("loading");
             $.ajax({
                 type: "GET",
                 url: '/Customer/LoadCustomerById/' + CustomerId,
                 contentType: "application/json;charset=utf-8",
                 dataType: "json",
                 success: function (response) {
+                    $("#load").removeClass("loading");
                     $.each(response, function (key, item) {
 
                         

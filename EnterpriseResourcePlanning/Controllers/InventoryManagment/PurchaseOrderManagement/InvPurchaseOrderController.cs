@@ -20,6 +20,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.PurchaseOrde
             {
                 return RedirectToAction("../User");
             }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "InvPurchaseOrder";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
             objSecZoneGateBO.FormId = 10088;

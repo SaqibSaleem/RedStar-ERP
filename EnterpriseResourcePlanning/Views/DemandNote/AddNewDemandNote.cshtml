@@ -461,12 +461,19 @@
     $(document).ready(function () {
         $(":input").inputmask();
         //Initialize Select2 Elements
-        $('.select2').select2()
+        //$('.select2').select2()
 
-        //Initialize Select2 Elements
-        $('.select2bs4').select2({
-            theme: 'bootstrap4'
-        })
+        ////Initialize Select2 Elements
+        //$('.select2bs4').select2({
+        //    theme: 'bootstrap4'
+        //})
+
+        $('#cmbItem').select2({
+            selectOnClose: true
+        });
+        $('#ItemName').select2({
+            selectOnClose: true
+        });
 
         $("#VendorId").change(function () {
             $("#VendorName").val($("#VendorId option:selected").text());
@@ -480,13 +487,20 @@
 
         $("#cmbItem").change(function () {
             var ItemId = $("#cmbItem").val();
+            $("#load").addClass("loading");
             $.ajax({
                 type: "GET",
                 url: '/Item/LoadItemById/' + ItemId,
                 contentType: "application/json;charset=utf-8",
                 dataType: "json",
                 success: function (response) {
+                    $("#load").removeClass("loading");
                     $.each(response, function (key, item) {
+                        $("#ItemName").val(item.Id);
+                        $('#ItemName').select2({
+
+                            selectOnClose: true
+                        });
 
                         $("#hdId").val(item.Id);
                         $("#Code").val(item.Code);
@@ -508,11 +522,42 @@
             //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
         }).change();
 
-        $body = $("body");
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
-        });
+        $("#ItemName").change(function () {
+            $("#load").addClass("loading");
+            var ItemId = $("#ItemName").val();
+            $.ajax({
+                type: "GET",
+                url: '/Item/LoadItemById/' + ItemId,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $("#load").removeClass("loading");
+                    $.each(response, function (key, item) {
+                        $("#cmbItem").val(item.Id);
+                        $('#cmbItem').select2({
+
+                            selectOnClose: true
+                        });
+
+                        $("#hdId").val(item.Id);
+                        $("#Code").val(item.Code);
+                        $("#Name").val(item.Name);
+                        $("#BarCode").val(item.BarCode);
+                        $("#SalePrice").val(item.SalePrice);
+                        $("#TaxValue").val(item.TaxValue);
+                        $("#PurchasePrice").val(item.PurchasePrice);
+                        $("#NetPrice").val(item.NetPrice);
+                        $("#TaxRate").val(item.TaxRate);
+                        $("#MinStockValue").val(item.MinStockValue);
+
+
+                    });
+                    ;
+                }
+            });
+
+            //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+        }).change();
         var RowId = 1;
 
         $("#btnAdd").click(function () {
@@ -598,14 +643,14 @@
             },
 
         });
-        $("#ItemName").change(function () {
-            $("#IName").val($("#ItemName option:selected").text());
-            var ItemIID = $("#ItemName").val();
-            var ItemNo = $("#IName").val();
-            $("#cmbItem").val(ItemIID).change();
-            SearchData(JsonResponse, ItemNo);
+        //$("#ItemName").change(function () {
+        //    $("#IName").val($("#ItemName option:selected").text());
+        //    var ItemIID = $("#ItemName").val();
+        //    var ItemNo = $("#IName").val();
+        //    $("#cmbItem").val(ItemIID).change();
+        //    SearchData(JsonResponse, ItemNo);
 
-        });
+        //});
     });
 
 
