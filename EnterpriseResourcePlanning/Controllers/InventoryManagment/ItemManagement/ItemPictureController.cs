@@ -22,6 +22,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             {
                 return RedirectToAction("../User");
             }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "ItemPicture";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
             objSecZoneGateBO.FormId = 10105;

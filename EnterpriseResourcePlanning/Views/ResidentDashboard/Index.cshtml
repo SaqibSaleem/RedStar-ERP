@@ -175,7 +175,7 @@
                                                     <td>@drDomesticStaff["ResidentNo"].ToString()</td>
                                                     <td>@drDomesticStaff["FullName"].ToString()</td>
                                                     <td>@drDomesticStaff["EmployeementType"].ToString()</td>
-                                                    <td>@drDomesticStaff["CreatedDate"].ToString()</td>
+                                                    <td>@drDomesticStaff["CreatedDate"]</td>
                                                     <td>@drDomesticStaff["sStatus"].ToString()</td>
                                                     <td><a href="~/ResidentDomesticStaff/DomesticStaffVerificationUpdate/@drDomesticStaff["Id"].ToString()">Edit</a></td>
                                                 </tr>
@@ -215,7 +215,8 @@
                                                     <td>@drVehicleRequest["VehicleTypeName"].ToString()</td>
                                                     <td>@drVehicleRequest["CreatedDate"].ToString()</td>
                                                     <td>@drVehicleRequest["Status"].ToString()</td>
-                                                    <td><a href="~/ResidentDomesticStaff/DomesticStaffVerificationUpdate/@drVehicleRequest["Id"].ToString()">Edit</a></td>
+                                                    <td>
+                                                        <a href="~/ResidentVehcile/VehicleVerificationUpdate/@drVehicleRequest["Id"].ToString()">Edit</a></td>
                                                 </tr>
                                                     EmployeeCounter = EmployeeCounter + 1;
                                                 }
