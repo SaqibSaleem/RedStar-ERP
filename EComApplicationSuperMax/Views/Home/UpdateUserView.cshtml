@@ -2,7 +2,10 @@
 {
     System.Data.DataSet dsUserLookup = ViewData["User"] as System.Data.DataSet;
     System.Data.DataTable dtUser = dsUserLookup.Tables[0];
-
+    System.Data.DataTable dtOrder = dsUserLookup.Tables[1];
+    System.Data.DataTable dtBillingAddress = dsUserLookup.Tables[2];
+    System.Data.DataTable dtShippingAddress = dsUserLookup.Tables[3];
+    int OrderCounter = 1;
     <div role="main" class="main">
         <section class="page-header mb-0">
             <div class="container">
@@ -21,68 +24,250 @@
                 </div>
             </div>
         </section>
-        <section class="section">
-            <div class="container container-lg-custom">
-                <div class="row">
-                   
-                    <div class="col-md-6 col-lg-7 col-xl-8 pt-3">
-                        <span class="top-sub-title">Profile</span>
-                        <form id="RegisterForm" method="post" action="~/Home/UpdateUser" enctype="multipart/form-data">
-                            <div class="form-row">
-                                <div class="form-group col-lg-6">
-                                    <label class="text-color-dark" for="shopLoginRegisterName">FIRST NAME:</label>
-                                    <input type="text" value="@dtUser.Rows[0]["FirstName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="FirstName" id="FirstName">
-                                    <input type="hidden" id="hdId" name="hdId" value="@dtUser.Rows[0]["Id"].ToString()" />
+        <div class="container container-lg-custom">
+
+            <div class="row">
+
+                <div class="col-md-12">
+
+                    <div class="row mb-5">
+                        <div class="col">
+                            <ul class="nav nav-tabs nav-tabs-default" id="productDetailTab" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link font-weight-bold active" id="productDetailDescTab" data-toggle="tab" href="#productDetailDesc" role="tab" aria-controls="productDetailDesc" aria-expanded="true">PERSONAL PROFILE</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link font-weight-bold" id="productDetailMoreInfoTab" data-toggle="tab" href="#productDetailMoreInfo" role="tab" aria-controls="productDetailMoreInfo">ORDERS</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link font-weight-bold" id="productDetailReviewsTab" data-toggle="tab" href="#productDetailReviews" role="tab" aria-controls="productDetailReviews">ADDRESSES</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="contentTabProductDetail">
+                                <div class="tab-pane fade pt-4 pb-4 show active" id="productDetailDesc" role="tabpanel" aria-labelledby="productDetailDescTab">
+                                    <section class="section">
+                                        <div class="container container-lg-custom">
+                                            <div class="row">
+                                                <div class="col-md-2">
+
+                                                </div>
+                                                <div class="col-md-8">
+
+                                                    <form id="RegisterForm" method="post" action="~/Home/UpdateUser" enctype="multipart/form-data">
+                                                        <div class="form-row">
+                                                            <div class="form-group col-lg-6">
+                                                                <label class="text-color-dark" for="shopLoginRegisterName">FIRST NAME:</label>
+                                                                <input type="text" value="@dtUser.Rows[0]["FirstName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="FirstName" id="FirstName">
+                                                                <input type="hidden" id="hdId" name="hdId" value="@dtUser.Rows[0]["Id"].ToString()" />
+                                                            </div>
+                                                            <div class="form-group col-lg-6">
+                                                                <label class="text-color-dark" for="shopLoginRegisterEmail">LAST NAME:</label>
+                                                                <input type="text" value="@dtUser.Rows[0]["LastName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="LastName" id="LastName">
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-row">
+                                                            <div class="form-group col-lg-6">
+                                                                <label class="text-color-dark" for="shopLoginRegisterUsername">EMAIL ADDRESS:</label>
+                                                                <input type="email" value="@dtUser.Rows[0]["EmailAddress"].ToString()" class="form-control bg-light-5 border-0 rounded" name="EmailAddress" id="EmailAddress">
+                                                                <span id="msgEmailAddress" style="color:red"></span>
+                                                            </div>
+                                                            <div class="form-group col-lg-6">
+                                                                <label class="text-color-dark" for="shopLoginRegisterPhone">USERNAME:</label>
+                                                                <input type="text" value="@dtUser.Rows[0]["UserName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="UserName" id="UserName">
+                                                                <span id="msgUserName" style="color:red"></span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-row">
+                                                            <div class="form-group col-lg-6">
+                                                                <label class="text-color-dark" for="shopLoginRegisterPassword">PASSWORD:</label>
+                                                                <input type="password" value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="Password" id="Password">
+                                                            </div>
+                                                            <div class="form-group col-lg-6">
+                                                                <label class="text-color-dark" for="shopLoginRegisterPassword2">RE-ENTER PASSWORD:</label>
+                                                                <input type="password" value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="password2" id="password2">
+                                                                <span id="pass2" style="color:red"></span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-row">
+                                                            <div class="form-group col-lg-6">
+                                                                <label class="text-color-dark" for="shopLoginRegisterPassword">PICTURE:</label>
+                                                                <input type="file" class="form-control bg-light-5 border-0 rounded" name="ProfilePicture" id="ProfilePicture">
+                                                            </div>
+                                                            <div class="form-group col-lg-6">
+                                                                @*<label class="text-color-dark" for="shopLoginRegisterPassword2">RE-ENTER PASSWORD:</label>
+                                                                    <input type="password" value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="password2" id="password2">
+                                                                    <span id="pass2" style="color:red"></span>*@
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-row">
+                                                            <div class="col text-right">
+                                                                <button type="submit" class="btn btn-primary btn-rounded btn-v-3 btn-h-3 font-weight-bold">Update</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                   
+                                                </div>
+                                                <div class="col-md-2">
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
                                 </div>
-                                <div class="form-group col-lg-6">
-                                    <label class="text-color-dark" for="shopLoginRegisterEmail">LAST NAME:</label>
-                                    <input type="text" value="@dtUser.Rows[0]["LastName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="LastName" id="LastName">
+                                <div class="tab-pane fade pt-4 pb-4" id="productDetailMoreInfo" role="tabpanel" aria-labelledby="productDetailMoreInfoTab">
+                                    <div class="row mb-5">
+                                        <div class="col">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th>#</th>
+                                                        <th>Order Date</th>
+                                                        <th>Order No.</th>
+                                                        <th>Order Total</th>
+                                                        <th>Status</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (System.Data.DataRow dr in dtOrder.Rows)
+                                                    {
+                                                        <tr>
+                                                            <th>@OrderCounter</th>
+                                                            <td>@Convert.ToDateTime(dr["OrderDate"].ToString()).ToString("dd-MM-yyyy")</td>
+                                                            <td>@dr["OrderNo"].ToString()</td>
+                                                            <td>@dr["OrderTotal"].ToString()</td>
+                                                            <td>@dr["Status"].ToString()</td>
+                                                            <td><a href="#">Details</a></td>
+                                                        </tr>
+                                                        OrderCounter++;
+                                                    }
+                                                    </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade pt-4 pb-4" id="productDetailReviews" role="tabpanel" aria-labelledby="productDetailReviewsTab">
+                                    <section class="section">
+                                        <div class="container container-lg-custom">
+                                            
+                                            <div class="row">
+                                                <div class="col">
+                                                    <form id="shopCheckout" action="#" method="post">
+
+                                                        <div class="row mb-5">
+                                                            <div class="col-md-6 mb-5 mb-md-0">
+                                                                <h2 class="font-weight-bold mb-3">Billing Address</h2>
+                                                                <div class="form-row">
+                                                                    <div class="form-group col-md-6">
+                                                                        <label class="text-color-dark font-weight-semibold" for="billing_name">NAME:</label>
+                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["Name"].ToString()" class="form-control line-height-1 bg-light-5" name="BillName" id="BillName">
+                                                                    </div>
+                                                                    <div class="form-group col-md-6">
+                                                                        <label class="text-color-dark font-weight-semibold" for="billing_last_name">LAST NAME:</label>
+                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["LastName"].ToString()" class="form-control line-height-1 bg-light-5" name="BillLastName" id="BillLastName">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-row">
+                                                                    <div class="form-group col">
+                                                                        <label class="text-color-dark font-weight-semibold" for="billing_company">COMPANY NAME:<span style="color:red">*</span></label>
+                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["CompanyName"].ToString()" class="form-control line-height-1 bg-light-5" name="BillCompanyName" id="BillCompanyName">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-row">
+                                                                    <div class="form-group col">
+                                                                        <label class="text-color-dark font-weight-semibold" for="billing_address">ADDRESS:<span style="color:red">*</span></label>
+                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["Address"].ToString()" class="form-control line-height-1 bg-light-5" name="BillAddress" id="BillAddress">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-row">
+                                                                    <div class="form-group col">
+                                                                        <label class="text-color-dark font-weight-semibold" for="billing_city">CITY / TOWN:</label>
+                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["City"].ToString()" class="form-control line-height-1 bg-light-5" name="BillCity" id="BillCity">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-row">
+                                                                    <div class="form-group col-md-6">
+                                                                        <label class="text-color-dark font-weight-semibold" for="billing_email">EMAIL ADDRESS:<span style="color:red">*</span></label>
+                                                                        <input type="email" value="@dtBillingAddress.Rows[0]["EmailAddress"].ToString()" class="form-control line-height-1 bg-light-5" name="BillEmailAddress" id="BillEmailAddress">
+                                                                    </div>
+                                                                    <div class="form-group col-md-6">
+                                                                        <label class="text-color-dark font-weight-semibold" for="billing_phone">PHONE:<span style="color:red">*</span></label>
+                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["Number"].ToString()" class="form-control line-height-1 bg-light-5" name="BillNumber" id="BillNumber">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <h2 class="font-weight-bold mb-3">Shipping Address</h2>
+                                                                <div class="form-row">
+                                                                    <div class="form-group col-md-6">
+                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_name">NAME:</label>
+                                                                        <input type="text" value="@dtShippingAddress.Rows[0]["Name"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipName" id="ShipName">
+                                                                    </div>
+                                                                    <div class="form-group col-md-6">
+                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_last_name">LAST NAME:</label>
+                                                                        <input type="text" value="@dtShippingAddress.Rows[0]["LastName"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipLastName" id="ShipLastName">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-row">
+                                                                    <div class="form-group col">
+                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_company">COMPANY NAME:</label>
+                                                                        <input type="text" value="@dtShippingAddress.Rows[0]["CompanyName"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipCompanyName" id="ShipCompanyName">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-row">
+                                                                    <div class="form-group col">
+                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_address">ADDRESS:</label>
+                                                                        <input type="text" value="@dtShippingAddress.Rows[0]["Address"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipAddress" id="ShipAddress">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-row">
+                                                                    <div class="form-group col">
+                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_city">CITY / TOWN:</label>
+                                                                        <input type="text" value="@dtShippingAddress.Rows[0]["City"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipCity" id="ShipCity">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-row">
+                                                                    <div class="form-group col">
+                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_notes">NOTES:</label>
+                                                                        <textarea class="form-control line-height-1 bg-light-5" name="ShipNotes" id="ShipNotes" rows="7">@dtShippingAddress.Rows[0]["Notes"].ToString()"</textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="row">
+                                                            <div class="col text-right">
+                                                                <button class="btn btn-primary btn-rounded font-weight-bold btn-h-2 btn-v-3" type="submit">Update Address</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
                                 </div>
                             </div>
-                            <div class="form-row">
-                                <div class="form-group col-lg-6">
-                                    <label class="text-color-dark" for="shopLoginRegisterUsername">EMAIL ADDRESS:</label>
-                                    <input type="email" value="@dtUser.Rows[0]["EmailAddress"].ToString()" class="form-control bg-light-5 border-0 rounded" name="EmailAddress" id="EmailAddress">
-                                    <span id="msgEmailAddress" style="color:red"></span>
-                                </div>
-                                <div class="form-group col-lg-6">
-                                    <label class="text-color-dark" for="shopLoginRegisterPhone">USERNAME:</label>
-                                    <input type="text" value="@dtUser.Rows[0]["UserName"].ToString()" class="form-control bg-light-5 border-0 rounded" name="UserName" id="UserName">
-                                    <span id="msgUserName" style="color:red"></span>
-                                </div>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group col-lg-6">
-                                    <label class="text-color-dark" for="shopLoginRegisterPassword">PASSWORD:</label>
-                                    <input type="password" value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="Password" id="Password">
-                                </div>
-                                <div class="form-group col-lg-6">
-                                    <label class="text-color-dark" for="shopLoginRegisterPassword2">RE-ENTER PASSWORD:</label>
-                                    <input type="password" value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="password2" id="password2">
-                                    <span id="pass2" style="color:red"></span>
-                                </div>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group col-lg-6">
-                                    <label class="text-color-dark" for="shopLoginRegisterPassword">PICTURE:</label>
-                                    <input type="file"  class="form-control bg-light-5 border-0 rounded" name="ProfilePicture" id="ProfilePicture">
-                                </div>
-                                <div class="form-group col-lg-6">
-                                    @*<label class="text-color-dark" for="shopLoginRegisterPassword2">RE-ENTER PASSWORD:</label>
-                                    <input type="password" value="@dtUser.Rows[0]["Password"].ToString()" class="form-control bg-light-5 border-0 rounded" name="password2" id="password2">
-                                    <span id="pass2" style="color:red"></span>*@
-                                </div>
-                            </div>
-                            <div class="form-row">
-                                <div class="col text-right">
-                                    <button type="submit" class="btn btn-primary btn-rounded btn-v-3 btn-h-3 font-weight-bold">Update</button>
-                                </div>
-                            </div>
-                        </form>
+                        </div>
                     </div>
+
                 </div>
             </div>
-        </section>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+    <div role="main" class="main">
+
+
         <section class="section bg-dark-4 py-5">
             <div class="container container-lg-custom">
                 <div class="row align-items-center">
@@ -112,150 +297,150 @@
             </div>
         </section>
     </div>
+
+
+
 }
 
 
+    @{ Html.RenderPartial("Footer"); }
+    <script>
+        var blnEmailStatus = false;
+        $(document).ready(function () {
 
 
+            $("#RegisterForm").validate({
+                rules: {
+                    FirstName: {
+                        required: true
+                    },
+                    EmailAddress: {
+                        required: true
+                    },
+                    UserName: {
+                        required: true
+                    },
+                    Password: {
+                        required: true
+                    },
+                    password2: {
+                        required: true
+                    },
+                },
+                messages: {
+                    FirstName: {
+                        required: "<div style='color:red'>Please fill this field</div>",
+                    },
+                    EmailAddress: {
+                        required: "<div style='color:red'>Please provide valid Email Address</div>",
+                    },
+                    UserName: {
+                        required: "<div style='color:red'>Please fill this field</div>",
+                    },
+                    Password: {
+                        required: "<div style='color:red'>Please fill this field</div>",
+                    },
+                    password2: {
+                        required: "<div style='color:red'>Please fill this field</div>",
+                    },
+                }
+            });
+            $("#loginForm").validate({
+                rules: {
 
-@{ Html.RenderPartial("Footer"); }
-<script>
-    var blnEmailStatus = false;
-    $(document).ready(function () {
+                    EmailAddress1: {
+                        required: true
+                    },
 
+                    Password: {
+                        required: true
+                    },
 
-        $("#RegisterForm").validate({
-            rules: {
-                FirstName: {
-                    required: true
                 },
-                EmailAddress: {
-                    required: true
-                },
-                UserName: {
-                    required: true
-                },
-                Password: {
-                    required: true
-                },
-                password2: {
-                    required: true
-                },
-            },
-            messages: {
-                FirstName: {
-                    required: "<div style='color:red'>Please fill this field</div>",
-                },
-                EmailAddress: {
-                    required: "<div style='color:red'>Please provide valid Email Address</div>",
-                },
-                UserName: {
-                    required: "<div style='color:red'>Please fill this field</div>",
-                },
-                Password: {
-                    required: "<div style='color:red'>Please fill this field</div>",
-                },
-                password2: {
-                    required: "<div style='color:red'>Please fill this field</div>",
-                },
-            }
+                messages: {
+
+                    EmailAddress1: {
+                        required: "<div style='color:white'>Please provide valid Email Address</div>",
+                    },
+
+                    Password: {
+                        required: "<div style='color:white'>Please fill this field</div>",
+                    },
+
+                }
+            });
         });
-        $("#loginForm").validate({
-            rules: {
-
-                EmailAddress1: {
-                    required: true
-                },
-
-                Password: {
-                    required: true
-                },
-
-            },
-            messages: {
-
-                EmailAddress1: {
-                    required: "<div style='color:white'>Please provide valid Email Address</div>",
-                },
-
-                Password: {
-                    required: "<div style='color:white'>Please fill this field</div>",
-                },
-
-            }
+        // Check Email
+        $('#EmailAddress').change(function () {
+            CheckEmailAvailability();
         });
-    });
-    // Check Email
-    $('#EmailAddress').change(function () {
-        CheckEmailAvailability();
-    });
-    function CheckEmailAvailability() {
-        var email = $("#EmailAddress").val();
-        $.ajax({
-            type: 'post',
-            async: false,
-            url: '/Home/CheckUserInfo',
-            data: {
-                EmailAddress: email, Status: 1
-            },
-            success: function (response) {
+        function CheckEmailAvailability() {
+            var email = $("#EmailAddress").val();
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: '/Home/CheckUserInfo',
+                data: {
+                    EmailAddress: email, Status: 1
+                },
+                success: function (response) {
 
-                $.each(response, function (key, item) {
-                    if (item.Id == 0) {
-                        $("#msgEmailAddress").html("");
-                        blnEmailStatus = true;
-                    }
-                    else {
-                        $("#msgEmailAddress").html("Email address already exists");
-                        blnEmailStatus = false;
-                    }
-                });
+                    $.each(response, function (key, item) {
+                        if (item.Id == 0) {
+                            $("#msgEmailAddress").html("");
+                            blnEmailStatus = true;
+                        }
+                        else {
+                            $("#msgEmailAddress").html("Email address already exists");
+                            blnEmailStatus = false;
+                        }
+                    });
 
-            }
-        });
+                }
+            });
 
-    }
-    //Check UserName
-    $('#UserName').change(function () {
-        CheckUserNameAvailability();
-    });
-    function CheckUserNameAvailability() {
-        var email = $("#UserName").val();
-        $.ajax({
-            type: 'post',
-            async: false,
-            url: '/Home/CheckUserInfo',
-            data: {
-                EmailAddress: email, Status: 2
-            },
-            success: function (response) {
-
-                $.each(response, function (key, item) {
-                    if (item.Id == 0) {
-                        $("#msgUserName").html("");
-                        blnEmailStatus = true;
-                    }
-                    else {
-                        $("#msgUserName").html("User Name already exists");
-                        blnEmailStatus = false;
-                    }
-                });
-
-            }
-        });
-
-    }
-    $('#password2').change(function () {
-        var p1 = $("#Password").val();
-        var p2 = $("#password2").val();
-        if (p1 != p2) {
-
-            $("#pass2").html("Password are not same");
         }
-        else {
-            $("#pass2").html("");
+        //Check UserName
+        $('#UserName').change(function () {
+            CheckUserNameAvailability();
+        });
+        function CheckUserNameAvailability() {
+            var email = $("#UserName").val();
+            $.ajax({
+                type: 'post',
+                async: false,
+                url: '/Home/CheckUserInfo',
+                data: {
+                    EmailAddress: email, Status: 2
+                },
+                success: function (response) {
+
+                    $.each(response, function (key, item) {
+                        if (item.Id == 0) {
+                            $("#msgUserName").html("");
+                            blnEmailStatus = true;
+                        }
+                        else {
+                            $("#msgUserName").html("User Name already exists");
+                            blnEmailStatus = false;
+                        }
+                    });
+
+                }
+            });
+
         }
+        $('#password2').change(function () {
+            var p1 = $("#Password").val();
+            var p2 = $("#password2").val();
+            if (p1 != p2) {
 
-    });
+                $("#pass2").html("Password are not same");
+            }
+            else {
+                $("#pass2").html("");
+            }
 
-</script>
+        });
+
+    </script>
