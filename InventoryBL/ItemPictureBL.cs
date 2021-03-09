@@ -43,7 +43,7 @@ namespace InventoryBL
             }
             return lst;
         }
-        public List<ItemPictureBO> SaveItemPicture(ItemPictureBO objItemPictureBO)
+        public int SaveItemPicture(ItemPictureBO objItemPictureBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -53,6 +53,21 @@ namespace InventoryBL
 
             sqlCmd.Parameters.AddWithValue("@PictureSmallPath", objItemPictureBO.PictureSmallPath);
             sqlCmd.Parameters.AddWithValue("@PictureLargePath", objItemPictureBO.PictureLargePath);
+
+            sqlCmd.Parameters.AddWithValue("@PictureSmallPathTwo", objItemPictureBO.PictureSmallPathTwo);
+            sqlCmd.Parameters.AddWithValue("@PictureLargePathTwo", objItemPictureBO.PictureLargePathTwo);
+
+            sqlCmd.Parameters.AddWithValue("@PictureSmallPathThree", objItemPictureBO.PictureSmallPathThree);
+            sqlCmd.Parameters.AddWithValue("@PictureLargePathThree", objItemPictureBO.PictureLargePathThree);
+
+            sqlCmd.Parameters.AddWithValue("@PictureSmallPathFour", objItemPictureBO.PictureSmallPathFour);
+            sqlCmd.Parameters.AddWithValue("@PictureLargePathFour", objItemPictureBO.PictureLargePathFour);
+
+            sqlCmd.Parameters.AddWithValue("@PictureSmallPathFive", objItemPictureBO.PictureSmallPathFive);
+            sqlCmd.Parameters.AddWithValue("@PictureLargePathFive", objItemPictureBO.PictureLargePathFive);
+
+
+
             sqlCmd.Parameters.AddWithValue("@ItemId", objItemPictureBO.ItemId);
             sqlCmd.Parameters.AddWithValue("@Status", objItemPictureBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objItemPictureBO.CreatedDate);
@@ -63,22 +78,18 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             if (dt.Rows.Count > 0)
             {
-
-                foreach (DataRow dr in dt.Rows)
+                if(Convert.ToInt32(dt.Rows[0][0].ToString())>1)
                 {
-                    lst.Add(new ItemPictureBO
-                    {
-                        Id = Convert.ToInt32(dr["Id"].ToString()),
-                        PictureSmallPath = dr["PictureSmallPath"].ToString(),
-                        PictureLargePath = dr["PictureLargePath"].ToString(),
-                        ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
-                        sStatus = dr["Status"].ToString(),
-                        Name = dr["Name"].ToString(),
-                    });
+                    return 1;
                 }
+                else
+                {
+                    return 0;
+                }
+                
 
             }
-            return lst;
+            return 0;
         }
         public List<ItemPictureBO> UpdateItemPicture(ItemPictureBO objItemPictureBO)
         {
@@ -184,6 +195,18 @@ namespace InventoryBL
             DataSet ds = new DataSet();
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_inv_item_picture_lookup";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
+        public DataSet LoadItemPictureLookupForECom()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_item_picture_lookup_ECom";
             ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
 
             objMSSQLDBHandler.Close();

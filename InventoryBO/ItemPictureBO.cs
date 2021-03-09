@@ -18,5 +18,17 @@ namespace InventoryBO
         public int ModifiedBy { get; set; }
         public DateTime ModifiedDate { get; set; }
         public string Name { get; set; }
+
+        public string PictureSmallPathTwo { get; set; }
+        public string PictureLargePathTwo { get; set; }
+
+        public string PictureSmallPathThree { get; set; }
+        public string PictureLargePathThree { get; set; }
+
+        public string PictureSmallPathFour { get; set; }
+        public string PictureLargePathFour { get; set; }
+
+        public string PictureSmallPathFive { get; set; }
+        public string PictureLargePathFive { get; set; }
     }
 }
