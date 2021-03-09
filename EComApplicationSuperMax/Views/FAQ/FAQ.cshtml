@@ -1,0 +1,55 @@
+﻿<div role="main" class="main">
+    <section class="page-header mb-0">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="breadcrumb">
+                        <li><a href="index.html">Home</a></li>
+                        <li class="active">@Session["ECommWebTitle"]</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <h1 class="font-weight-bold">FAQ's</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container container-lg-custom">
+            <div class="row">
+
+                <div class="col-12">
+                    <form id="RegisterForm" method="post" action="~/Home/UpdateUser" enctype="multipart/form-data">
+                        @if (ViewData["FAQ"] != null)
+                        {
+                            System.Data.DataTable dtFAQ = ViewData["FAQ"] as System.Data.DataTable;
+                            if (dtFAQ.Rows.Count > 0)
+                            {
+                                foreach (System.Data.DataRow dr in dtFAQ.Rows)
+                                {
+                                    <div class="form-row">
+                                        <div class="form-group col-lg-12">
+                                            <label class="text-color-dark" for="shopLoginRegisterName">Question:</label>
+                                            <input type="text" value="@dr["Question"].ToString()" class="form-control bg-light-5 border-0 rounded" name="FirstName" id="FirstName">
+                                        </div>
+
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group col-lg-12">
+                                            <label class="text-color-dark" for="shopLoginRegisterName">Answer:</label>
+                                            <textarea rows="3" type="text"  class="form-control bg-light-5 border-0 rounded" name="FirstName" id="FirstName">@dr["QuestionAnswer"].ToString()</textarea>
+                                        </div>
+
+                                    </div>
+                                }
+                            }
+                        }
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+@{ Html.RenderPartial("Footer"); }
