@@ -176,7 +176,6 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AccountManagement\DailyExpenseController.cs" />
     <Compile Include="Controllers\AccountManagement\ExpenseController.cs" />
-    <Compile Include="Controllers\AttendanceManagement\AttendanceDashboard\AttendanceDashboardController.cs" />
     <Compile Include="Controllers\AttendanceManagement\EmployeeAttendance\EmployeeAttendanceController.cs" />
     <Compile Include="Controllers\AttendanceManagement\EmployeeLeaveApplication\EmployeeLeaveApplicationController.cs" />
     <Compile Include="Controllers\AttendanceManagement\EmployeeShortLeave\EmployeeShortLeaveController.cs" />
@@ -203,6 +202,7 @@
     <Compile Include="Controllers\CourseTrainingManagement\CourseTrainingController.cs" />
     <Compile Include="Controllers\DepartmentManagement\DepartmentController.cs" />
     <Compile Include="Controllers\DesignationManagement\DesignationController.cs" />
+    <Compile Include="Controllers\ECommerceManagement\EcommFaqController.cs" />
     <Compile Include="Controllers\EmployeeManagement\EmployeeController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\AppSettingManagement\AppSettingFormController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\CityManagement\CityController.cs" />
@@ -562,9 +562,7 @@
     <Content Include="Views\ECommContent\Index.cshtml" />
     <Content Include="Views\ContactMessage\Index.cshtml" />
     <Content Include="Views\ContactMessage\LoadContactMessageById.cshtml" />
-    <Content Include="Views\AttendanceDashboard\Index.cshtml" />
-    <Content Include="Views\ResidentDashboard\Index.cshtml" />
-    <Content Include="Views\InvItemPictures\AddItemPicture.cshtml" />
+    <Content Include="Views\EcommFaq\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

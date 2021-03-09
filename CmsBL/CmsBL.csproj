@@ -76,6 +76,7 @@
     <Compile Include="DocumentTypeBL.cs" />
     <Compile Include="ECommContentBL.cs" />
     <Compile Include="ECommContentTypeBL.cs" />
+    <Compile Include="EcommFaqBL.cs" />
     <Compile Include="FaqBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

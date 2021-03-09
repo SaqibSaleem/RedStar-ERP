@@ -48,7 +48,7 @@
                                                         <input type="hidden" id="quickid" name="quickid" value="@dr["Id"]" />
                                                     </a>
                                                     @*Model*@
-                                                    <button id="quickview" data-toggle="modal" data-target="#exampleModal" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100 btn btn-primary">
+                                                    <button onclick="LoadQuickView(@dr["Id"])" id="quickview" data-toggle="modal" data-target="#exampleModal" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100 btn btn-primary">
                                                         QUICK VIEW ITEM
                                                     </button>
 
@@ -66,7 +66,7 @@
                                                 </div>
                                             </div>
                                             <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
-                                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
+                                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
 
                                             <span class="price font-alternative text-4 ml-1">
                                                 <strong class="text-color-dark font-weight-semibold">@dr["SalePrice"]</strong>
@@ -241,7 +241,7 @@
                                             </div>
                                             <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
                                                 <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
-                                                <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
+                                                <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
                                                 <div class="star-rating text-0 line-height-1 my-2">
                                                     <i class="fas fa-star"></i>
                                                     <i class="fas fa-star"></i>
@@ -370,9 +370,9 @@
             </section>
         </div>
         <!-- Modal -->
-        <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true"  >
             <div class="modal-dialog modal-dialog-centered" role="document">
-                <div class="modal-content">
+                <div class="modal-content-custom">
                     <div class="modal-header">
                         <h5 class="modal-title" id="exampleModalLabel"><span id="qtitle"></span></h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -380,19 +380,90 @@
                         </button>
                     </div>
                     <div class="modal-body">
-                        <div class="product">
-                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                @*<div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                            <img id="quickimg" src="" width="300" height="156">
-                                    </div>*@<img id="quickimg" src="" alt="" width="300" height="156">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                    @*<div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                    <img id="quickimg" src="" width="300" height="156">
+            </div>*@<img id="quickimg" src="" alt="" width="250" >
+                                </div>
                             </div>
+                           <div class="col-md-8">
+                               @*<div class="col-md-8 col-lg-9 order-1 mb-5 mb-md-0">*@
+                                   
+
+                               <div class="col-lg-7">
+                                   <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="#" class="text-color-dark text-color-hover-primary"><span id="qname"></span></a></h3>
+
+                                   <div class="product-info-rate d-flex mb-3">
+                                       <i class="fas fa-star text-color-dark mr-1"></i>
+                                       <i class="fas fa-star text-color-dark mr-1"></i>
+                                       <i class="fas fa-star text-color-dark mr-1"></i>
+                                       <i class="fas fa-star text-color-dark mr-1"></i>
+                                       <i class="fas fa-star-half text-color-dark"></i>
+                                   </div>
+                                   <span class="price font-alternative text-4 ml-1">
+                                       <strong class="text-color-dark font-weight-semibold">Rs. <span id="qprice"></span></strong>
+                                   </span>
+                                   <span class="old-price font-primary text-line-trough text-2"><strong class="text-color-default"></strong></span>
+                                   <div class="row mb-5">
+                                       <div class="col">
+                                           <ul class="nav nav-tabs nav-tabs-default" id="productDetailTab" role="tablist">
+                                               <li class="nav-item">
+                                                   <a class="nav-link font-weight-bold active" id="productDetailDescTab" data-toggle="tab" href="#productDetailDesc" role="tab" aria-controls="productDetailDesc" aria-expanded="true">DESCRIPTION</a>
+                                               </li>
+                                              </ul>
+                                           <div class="tab-content" id="contentTabProductDetail">
+                                               <div class="tab-pane fade pt-4 pb-4 show active" id="productDetailDesc" role="tabpanel" aria-labelledby="productDetailDescTab">
+                                                   <p class="text-color-light-3" >Some Description</p>
+                                               </div>
+                                              
+                                              
+                                           </div>
+                                       </div>
+                                   </div>
+                                   
+                                   <hr class="my-4">
+                                   <ul class="list list-unstyled">
+                                       <li>AVAILABILITY: <strong>AVAILABLE</strong></li>
+                                       <li>Product Code: <strong><strong class="text-color-dark font-weight-semibold">Rs. <span id="PCode"></span></strong></strong></li>
+
+                                   </ul>
+                                   <hr class="my-4">
+                                   <!--<form class="shop-cart d-flex align-items-center" id="typeform" method="post">
+        <div class="quantity">
+            <input type="button" value="-" class="minus">
+            <input type="number" step="1" min="1" name="quantity" id="quantity" value="1" title="Qty" class="qty" size="2">
+            <input type="button" value="+" class="plus">
+            <input type="hidden" id="hdId" name="hdId" value="" />
+        </div>
+        <button type="submit" id="btnCart" class="add-to-cart btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-h-2 btn-fs-2 ml-3">ADD TO CART</button>
+    </form>-->
+                                   <hr class="my-4">
+                                   <div class="d-flex align-items-center">
+                                       <span class="text-2">SHARE</span>
+                                       <ul class="social-icons social-icons-dark social-icons-1 ml-3">
+                                           <li class="social-icons-facebook"><a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                           <li class="social-icons-twitter"><a href="https://www.twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a></li>
+                                           <li class="social-icons-instagram"><a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a></li>
+                                       </ul>
+                                   </div>
+                               </div>
+                                   
+
+                               @*</div>*@
+                           </div>
+                           
+                        </div>
+                        @*<div class="product">
+                          
                             <a href="~/Product/Product_Detail/" class="text-color-grey text-color-hover-primary text-small line-height-1"><span id="qcat"></span></a>
                             <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary"><span id="qname"></span></a></h3>
 
                             <span class="price font-alternative text-4 ml-1">
                                 <strong class="text-color-dark font-weight-semibold">Rs. <span id="qprice"></span></strong>
                             </span>
-                        </div>
+                        </div>*@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -407,8 +478,9 @@
     @{ Html.RenderPartial("Footer"); }
     <script>
         
-        $("#quickview").click(function () {
-            var Id = $("#quickid").val();
+        function LoadQuickView(ProductId) {
+            var Id = ProductId;// $("#quickid").val();
+            console.log(Id);
             $.ajax({
                 type: "GET",
                 url: '/Product/LoadItemQuickView/' + Id,
@@ -421,6 +493,8 @@
                         $("#qname").html(item.Name);
                         $("#qtitle").html(item.Name);
                         $("#qprice").html(item.SalePrice);
+                        $("#PCode").html(item.Code);
+                        $("#Description").html(item.Description);
                     });
                     ;
                 }
@@ -439,7 +513,8 @@
                     }
                 });
             });
-        });
+        }
+
         $("#WList").click(function () {
             var ItemId = $("#WItemId").val();
             var ItemName = $("#WItemName").val();

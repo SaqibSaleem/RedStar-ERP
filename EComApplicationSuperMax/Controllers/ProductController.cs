@@ -209,8 +209,15 @@ namespace EComApplicationSuperMax.Controllers
             objItemBO.Name = collection["txtSearch"];
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
             DataSet ds = objECommInventoryBL.ProductsSearch(objItemBO);
-            ViewData["ProductsBySearch"] = ds;
-            return View();
+            if (ds.Tables[0].Rows.Count >0)
+            {
+                ViewData["ProductsBySearch"] = ds;
+                return View();
+            }
+            else
+            {
+                return RedirectToAction("ProductError", "Product");
+            }
         }
         [HttpGet]
         public ActionResult WishList()
@@ -222,6 +229,10 @@ namespace EComApplicationSuperMax.Controllers
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
             DataSet ds = objECommInventoryBL.LoadIndexLookup();
             ViewData["Index"] = ds;
+            return View();
+        }
+        public ActionResult ProductError()
+        {
             return View();
         }
 
