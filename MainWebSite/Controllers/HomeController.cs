@@ -100,6 +100,7 @@ namespace MainWebSite.Controllers
         [HttpPost]
         public JsonResult RegisterProcess(FormCollection collection)
         {
+
             ResidentRegisterBO objResidentRegisterBO = new ResidentRegisterBO();
             objResidentRegisterBO.MobileNo = collection["txtMobileNo"];
            

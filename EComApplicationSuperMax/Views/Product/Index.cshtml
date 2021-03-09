@@ -48,7 +48,7 @@
                                                         <input type="hidden" id="quickid" name="quickid" value="@dr["Id"]" />
                                                     </a>
                                                     @*Model*@
-                                                    <button id="quickview" data-toggle="modal" data-target="#exampleModal" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100 btn btn-primary">
+                                                    <button onclick="LoadQuickView(@dr["Id"])" id="quickview" data-toggle="modal" data-target="#exampleModal" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100 btn btn-primary">
                                                         QUICK VIEW ITEM
                                                     </button>
 
@@ -407,8 +407,9 @@
     @{ Html.RenderPartial("Footer"); }
     <script>
         
-        $("#quickview").click(function () {
-            var Id = $("#quickid").val();
+        function LoadQuickView(ProductId) {
+            var Id = ProductId;// $("#quickid").val();
+            console.log(Id);
             $.ajax({
                 type: "GET",
                 url: '/Product/LoadItemQuickView/' + Id,
@@ -439,7 +440,8 @@
                     }
                 });
             });
-        });
+        }
+
         $("#WList").click(function () {
             var ItemId = $("#WItemId").val();
             var ItemName = $("#WItemName").val();
