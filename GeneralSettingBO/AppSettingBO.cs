@@ -21,6 +21,11 @@ namespace GeneralSettingBO
         public string FaceBook { set; get; }
         public string Instagram { set; get; }
         public string Twitter { set; get; }
-        
+        public string Address { set; get; }
+        public string Phone { set; get; }
+        public string EmailAddress { set; get; }
+        public string Timing { set; get; }
+        public string WhatsApp { set; get; }
+
     }
 }

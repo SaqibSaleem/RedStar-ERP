@@ -99,7 +99,42 @@
 
                                         </div>
                                     </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Store Address</label>
+                                        <div class="col-sm-10">
+                                            <textarea name="Address" class="form-control"></textarea>
 
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Phone Number</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="PhoneNo" name="PhoneNo" placeholder="Phone Number">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Email Address</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="EmailAddress" name="EmailAddress" placeholder="Email Address">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Store Timing</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="StoreTiming" name="StoreTiming" placeholder="Store Timing">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Whats App No</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="WhatsApp" name="WhatsApp" placeholder="WhatsApp No">
+
+                                        </div>
+                                    </div>
 
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
@@ -237,11 +272,6 @@
     $(document).ready(function () {
         
 
-        $body = $("body");
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
-        });
         LoadData();
 
 

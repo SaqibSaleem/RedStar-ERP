@@ -21,6 +21,10 @@ namespace EnterpriseResourcePlanning.Controllers.GeneralSettingManagement.ECommS
             {
                 return RedirectToAction("../User/Login");
             }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "ECommAppSetting";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
             objSecZoneGateBO.FormId = 10106;
@@ -114,6 +118,11 @@ namespace EnterpriseResourcePlanning.Controllers.GeneralSettingManagement.ECommS
             AppSettingBO.FaceBook = collection["FaceBook"];
             AppSettingBO.Instagram = collection["Instagram"];
             AppSettingBO.Twitter = collection["Twitter"];
+            AppSettingBO.Address= collection["Address"];
+            AppSettingBO.Phone = collection["PhoneNo"];
+            AppSettingBO.EmailAddress = collection["EmailAddress"];
+            AppSettingBO.Timing = collection["StoreTiming"];
+            AppSettingBO.WhatsApp = collection["WhatsApp"];
             if (collection["Status"] == null)
             {
                 AppSettingBO.Status = 0;
