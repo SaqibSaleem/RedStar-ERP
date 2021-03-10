@@ -139,7 +139,7 @@ namespace EComApplicationSuperMax.Controllers
             }
             CartBL objCartBL = new CartBL();
             objCartBL.SaveOrderDetail(OrderBO, dtOrderDetail,objBilligAddressBO,objShippingAddressBO);
-            return View();
+            return RedirectToAction("Index", "Product");
         }
         public ActionResult ProductsByCategory(string id)
         {

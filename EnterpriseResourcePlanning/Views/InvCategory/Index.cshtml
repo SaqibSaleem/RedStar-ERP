@@ -102,6 +102,12 @@
                                             <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
                                         </div>
                                     </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">AvailableForECom</label>
+                                        <div class="col-sm-9">
+                                            <input type="checkbox" checked class="form-check-input" id="AvailableForECom" name="AvailableForECom">
+                                        </div>
+                                    </div>
 
                                 </div>
                                 <!-- /.card-body -->
@@ -232,7 +238,8 @@
                     formData.append("Description", $('#Description').val());
                     formData.append("cmbParentCategory", $('#cmbParentCategory').val());
                     formData.append("txtParentCategory", $('#txtParentCategory').val());
-                    formData.append("Status", $("input[name='Status']:checked").val());
+                formData.append("Status", $("input[name='Status']:checked").val());
+                formData.append("AvailableForECom", $("input[name='AvailableForECom']:checked").val());
                     $.ajax({
                         type: "POST",
                         url: '/InvCategory/SaveCategory',
@@ -305,7 +312,8 @@
                     formData.append("Description", $('#Description').val());
                     formData.append("cmbParentCategory", $('#cmbParentCategory').val());
                     formData.append("txtParentCategory", $('#txtParentCategory').val());
-                    formData.append("Status", $("input[name='Status']:checked").val());
+                formData.append("Status", $("input[name='Status']:checked").val());
+                formData.append("AvailableForECom", $("input[name='AvailableForECom']:checked").val());
                     formData.append("hdId", $('#hdId').val());
                     $.ajax({
                         type: "POST",
@@ -472,6 +480,12 @@
                         else {
                             $("#chkStatus").prop("checked", false);
                         }
+                        if (item.AvailableForECom == 1) {
+                            $("#AvailableForECom").prop("checked", true);
+                        }
+                        else {
+                            $("#AvailableForECom").prop("checked", false);
+                        }
 
                       //  $("#chkStatus").ch
                     });
@@ -482,7 +496,8 @@
         $('#Name').val(null);
         $('#Code').val(null);
         $('#Description').val(null);
-        $("#chkStatus").prop("checked", false);
+        $("#chkStatus").prop("checked", true);
+        $("#AvailableForECom").prop("checked", true);
         $('#btnSaveUpdate').text('Save');
         $('#flnPicture').val("");
         $("#imgSrc").attr("src", null);

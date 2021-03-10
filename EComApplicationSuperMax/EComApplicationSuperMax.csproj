@@ -140,6 +140,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\ECommSettingManagement\FAQController.cs" />
     <Compile Include="Controllers\ECommSettingManagement\NewsLetterController.cs" />
+    <Compile Include="Controllers\ECommSettingManagement\StoreLocatorController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ProductController.cs" />
     <Compile Include="Global.asax.cs">
@@ -797,6 +798,7 @@
     <Content Include="Views\FAQ\FAQ.cshtml" />
     <Content Include="Views\Product\ProductError.cshtml" />
     <Content Include="Views\Product\UpdateOrderDetails.cshtml" />
+    <Content Include="Views\StoreLocator\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

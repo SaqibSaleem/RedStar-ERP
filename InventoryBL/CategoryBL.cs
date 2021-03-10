@@ -29,6 +29,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@ParentCategoryId", objCategoryBO.ParentCategoryId);
             sqlCmd.Parameters.AddWithValue("@ParentCategoryName", objCategoryBO.ParentCategoryName);
             sqlCmd.Parameters.AddWithValue("@Picture", objCategoryBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@AvailableForECom", objCategoryBO.AvailableForECom);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<CategoryBO> lst = new List<CategoryBO>();
             objMSSQLDBHandler.Close();
@@ -156,6 +157,7 @@ namespace InventoryBL
                         ParentCategoryId = Convert.ToInt32(dr["ParentCategoryId"].ToString()),
                         ParentCategoryName = dr["ParentCategoryName"].ToString(),
                         Picture = dr["Picture"].ToString(),
+                        AvailableForECom = Convert.ToInt32(dr["AvailableForECom"].ToString()),
                         CategoryLevel = Convert.ToInt32(dr["CategoryLevel"].ToString())
                         // Status = dr["Status"].ToString(),
                     });
@@ -184,6 +186,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@ParentCategoryId", objCategoryBO.ParentCategoryId);
             sqlCmd.Parameters.AddWithValue("@ParentCategoryName", objCategoryBO.ParentCategoryName);
             sqlCmd.Parameters.AddWithValue("@Picture", objCategoryBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@AvailableForECom", objCategoryBO.AvailableForECom);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<CategoryBO> lst = new List<CategoryBO>();
             objMSSQLDBHandler.Close();

@@ -79,6 +79,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CategoryMana
             {
                 objCategoryBO.Status = 1;
             }
+            if (collection["AvailableForECom"] == null)
+            {
+                objCategoryBO.AvailableForECom = 0;
+            }
+            else if (collection["AvailableForECom"].ToString() == "on")
+            {
+                objCategoryBO.AvailableForECom = 1;
+            }
             objCategoryBO.CreatedBy = Convert.ToInt32(Session["UserId"]); ;
             objCategoryBO.CreatedDate = System.DateTime.Now;
             objCategoryBO.ModifiedBy = Convert.ToInt32(Session["UserId"]); ;
@@ -135,6 +143,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CategoryMana
             else
             {
                 objCategoryBO.Picture = "NoUpdate";
+            }
+            if (collection["AvailableForECom"] == null)
+            {
+                objCategoryBO.AvailableForECom = 0;
+            }
+            else if (collection["AvailableForECom"].ToString() == "on")
+            {
+                objCategoryBO.AvailableForECom = 1;
             }
             objCategoryBO.ParentCategoryId = Convert.ToInt32(collection["cmbParentCategory"]);
             objCategoryBO.ParentCategoryName = collection["txtParentCategory"];
