@@ -121,12 +121,12 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                     ItemPictureBO.PictureSmallPath = baseUrl + "InvItemPicture/SML" + file.FileName;
                     
                     WebImage img = new WebImage(file.InputStream);
-                    if (img.Width > 750)
+                    if (img.Width > 1170)
                     {
-                        img.Resize(750, 750);
+                        img.Resize(1170, 1170);
                     }
                     img.Save("~/InvItemPicture/LRG" + file.FileName);
-                    img.Resize(150, 150);
+                    img.Resize(278, 278);
                     img.Save("~/InvItemPicture/SML" + file.FileName);
                 }
                 else

@@ -129,17 +129,20 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody>
-                                                    @foreach (System.Data.DataRow dr in dtOrder.Rows)
+                                                    @if (dtOrder.Rows.Count > 0)
                                                     {
-                                                        <tr>
-                                                            <th>@OrderCounter</th>
-                                                            <td>@Convert.ToDateTime(dr["OrderDate"].ToString()).ToString("dd-MM-yyyy")</td>
-                                                            <td>@dr["OrderNo"].ToString()</td>
-                                                            <td>@dr["OrderTotal"].ToString()</td>
-                                                            <td>@dr["Status"].ToString()</td>
-                                                            <td><a href="~/Product/UpdateOrderDetails/@dr["Id"]">Details</a></td>
-                                                        </tr>
-                                                        OrderCounter++;
+                                                           foreach (System.Data.DataRow dr in dtOrder.Rows)
+                                                           {
+                                                                <tr>
+                                                                    <th>@OrderCounter</th>
+                                                                    <td>@Convert.ToDateTime(dr["OrderDate"].ToString()).ToString("dd-MM-yyyy")</td>
+                                                                    <td>@dr["OrderNo"].ToString()</td>
+                                                                    <td>@dr["OrderTotal"].ToString()</td>
+                                                                    <td>@dr["Status"].ToString()</td>
+                                                                    <td><a href="~/Product/UpdateOrderDetails/@dr["Id"]">Details</a></td>
+                                                                </tr>
+                                                                OrderCounter++;
+                                                            }
                                                     }
                                                     </tbody>
                                             </table>
