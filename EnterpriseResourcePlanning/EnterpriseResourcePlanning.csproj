@@ -203,6 +203,7 @@
     <Compile Include="Controllers\DepartmentManagement\DepartmentController.cs" />
     <Compile Include="Controllers\DesignationManagement\DesignationController.cs" />
     <Compile Include="Controllers\ECommerceManagement\EcommFaqController.cs" />
+    <Compile Include="Controllers\ECommerceManagement\ECommUsersController.cs" />
     <Compile Include="Controllers\EmployeeManagement\EmployeeController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\AppSettingManagement\AppSettingFormController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\CityManagement\CityController.cs" />
@@ -563,6 +564,8 @@
     <Content Include="Views\ContactMessage\Index.cshtml" />
     <Content Include="Views\ContactMessage\LoadContactMessageById.cshtml" />
     <Content Include="Views\EcommFaq\Index.cshtml" />
+    <Content Include="Views\ECommUsers\Index.cshtml" />
+    <Content Include="Views\ECommUsers\LoadECommUsersDetails.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

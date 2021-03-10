@@ -1,0 +1,202 @@
+﻿@if (ViewData["OrderDetails"] != null)
+{
+    System.Data.DataSet dsOrderDetailsLookup = ViewData["OrderDetails"] as System.Data.DataSet;
+    System.Data.DataTable dtOrder = dsOrderDetailsLookup.Tables[0];
+    System.Data.DataTable dtOrderDetails = dsOrderDetailsLookup.Tables[1];
+    System.Data.DataTable dtBillingAddress = dsOrderDetailsLookup.Tables[2];
+    System.Data.DataTable dtShippingAddress = dsOrderDetailsLookup.Tables[3];
+    int Counter = 1;
+    <div role="main" class="main">
+        <section class="page-header mb-0">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="breadcrumb">
+                            <li><a href="index.html">Home</a></li>
+                            <li class="active">Order</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1 class="font-weight-bold">Order Details</h1>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container container-lg-custom">
+
+                <div class="row">
+                    <div class="col">
+                        <form id="shopCheckout" action="~/Product/SaveOrderDetail" method="post">
+
+                            <div class="row mb-5">
+                                <div class="col-md-6 mb-5 mb-md-0">
+                                    <h2 class="font-weight-bold mb-3">Billing Address</h2>
+                                    <div class="form-row">
+                                        <div class="form-group col-md-6">
+                                            <label class="text-color-dark font-weight-semibold" for="billing_name">NAME:</label>
+                                            <input type="text" readonly value="@dtBillingAddress.Rows[0]["Name"].ToString()" class="form-control line-height-1 bg-light-5" name="BillName" id="BillName">
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label class="text-color-dark font-weight-semibold" for="billing_last_name">LAST NAME:</label>
+                                            <input type="text" readonly value="@dtBillingAddress.Rows[0]["LastName"].ToString()" class="form-control line-height-1 bg-light-5" name="BillLastName" id="BillLastName">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group col">
+                                            <label class="text-color-dark font-weight-semibold" for="billing_company">COMPANY NAME:<span style="color:red">*</span></label>
+                                            <input type="text"readonly value="@dtBillingAddress.Rows[0]["CompanyName"].ToString()" class="form-control line-height-1 bg-light-5" name="BillCompanyName" id="BillCompanyName">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group col">
+                                            <label class="text-color-dark font-weight-semibold" for="billing_address">ADDRESS:<span style="color:red">*</span></label>
+                                            <input type="text" readonly value="@dtBillingAddress.Rows[0]["Address"].ToString()" class="form-control line-height-1 bg-light-5" name="BillAddress" id="BillAddress">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group col">
+                                            <label class="text-color-dark font-weight-semibold" for="billing_city">CITY / TOWN:</label>
+                                            <input type="text" readonly value="@dtBillingAddress.Rows[0]["City"].ToString()" class="form-control line-height-1 bg-light-5" name="BillCity" id="BillCity">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group col-md-6">
+                                            <label class="text-color-dark font-weight-semibold" for="billing_email">EMAIL ADDRESS:<span style="color:red">*</span></label>
+                                            <input type="email" readonly value="@dtBillingAddress.Rows[0]["EmailAddress"].ToString()" class="form-control line-height-1 bg-light-5" name="BillEmailAddress" id="BillEmailAddress">
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label class="text-color-dark font-weight-semibold" for="billing_phone">PHONE:<span style="color:red">*</span></label>
+                                            <input type="text" readonly value="@dtBillingAddress.Rows[0]["Number"].ToString()" class="form-control line-height-1 bg-light-5" name="BillNumber" id="BillNumber">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h2 class="font-weight-bold mb-3">Shipping Address</h2>
+                                    <div class="form-row">
+                                        <div class="form-group col-md-6">
+                                            <label class="text-color-dark font-weight-semibold" for="shipping_name">NAME:</label>
+                                            <input type="text" readonly value="@dtShippingAddress.Rows[0]["Name"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipName" id="ShipName">
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label class="text-color-dark font-weight-semibold" for="shipping_last_name">LAST NAME:</label>
+                                            <input type="text" readonly value="@dtShippingAddress.Rows[0]["LastName"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipLastName" id="ShipLastName">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group col">
+                                            <label class="text-color-dark font-weight-semibold" for="shipping_company">COMPANY NAME:</label>
+                                            <input type="text" readonly value="@dtShippingAddress.Rows[0]["CompanyName"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipCompanyName" id="ShipCompanyName">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group col">
+                                            <label class="text-color-dark font-weight-semibold" for="shipping_address">ADDRESS:</label>
+                                            <input type="text" readonly value="@dtShippingAddress.Rows[0]["Address"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipAddress" id="ShipAddress">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group col">
+                                            <label class="text-color-dark font-weight-semibold" for="shipping_city">CITY / TOWN:</label>
+                                            <input type="text" readonly value="@dtShippingAddress.Rows[0]["City"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipCity" id="ShipCity">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group col">
+                                            <label class="text-color-dark font-weight-semibold" for="shipping_notes">NOTES:</label>
+                                            <textarea readonly class="form-control line-height-1 bg-light-5" name="ShipNotes" id="ShipNotes" rows="7">@dtShippingAddress.Rows[0]["Notes"].ToString()</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-4 mb-md-0">
+                                    <h3 class="font-weight-bold text-4">Order No: <span><strong>@dtOrder.Rows[0]["OrderNo"].ToString()</strong></span></h3>
+                                    <div class="shop-cart">
+                                        <div class="table-responsive">
+                                            <table class="shop-cart-table w-100">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="product-name"><strong>Sr#</strong></th>
+                                                        <th class="product-name"><strong>Product</strong></th>
+                                                        <th class="product-price"><strong>Unit Price</strong></th>
+                                                        <th class="product-quantity"><strong>Quantity</strong></th>
+                                                        <th class="product-subtotal"><strong>Total</strong></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="tbCmsType">
+                                                    @foreach (System.Data.DataRow dr in dtOrderDetails.Rows)
+                                                    {
+                                                        <tr>
+                                                            <th>@Counter</th>
+                                                            <td>@dr["ItemName"].ToString()</td>
+                                                            <td>@dr["SalePrice"].ToString()</td>
+                                                            <td>@dr["Quantity"].ToString()</td>
+                                                            <td>@dr["ItemTotal"].ToString()</td>
+                                                            
+                                                        </tr>
+                                                        Counter++;
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="font-weight-bold text-4 mb-3">Cart Totals</h3>
+                                    <div class="table-responsive mb-4">
+                                        <table class="cart-totals w-100">
+                                            <tbody class="border-top-0">
+                                                <tr>
+                                                    <td>
+                                                        <span class="cart-total-label">Cart Subtotal</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="cart-total-value">$135</span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <span class="cart-total-label">Shipping</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="cart-total-value">Free Delivery</span>
+                                                    </td>
+                                                </tr>
+                                                <tr class="border-bottom-0">
+                                                    <td>
+                                                        <span class="cart-total-label">Total</span>
+                                                    </td>
+                                                    <td>
+                                                        
+                                                        <span id="GTotal" class="cart-total-value text-color-primary text-4">@dtOrder.Rows[0]["OrderTotal"].ToString()</span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <h3 class="font-weight-bold text-4 mb-3">Payment</h3>
+                                    <div id="shopPayment">
+                                        <div class="radio-custom">
+                                            <input type="radio" id="shopPaymentBankTransfer" name="paymentMethod" disabled checked>
+                                            @*<input type="hidden" id="COD" name="COD">*@
+                                            <label class="font-weight-semibold" id="COD" name="COD" for="shopPaymentBankTransfer">Cash on Delivery</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                           
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+}
+
+
+@{ Html.RenderPartial("footer"); }
