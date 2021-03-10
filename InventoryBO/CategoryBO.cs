@@ -21,7 +21,7 @@ namespace InventoryBO
         public DateTime ModifiedDate { set; get; }
         public int ModifiedBy { set; get; }
         public string ParentCategoryName { set; get; }
-
+        public int AvailableForECom { get; set; }
 
     }
 }
