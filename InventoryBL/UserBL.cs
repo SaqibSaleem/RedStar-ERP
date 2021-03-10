@@ -218,5 +218,47 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public List<UserBO> LoadUsers()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_Ecomm_Users_Load";
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<UserBO> lst = new List<UserBO>();
+            objMSSQLDBHandler.Close();
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new UserBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        UserName = dr["UserName"].ToString(),
+                        EmailAddress = dr["EmailAddress"].ToString(),
+                        sStatus = dr["Status"].ToString(),
+                        rRole = dr["Role"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public DataSet LoadUserByIdAdmin(UserBO objUserBO)
+        {
+            DataSet ds = new DataSet();
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_users_load_By_Id_admin";
+            sqlCmd.Parameters.AddWithValue("@Id", objUserBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }

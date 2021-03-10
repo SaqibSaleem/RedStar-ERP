@@ -137,7 +137,7 @@
                                                             <td>@dr["OrderNo"].ToString()</td>
                                                             <td>@dr["OrderTotal"].ToString()</td>
                                                             <td>@dr["Status"].ToString()</td>
-                                                            <td><a href="#">Details</a></td>
+                                                            <td><a href="~/Product/UpdateOrderDetails/@dr["Id"]">Details</a></td>
                                                         </tr>
                                                         OrderCounter++;
                                                     }
@@ -229,7 +229,7 @@
                                                                 <div class="form-row">
                                                                     <div class="form-group col">
                                                                         <label class="text-color-dark font-weight-semibold" for="shipping_notes">NOTES:</label>
-                                                                        <textarea class="form-control line-height-1 bg-light-5" name="ShipNotes" id="ShipNotes" rows="7">@dtShippingAddress.Rows[0]["Notes"].ToString()"</textarea>
+                                                                        <textarea class="form-control line-height-1 bg-light-5" name="ShipNotes" id="ShipNotes" rows="7">@dtShippingAddress.Rows[0]["Notes"].ToString()</textarea>
                                                                     </div>
                                                                 </div>
                                                             </div>

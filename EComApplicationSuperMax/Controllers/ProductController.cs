@@ -235,6 +235,19 @@ namespace EComApplicationSuperMax.Controllers
         {
             return View();
         }
+        public ActionResult UpdateOrderDetails(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../Home/Register");
+            }
+            OrderBO objOrderBO = new OrderBO();
+            objOrderBO.Id = Convert.ToInt32(id);
+            CartBL objCartBL = new CartBL();
+            DataSet ds = objCartBL.LoadOrderDetailsLookUp(objOrderBO);
+            ViewData["OrderDetails"] = ds;
+            return View();
+        }
 
 
     }

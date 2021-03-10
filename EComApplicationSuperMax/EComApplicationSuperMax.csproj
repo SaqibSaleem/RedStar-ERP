@@ -796,6 +796,7 @@
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\FAQ\FAQ.cshtml" />
     <Content Include="Views\Product\ProductError.cshtml" />
+    <Content Include="Views\Product\UpdateOrderDetails.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

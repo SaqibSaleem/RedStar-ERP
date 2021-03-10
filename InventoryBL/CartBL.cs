@@ -291,5 +291,18 @@ namespace InventoryBL
             }
             return lst;
         }
+        public DataSet LoadOrderDetailsLookUp(OrderBO objOrderBO)
+        {
+            DataSet ds = new DataSet();
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_comm_Order_Detail_Lookup";
+            sqlCmd.Parameters.AddWithValue("@Id", objOrderBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }
