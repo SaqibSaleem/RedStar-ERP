@@ -176,6 +176,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AccountManagement\DailyExpenseController.cs" />
     <Compile Include="Controllers\AccountManagement\ExpenseController.cs" />
+    <Compile Include="Controllers\AttendanceManagement\AttendanceDashboard\AttendanceDashboardController.cs" />
     <Compile Include="Controllers\AttendanceManagement\EmployeeAttendance\EmployeeAttendanceController.cs" />
     <Compile Include="Controllers\AttendanceManagement\EmployeeLeaveApplication\EmployeeLeaveApplicationController.cs" />
     <Compile Include="Controllers\AttendanceManagement\EmployeeShortLeave\EmployeeShortLeaveController.cs" />
@@ -566,6 +567,7 @@
     <Content Include="Views\EcommFaq\Index.cshtml" />
     <Content Include="Views\ECommUsers\Index.cshtml" />
     <Content Include="Views\ECommUsers\LoadECommUsersDetails.cshtml" />
+    <Content Include="Views\AttendanceDashboard\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
