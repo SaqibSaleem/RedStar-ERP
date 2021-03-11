@@ -33,7 +33,7 @@ namespace InventoryBL
                         sStatus = dr["Status"].ToString(),
                         ItemName = dr["ItemName"].ToString(),
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
-                        TagName = dr["TagName"].ToString(),
+                     
                         Name = dr["Name"].ToString(),
                     });
                 }
@@ -73,7 +73,7 @@ namespace InventoryBL
                         sStatus = dr["Status"].ToString(),
                         ItemName = dr["ItemName"].ToString(),
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
-                        TagName = dr["TagName"].ToString(),
+              
                         Name = dr["Name"].ToString(),
                     });
                 }

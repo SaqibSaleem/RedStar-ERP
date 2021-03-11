@@ -20,6 +20,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.Specificatio
             {
                 return RedirectToAction("../User");
             }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "ItemSpecification";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
             objSecZoneGateBO.FormId = 10098;
@@ -73,6 +77,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.Specificatio
             ItemSpecificationBO.Description = collection["Description"];
             ItemSpecificationBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             ItemSpecificationBO.CreatedDate = System.DateTime.Now;
+            ItemSpecificationBO.ItemSpecificationValue= collection["SpecificationValue"];
             ItemSpecificationBL ItemSpecificationBL = new ItemSpecificationBL();
             return Json(ItemSpecificationBL.SaveItemSpecification(ItemSpecificationBO), JsonRequestBehavior.AllowGet);
         }
