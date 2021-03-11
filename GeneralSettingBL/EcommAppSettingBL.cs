@@ -73,6 +73,11 @@ namespace GeneralSettingBL
                         FaceBook = dr["FaceBook"].ToString(),
                         Instagram = dr["Instagram"].ToString(),
                         Twitter = dr["Twitter"].ToString(),
+                        Address = dr["Address"].ToString(),
+                        Phone = dr["Phone"].ToString(),
+                        EmailAddress = dr["EmailAddress"].ToString(),
+                        Timing = dr["Timing"].ToString(),
+                        WhatsApp = dr["WhatsappNo"].ToString(),
                     });
                 }
 
@@ -97,6 +102,11 @@ namespace GeneralSettingBL
             sqlCmd.Parameters.AddWithValue("@FaceBook", objAppSettingBO.FaceBook);
             sqlCmd.Parameters.AddWithValue("@Instagram", objAppSettingBO.Instagram);
             sqlCmd.Parameters.AddWithValue("@Twitter", objAppSettingBO.Twitter);
+            sqlCmd.Parameters.AddWithValue("@Address", objAppSettingBO.Address);
+            sqlCmd.Parameters.AddWithValue("@Phone", objAppSettingBO.Phone);
+            sqlCmd.Parameters.AddWithValue("@EmailAddress", objAppSettingBO.EmailAddress);
+            sqlCmd.Parameters.AddWithValue("@Timing", objAppSettingBO.Timing);
+            sqlCmd.Parameters.AddWithValue("@WhatsappNo", objAppSettingBO.WhatsApp);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
