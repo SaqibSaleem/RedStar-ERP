@@ -16,5 +16,7 @@ namespace InventoryBO
         public int CreatedBy { get; set; }
         public int ModifiedBy { get; set; }
         public string sStatus { get; set; }
+        public string ItemName { get; set; }
+        public string Picture { get; set; }
     }
 }

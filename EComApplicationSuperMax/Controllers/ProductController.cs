@@ -222,6 +222,15 @@ namespace EComApplicationSuperMax.Controllers
         [HttpGet]
         public ActionResult WishList()
         {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("Register", "Home");
+            }
+            WishlistECommBO objWishlistECommBO = new WishlistECommBO();
+            objWishlistECommBO.Id = Convert.ToInt32(Session["UserId"]);
+            WishlistECommBL objWishlistECommBL = new WishlistECommBL();
+            DataSet ds = objWishlistECommBL.LoadWishlistECommDetails(objWishlistECommBO);
+            ViewData["WishList"] = ds;
             return View();
         }
         public ActionResult Shop()
@@ -247,6 +256,28 @@ namespace EComApplicationSuperMax.Controllers
             DataSet ds = objCartBL.LoadOrderDetailsLookUp(objOrderBO);
             ViewData["OrderDetails"] = ds;
             return View();
+        }
+        [HttpPost]
+        public ActionResult AddItemInWishList(string id)
+        {
+            WishlistECommBO objWishlistECommBO = new WishlistECommBO();
+            objWishlistECommBO.ItemId = Convert.ToInt32(id);
+            objWishlistECommBO.UserId = Convert.ToInt32(Session["UserId"]);
+            objWishlistECommBO.Status = 1;
+            objWishlistECommBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            objWishlistECommBO.CreatedDate = System.DateTime.Now;
+            WishlistECommBL objWishlistECommBL = new WishlistECommBL();
+            return Json(objWishlistECommBL.SaveWishlistEComm(objWishlistECommBO), JsonRequestBehavior.AllowGet);
+
+        }
+        public ActionResult DeleteWishListItem(string id)
+        {
+            WishlistECommBO objWishlistECommBO = new WishlistECommBO();
+            objWishlistECommBO.Id = Convert.ToInt32(id);
+            objWishlistECommBO.UserId = Convert.ToInt32(Session["USerId"].ToString());
+            WishlistECommBL objWishlistECommBL = new WishlistECommBL();
+            objWishlistECommBL.DeleteWishListItem(objWishlistECommBO);
+            return RedirectToAction("WishList", "Product");
         }
 
 

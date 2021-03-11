@@ -80,11 +80,11 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.BrandManagem
             {
                 objBrandBO.Status = 1;
             }
-            if (collection["chkEcom"] == null)
+            if (collection["EcomStatus"] == null)
             {
                 objBrandBO.EcomStatus = 0;
             }
-            else if (collection["chkEcom"].ToString() == "on")
+            else if (collection["EcomStatus"].ToString() == "on")
             {
                 objBrandBO.EcomStatus = 1;
             }
@@ -93,6 +93,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.BrandManagem
             objBrandBO.CreatedDate = System.DateTime.Now;
             objBrandBO.ModifiedBy = Convert.ToInt32(Session["UserId"]); ;
             objBrandBO.ModifiedDate = System.DateTime.Now;
+            
             BrandBL objBrandBL = new BrandBL();
 
 
@@ -153,14 +154,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.BrandManagem
             {
                 objBrandBO.Status = 1;
             }
-            if (collection["chkEcom"] == null)
+            if (collection["EcomStatus"] == null)
             {
                 objBrandBO.EcomStatus = 0;
             }
-            else if (collection["chkEcom"].ToString() == "on")
+            else if (collection["EcomStatus"].ToString() == "on")
             {
                 objBrandBO.EcomStatus = 1;
             }
+            
             objBrandBO.CreatedBy = Convert.ToInt32(Session["UserId"]); ;
             objBrandBO.CreatedDate = System.DateTime.Now;
             objBrandBO.ModifiedBy = Convert.ToInt32(Session["UserId"]); ;

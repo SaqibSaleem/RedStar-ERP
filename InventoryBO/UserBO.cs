@@ -11,7 +11,7 @@ namespace InventoryBO
         public string FirstName { get; set; }
         public string LastName { set; get; }
         public string EmailAddress { set; get; }
-        public string UserName { set; get; }
+        public string MobileNo { set; get; }
         public string Password { set; get; }
         public int Role { set; get; }
         public string ProfilePicture { set; get; }

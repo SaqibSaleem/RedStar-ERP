@@ -84,8 +84,8 @@
                                 <span id="msgEmailAddress" style="color:red"></span>
                             </div>
                             <div class="form-group col-lg-6">
-                                <label class="text-color-dark" for="shopLoginRegisterPhone">USERNAME:</label>
-                                <input type="text" value="" class="form-control bg-light-5 border-0 rounded" name="UserName" id="UserName">
+                                <label class="text-color-dark" for="shopLoginRegisterPhone">MOBILE NO:</label>
+                                <input type="number" value="" class="form-control bg-light-5 border-0 rounded" name="MobileNo" id="MobileNo">
                                 <span id="msgUserName" style="color:red"></span>
                             </div>
                         </div>
@@ -154,7 +154,7 @@
                 EmailAddress: {
                     required: true
                 },
-                UserName: {
+                MobileNo: {
                     required: true
                 },
                 Password: {
@@ -171,7 +171,7 @@
                 EmailAddress: {
                     required: "<div style='color:red'>Please provide valid Email Address</div>",
                 },
-                UserName: {
+                MobileNo: {
                     required: "<div style='color:red'>Please fill this field</div>",
                 },
                 Password: {
@@ -238,35 +238,35 @@
 
     }
     //Check UserName
-    $('#UserName').change(function () {
-        CheckUserNameAvailability();
-    });
-    function CheckUserNameAvailability() {
-        var email = $("#UserName").val();
-        $.ajax({
-            type: 'post',
-            async: false,
-            url: '/Home/CheckUserInfo',
-            data: {
-                EmailAddress: email, Status: 2
-            },
-            success: function (response) {
+    //$('#UserName').change(function () {
+    //    CheckUserNameAvailability();
+    //});
+    //function CheckUserNameAvailability() {
+    //    var email = $("#UserName").val();
+    //    $.ajax({
+    //        type: 'post',
+    //        async: false,
+    //        url: '/Home/CheckUserInfo',
+    //        data: {
+    //            EmailAddress: email, Status: 2
+    //        },
+    //        success: function (response) {
 
-                $.each(response, function (key, item) {
-                    if (item.Id == 0) {
-                        $("#msgUserName").html("");
-                        blnEmailStatus = true;
-                    }
-                    else {
-                        $("#msgUserName").html("User Name already exists");
-                        blnEmailStatus = false;
-                    }
-                });
+    //            $.each(response, function (key, item) {
+    //                if (item.Id == 0) {
+    //                    $("#msgUserName").html("");
+    //                    blnEmailStatus = true;
+    //                }
+    //                else {
+    //                    $("#msgUserName").html("User Name already exists");
+    //                    blnEmailStatus = false;
+    //                }
+    //            });
 
-            }
-        });
+    //        }
+    //    });
 
-    }
+    //}
     $('#password2').change(function () {
         var p1 = $("#Password").val();
         var p2 = $("#password2").val();

@@ -50,7 +50,7 @@ namespace ECommerceApplication.Controllers
             objUserBO.FirstName = collection["FirstName"];
             objUserBO.LastName = collection["LastName"];
             objUserBO.EmailAddress = collection["EmailAddress"];
-            objUserBO.UserName = collection["UserName"];
+            objUserBO.MobileNo = collection["MobileNo"];
             objUserBO.Password = collection["Password"];
             objUserBO.ProfilePicture = "Url";
             objUserBO.Role = 1;
@@ -84,7 +84,6 @@ namespace ECommerceApplication.Controllers
                 if (dtUserLogin.Rows[0]["Status"].ToString() == "1")
                 {
                     Session["UserId"] = dtUserLogin.Rows[0]["Id"].ToString();
-                    Session["UserName"] = dtUserLogin.Rows[0]["UserName"].ToString();
                     Session["Name"] = dtUserLogin.Rows[0]["FirstName"].ToString();
                     return RedirectToAction("Index", "Home");
                 }

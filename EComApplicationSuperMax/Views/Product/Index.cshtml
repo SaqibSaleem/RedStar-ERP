@@ -56,12 +56,9 @@
 
                                                     @*End Model*@
 
-                                                <a href="#" id="WList" name="WList" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                                <a href="#" onclick="SaveWishList(@dr["Id"])" id="WList" name="WList" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
                                                     <i class="lnr lnr-heart font-weight-bold"></i>
-                                                    <input type="hidden" value="@dr["Id"]" name="WItemId" id="WItemId" />
-                                                    <input type="hidden" value="@dr["Name"]" name="WItemName" id="WItemName" />
-                                                    <input type="hidden" value="@Session["UserId"]" name="WUid" id="WUid" />
-                                                    <input  type="hidden"  id="WPic" name="WPic" value="@dr["Picture"]"/>
+                                                    
                                                 </a>
                                                 </div>
                                             </div>
@@ -515,15 +512,35 @@
             });
         }
 
-        $("#WList").click(function () {
-            var ItemId = $("#WItemId").val();
-            var ItemName = $("#WItemName").val();
-            var UserId = $("#WUid").val();
-            var ItemPic = $("#WPic").val();
-            sessionStorage.setItem("jItemid", ItemId);
-            sessionStorage.setItem("jItemName", ItemName);
-            sessionStorage.setItem("jUserid", UserId);
-            sessionStorage.setItem("ItemPic", ItemPic);
-        });
+        function SaveWishList(ItemId) {
+            var Id = ItemId;
+            console.log(Id);
+            $.ajax({
+                type: "POST",
+                url: '/Product/AddItemInWishList/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+                        alert("Product is successfully added in WishList!");
+                    });
+                    ;
+                }
+            });
+            
+        }
+
+
+
+        //$("#WList").click(function () {
+        //    var ItemId = $("#WItemId").val();
+        //    var ItemName = $("#WItemName").val();
+        //    var UserId = $("#WUid").val();
+        //    var ItemPic = $("#WPic").val();
+        //    sessionStorage.setItem("jItemid", ItemId);
+        //    sessionStorage.setItem("jItemName", ItemName);
+        //    sessionStorage.setItem("jUserid", UserId);
+        //    sessionStorage.setItem("ItemPic", ItemPic);
+        //});
 
     </script>

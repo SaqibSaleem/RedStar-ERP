@@ -20,6 +20,7 @@ namespace InventoryBO
         public DateTime ModifiedDate { set; get; }
         public int ModifiedBy { set; get; }
         public int EcomStatus { set; get; }
+        public int AvailableForECom { get; set; }
 
     }
 }

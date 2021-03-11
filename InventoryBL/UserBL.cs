@@ -51,7 +51,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@FirstName", pObjUserBO.FirstName);
             sqlCmd.Parameters.AddWithValue("@LastName", pObjUserBO.LastName);
             sqlCmd.Parameters.AddWithValue("@EmailAddress", pObjUserBO.EmailAddress);
-            sqlCmd.Parameters.AddWithValue("@UserName", pObjUserBO.UserName);
+            sqlCmd.Parameters.AddWithValue("@MobileNo", pObjUserBO.MobileNo);
             sqlCmd.Parameters.AddWithValue("@Password", pObjUserBO.Password);
             sqlCmd.Parameters.AddWithValue("@Role", pObjUserBO.Role);
             sqlCmd.Parameters.AddWithValue("@ProfilePicture", pObjUserBO.ProfilePicture);
@@ -193,7 +193,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@FirstName", pObjUserBO.FirstName);
             sqlCmd.Parameters.AddWithValue("@LastName", pObjUserBO.LastName);
             sqlCmd.Parameters.AddWithValue("@EmailAddress", pObjUserBO.EmailAddress);
-            sqlCmd.Parameters.AddWithValue("@UserName", pObjUserBO.UserName);
+            sqlCmd.Parameters.AddWithValue("@MobileNo", pObjUserBO.MobileNo);
             sqlCmd.Parameters.AddWithValue("@Password", pObjUserBO.Password);
             sqlCmd.Parameters.AddWithValue("@Role", pObjUserBO.Role);
             sqlCmd.Parameters.AddWithValue("@ProfilePicture", pObjUserBO.ProfilePicture);
@@ -237,7 +237,7 @@ namespace InventoryBL
                     lst.Add(new UserBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        UserName = dr["UserName"].ToString(),
+                        MobileNo = dr["MobileNo"].ToString(),
                         EmailAddress = dr["EmailAddress"].ToString(),
                         sStatus = dr["Status"].ToString(),
                         rRole = dr["Role"].ToString(),

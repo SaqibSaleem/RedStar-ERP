@@ -5,6 +5,10 @@
     System.Data.DataTable dtCategory = dsProductDetailLookup.Tables[1];
     System.Data.DataTable dtFeatureProducts = dsProductDetailLookup.Tables[2];
     System.Data.DataTable dtItemReview = dsProductDetailLookup.Tables[3];
+    System.Data.DataTable dtItemDes = dsProductDetailLookup.Tables[4];
+    System.Data.DataTable dtAttributes = dsProductDetailLookup.Tables[5];
+    System.Data.DataTable dtSpecification = dsProductDetailLookup.Tables[6];
+
     <div role="main" class="main">
         <div class="container container-lg-custom">
             <div class="row">
@@ -155,11 +159,21 @@
                             </div>
                             <span class="price font-primary text-4"><strong class="text-color-dark">@dtProductDetail.Rows[0]["SalePrice"].ToString()</strong></span>
                             <span class="old-price font-primary text-line-trough text-2"><strong class="text-color-default"></strong></span>
-                            <p class="mt-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus blandit massa enim. Nullam id varius nunc. Vivamus bibendum magna Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus blandit massa enim. Nullam id varius nunc. Vivamus bibendum magna ex.</p>
+                            <p class="mt-4">@dtItemDes.Rows[0]["Description"].ToString()</p>
                             <hr class="my-4">
                             <ul class="list list-unstyled">
                                 <li>AVAILABILITY: <strong>AVAILABLE</strong></li>
                                 <li>Product Code: <strong>@dtProductDetail.Rows[0]["Code"].ToString()</strong></li>
+                                <li>
+                                    @dtAttributes.Rows[0]["AttributeName"].ToString():
+                                    @if (dtAttributes.Rows.Count > 0)
+                                    {
+                                        foreach (System.Data.DataRow dr in dtAttributes.Rows)
+                                        {
+                                            <strong>@dr["AttributeValue"].ToString(),</strong>
+                                        }
+                                    }
+                                </li>
                             </ul>
                             <hr class="my-4">
                             <form class="shop-cart d-flex align-items-center" id="typeform" method="post">
@@ -189,7 +203,7 @@
                                     <a class="nav-link font-weight-bold active" id="productDetailDescTab" data-toggle="tab" href="#productDetailDesc" role="tab" aria-controls="productDetailDesc" aria-expanded="true">DESCRIPTION</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link font-weight-bold" id="productDetailMoreInfoTab" data-toggle="tab" href="#productDetailMoreInfo" role="tab" aria-controls="productDetailMoreInfo">MORE INFO</a>
+                                    <a class="nav-link font-weight-bold" id="productDetailMoreInfoTab" data-toggle="tab" href="#productDetailMoreInfo" role="tab" aria-controls="productDetailMoreInfo">SPECIFICATIONS</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link font-weight-bold" id="productDetailReviewsTab" data-toggle="tab" href="#productDetailReviews" role="tab" aria-controls="productDetailReviews">REVIEWS</a>
@@ -202,18 +216,16 @@
                                 <div class="tab-pane fade pt-4 pb-4" id="productDetailMoreInfo" role="tabpanel" aria-labelledby="productDetailMoreInfoTab">
                                     <table class="table">
                                         <tbody>
-                                            <tr>
-                                                <th class="border-top-0" scope="row">SIZE</th>
-                                                <td class="border-top-0">31, 32, 33, 34, 35</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">COLOR</th>
-                                                <td>blue, red, rosa, white</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">STYLE</th>
-                                                <td>classic, modern</td>
-                                            </tr>
+                                            @if (dtSpecification.Rows.Count > 0)
+                                            {
+                                                foreach (System.Data.DataRow dr in dtSpecification.Rows)
+                                                {
+                                                    <tr>
+                                                        <th class="border-top-0" scope="row">@dr["Name"]</th>
+                                                        <td class="border-top-0">@dr["SpecificationName"]</td>
+                                                    </tr>
+                                                }
+                                            }
                                         </tbody>
                                     </table>
                                 </div>
@@ -300,7 +312,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
+                    @*<div class="row">
                         <div class="col">
                             <h2 class="font-weight-bold text-4 mb-4">Related Products</h2>
                         </div>
@@ -390,7 +402,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div>*@
                 </div>
             </div>
         </div>

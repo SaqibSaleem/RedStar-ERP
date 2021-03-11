@@ -1,103 +1,124 @@
-﻿<div role="main" class="main">
-    <section class="page-header">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <ul class="breadcrumb">
-                        <li><a href="index.html">Home</a></li>
-                        <li class="active">User</li>
-                    </ul>
+﻿@if (ViewData["WishList"] != null)
+{
+    System.Data.DataSet dsWishListLookup = ViewData["WishList"] as System.Data.DataSet;
+    System.Data.DataTable dtWishList = dsWishListLookup.Tables[0];
+    int Counter = 1;
+    <div role="main" class="main">
+        <section class="page-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="breadcrumb">
+                            <li><a href="index.html">Home</a></li>
+                            <li class="active">User</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1 class="font-weight-bold">WishList</h1>
+                    </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <h1 class="font-weight-bold">WishList</h1>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="section pt-0">
-        <div class="container container-lg-custom">
-            <div class="row mb-5">
-                <div class="col">
-                    <form class="shop-cart" method="post" action="#">
-                        <input type="hidden" id="q" name="q" />
-                        <div class="table-responsive">
-                            <table class="shop-cart-table w-100">
-                                <thead>
-                                    <tr>
-                                        <th class="product-name"><strong>Sr.</strong></th>
-                                        <th class="product-name"><strong>Product</strong></th>
-                                        <th class="product-name"><strong>Picture</strong></th>
-                                        <th class="product-name"><strong>Remove</strong></th>
+        </section>
+        <section class="section pt-0">
+            <div class="container container-lg-custom">
+                <div class="row mb-5">
+                    <div class="col">
+                        <form class="shop-cart" method="post" action="#">
+                            <input type="hidden" id="q" name="q" />
+                            <div class="table-responsive">
+                                <table class="shop-cart-table w-100">
+                                    <thead>
+                                        <tr>
+                                            <th class="product-name"><strong>Sr.</strong></th>
+                                            <th class="product-name"><strong>Product</strong></th>
+                                            <th class="product-name"><strong>Picture</strong></th>
+                                            <th class="product-name"><strong>Remove</strong></th>
 
-                                    </tr>
-                                </thead>
-                                <tbody id="tbCmsType">
-                                   
-                                </tbody>
-                            </table>
-                        </div>
-                    </form>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbCmsType">
+                                        @if (dtWishList.Rows.Count > 0)
+                                        {
+                                            foreach (System.Data.DataRow dr in dtWishList.Rows)
+                                            {
+                                        <tr>
+                                            <td>@Counter</td>
+                                            <td>@dr["Name"]</td>
+                                            <td><img src="@dr["Picture"]" width="120"></td>;
+                                            <td><a href="~/Product/DeleteWishListItem/@dr["Id"]">Remove</a></td>
+                                        </tr>
+                                                Counter++;
+                                            }
+                                        }
+                                            </tbody>
+                                </table>
+                            </div>
+                        </form>
+                    </div>
                 </div>
+
             </div>
-            
-        </div>
-    </section>
-    
-</div>
+        </section>
+
+    </div>
+}
+
+
+
 @{ Html.RenderPartial("footer"); }
-<script>
-    $(document).ready(function () {
+@*<script>
+        $(document).ready(function () {
 
-        LoadData();
-        $body = $("body");
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
+            LoadData();
+            $body = $("body");
+            $(document).on({
+                ajaxStart: function () { $body.addClass("loading"); },
+                ajaxStop: function () { $body.removeClass("loading"); }
+            });
+
         });
-
-    });
-    function LoadData() {
-        var ItemId = sessionStorage.getItem("jItemid");
-        var ItemName = sessionStorage.getItem("jItemName");
-        var UserId = sessionStorage.getItem("jUserid");
-        var ItemPicture = sessionStorage.getItem("ItemPic");
-        var html = '';
-        var Counter = 1;
-        html += '<tr>';
-        html += '<td>' + Counter + '</td>';
-        html += '<td>' + ItemName + '</td>';
-        html += '<td><img src=' + ItemPicture + ' width="150" height="156"></td>';
-        html += '<td><a href="#">Remove</a></td>';
-        $('#tbCmsType').html(html);
-        //$.ajax({
-        //    type: "GET",
-        //    url: '/Product/GetCartValues',
-        //    data: $(this).serialize(),
-        //    success: function (response) {
-        //        var html = '';
-        //        var Counter = 0;
-        //        $.each(response, function (key, item) {
-        //            var UTotal = 1;
-        //            html += '<tr>';
-        //            html += '<td>' + item.Name + '</td>';
-        //            html += '<td>' + item.SalePrice + '</td>';
-        //            html += '<td>' + item.Quantity + '</td>';
-        //            UTotal = item.SalePrice * item.Quantity;
-        //            html += '<td>' + UTotal + '</td>';
-        //            html += '<td class="product-remove"><a href="#" onclick=DeleteRecord(' + item.Id + ')><i class="fas fa-times" aria-label="Remove"></i></a></td>';
-        //            GrandTotal = GrandTotal + UTotal;
-        //            Counter++;
-        //            sessionStorage.setItem("ItemNo", Counter);
-        //            sessionStorage.setItem("TotalAmount", GrandTotal);
-        //            html += '</tr>';
-        //        });
-        //        $("#GTotal").html("Rs." + GrandTotal);
-        //        $('#tbCmsType').html(html);
+        function LoadData() {
+            var ItemId = sessionStorage.getItem("jItemid");
+            var ItemName = sessionStorage.getItem("jItemName");
+            var UserId = sessionStorage.getItem("jUserid");
+            var ItemPicture = sessionStorage.getItem("ItemPic");
+            var html = '';
+            var Counter = 1;
+            html += '<tr>';
+            html += '<td>' + Counter + '</td>';
+            html += '<td>' + ItemName + '</td>';
+            html += '<td><img src=' + ItemPicture + ' width="150" height="156"></td>';
+            html += '<td><a href="#">Remove</a></td>';
+            $('#tbCmsType').html(html);
+            //$.ajax({
+            //    type: "GET",
+            //    url: '/Product/GetCartValues',
+            //    data: $(this).serialize(),
+            //    success: function (response) {
+            //        var html = '';
+            //        var Counter = 0;
+            //        $.each(response, function (key, item) {
+            //            var UTotal = 1;
+            //            html += '<tr>';
+            //            html += '<td>' + item.Name + '</td>';
+            //            html += '<td>' + item.SalePrice + '</td>';
+            //            html += '<td>' + item.Quantity + '</td>';
+            //            UTotal = item.SalePrice * item.Quantity;
+            //            html += '<td>' + UTotal + '</td>';
+            //            html += '<td class="product-remove"><a href="#" onclick=DeleteRecord(' + item.Id + ')><i class="fas fa-times" aria-label="Remove"></i></a></td>';
+            //            GrandTotal = GrandTotal + UTotal;
+            //            Counter++;
+            //            sessionStorage.setItem("ItemNo", Counter);
+            //            sessionStorage.setItem("TotalAmount", GrandTotal);
+            //            html += '</tr>';
+            //        });
+            //        $("#GTotal").html("Rs." + GrandTotal);
+            //        $('#tbCmsType').html(html);
 
 
-        //    }
-        //});
-    }
-</script>
+            //    }
+            //});
+        }
+    </script>*@
