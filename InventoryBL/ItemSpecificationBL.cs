@@ -35,8 +35,9 @@ namespace InventoryBL
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
                         Description = dr["Description"].ToString(),
                         Name = dr["Name"].ToString(),
-                        SpecificationName = dr["SpecificationName"].ToString(),
+                        SpecificationName = dr["Name"].ToString(),
                         SpecificationId = Convert.ToInt32(dr["SpecificationId"].ToString()),
+                        ItemSpecificationValue= dr["ItemSpecificationValue"].ToString()
                     });
                 }
 
@@ -60,6 +61,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@Description", objItemSpecificationBO.Description);
             sqlCmd.Parameters.AddWithValue("@SpecificationId", objItemSpecificationBO.SpecificationId);
             sqlCmd.Parameters.AddWithValue("@SpecificationName", objItemSpecificationBO.SpecificationName);
+            sqlCmd.Parameters.AddWithValue("@ItemSpecificationValue", objItemSpecificationBO.ItemSpecificationValue);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<ItemSpecificationBO> lst = new List<ItemSpecificationBO>();
@@ -77,8 +79,9 @@ namespace InventoryBL
                         ItemId = Convert.ToInt32(dr["ItemId"].ToString()),
                         Description = dr["Description"].ToString(),
                         Name = dr["Name"].ToString(),
-                        SpecificationName = dr["SpecificationName"].ToString(),
+                        SpecificationName = dr["Name"].ToString(),
                         SpecificationId = Convert.ToInt32(dr["SpecificationId"].ToString()),
+                        ItemSpecificationValue = dr["ItemSpecificationValue"].ToString()
                     });
                 }
 
@@ -121,6 +124,7 @@ namespace InventoryBL
                         Name = dr["Name"].ToString(),
                         SpecificationName = dr["SpecificationName"].ToString(),
                         SpecificationId = Convert.ToInt32(dr["SpecificationId"].ToString()),
+                        ItemSpecificationValue = dr["ItemSpecificationValue"].ToString()
                     });
                 }
 

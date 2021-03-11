@@ -20,5 +20,6 @@ namespace InventoryBO
         public string Description { set; get; }
         public int SpecificationId { get; set; }
         public string SpecificationName { get; set; }
+        public string ItemSpecificationValue { get; set; }
     }
 }
