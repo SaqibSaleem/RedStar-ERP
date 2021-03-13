@@ -8,6 +8,8 @@
     System.Data.DataTable dtItemDes = dsProductDetailLookup.Tables[4];
     System.Data.DataTable dtAttributes = dsProductDetailLookup.Tables[5];
     System.Data.DataTable dtSpecification = dsProductDetailLookup.Tables[6];
+    System.Data.DataTable dtProductMainPicture = dsProductDetailLookup.Tables[7];
+    System.Data.DataTable dtProductSamllPicture = dsProductDetailLookup.Tables[8];
 
     <div role="main" class="main">
         <div class="container container-lg-custom">
@@ -78,7 +80,7 @@
                                                         <i class="fas fa-star text-color-default mr-1"></i>
                                                         <i class="far fa-star-half text-color-default"></i>
                                                     </div>
-                                                    <span class="price font-primary text-2"><strong class="text-color-dark">@dr["SalePrice"]</strong></span>
+                                                    <span class="price font-primary text-2"><strong class="text-color-dark">RS @dr["SalePrice"]</strong></span>
                                                 </div>
                                             </div>
                                         }
@@ -92,10 +94,10 @@
                                 <div class="card-body pt-4">
                                     <div class="image-frame">
                                         <div class="image-frame-wrapper align-items-start">
-                                            <img src="@dtProductDetail.Rows[0]["Picture"].ToString()" class="img-fluid" alt="">
+                                            <img src="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" class="img-fluid" alt="">
                                             <div class="image-frame-info image-frame-info-show flex-column align-items-center mt-5">
                                                 <span class="text-color-dark font-primary font-weight-semibold text-2 line-height-1">Amazing</span>
-                                                <h2 class="text-color-dark font-weight-bold text-3 mb-2">LADIES DRESSES</h2>
+                                                <h2 class="text-color-dark font-weight-bold text-3 mb-2"></h2>
                                             </div>
                                             <a href="#" class="btn btn-primary btn-outline btn-rounded font-weight-bold btn-h-2 btn-v-3 d-block absolute-x-center align-self-end shop-now-bottom">SHOP NOW!</a>
                                         </div>
@@ -110,40 +112,31 @@
                         <div class="col-lg-5 mb-5 mb-lg-0">
                             <div class="thumb-gallery-wrapper">
                                 <div class="thumb-gallery-detail owl-carousel owl-theme manual dots-style-2 nav-style-2 nav-color-dark mb-3">
-                                    <div>
-                                        <img src="@dtProductDetail.Rows[0]["Picture"].ToString()" class="img-fluid" alt="">
-                                    </div>
-                                    <div>
-                                        <img src="@dtProductDetail.Rows[0]["Picture"].ToString()" class="img-fluid" alt="">
-                                    </div>
-                                    <div>
-                                        <img src="@dtProductDetail.Rows[0]["Picture"].ToString()" class="img-fluid" alt="">
-                                    </div>
-                                    <div>
-                                        <img src="@dtProductDetail.Rows[0]["Picture"].ToString()" class="img-fluid" alt="">
-                                    </div>
+                                    @if (dtProductSamllPicture.Rows.Count > 0)
+                                    {
+                                        foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                        {
+                                            <div>
+                                                <img src="@drSmallPic["PictureLargePath"].ToString()" class="img-fluid" alt="">
+                                            </div>
+                                        }
+                                    }
+
                                 </div>
                                 <div class="thumb-gallery-thumbs owl-carousel owl-theme manual thumb-gallery-thumbs">
-                                    <div>
-                                        <span class="d-block">
-                                            <img alt="Product Image" src="@dtProductDetail.Rows[0]["Picture"].ToString()" class="img-fluid">
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <span class="d-block">
-                                            <img alt="Product Image" src="@dtProductDetail.Rows[0]["Picture"].ToString()" class="img-fluid">
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <span class="d-block">
-                                            <img alt="Product Image" src="@dtProductDetail.Rows[0]["Picture"].ToString()" class="img-fluid">
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <span class="d-block">
-                                            <img alt="Product Image" src="@dtProductDetail.Rows[0]["Picture"].ToString()" class="img-fluid">
-                                        </span>
-                                    </div>
+                                    @if (dtProductSamllPicture.Rows.Count > 0)
+                                    {
+                                        foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                        {
+                                            <div>
+                                                <span class="d-block">
+                                                    <img alt="Product Image" src="@drSmallPic["PictureSmallPath"].ToString()" class="img-fluid">
+                                                </span>
+                                            </div>
+                                        }
+                                    }
+
+                                    
                                 </div>
                             </div>
                         </div>
@@ -157,7 +150,7 @@
                                 <i class="fas fa-star text-color-dark mr-1"></i>
                                 <i class="fas fa-star-half text-color-dark"></i>
                             </div>
-                            <span class="price font-primary text-4"><strong class="text-color-dark">@dtProductDetail.Rows[0]["SalePrice"].ToString()</strong></span>
+                            <span class="price font-primary text-4"><strong class="text-color-dark">RS @dtProductDetail.Rows[0]["SalePrice"].ToString()</strong></span>
                             <span class="old-price font-primary text-line-trough text-2"><strong class="text-color-default"></strong></span>
                             <p class="mt-4">@dtItemDes.Rows[0]["Description"].ToString()</p>
                             <hr class="my-4">
@@ -170,7 +163,7 @@
                                     {
                                         foreach (System.Data.DataRow dr in dtAttributes.Rows)
                                         {
-                                            <strong>@dr["AttributeValue"].ToString(),</strong>
+                                            <strong>@dr["AttributeValue"].ToString() </strong>
                                         }
                                     }
                                 </li>

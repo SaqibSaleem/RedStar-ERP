@@ -71,6 +71,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AddEmployeeAttendenceBO.cs" />
+    <Compile Include="AttendanceDashboardBO.cs" />
     <Compile Include="BankBO.cs" />
     <Compile Include="BusinessTypeBO.cs" />
     <Compile Include="CategoryBO.cs" />

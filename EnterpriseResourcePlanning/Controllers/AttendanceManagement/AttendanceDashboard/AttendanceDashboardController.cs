@@ -43,11 +43,12 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.Attendance
                 ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
-
-           // EmployeeAttendanceBL objEmployeeAttendanceBL = new EmployeeAttendanceBL();
-           // DataSet ds = objEmployeeAttendanceBL.LoadEmployeeAttendanceLookup();
-       //     ViewData["EmployeeAttendanceLookup"] = ds;
-            return View();
+            EmployeeAttendanceBL onjEmployeeAttendanceBL = new EmployeeAttendanceBL();
+            string sStartDate ="2021-03-11";
+            string sEndDate = "2021-03-11";
+            return View(onjEmployeeAttendanceBL.GetAttendanceDashbard(Convert.ToDateTime(sStartDate), Convert.ToDateTime(sEndDate)).ToList());
+          
+          
         }
     }
 }

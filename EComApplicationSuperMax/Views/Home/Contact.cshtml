@@ -27,7 +27,7 @@
 
                 var myOptions = {
                     center: new google.maps.LatLng(31.515350, 74.367153),
-                    zoom: 8,
+                    zoom: 12,
                     mapTypeId: google.maps.MapTypeId.ROADMAP
 
                 };
@@ -55,7 +55,7 @@
                     });
                     map.setCenter(marker.getPosition())
 
-                    var content = "CCNo: " + loan + '</h3>' + "Address: " + add
+                    var content = "Store Name: " + loan + '</h3>' + "Address: " + add
 
                     var infowindow = new google.maps.InfoWindow();
 
@@ -71,7 +71,7 @@
 
 
         </script>
-        <div id="map" style="height: 525px;"></div>
+        <div id="map" style="height: 425px;"></div>
     </div>
     <section class="section">
         <div class="container">
@@ -107,7 +107,7 @@
                                     <div class="icon-box-info-title">
                                         <h3 class="font-weight-bold text-4 mb-0">Email Address</h3>
                                     </div>
-                                    <p><a href="#"><span class="__cf_email__" data-cfemail="364f59437652595b575f581855595b">@Session["EmailAddress"]</span></a></p>
+                                    <p><a href="#"><span class="__cf_email__">@Session["EmailAddress"]</span></a></p>
                                 </div>
                             </div>
                         </div>

@@ -46,8 +46,11 @@ namespace EComApplicationSuperMax.Controllers
                 Session["ECommCopyRight"] = "";
                 Session["ECommSlider"] = "";
             }
-
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet dsa = objECommInventoryBL.LoadIndexLookup();
+            ViewData["Index"] = dsa;
             return View();
+            
         }
 
         public ActionResult About()
@@ -57,7 +60,13 @@ namespace EComApplicationSuperMax.Controllers
             ViewData["AboutUsContent"] = ds;
             return View();
         }
-
+        public ActionResult PageContent(string id = null)
+        {
+            ECommContentBL objECommContentBL = new ECommContentBL();
+            DataSet ds = objECommContentBL.LoadECommContentLookupAboutUs();
+            ViewData["AboutUsContent"] = ds;
+            return View();
+        }
         public ActionResult Contact()
         {
             ViewBag.Message = "Your contact page.";

@@ -660,6 +660,7 @@
     <Content Include="img\demos\gym\icons\become-a-member.svg.readme" />
     <Content Include="img\demos\gym\icons\group-fitness.svg.readme" />
     <Content Include="img\demos\gym\icons\pro-trainers.svg.readme" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.3.1.js" />
     <Content Include="Scripts\jquery-3.3.1.min.js" />
@@ -799,6 +800,7 @@
     <Content Include="Views\Product\ProductError.cshtml" />
     <Content Include="Views\Product\UpdateOrderDetails.cshtml" />
     <Content Include="Views\StoreLocator\Index.cshtml" />
+    <Content Include="Views\Home\PageContent.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

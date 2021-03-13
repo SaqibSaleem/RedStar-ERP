@@ -6,10 +6,20 @@ using HrisBO;
 using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
+using Dapper;
 namespace HrisBL
 {
     public class EmployeeAttendanceBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+
+        }
         public DataSet LoadEmployeeAttendanceLookup()
         {
             DataSet ds = new DataSet();
@@ -646,6 +656,36 @@ namespace HrisBL
 
             objMSSQLDBHandler.Close();
             return ds;
+        }
+        public IEnumerable<AttendanceDashboardBO> GetAttendanceDashbard(DateTime pStartDate, DateTime pEndDate)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@StartDate", pStartDate);
+                parameter.Add("@EndDate", pEndDate);
+                
+               
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_hr_attendance_dashboard", parameter, commandType: CommandType.StoredProcedure);
+                AttendanceDashboardBO ObjMaster = new AttendanceDashboardBO();
+                ObjMaster.DAttendanceSummary = objDetails.Read<AttendanceSummary>().ToList();
+                ObjMaster.DDepartmentPresent = objDetails.Read<DepartmentPresent>().ToList();
+                ObjMaster.DDepartmentAbsent = objDetails.Read<DepartmentAbsent>().ToList();
+                ObjMaster.DMonthWisePresentAbsent = objDetails.Read<MonthWisePresentAbsent>().ToList();
+
+                List<AttendanceDashboardBO> CustomerObj = new List<AttendanceDashboardBO>();
+                //Add list of records into MasterDetails list  
+                CustomerObj.Add(ObjMaster);
+                con.Close();
+                return CustomerObj;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
         }
     }
 }
