@@ -6,11 +6,20 @@ using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
 using InventoryBO;
-
+using Dapper;
 namespace InventoryBL
 {
     public class SaleOrderBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+
+        }
         public List<SaleOrderBO> LoadSaleOrder()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -221,6 +230,27 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public List<SaleOrderDetail> LoadSaleOrderDetailBySaleOrderId(int SaleOrderId)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@SaleOrderId", SaleOrderId);
+                
 
+
+                IList<SaleOrderDetail> EmpList = SqlMapper.Query<SaleOrderDetail>(
+                                  con, "usp_inv_load_sale_order_detail_by_Id", parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return EmpList.ToList();
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
     }
 }

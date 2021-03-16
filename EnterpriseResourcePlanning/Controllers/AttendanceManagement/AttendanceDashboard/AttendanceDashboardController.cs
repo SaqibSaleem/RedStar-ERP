@@ -13,7 +13,7 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.Attendance
     public class AttendanceDashboardController : Controller
     {
         // GET: AttendanceDashboard
-        public ActionResult Index()
+        public ActionResult Index(FormCollection collection)
         {
           
 
@@ -44,11 +44,48 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.Attendance
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
             EmployeeAttendanceBL onjEmployeeAttendanceBL = new EmployeeAttendanceBL();
-            string sStartDate ="2021-03-11";
-            string sEndDate = "2021-03-11";
+            string sStartDate = "";
+            if (collection["txtStartDate"] == null || collection["txtStartDate"]=="")
+            {
+                sStartDate = System.DateTime.Now.ToShortDateString();
+            }
+            else
+            {
+                sStartDate = collection["txtStartDate"];
+            }
+            string sEndDate = "";
+            if (collection["txtEndDate"] == null || collection["txtEndDate"] =="")
+            {
+                sEndDate = System.DateTime.Now.ToShortDateString();
+            }
+            else
+            {
+                sEndDate = collection["txtEndDate"];
+            }
+            ViewData["StartDate"] = sStartDate;
+            ViewData["EndDate"] = sEndDate;
             return View(onjEmployeeAttendanceBL.GetAttendanceDashbard(Convert.ToDateTime(sStartDate), Convert.ToDateTime(sEndDate)).ToList());
           
           
+        }
+        public ActionResult AttendanceDashboardList(string sStartDate,string sEndDate,string k)
+        {
+
+            EmployeeAttendanceBL onjEmployeeAttendanceBL = new EmployeeAttendanceBL();
+            
+            if (sStartDate == null || sStartDate == "")
+            {
+                sStartDate = System.DateTime.Now.ToShortDateString();
+            }
+            
+          
+            if (sEndDate == null || sEndDate == "")
+            {
+                sEndDate = System.DateTime.Now.ToShortDateString();
+            }
+          
+
+            return View(onjEmployeeAttendanceBL.GetAttendanceDashbardList(Convert.ToDateTime(sStartDate), Convert.ToDateTime(sEndDate), k).ToList());
         }
     }
 }

@@ -1,0 +1,131 @@
+﻿@model IEnumerable<HrisBO.EmployeeAttendanceBO>
+@{
+
+    var EmployeeCounter = 1;
+}
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+           
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+
+
+                            <!-- /.card-header -->
+                            <!-- form start -->
+
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    @if (Session["ViewRight"] as String == "True")
+                    {
+                        <div class="card">
+
+                            <!-- /.card-header -->
+
+
+
+
+                            <div class="card-body" id="divLog">
+                                <h3>Attendance Dashboard List </h3>
+                                <table id="example2" class="table table-bordered table-hover">
+                                    <thead>
+
+                                        <tr>
+                                            <th>Sr #</th>
+                                            <th>Department Name</th>
+                                            <th>Control No</th>
+
+                                            <th>Name</th>
+                                            <th>AttendanceDate</th>
+                                            <th>Status</th>
+                                            <th>Shift Start Time</th>
+                                            <th>Shift End Time</th>
+                                            <th>CheckInTime</th>
+                                            <th>CheckOutTime</th>
+                                            <th>LateIn</th>
+                                            <th>EarlyOut</th>
+                                            <th>ExtraTime</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbCmsType">
+
+                                        @foreach (var item in Model)
+                                        {
+                                        <tr>
+                                            <td>@EmployeeCounter</td>
+                                            <td>@item.DepartmentName</td>
+                                            <td>@item.ControlNo</td>
+                                            <td>@item.FullName</td>
+                                            <td>@Convert.ToDateTime(item.AttendanceDate).ToString("dd-MM-yyyy")</td>
+                                            <td>@item.AttendanceStatus</td>
+                                            <td>@item.ShiftStartTime.ToString("T")</td>
+                                            <td>@item.ShiftEndTime.ToString("T")</td>
+                                            <td>@item.CheckInTime.ToString("T")</td>
+                                            <td>@item.CheckOutTime.ToString("T")</td>
+
+                                            <td>@item.LateIn</td>
+                                            <td>@item.EarlyOut</td>
+                                            <td>@item.ExtraTime</td>
+                                        </tr>
+                                            EmployeeCounter = EmployeeCounter + 1;
+                                        }
+                                    </tbody>
+                                </table>
+
+                            </div>
+                 
+                            <!-- /.card-body -->
+                        </div>
+                        <!-- /.card -->
+                        <!-- /.card -->
+                    }
+                </div>
+           
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        $('#example2').DataTable({
+
+            "paging": false,
+            "lengthChange": true,
+            "searching": false,
+            "ordering": false,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true,
+
+        });
+
+
+       
+
+
+
+    });
+</script>

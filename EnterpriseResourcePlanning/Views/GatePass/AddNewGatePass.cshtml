@@ -224,13 +224,16 @@
 
                                     <table id="purchaseorderdetail" class="table table-bordered table-hover">
                                         <thead>
-                                            <tr>
+                                            
                                             <tr>
                                                 <th>Item Code</th>
                                                 <th>Item Name</th>
+                                                <th>Bar Code</th>
                                                 <th>Quantity</th>
-                                                <th>Cartoon</th>
+                                                <th>Scan Bar Code</th>
                                                 <th>PcsPerCartoon</th>
+                                                <th>Cartoon</th>
+
 
 
 
@@ -414,9 +417,49 @@
         }).change();
         $("#SaleOrderId").change(function () {
             $("#SaleOrderNo").val($("#SaleOrderId option:selected").text());
+            var SaleOrderId = $("#SaleOrderId").val();
+            $.ajax({
+                type: "GET",
+                url: '/SaleOrder/LoadSaleOrderDetailBySaleOrderId/' + SaleOrderId,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $("#tbpurchaseorderdetail").html("");
+                    $.each(response, function (key, item) {
+
+                        var ItemId = item.ItemId;
+                        var Qty = item.Quantity;
+                        var cCode = item.ItemCode;
+                        var nName = item.ItemName;
+                        var Cartoon = 0;
+                        var PcsPerCartoon = Qty;
+                        var BarCode = item.BarCode;
+                        var Html = '<tr id="tr' + RowId + '">';
+                        Html += '<td>' + cCode + '<input type="hidden" name="txtdItemCode[]" value=' + cCode + '></td>';
+                        Html += '<td>' + nName + '<input type="hidden" name="txtName[]" id="txtName" value=' + nName + '></td>';
+                        Html += '<td>' + BarCode + '<input type="hidden" name="txtBarCode[]" id="txtBarCode' + RowId +'" value=' + BarCode + '></td>';
+                        Html += '<td>' + Qty + '<input type="hidden" class="form-control "  class="form-control" name="txtdQty[]" value=' + Qty + '></td>';
+                        Html += '<td><input type="text" onclick="CheckBarCode(' + RowId + ')" name="txtScnnedBarCode[]" id="txtScnnedBarCode' + RowId +'"></td>';
+                        Html += '<td><input type="number" name="txtdPcsPerCartoon[]" value=' + PcsPerCartoon + ' id="txtdPcsPerCartoon' + RowId +'"></td>';
+                        Html += '<td><input type="number" class="form-control"  name="txtdCartoon[]" value=' + Cartoon + '></td>';
+                        
+                        Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button></td>';
+                        Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId[]" value=' + ItemId + ' ></td>';
+                        Html += "</tr>";
+                        $("#tbpurchaseorderdetail").append(Html);
+                        $('#txtQty').val(null);
+                        $('#txtCartoon').val(null);
+                        $('#txtPcsPerCartoon').val(null);
+                        RowId = RowId + 1;
+                     //   alert(item.ItemId);
+
+                    });
+                    
+                }
+            });
         }).change();
        
-
+       
         $("#cmbItem").change(function () {
             var ItemId = $("#cmbItem").val();
             $.ajax({
@@ -447,11 +490,7 @@
             //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
         }).change();
 
-        $body = $("body");
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
-        });
+        
         var RowId = 1;
 
         $("#btnAdd").click(function () {
@@ -499,7 +538,41 @@
             
         });
     });
+    function CheckBarCode(RowId) {
+     
+        var objInput = "txtScnnedBarCode" + RowId;
+      //  var input = document.getElementById(objInput);
+        var gBardCoe = "txtBarCode" + RowId;
+        var TargetQty = "txtdPcsPerCartoon" + RowId;
+        $("#" + objInput).on('keypress', function (e) {
+            if (e.which == 13) {
+              
+                var OldGBarCode = $("#" + gBardCoe).val();
+                
+                var NewGBarCode = $("#" + objInput).val();
+                if (OldGBarCode == NewGBarCode) {
+                    $("#" + TargetQty).focus();
+                    
+                }
+                else {
+                    alert('Invalid Bar Code');
+                }
+                event.preventDefault();
+                //alert(OldGBarCode);
+                //alert(NewGBarCode);
+                //alert('You pressed enter!');
+            }
+        });
 
+        //input.addEventListener("keyup", function (event) {
+        //    if (event.keyCode === 13) {
+               
+        //        event.preventDefault();
+        //        alert(RowId);
+        //       // document.getElementById("myBtn").click();
+        //    }
+        //});
+    }
 
     function Clearfields() {
         $('#GatePassNo').val(null);

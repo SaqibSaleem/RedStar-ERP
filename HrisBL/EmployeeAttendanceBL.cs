@@ -687,5 +687,29 @@ namespace HrisBL
                 throw;
             }
         }
+        public List<EmployeeAttendanceBO> GetAttendanceDashbardList(DateTime pStartDate, DateTime pEndDate,string sKeyword)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@StartDate", pStartDate);
+                parameter.Add("@EndDate", pEndDate);
+                parameter.Add("@Keyword", sKeyword);
+
+                IList<EmployeeAttendanceBO> attendanceDashboardBOs = SqlMapper.Query<EmployeeAttendanceBO>(
+                                 con, "usp_hr_attendance_dashboard_list", parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return attendanceDashboardBOs.ToList();
+
+              
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
     }
 }

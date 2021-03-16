@@ -17,7 +17,7 @@ namespace HrisBO
         public int TotalEmployee { set; get; }
         public int TotalPresentEmployee { set; get; }
         public int TotalAbsentEmployee { set; get; }
-
+        public int TotalLeavesEmployee { set; get; }
         public int TotalLateIn { set; get; }
         public int TotalEarlyOut { set; get; }
         public int TotalExtraTime { set; get; }

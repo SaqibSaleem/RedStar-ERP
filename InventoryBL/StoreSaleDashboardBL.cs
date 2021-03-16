@@ -1,0 +1,54 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using DBConnect.Models.DL.DataAccess;
+using System.Data.SqlClient;
+using System.Data;
+using Dapper;
+using InventoryBO;
+namespace InventoryBL
+{
+    public class StoreSaleDashboardBL
+    {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+
+        }
+        public IEnumerable<StoreSaleDashboardBO> GetStoreSaleDashboard(DateTime pStartDate, DateTime pEndDate)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@StartDate", pStartDate);
+                parameter.Add("@EndDate", pEndDate);
+
+
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_Load_Store_Sale_Dashboard", parameter, commandType: CommandType.StoredProcedure);
+                StoreSaleDashboardBO ObjMaster = new StoreSaleDashboardBO();
+                ObjMaster.dStoreSaleKPI = objDetails.Read<StoreSaleKPI>().ToList();
+                /*ObjMaster.DDepartmentPresent = objDetails.Read<DepartmentPresent>().ToList();
+                ObjMaster.DDepartmentAbsent = objDetails.Read<DepartmentAbsent>().ToList();
+                ObjMaster.DMonthWisePresentAbsent = objDetails.Read<MonthWisePresentAbsent>().ToList();
+                */
+                List<StoreSaleDashboardBO> CustomerObj = new List<StoreSaleDashboardBO>();
+                //Add list of records into MasterDetails list  
+                CustomerObj.Add(ObjMaster);
+                con.Close();
+                return CustomerObj;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
+    }
+}

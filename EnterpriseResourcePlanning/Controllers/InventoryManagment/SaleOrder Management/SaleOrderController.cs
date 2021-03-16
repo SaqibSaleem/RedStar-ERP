@@ -9,7 +9,6 @@ using System.Data;
 using InventoryBL;
 using InventoryBO;
 
-
 namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Management
 {
     public class SaleOrderController : Controller
@@ -214,6 +213,12 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             DataSet ds = objSaleOrderBL.LoadPSaleOrderLookupForEdit(objSaleOrderBO);
             ViewData["SaleOrderInfo"] = ds;
             return View();
+        }
+        public ActionResult LoadSaleOrderDetailBySaleOrderId(string id)
+        {
+            SaleOrderBL objSaleOrderBL = new SaleOrderBL();
+         
+            return Json(objSaleOrderBL.LoadSaleOrderDetailBySaleOrderId(Convert.ToInt32(id)), JsonRequestBehavior.AllowGet);
         }
     }
 }

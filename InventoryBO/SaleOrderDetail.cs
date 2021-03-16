@@ -36,7 +36,8 @@ namespace InventoryBO
         public DateTime ModifiedDate { set; get; }
         public int Sync { set; get; }
         public double Quantity { set; get; }
-
+        public string ItemCode { set; get; }
+        public string BarCode { set; get; }
 
 
     }

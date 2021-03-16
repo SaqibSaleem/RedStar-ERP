@@ -1,10 +1,48 @@
 ﻿@model IEnumerable<HrisBO.AttendanceDashboardBO>
 @{
+    var StartDate = ViewData["StartDate"];
+    var EndDate= ViewData["EndDate"];
     var TotalEmployee=0;
+    var TotalPresentEmployee = 0;
+    var TotalAbsentEmployee = 0;
+    var TotalLeaves = 0;
+    var TotalLateIn = 0;
+    var EarlyOut = 0;
+    var ExtraTime = 0;
+    var sPresentDepartment="";
+    var sPresentDepartmentEmployee = "";
+
+    var sAbsentDepartment = "";
+    var sAbsentDepartmentEmployee = "";
+    var sMonthPresent="";
+    var sMonthAbsent = "";
     foreach (var item in Model)
     {
-        List<HrisBO.AttendanceSummary> lstAttendanceSummary  = item.DAttendanceSummary;
+        List<HrisBO.AttendanceSummary> lstAttendanceSummary = item.DAttendanceSummary;
         TotalEmployee = lstAttendanceSummary[0].TotalEmployee;
+        TotalPresentEmployee = lstAttendanceSummary[0].TotalPresentEmployee;
+        TotalAbsentEmployee = lstAttendanceSummary[0].TotalAbsentEmployee;
+        TotalLeaves = lstAttendanceSummary[0].TotalLeavesEmployee;
+        TotalLateIn = lstAttendanceSummary[0].TotalLateIn;
+        EarlyOut = lstAttendanceSummary[0].TotalEarlyOut;
+        ExtraTime = lstAttendanceSummary[0].TotalExtraTime;
+        foreach (var itemlistpresent in item.DDepartmentPresent)
+        {
+            sPresentDepartment += "'" +itemlistpresent.DepartmentName+"',";
+            sPresentDepartmentEmployee +=  itemlistpresent.PresentEmployee + ",";
+        }
+        foreach (var itemlistabsent in item.DDepartmentAbsent)
+        {
+            sAbsentDepartment += "'" + itemlistabsent.DepartmentName + "',";
+            sAbsentDepartmentEmployee += itemlistabsent.AbsentEmployee + ",";
+        }
+        var itemlistmonthpresentabsent = item.DMonthWisePresentAbsent;
+
+        sMonthAbsent  = itemlistmonthpresentabsent[0].January + "," + itemlistmonthpresentabsent[0].February + "," + itemlistmonthpresentabsent[0].March + "," + itemlistmonthpresentabsent[0].April + "," + itemlistmonthpresentabsent[0].May + "," + itemlistmonthpresentabsent[0].June + "," + itemlistmonthpresentabsent[0].July + "," + itemlistmonthpresentabsent[0].August + "," + itemlistmonthpresentabsent[0].September + "," + itemlistmonthpresentabsent[0].Octobor + "," + itemlistmonthpresentabsent[0].November + "," + itemlistmonthpresentabsent[0].December;
+        sMonthPresent = itemlistmonthpresentabsent[1].January + "," + itemlistmonthpresentabsent[1].February + "," + itemlistmonthpresentabsent[1].March + "," + itemlistmonthpresentabsent[1].April + "," + itemlistmonthpresentabsent[1].May + "," + itemlistmonthpresentabsent[1].June + "," + itemlistmonthpresentabsent[1].July + "," + itemlistmonthpresentabsent[1].August + "," + itemlistmonthpresentabsent[1].September + "," + itemlistmonthpresentabsent[1].Octobor + "," + itemlistmonthpresentabsent[1].November + "," + itemlistmonthpresentabsent[1].December;
+
+        // sPresentDepartment += "]";
+
     }
 
     @*// HrisBO.AttendanceDashboardBO ObjMaster = new HrisBO.AttendanceDashboardBO();
@@ -21,7 +59,9 @@
 
                 <div class="row mb-2">
                     <div class="col-sm-6">
-                        <h1>Attendance Dashboard</h1>
+                        <h1>
+                     
+                        Attendance Dashboard</h1>
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
@@ -59,73 +99,34 @@
 
                                 <!-- /.card-header -->
                                 <div class="card-body">
-                                    <form method="post" action="~/ResidentVehcile">
+                                    <form method="post" action="~/AttendanceDashboard">
                                         <table id="search" class="table table-bordered table-hover">
                                             <thead>
                                                 <tr>
-                                                    <td><strong>Start Date</strong></td>
-                                                    <td><input type="date" class="form-control" id="txtStartDate" name="txtStartDate" /> </td>
-                                                    <td><strong>Attendance Status</strong></td>
-                                                    <td>
-                                                        <select name="cmbAttendanceStatus" class="form-control">
-                                                            <option value="Present">Present</option>
-                                                            <option value="Absent">Absent</option>
-                                                            <option value="Leave">Leave</option>
-                                                            <option value="LateIn">Late In</option>
-                                                            <option value="Early Out">Early Out</option>
-                                                            <option value="Late Sitting">Late Sitting</option>
-                                                        </select>
-                                                    </td>
-
-                                                    <td></td>
-                                                    <td><input type="text" class="form-control" name="txtKeyword" id="txtKeyword" placeholder="Employee/Department" /></td>
-                                                </tr>
-                                                <tr>
+                                                    <td><strong>Start Date </strong></td>
+                                                    <td><input type="date" class="form-control" id="txtStartDate" name="txtStartDate" value="@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")" /> </td>
                                                     <td><strong>End Date</strong></td>
-                                                    <td><input type="date" class="form-control" id="txtEndDate" name="txtEndDate" /> </td>
-                                                    <td><strong>Department</strong></td>
                                                     <td>
-                                                        <select name="Department" class="form-control">
-                                                            <option value="Present">Information Technology</option>
-                                                        </select>
-
+                                                        <input type="date" class="form-control" id="txtEndDate" name="txtEndDate" value="@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")"  /> 
                                                     </td>
+
                                                     <td></td>
                                                     <td>
-
-                                                        <button type="button" class="btn btn-primary" name="btnSearch" onclick="LoadVehicleByKeyword();">Search </button>
+                                                    
+                                                        <button type="submit" class="btn btn-primary" name="btnSearch" onclick="LoadVehicleByKeyword();">Search </button>
                                                     </td>
                                                 </tr>
+                                             
                                             </thead>
                                         </table>
                                     </form>
 
                                 </div>
                                 <div class="card-body">
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <table>
-                                                <tr>
-                                                    <td>Department</td>
-                                                    <td>TotalEmployee</td>
-                                                </tr>
-                                                @foreach (var item in Model)
-                                                {
-                                                    foreach (var itemlist in item.DDepartmentPresent)
-                                                    {
-                                                <tr>
-                                                    <td>@itemlist.DepartmentName</td>
-                                                    <td>@itemlist.PresentEmployee</td>
-                                                </tr>
-                                                    }
-
-                                                }
-                                            </table>
-                                        </div>
-                                    </div>
+                                  
                                     <div class="row">
                                         <div class="col-lg-3 col-6">
-                                            <!-- small box --><a href="~/ResidentVehcile/VehicleInOutLog/0" class="small-box-footer">
+                                            <!-- small box --><a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=all" class="small-box-footer">
                                                 <div class="small-box bg-info">
                                                     <div class="inner">
                                                         <h3>
@@ -140,7 +141,7 @@
                                                     <div class="icon">
                                                         <i class="ion ion-bag"></i>
                                                     </div>
-                                                    <a href="~/ResidentVehcile/VehicleInOutLog/0" class="small-box-footer">
+                                                    <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=all" class="small-box-footer">
                                                         More info <i class="fas fa-arrow-circle-right"></i>
                                                     </a>
                                                 </div>
@@ -149,12 +150,12 @@
                                         <!-- ./col -->
                                         <div class="col-lg-3 col-6">
                                             <!-- small box -->
-                                            <a href="~/ResidentVehcile/VehiclesNotExit" class="small-box-footer">
+                                            <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=present" class="small-box-footer">
                                                 <div class="small-box bg-success">
                                                     <div class="inner">
                                                         <h3>
                                                             <span id="spNotOut">
-                                                                90
+                                                                @TotalPresentEmployee
                                                             </span>
                                                         </h3>
 
@@ -163,20 +164,20 @@
                                                     <div class="icon">
                                                         <i class="ion ion-stats-bars"></i>
                                                     </div>
-                                                    <a href="~/ResidentVehcile/VehiclesNotExit" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                                    <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=present" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
                                                 </div>
                                             </a>
                                         </div>
                                         <!-- ./col -->
                                         <div class="col-lg-3 col-6">
                                             <!-- small box -->
-                                            <a href="~/ResidentVehcile/VehiclesNotExit" class="small-box-footer">
+                                            <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=absent" class="small-box-footer">
                                                 <div class="small-box bg-warning">
                                                     <div class="inner">
                                                         <h3>
                                                             <span id="spUnderOb">
 
-                                                                5
+                                                                @TotalAbsentEmployee
                                                             </span>
                                                         </h3>
                                                         <p>Absent</p>
@@ -185,19 +186,19 @@
                                                     <div class="icon">
                                                         <i class="ion ion-person-add"></i>
                                                     </div>
-                                                    <a href="~/ResidentVehcile/ObervationVehicles" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                                    <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=absent" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
                                                 </div>
                                             </a>
                                         </div>
                                         <!-- ./col -->
                                         <div class="col-lg-3 col-6">
                                             <!-- small box -->
-                                            <a href="~/ResidentVehcile/BlackListedVehicle" class="small-box-footer">
+                                            <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=leave" class="small-box-footer">
                                                 <div class="small-box bg-danger">
                                                     <div class="inner">
                                                         <h3>
                                                             <span class="spBlackList">
-                                                                5
+                                                                @TotalLeaves
                                                             </span>
                                                         </h3>
 
@@ -206,7 +207,7 @@
                                                     <div class="icon">
                                                         <i class="ion ion-pie-graph"></i>
                                                     </div>
-                                                    <a href="~/ResidentVehcile/BlackListedVehicle" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                                    <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=leave" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
                                                 </div>
                                             </a>
                                         </div>
@@ -214,12 +215,12 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-3 col-6">
-                                            <!-- small box --><a href="~/ResidentVehcile/VehicleInOutLog/0" class="small-box-footer">
+                                            <!-- small box --><a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=late" class="small-box-footer">
                                                 <div class="small-box bg-info">
                                                     <div class="inner">
                                                         <h3>
                                                             <span id="spIn">
-                                                                100
+                                                                @TotalLateIn
                                                             </span>
 
                                                         </h3>
@@ -229,7 +230,7 @@
                                                     <div class="icon">
                                                         <i class="ion ion-bag"></i>
                                                     </div>
-                                                    <a href="~/ResidentVehcile/VehicleInOutLog/0" class="small-box-footer">
+                                                    <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=late" class="small-box-footer">
                                                         More info <i class="fas fa-arrow-circle-right"></i>
                                                     </a>
                                                 </div>
@@ -238,12 +239,12 @@
                                         <!-- ./col -->
                                         <div class="col-lg-3 col-6">
                                             <!-- small box -->
-                                            <a href="~/ResidentVehcile/VehiclesNotExit" class="small-box-footer">
+                                            <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=early" class="small-box-footer">
                                                 <div class="small-box bg-success">
                                                     <div class="inner">
                                                         <h3>
                                                             <span id="spNotOut">
-                                                                90
+                                                                @EarlyOut
                                                             </span>
                                                         </h3>
 
@@ -252,20 +253,20 @@
                                                     <div class="icon">
                                                         <i class="ion ion-stats-bars"></i>
                                                     </div>
-                                                    <a href="~/ResidentVehcile/VehiclesNotExit" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                                    <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=early" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
                                                 </div>
                                             </a>
                                         </div>
                                         <!-- ./col -->
                                         <div class="col-lg-3 col-6">
                                             <!-- small box -->
-                                            <a href="~/ResidentVehcile/VehiclesNotExit" class="small-box-footer">
+                                            <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=extra" class="small-box-footer">
                                                 <div class="small-box bg-warning">
                                                     <div class="inner">
                                                         <h3>
                                                             <span id="spUnderOb">
 
-                                                                5
+                                                                @ExtraTime
                                                             </span>
                                                         </h3>
                                                         <p>Extra Time</p>
@@ -274,7 +275,7 @@
                                                     <div class="icon">
                                                         <i class="ion ion-person-add"></i>
                                                     </div>
-                                                    <a href="~/ResidentVehcile/ObervationVehicles" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                                                    <a href="~/AttendanceDashboard/AttendanceDashboardList/?sStartDate=@Convert.ToDateTime(StartDate).ToString("yyyy-MM-dd")&sEndDate=@Convert.ToDateTime(EndDate).ToString("yyyy-MM-dd")&k=extra" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
                                                 </div>
                                             </a>
                                         </div>
@@ -341,12 +342,21 @@
 
         $(document).ready(function () {
             var donutData = {
-                labels: [
-                    'IT', 'Accounts', 'Mess Staff', 'Security Staff'
-                ],
+                labels: [@Html.Raw(sPresentDepartment)]
+               ,
                 datasets: [
                     {
-                        data: [20, 40, 45, 22],
+                        data: [@sPresentDepartmentEmployee],
+                        backgroundColor: ['#3348FF', '#00a65a', '#f39c12', '#00c0ef', '#3c8dbc', '#5f1717', '#0d9986', '#0d9986', '#bddf04', '#6b01cc', '#ccaa01', '#ccaa01', '#ff0d0d', '#ff0d0d', '#ffe52e', '#ffe52e', '#0d0d0d'],
+                    }
+                ]
+            }
+             var donutAbsentData = {
+                labels: [@Html.Raw(sAbsentDepartment)]
+               ,
+                datasets: [
+                    {
+                        data: [@sAbsentDepartmentEmployee],
                         backgroundColor: ['#3348FF', '#00a65a', '#f39c12', '#00c0ef', '#3c8dbc', '#5f1717', '#0d9986', '#0d9986', '#bddf04', '#6b01cc', '#ccaa01', '#ccaa01', '#ff0d0d', '#ff0d0d', '#ffe52e', '#ffe52e', '#0d0d0d'],
                     }
                 ]
@@ -368,14 +378,14 @@
 
             var pieChartCanvasAbsent = $('#pieChartAbsent').get(0).getContext('2d')
             var canvasAbsent = document.getElementById("pieChartAbsent");
-            var pieDataAbsent = donutData;
+            var pieDataAbsent = donutAbsentData;
             var pieOptionsAbsent = {
                 maintainAspectRatio: false,
                 responsive: true,
             }
             var pieDataAbsent = new Chart(pieChartCanvasAbsent, {
                 type: 'pie',
-                data: pieData,
+                data: pieDataAbsent,
                 options: pieOptionsAbsent
             })
 
@@ -389,7 +399,7 @@
                 ],
                 datasets: [
                     {
-                        data: [100, 12],
+                        data: [@TotalPresentEmployee, @TotalAbsentEmployee],
                         backgroundColor: ['#36A600', '#FF3333'],
                     }
                 ]
@@ -419,7 +429,7 @@
                         pointStrokeColor: 'rgba(60,141,188,1)',
                         pointHighlightFill: '#fff',
                         pointHighlightStroke: 'rgba(60,141,188,1)',
-                        data: [28, 48, 40, 19, 86, 27, 90]
+                        data: [@sMonthPresent]
                     },
                     {
                         label: 'Absent',
@@ -430,7 +440,7 @@
                         pointStrokeColor: '#c1c7d1',
                         pointHighlightFill: '#fff',
                         pointHighlightStroke: 'rgba(220,220,220,1)',
-                        data: [65, 59, 80, 81, 56, 55, 40]
+                        data: [@sMonthAbsent]
                     },
                 ]
             }

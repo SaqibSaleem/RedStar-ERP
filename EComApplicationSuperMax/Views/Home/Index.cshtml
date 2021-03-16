@@ -185,7 +185,7 @@
                 <div class="container container-lg-custom">
                     <div class="row mb-5">
                         <div class="col-md-4 mb-4 mb-md-0 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="200">
-                            <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Featured Products</h2>
+                            <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Featured Productsss</h2>
                             @if (dtECommFeature.Rows.Count > 0)
                             {
                                 foreach (System.Data.DataRow dr in dtECommFeature.Rows)
@@ -195,7 +195,14 @@
                                             <a href="~/Product/Product_Detail/@dr["Id"]">
                                                 <div class="image-frame">
                                                     <div class="image-frame-wrapper">
-                                                        <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                        @if (dr["Picture"].ToString() == "")
+                                                        {
+                                                            <img src="~/img/category.png" />
+                                                        }
+                                                        else
+                                                        {
+                                                        <img src="@dr["Picture"]" height="106" width="106" alt="@dr["Name"]">
+                                                        }
                                                     </div>
                                                 </div>
                                             </a>

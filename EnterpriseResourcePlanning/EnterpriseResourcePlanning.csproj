@@ -245,6 +245,7 @@
     <Compile Include="Controllers\InventoryManagment\StoreManagement\StoreController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreRequisitionIssueItemManagement\StoreRequisitionIssueItemController.cs" />
     <Compile Include="Controllers\InventoryManagment\StoreRequisitionManagement\StoreRequisitionController.cs" />
+    <Compile Include="Controllers\InventoryManagment\StoreSalesDashboard\StoreSaleDashboardController.cs" />
     <Compile Include="Controllers\InventoryManagment\TagManagement\ItemTagController.cs" />
     <Compile Include="Controllers\InventoryManagment\TagManagement\TagController.cs" />
     <Compile Include="Controllers\InventoryManagment\UnitManagement\UnitController.cs" />
@@ -568,6 +569,8 @@
     <Content Include="Views\ECommUsers\Index.cshtml" />
     <Content Include="Views\ECommUsers\LoadECommUsersDetails.cshtml" />
     <Content Include="Views\AttendanceDashboard\Index.cshtml" />
+    <Content Include="Views\AttendanceDashboard\AttendanceDashboardList.cshtml" />
+    <Content Include="Views\StoreSaleDashboard\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

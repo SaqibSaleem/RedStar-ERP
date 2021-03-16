@@ -129,10 +129,15 @@
                                                 @Html.DisplayFor(modelItem => item.ResidentNo)
                                             </td>
                                             <td>
-                                                @if (item.EntryTime.ToString() != "01/01/0001 00:00:00")
+                                                @if (item.EntryTime.ToString().Trim() != "1/1/0001 12:00:00 AM")
                                                 {
+
                                                     @Convert.ToString(string.Format("{0:dd/MM/yyyy HH:mm:ss}", item.EntryTime))
                                                     //  @Html.DisplayFor(modelItem => item.EntryTime.ToString("yyyy-MM-dd"))
+                                                }
+                                                else
+                                                {
+
                                                 }
 
                                             </td>
@@ -145,7 +150,7 @@
                                                
                                                 </td>
                                             <td>
-                                                @if (item.ExitTime.ToString() != "01/01/0001 00:00:00")
+                                                @if (item.ExitTime.ToString() != "1/1/0001 12:00:00 AM")
                                                 {
                                                     @Convert.ToString(string.Format("{0:dd/MM/yyyy HH:mm:ss}", item.ExitTime))
                                                     // @Html.DisplayFor(modelItem => item.ExitTime)

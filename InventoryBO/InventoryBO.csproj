@@ -102,6 +102,7 @@
     <Compile Include="StoreRequisitionBO.cs" />
     <Compile Include="StoreRequisitionDetailBO.cs" />
     <Compile Include="StoreRequisitionIssueItemBO.cs" />
+    <Compile Include="StoreSaleDashboardBO.cs" />
     <Compile Include="TagBO.cs" />
     <Compile Include="UnitBO.cs" />
     <Compile Include="UserBO.cs" />
