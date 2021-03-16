@@ -71,6 +71,7 @@ namespace DBConnect.Models.DL.DataAccess
         public static string strTaxRatio;
         public static string strGuestId;
         public static string strPostPaidFrzCanAmt;
+
         public static DataTable dSecurityDataTable;
         public static Int64 UserId
         {
