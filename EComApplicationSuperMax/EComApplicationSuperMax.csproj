@@ -801,6 +801,7 @@
     <Content Include="Views\Product\UpdateOrderDetails.cshtml" />
     <Content Include="Views\StoreLocator\Index.cshtml" />
     <Content Include="Views\Home\PageContent.cshtml" />
+    <Content Include="Views\Product\NewArrival.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
