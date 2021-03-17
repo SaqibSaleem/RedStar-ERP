@@ -1,0 +1,282 @@
+﻿@model IEnumerable<InventoryBO.CustomerInvoiceBO>
+@{ var Id = 0;
+    var CustomerName = "";
+    var SaleOrderNo = "";
+    var GrossAmount = 0;
+    var SaleTax =0;
+    var TaxRate = 0;
+    var NetAmountWithoutTax = 0;
+    var NetAmount = 0;
+    var DiscountType = "";
+    var Note = "";
+    var DiscountPerFlat = 0;
+    var DiscountValue = 0;
+    var GatePassNo = "";
+    
+    var Counter = 0;
+    foreach (var item in Model)
+    {
+        foreach (var itemList in item.cCustomerInvoiceMaster)
+        {
+            CustomerName = itemList.CustomerName;
+            SaleOrderNo = itemList.SaleOrderNo;
+           
+            GrossAmount =Convert.ToInt32(itemList.GrossAmount);
+            SaleTax = Convert.ToInt32(itemList.SaleTax);
+            TaxRate = Convert.ToInt32(itemList.TaxRate);
+            NetAmountWithoutTax = Convert.ToInt32(itemList.NetAmountWithoutTax);
+            NetAmount = Convert.ToInt32(itemList.NetAmount);
+            DiscountType = itemList.DiscountType;
+            Note = itemList.Note;
+            DiscountPerFlat = Convert.ToInt32(itemList.DiscountPerFlat);
+            DiscountValue = Convert.ToInt32(itemList.DiscountValue);
+            GatePassNo =itemList.GatePassNo;
+            
+            Id = itemList.Id;
+
+        }
+
+    }
+}
+
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Employee Management</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                        <li class="breadcrumb-item active">Customer Invoice</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+
+            @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+            {
+                <div class="card card-info">
+                    @if (Session["AddRight"] as String == "True")
+                    {
+                        <div class="card-header">
+                            <h3 class="card-title" id="hdHeading">Customer Invoice</h3>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="card-header">
+                            <h3 class="card-title" id="hdHeading">Customer Invoice</h3>
+                        </div>
+                    }
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form class="form-horizontal" method="post" id="typeform" enctype="multipart/form-data" action="~/CustomerInvoice/UpdateCustomerInvoice">
+                        <div class="card card-default">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Customer Name</label>
+                                            <input type="text" readonly value="@CustomerName" class="form-control">
+                                            <input type="hidden" value="@Id" name="Id" id="Id" />
+                                        </div>
+
+                                    </div>
+                                    <!-- /.col -->
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Sale Orde rNo</label>
+                                            <input type="text" readonly class="form-control" value="@SaleOrderNo">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Gross Amount</label>
+                                            <input type="number" readonly class="form-control" value="@GrossAmount">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Gate Pass No</label>
+                                            <input type="text" readonly class="form-control" value="@GatePassNo">
+                                        </div>
+
+                                    </div>
+
+                                    <!-- /.col -->
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Sale Tax</label>
+                                            <input type="number" readonly value="@SaleTax" class="form-control">
+                                        </div>
+
+                                    </div>
+                                    <!-- /.col -->
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Tax Rate</label>
+                                            <input type="number" readonly class="form-control" value="@TaxRate">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Net Amount Without Tax</label>
+                                            <input type="number" readonly class="form-control" value="@NetAmountWithoutTax">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Net Amount</label>
+                                            <input type="number" readonly class="form-control" value="@NetAmount">
+                                        </div>
+
+                                    </div>
+
+                                    <!-- /.col -->
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Sale Tax</label>
+                                            <input type="number" readonly value="@SaleTax" class="form-control">
+                                        </div>
+
+                                    </div>
+                                    <!-- /.col -->
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Note</label>
+                                            <input type="text" readonly class="form-control" value="@Note">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Discount Type</label>
+                                            <input type="text" readonly class="form-control" value="@DiscountType">
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Discount Per Flat</label>
+                                            <input type="number" readonly class="form-control" value="@DiscountPerFlat">
+                                        </div>
+
+                                    </div>
+
+                                    <!-- /.col -->
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Discount Value</label>
+                                            <input type="number" readonly value="@DiscountValue" class="form-control">
+                                        </div>
+
+                                    </div>
+                                    <!-- /.col -->
+                                    
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Status</label>
+                                            <select class="form-control" id="Status" name="Status">
+                                                <option selected value="">Select Status</option>
+                                                <option value="2">Finalize</option>
+                                                <option value="-1">Cancel</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- /.col -->
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <!-- /.card-header -->
+                                            <div class="card-body">
+                                                <table id="example2" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Sr #</th>
+                                                            <th>Item Name</th>
+                                                            <th>Sale Price</th>
+                                                            <th>Quantity</th>
+                                                            
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="tbCmsType">
+                                                        @foreach (var item in Model)
+                                                        {
+                                                            foreach (var itemList in item.cCustomerInvoiceMasterDetail)
+                                                            {
+                                                        <tr>
+                                                            <td>@Counter</td>
+                                                            <td>@itemList.ItemName</td>
+                                                            <td>@itemList.SalePrice</td>
+                                                            <td>@itemList.Quantity</td>
+                                                        </tr>
+                                                            }
+                                                            Counter++;
+                                                        }
+
+                                                    </tbody>
+                                                </table>
+
+                                            </div>
+                                            <!-- /.card-body -->
+                                        </div>
+                                        <!-- /.card -->
+                                        <!-- /.card -->
+                                    </div>
+                                    <!-- /.col -->
+                                </div>
+                                <div class="card-footer">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    }
+                                    <button type="button" class="btn btn-default float-right">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            }
+
+
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+    }
+</div>
+
+@{
+    Html.RenderPartial("footer");
+}

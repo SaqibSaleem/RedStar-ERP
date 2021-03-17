@@ -7,7 +7,10 @@ namespace InventoryBO
 {
     public class CustomerInvoiceBO
     {
-       
+        public List<CustomerInvoiceMaster> cCustomerInvoiceMaster { set; get; }
+        public List<CustomerInvoiceMasterDetail> cCustomerInvoiceMasterDetail { set; get; }
+
+
     }
     public class CustomerInvoiceMaster
     {
@@ -35,6 +38,7 @@ namespace InventoryBO
         public string GatePassNo { set; get; }
         public DateTime SaleOrderDate { set; get; }
         public DateTime GatePassDate { set; get; }
+        public string sStatus { get; set; }
     }
     public class CustomerInvoiceMasterDetail
     {

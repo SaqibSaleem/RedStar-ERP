@@ -175,6 +175,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             CustomerBL CustomerBL = new CustomerBL();
             return Json(CustomerBL.LoadCustomersByTypeForStore(pObjCustomerBO), JsonRequestBehavior.AllowGet);
         }
+        // CustomerInvoices
+        
 
     }
 }

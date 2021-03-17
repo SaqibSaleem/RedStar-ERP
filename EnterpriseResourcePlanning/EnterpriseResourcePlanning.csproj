@@ -573,7 +573,9 @@
     <Content Include="Views\AttendanceDashboard\AttendanceDashboardList.cshtml" />
     <Content Include="Views\StoreSaleDashboard\Index.cshtml" />
     <Content Include="Views\StoreSaleDashboard\StoreSaleList.cshtml" />
+    <Content Include="Views\Customer\CustomerInvoiceIndex.cshtml" />
     <Content Include="Views\CustomerInvoice\Index.cshtml" />
+    <Content Include="Views\CustomerInvoice\InvoiceDetails.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
