@@ -53,7 +53,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
         public ActionResult SaveCustomer(FormCollection collection)
         {
             CustomerBO CustomerBO = new CustomerBO();
-            CustomerBO.OpeningBalance = Convert.ToDouble(collection["OpeningBalance"]);
+            if (collection["OpeningBalance"] == "")
+            {
+                CustomerBO.OpeningBalance = 0;
+            }
+            else
+            {
+                CustomerBO.OpeningBalance = Convert.ToDouble(collection["OpeningBalance"]);
+            }
             if (collection["Status"] == null)
             {
                 CustomerBO.Status = 0;
@@ -76,8 +83,31 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             CustomerBO.PermanentAddress = collection["PermanentAddress"];
             CustomerBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             CustomerBO.CreatedDate = System.DateTime.Now;
-            CustomerBO.DiscountValue = Convert.ToDouble(collection["DiscountValue"]);
-            CustomerBO.CreditLimit = Convert.ToDouble(collection["CreditLimit"]);
+            if(collection["DiscountValue"]=="")
+            {
+                CustomerBO.DiscountValue = 0;
+            }
+            else
+            {
+
+                CustomerBO.DiscountValue = Convert.ToDouble(collection["DiscountValue"]);
+            }
+            if (collection["CreditLimit"] == "")
+            {
+                CustomerBO.CreditLimit = 0;
+            }
+            else
+            {
+                CustomerBO.CreditLimit = Convert.ToDouble(collection["CreditLimit"]);
+            }
+            if(collection["chkTaxStatus"]==null)
+            {
+                CustomerBO.TaxStaus = 0;
+            }
+            else
+            {
+                CustomerBO.TaxStaus = 1;
+            }
             CustomerBL CustomerBL = new CustomerBL();
             return Json(CustomerBL.SaveCustomer(CustomerBO), JsonRequestBehavior.AllowGet);
         }
@@ -129,6 +159,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             CustomerBO.ModifiedDate = System.DateTime.Now;
             CustomerBO.DiscountValue = Convert.ToDouble(collection["DiscountValue"]);
             CustomerBO.CreditLimit = Convert.ToDouble(collection["CreditLimit"]);
+            if (collection["chkTaxStatus"] == null)
+            {
+                CustomerBO.TaxStaus = 0;
+            }
+            else
+            {
+                CustomerBO.TaxStaus = 1;
+            }
             CustomerBL CustomerBL = new CustomerBL();
             return Json(CustomerBL.UpdateCustomer(CustomerBO), JsonRequestBehavior.AllowGet);
         }

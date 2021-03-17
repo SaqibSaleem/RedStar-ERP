@@ -1,0 +1,125 @@
+﻿@model IEnumerable<InventoryBO.StoreSaleSummary>
+@{
+
+    var EmployeeCounter = 1;
+}
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+
+
+                            <!-- /.card-header -->
+                            <!-- form start -->
+
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    @if (Session["ViewRight"] as String == "True")
+                    {
+                        <div class="card">
+
+                            <!-- /.card-header -->
+
+
+
+
+                            <div class="card-body" id="divLog">
+                                <h3>Store Sale </h3>
+                                <table id="example2" class="table table-bordered table-hover">
+                                    <thead>
+
+                                        <tr>
+                                            <th>Sr #</th>
+                                            <th>Invoice No</th>
+                                            <th>Order Date</th>
+
+                                            <th>Total Amount</th>
+                                            <th>Discount</th>
+                                            <th>Net Amount</th>
+                                            <th>Payment</th>
+                                            <th>Balance</th>
+                                            <th>Payment Type</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbCmsType">
+
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <td>@EmployeeCounter</td>
+                                                <td>@item.BillNo</td>
+                                                <td>@Convert.ToDateTime(item.OrderDate).ToString("dd-MM-yyyy")</td>
+                                                <td>@item.OrderTotal</td>
+                                           
+                                                <td>@item.DiscountValue</td>
+                                                <td>@item.NetAmount</td>
+                                                <td>@item.PaymentAmount</td>
+                                                <td>@item.Balance</td>
+                                                <td>@item.PaymentType</td>
+
+                                               
+                                            </tr>
+                                            EmployeeCounter = EmployeeCounter + 1;
+                                        }
+                                    </tbody>
+                                </table>
+
+                            </div>
+
+                            <!-- /.card-body -->
+                        </div>
+                        <!-- /.card -->
+                        <!-- /.card -->
+                    }
+                </div>
+
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    $(document).ready(function () {
+        $('#example2').DataTable({
+
+            "paging": false,
+            "lengthChange": true,
+            "searching": false,
+            "ordering": false,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true,
+
+        });
+
+
+
+
+
+
+    });
+</script>

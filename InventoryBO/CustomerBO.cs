@@ -30,6 +30,7 @@ namespace InventoryBO
        
         public double DiscountValue { get; set; }
         public double CreditLimit { get; set; }
+        public int TaxStaus { set; get; }
        
     }
 }

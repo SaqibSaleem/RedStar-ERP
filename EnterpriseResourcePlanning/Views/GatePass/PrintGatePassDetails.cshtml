@@ -2,11 +2,13 @@
     Layout = "~/Views/Shared/_LayoutPrint.cshtml";
 }
 @if (ViewData["GatePass"] != null)
-{
-    System.Data.DataSet dsGatePass = ViewData["GatePass"] as System.Data.DataSet;
-    System.Data.DataTable dtGatePass = dsGatePass.Tables[0];
-    System.Data.DataTable dtGatePassDetails = dsGatePass.Tables[1];
-    int Counter = 1;
+    {
+        System.Data.DataSet dsGatePass = ViewData["GatePass"] as System.Data.DataSet;
+        System.Data.DataTable dtGatePass = dsGatePass.Tables[0];
+        System.Data.DataTable dtGatePassDetails = dsGatePass.Tables[1];
+        int Counter = 1;
+        double dCartoon = 0;
+        double dCartoonPcs = 0;
     <div class="wrapper">
         <!-- Content Header (Page header) -->
         <sction class="invoice">
@@ -22,13 +24,28 @@
                     <img width="150" height="35" src="https://supermaxfilters.com/wp-content/uploads/2019/03/Super-Max-Logo.png" />
                 </div>
                 <div class="col-lg-8 col-md-8 text-center  invoice-col">
-                    <h1>GatePass Details</h1>
+                    <h1>Gate Pass </h1>
                 </div>
                 <div class="col-md-2 col-lg-2 text-left"></div>
             </div>
             <div class="row">
                 <div class="col-lg-12  invoice-col">
                     &nbsp;
+                </div>
+            </div>
+            <div class="row invoice-info">
+                <div class="col-lg-2 col-md-2  invoice-col">
+                    <strong>Computer No:</strong>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    @dtGatePass.Rows[0]["Id"].ToString()
+
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <strong>Sale Order No</strong>
+                </div>
+                <div class="col-lg-2 col-md-2">
+                    @dtGatePass.Rows[0]["SaleOrderNo"].ToString()
                 </div>
             </div>
             <div class="row invoice-info">
@@ -46,7 +63,22 @@
                     @dtGatePass.Rows[0]["GatePassNo"].ToString()
                 </div>
             </div>
-           
+
+            <div class="row invoice-info">
+                <div class="col-lg-2 col-md-2  invoice-col">
+                    <strong>Vehicle No:</strong>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    @dtGatePass.Rows[0]["VehicleNo"].ToString()
+
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <strong>Driver Name</strong>
+                </div>
+                <div class="col-lg-2 col-md-2">
+                    @dtGatePass.Rows[0]["DriverName"].ToString()
+                </div>
+            </div>
 
 
             <!-- Main content -->
@@ -64,36 +96,51 @@
                                         <thead class="text-center">
                                             <tr>
                                                 <th class="text-left">Sr #</th>
-                                                <th class="text-left">Vehicle No</th>
-                                                <th class="text-left">Driver Name</th>
-                                                <th class="text-left">Item Name</th>
                                                 <th class="text-left">Item Code</th>
-                                                <th class="text-left">Carton</th>
-                                                <th class="text-left">Quantity</th>
+                                                <th class="text-left">Item Name</th>
+                                                <th class="text-left">Cartoon</th>
+                                                <th class="text-left">Pcs Per Cartoon</th>
+
                                             </tr>
                                         </thead>
                                         <tbody class="text-center" id="tbCmsType">
-                                            @foreach (System.Data.DataRow dr in dtGatePass.Rows)
-                                            {
 
+
+
+
+
+                                            @foreach (System.Data.DataRow drDetails in dtGatePassDetails.Rows)
+                                            {
                                                 <tr>
                                                     <td class="text-left">@Counter</td>
-                                                    <td class="text-left">@dr["VehicleNo"].ToString()</td>
-                                                    <td class="text-left">@dr["DriverName"].ToString()</td>
-                                                    @foreach (System.Data.DataRow drDetails in dtGatePassDetails.Rows)
-                                                    {
-                                                        <td class="text-left">@drDetails["ItemName"].ToString()</td>
-                                                        <td class="text-left">@drDetails["ItemCode"].ToString()</td>
-                                                        <td class="text-left">@drDetails["Cartoon"].ToString()</td>
-                                                        <td class="text-left">@drDetails["Qty"].ToString()</td>
-                                                    }
-                                                    <td></td>
+                                                    <td class="text-left">@drDetails["ItemCode"].ToString()</td>
+                                                    <td class="text-left">@drDetails["ItemName"].ToString()</td>
+                                                    <td class="text-left">@drDetails["Cartoon"].ToString()</td>
+                                                    <td class="text-left">@drDetails["PcsPerCartoon"].ToString()</td>
+
                                                 </tr>
+                                                dCartoon = dCartoon + Convert.ToDouble(drDetails["Cartoon"].ToString());
+                                                dCartoonPcs = dCartoonPcs + Convert.ToDouble(drDetails["PcsPerCartoon"].ToString());
                                                 Counter++;
                                             }
 
 
+
+
+
+
+
                                         </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th></th>
+                                                <th></th>
+                                                <th></th>
+                                                <th>@dCartoon</th>
+                                                <th>@dCartoonPcs</th>
+                                            </tr>
+
+                                        </tfoot>
                                     </table>
 
                                 </div>

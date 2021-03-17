@@ -80,6 +80,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@DiscountValue", objCustomerBO.DiscountValue);
             sqlCmd.Parameters.AddWithValue("@CreditLimit", objCustomerBO.CreditLimit);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@TaxStatus", objCustomerBO.TaxStaus);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<CustomerBO> lst = new List<CustomerBO>();
             objMSSQLDBHandler.Close();
@@ -140,6 +141,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@DiscountValue", objCustomerBO.DiscountValue);
             sqlCmd.Parameters.AddWithValue("@CreditLimit", objCustomerBO.CreditLimit);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@TaxStatus", objCustomerBO.TaxStaus);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<CustomerBO> lst = new List<CustomerBO>();
             objMSSQLDBHandler.Close();
@@ -238,7 +240,7 @@ namespace InventoryBL
                         CustomerCode = dr["CustomerCode"].ToString(),
                         CreditLimit = Convert.ToDouble(dr["CreditLimit"].ToString()),
                         DiscountValue = Convert.ToDouble(dr["DiscountValue"].ToString()),
-
+                        TaxStaus = Convert.ToInt32(dr["TaxStatus"].ToString()),
                     });
                 }
 

@@ -571,6 +571,7 @@
     <Content Include="Views\AttendanceDashboard\Index.cshtml" />
     <Content Include="Views\AttendanceDashboard\AttendanceDashboardList.cshtml" />
     <Content Include="Views\StoreSaleDashboard\Index.cshtml" />
+    <Content Include="Views\StoreSaleDashboard\StoreSaleList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
