@@ -9,7 +9,7 @@ namespace InventoryBO
     {
        
     }
-    public class CustomerInvoiceMasker
+    public class CustomerInvoiceMaster
     {
         public int Id { set; get; }
         public int CustomerId { set; get; }
