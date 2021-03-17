@@ -60,7 +60,15 @@
                                                 <div class="col-5 pr-0">
                                                     <div class="image-frame image-frame-border image-frame-style-1 image-frame-effect-1">
                                                         <span class="image-frame-wrapper">
-                                                            <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                                            @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
+                                                            {
+                                                                <img src="~/img/Blank/images.png" class="img-fluid" alt="">
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                                            }
+
                                                             <span class="image-frame-action image-frame-action-style-2 image-frame-action-effect-1 image-frame-action-md">
                                                                 <a href="shop-product-detail-right-sidebar.html">
                                                                     <span class="image-frame-action-icon">
@@ -94,7 +102,15 @@
                                 <div class="card-body pt-4">
                                     <div class="image-frame">
                                         <div class="image-frame-wrapper align-items-start">
-                                            <img src="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" class="img-fluid" alt="">
+                                            @if (dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == "" || dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == null)
+                                            {
+                                                <img src="~/img/Blank/images.png" class="img-fluid" alt="">
+                                            }
+                                            else
+                                            {
+                                                <img src="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" class="img-fluid" alt="">
+                                            }
+
                                             <div class="image-frame-info image-frame-info-show flex-column align-items-center mt-5">
                                                 <span class="text-color-dark font-primary font-weight-semibold text-2 line-height-1">Amazing</span>
                                                 <h2 class="text-color-dark font-weight-bold text-3 mb-2"></h2>
@@ -116,9 +132,17 @@
                                     {
                                         foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
                                         {
-                                            <div>
-                                                <img src="@drSmallPic["PictureLargePath"].ToString()" class="img-fluid" alt="">
-                                            </div>
+                                    <div>
+                                        @if (drSmallPic["PictureLargePath"].ToString() == "" || drSmallPic["PictureLargePath"].ToString() == null)
+                                        {
+                                            <img src="~/img/Blank/images.png" class="img-fluid" alt="">
+                                        }
+                                        else
+                                        {
+                                            <img src="@drSmallPic["PictureLargePath"].ToString()" class="img-fluid" alt="">
+                                        }
+
+                                    </div>
                                         }
                                     }
 
@@ -130,7 +154,15 @@
                                         {
                                             <div>
                                                 <span class="d-block">
-                                                    <img alt="Product Image" src="@drSmallPic["PictureSmallPath"].ToString()" class="img-fluid">
+                                                    @if (drSmallPic["PictureSmallPath"].ToString() == "" || drSmallPic["PictureSmallPath"].ToString() == null)
+                                                    {
+                                                        <img alt="Product Image" src="~/img/Blank/images.png" class="img-fluid">
+                                                    }
+                                                    else
+                                                    {
+                                                        <img alt="Product Image" src="@drSmallPic["PictureSmallPath"].ToString()" class="img-fluid">
+                                                    }
+
                                                 </span>
                                             </div>
                                         }
