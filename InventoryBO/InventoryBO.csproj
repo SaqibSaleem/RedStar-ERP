@@ -75,6 +75,7 @@
     <Compile Include="BilligAddressBO.cs" />
     <Compile Include="BrandBO.cs" />
     <Compile Include="CartBO.cs" />
+    <Compile Include="CartDataBO.cs" />
     <Compile Include="CategoryBO.cs" />
     <Compile Include="ContactMessageBO.cs" />
     <Compile Include="CustomerBO.cs" />

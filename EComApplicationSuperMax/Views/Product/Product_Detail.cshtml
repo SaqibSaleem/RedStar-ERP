@@ -50,6 +50,7 @@
                                     <a href="#" data-toggle="collapse" data-target="#togglePrice" aria-expanded="false" aria-controls="togglePrice">FEATURED PRODUCTS</a>
                                 </h5>
                             </div>
+                            
                             <div id="togglePrice" class="accordion-body collapse show" role="tabpanel" aria-labelledby="price">
                                 <div class="card-body">
                                     @if (dtFeatureProducts.Rows.Count > 0)
@@ -98,28 +99,30 @@
                             </div>
                         </div>
                         <div class="card">
-                            <div id="toggleSizes" class="accordion-body collapse show" role="tabpanel" aria-labelledby="sizes">
-                                <div class="card-body pt-4">
-                                    <div class="image-frame">
-                                        <div class="image-frame-wrapper align-items-start">
-                                            @if (dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == "" || dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == null)
-                                            {
-                                                <img src="~/img/Blank/images.png" class="img-fluid" alt="">
-                                            }
-                                            else
-                                            {
-                                                <img src="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" class="img-fluid" alt="">
-                                            }
+                            
+                                <div id="toggleSizes" class="accordion-body collapse show" role="tabpanel" aria-labelledby="sizes">
+                                    <div class="card-body pt-4">
+                                        <div class="image-frame">
+                                            <div class="image-frame-wrapper align-items-start">
+                                                @if (dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == "" || dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == null)
+                                                {
+                                                    <img src="~/img/Blank/images.png" class="img-fluid" alt="">
+                                                }
+                                                else
+                                                {
+                                                    <input type="hidden" id="itempicture" name="" value="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" />
+                                                    <img src="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" class="img-fluid" alt="">
+                                                }
 
-                                            <div class="image-frame-info image-frame-info-show flex-column align-items-center mt-5">
-                                                <span class="text-color-dark font-primary font-weight-semibold text-2 line-height-1">Amazing</span>
-                                                <h2 class="text-color-dark font-weight-bold text-3 mb-2"></h2>
+                                                <div class="image-frame-info image-frame-info-show flex-column align-items-center mt-5">
+                                                    <span class="text-color-dark font-primary font-weight-semibold text-2 line-height-1">Amazing</span>
+                                                    <h2 class="text-color-dark font-weight-bold text-3 mb-2"></h2>
+                                                </div>
+                                                <a href="#" class="btn btn-primary btn-outline btn-rounded font-weight-bold btn-h-2 btn-v-3 d-block absolute-x-center align-self-end shop-now-bottom">SHOP NOW!</a>
                                             </div>
-                                            <a href="#" class="btn btn-primary btn-outline btn-rounded font-weight-bold btn-h-2 btn-v-3 d-block absolute-x-center align-self-end shop-now-bottom">SHOP NOW!</a>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                         </div>
                     </div>
                 </aside>
@@ -201,25 +204,28 @@
                                 </li>
                             </ul>
                             <hr class="my-4">
-                            <form class="shop-cart d-flex align-items-center" id="typeform" method="post">
+                            <form class="shop-cart d-flex align-items-center" id="typeform" method="post" action="~/Product/AddCart">
                                 <div class="quantity">
                                     <input type="button" value="-" class="minus">
-                                    <input type="number" step="1" min="1" name="quantity" id="quantity" value="1" title="Qty" class="qty" size="2">
+                                    <input type="number" step="1" min="1" name="quantity" id="quantity" value="1" title="Qty" class="qty" size="1">
                                     <input type="button" value="+" class="plus">
                                     <input type="hidden" id="hdId" name="hdId" value="@dtProductDetail.Rows[0]["Id"].ToString()" />
+                                    <input type="hidden" id="Name" name="Name" value="@dtProductDetail.Rows[0]["Name"].ToString()" />
+                                    <input type="hidden" id="SalePrice" name="SalePrice" value="@dtProductDetail.Rows[0]["SalePrice"].ToString()" />
+                                    <input type="hidden" id="txtPicture" name="txtPicture" value="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" />
                                 </div>
-                                <button type="submit" id="btnCart" class="add-to-cart btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-h-2 btn-fs-2 ml-3">ADD TO CART</button>
-                            </form>
-                            <hr class="my-4">
-                            <div class="d-flex align-items-center">
-                                <span class="text-2">SHARE</span>
-                                <ul class="social-icons social-icons-dark social-icons-1 ml-3">
-                                    <li class="social-icons-facebook"><a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a></li>
-                                    <li class="social-icons-twitter"><a href="https://www.twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a></li>
-                                    <li class="social-icons-instagram"><a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a></li>
-                                </ul>
-                            </div>
-                        </div>
+                                <button  type="submit" class="add-to-cart btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-h-2 btn-fs-2 ml-3">ADD TO CART</button>
+                                </form>
+                                <hr class="my-4">
+                                <div class="d-flex align-items-center">
+                                    <span class="text-2">SHARE</span>
+                                    <ul class="social-icons social-icons-dark social-icons-1 ml-3">
+                                        <li class="social-icons-facebook"><a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                        <li class="social-icons-twitter"><a href="https://www.twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a></li>
+                                        <li class="social-icons-instagram"><a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a></li>
+                                    </ul>
+                                </div>
+</div>
                     </div>
                     <div class="row mb-5">
                         <div class="col">
@@ -337,97 +343,7 @@
                             </div>
                         </div>
                     </div>
-                    @*<div class="row">
-                        <div class="col">
-                            <h2 class="font-weight-bold text-4 mb-4">Related Products</h2>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-4 mb-4">
-                            <div class="product portfolio-item portfolio-item-style-2">
-                                <div class="image-frame image-frame-style-1 image-frame-effect-2 mb-3">
-                                    <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
-                                        <a href="shop-product-detail-right-sidebar.html">
-                                            <img src="~/img/products/product-1.jpg" class="img-fluid" alt="">
-                                        </a>
-                                        <span class="image-frame-action">
-                                            <a href="#" class="btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-fs-2">ADD TO CART</a>
-                                        </span>
-                                    </span>
-                                </div>
-                                <div class="product-info d-flex flex-column flex-lg-row justify-content-between">
-                                    <div class="product-info-title">
-                                        <h3 class="text-color-default text-2 line-height-1 mb-1"><a href="shop-product-detail-right-sidebar.html">Long Hoddie</a></h3>
-                                        <span class="price font-primary text-4"><strong class="text-color-dark">$59</strong></span>
-                                        <span class="old-price font-primary text-line-trough text-1"><strong class="text-color-default">$69</strong></span>
-                                    </div>
-                                    <div class="product-info-rate d-flex">
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-sm-4 mb-4">
-                            <div class="product portfolio-item portfolio-item-style-2">
-                                <div class="image-frame image-frame-style-1 image-frame-effect-2 mb-3">
-                                    <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
-                                        <a href="shop-product-detail-right-sidebar.html">
-                                            <img src="~/img/products/product-2.jpg" class="img-fluid" alt="">
-                                        </a>
-                                        <span class="image-frame-action">
-                                            <a href="#" class="btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-fs-2">ADD TO CART</a>
-                                        </span>
-                                    </span>
-                                </div>
-                                <div class="product-info d-flex flex-column flex-lg-row justify-content-between">
-                                    <div class="product-info-title">
-                                        <h3 class="text-color-default text-2 line-height-1 mb-1"><a href="shop-product-detail-right-sidebar.html">Leather Belt</a></h3>
-                                        <span class="price font-primary text-4"><strong class="text-color-dark">$19</strong></span>
-                                        <span class="old-price font-primary text-line-trough text-1"><strong class="text-color-default">$29</strong></span>
-                                    </div>
-                                    <div class="product-info-rate d-flex">
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-sm-4 mb-4">
-                            <div class="product portfolio-item portfolio-item-style-2">
-                                <div class="image-frame image-frame-style-1 image-frame-effect-2 mb-3">
-                                    <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
-                                        <a href="~/shop-product-detail-right-sidebar.html">
-                                            <img src="" class="img-fluid" alt="">
-                                        </a>
-                                        <span class="image-frame-action">
-                                            <a href="#" class="btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-fs-2">ADD TO CART</a>
-                                        </span>
-                                    </span>
-                                </div>
-                                <div class="product-info d-flex flex-column flex-lg-row justify-content-between">
-                                    <div class="product-info-title">
-                                        <h3 class="text-color-default text-2 line-height-1 mb-1"><a href="shop-product-detail-right-sidebar.html">Jack Sandals</a></h3>
-                                        <span class="price font-primary text-4"><strong class="text-color-dark">$30</strong></span>
-                                        <span class="old-price font-primary text-line-trough text-1"><strong class="text-color-default">$40</strong></span>
-                                    </div>
-                                    <div class="product-info-rate d-flex">
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                        <i class="fas fa-star text-color-default"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>*@
+                    
                 </div>
             </div>
         </div>
@@ -467,17 +383,59 @@
 
 @{ Html.RenderPartial("Footer"); }
 <script>
-    $("#btnCart").click(function () {
+    $("#AddCart").click(function () {
         var id = $("#hdId").val();
+        var name = $("#Name").val();
+        var SalePrice = $("#SalePrice").val(); 
+        var quantity = $("#quantity").val(); 
+        var itempicture = $("#itempicture").val()
         $.ajax({
             type: "POST",
-            url: '/Product/AddCart',
-            data: $("#typeform").serialize(),
+            url: '/Product/AddCart/' + id + name + SalePrice + quantity + itempicture /*+ Name + Price + Image + Quantity*/,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
             success: function (response) {
-                alert("Youe Item is Added into Cart Successfully");
+                //$('#exampleModal').modal('toggle');
+                $.each(response, function (key, item) {
+                });
+                ;
             }
         });
+
     });
+    //function AddCart.(ProductId) {
+    //    alert();
+    //    var Id = ProductId;
+    //    var Name = ProductName;
+    //    var Price = ProductPrice,
+    //    var Image = ProductImage;
+    //    var Quantity = $(".qty").val();
+    //    console.log(Id);
+    //    $.ajax({
+    //        type: "POST",
+    //        url: '/Product/AddCart/' + Id /*+ Name + Price + Image + Quantity*/,
+    //        contentType: "application/json;charset=utf-8",
+    //        dataType: "json",
+    //        success: function (response) {
+    //            //$('#exampleModal').modal('toggle');
+    //            $.each(response, function (key, item) {
+    //            });
+    //            ;
+    //        }
+    //    });
+
+    //}
+    //$("#btnCart").click(function () {
+    //    var id = $("#hdId").val();
+    //    $.ajax({
+    //        type: "POST",
+    //        url: '/Product/AddCart',
+    //        data: $("#typeform").serialize(),
+    //        success: function (response) {
+    //            alert("Youe Item is Added into Cart Successfully");
+    //        }
+    //    });
+    //});
     $(document).ready(function () {
         $('.thumb-gallery-detail').owlCarousel({
             loop: true,

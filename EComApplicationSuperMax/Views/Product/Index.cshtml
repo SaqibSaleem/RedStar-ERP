@@ -544,20 +544,7 @@
                     ;
                 }
             });
-            $("#qcart").click(function () {
-                $.ajax({
-                    type: "POST",
-                    url: '/Product/AddqCart/' + Id,
-                    contentType: "application/json;charset=utf-8",
-                    dataType: "json",
-                    success: function (response) {
-                        $('#exampleModal').modal('toggle');
-                        $.each(response, function (key, item) {
-                        });
-                        ;
-                    }
-                });
-            });
+            
         }
 
         function SaveWishList(ItemId) {
@@ -577,6 +564,28 @@
             });
             
         }
+
+        //function Cart(ProductId, ProductName, ProductPrice, ProductImage) {
+        //    var Id = ProductId;
+        //    var Name = ProductName;
+        //    var Price = ProductPrice,
+        //    var Image = ProductImage;
+        //    var Quantity = $(".qty").val();
+        //    console.log(Id);
+        //    $.ajax({
+        //        type: "POST",
+        //        url: '/Product/AddCart/' + Id + Name + Price + Image + Quantity,
+        //        contentType: "application/json;charset=utf-8",
+        //        dataType: "json",
+        //        success: function (response) {
+        //            $('#exampleModal').modal('toggle');
+        //            $.each(response, function (key, item) {
+        //            });
+        //            ;
+        //        }
+        //    });
+
+        //}
 
 
 
