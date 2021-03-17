@@ -44,7 +44,15 @@
                                             <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
                                                 <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
                                                     <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                        <img src="@dr["Picture"]" class="img-thumbnail">
+                                                        @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
+                                                        {
+                                                            <img src="~/img/Blank/images.png" class="img-thumbnail">
+                                                        }
+                                                        else
+                                                        {
+                                                            <img src="@dr["Picture"]" class="img-thumbnail">
+                                                        }
+
                                                         <input type="hidden" id="quickid" name="quickid" value="@dr["Id"]" />
                                                     </a>
                                                     @*Model*@
@@ -163,7 +171,15 @@
                                 <div class="col-md-6 mb-4 mb-md-0 col-lg-4 appear-animation" data-appear-animation="fadeInRightShorter" data-appear-animation-delay="400">
                                     <div class="image-frame">
                                         <div class="image-frame-wrapper">
-                                            <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                            @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
+                                            {
+                                                <img src="~/img/Blank/images.png" class="img-fluid" alt="">
+                                            }
+                                            else
+                                            {
+                                                <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                            }
+
                                             <div class="image-frame-info image-frame-info-show flex-column align-items-start px-5 pt-4 mx-2">
                                                 <span class="text-color-dark font-alternative font-weight-bold text-3"></span>
                                                 <h2 style="color:white" class="font-weight-bold font-alternative text-5-6 pb-2 mb-3">@dr["ParentCategoryName"]</h2>
@@ -195,7 +211,15 @@
                                                 <a href="~/Product/Product_Detail/@dr["Id"]">
                                                     <div class="image-frame">
                                                         <div class="image-frame-wrapper">
-                                                            <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                            @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
+                                                            {
+                                                                <img src="~/img/Blank/images.png" height="106" width="106" class="img-fluid">
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                            }
+
                                                         </div>
                                                     </div>
                                                 </a>
@@ -231,7 +255,15 @@
                                                 <a href="~/Product/Product_Detail/@dr["Id"]">
                                                     <div class="image-frame">
                                                         <div class="image-frame-wrapper">
-                                                            <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                            @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
+                                                            {
+
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="~/img/Blank/images.png" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                            }
+
                                                         </div>
                                                     </div>
                                                 </a>
@@ -269,7 +301,15 @@
                                                 <a href="shop-product-detail-left-sidebar.html">
                                                     <div class="image-frame">
                                                         <div class="image-frame-wrapper">
-                                                            <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                            @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
+                                                            {
+                                                                <img src="~/img/Blank/images.png" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                            }
+
                                                         </div>
                                                     </div>
                                                 </a>
@@ -316,7 +356,15 @@
                                                 <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
                                                     <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
                                                         <a href="~/Product/ProductsByBrands/@dr["Id"]">
-                                                            <img src="@dr["Picture"]" width="277" height="156">
+                                                            @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
+                                                            {
+                                                                <img src="~/img/Blank/images.png" width="277" height="156">
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="@dr["Picture"]" width="277" height="156">
+                                                            }
+
                                                         </a>
 
 

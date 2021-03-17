@@ -211,5 +211,16 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public DataSet LoadNewArrival()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_Ecomm_new_arrival_lookup";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }

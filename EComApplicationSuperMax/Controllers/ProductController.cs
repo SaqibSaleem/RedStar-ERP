@@ -279,6 +279,13 @@ namespace EComApplicationSuperMax.Controllers
             objWishlistECommBL.DeleteWishListItem(objWishlistECommBO);
             return RedirectToAction("WishList", "Product");
         }
+        public ActionResult NewArrival()
+        {
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.LoadNewArrival();
+            ViewData["NewArrival"] = ds;
+            return View();
+        }
 
 
     }

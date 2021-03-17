@@ -189,6 +189,7 @@
     <Content Include="img\authors\author-7.jpg" />
     <Content Include="img\authors\author-8.jpg" />
     <Content Include="img\blank.gif" />
+    <Content Include="img\Blank\images.png" />
     <Content Include="img\blog\generic\blog-1-square.jpg" />
     <Content Include="img\blog\generic\blog-1.jpg" />
     <Content Include="img\blog\generic\blog-18.jpg" />
@@ -801,6 +802,7 @@
     <Content Include="Views\Product\UpdateOrderDetails.cshtml" />
     <Content Include="Views\StoreLocator\Index.cshtml" />
     <Content Include="Views\Home\PageContent.cshtml" />
+    <Content Include="Views\Product\NewArrival.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

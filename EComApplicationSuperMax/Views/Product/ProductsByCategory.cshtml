@@ -106,7 +106,15 @@
                                     <div class="image-frame image-frame-style-1 image-frame-effect-2 mb-3">
                                         <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
                                             <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                                @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
+                                                {
+                                                    <img src="~/img/Blank/images.png" class="img-fluid" alt="">
+                                                }
+                                                else
+                                                {
+                                                    <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                                }
+
                                                 <input type="hidden" id="quickid" name="quickid" value="@dr["Id"]" />
                                             </a>
                                             <span class="image-frame-action">
