@@ -78,6 +78,7 @@
     <Compile Include="CategoryBO.cs" />
     <Compile Include="ContactMessageBO.cs" />
     <Compile Include="CustomerBO.cs" />
+    <Compile Include="CustomerInvoiceBO.cs" />
     <Compile Include="CustomerTypeBO.cs" />
     <Compile Include="DemandNoteBO.cs" />
     <Compile Include="DiscountTypeBO.cs" />
