@@ -157,6 +157,12 @@
                                                 <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
                                             </div>
                                         </div>
+                                        <div class="form-group row">
+                                            <label for="inputEmail3" class="col-sm-3 col-form-label">Tax Status</label>
+                                            <div class="col-sm-9">
+                                                <input type="checkbox" checked class="form-check-input" id="chkTaxStatus" name="chkTaxStatus">
+                                            </div>
+                                        </div>
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group">
@@ -524,6 +530,13 @@
                         }
                         else {
                             $("#chkStatus").prop("checked", false);
+                        }
+                      
+                        if (item.TaxStaus == 1) {
+                            $("#chkTaxStatus").prop("checked", true);
+                        }
+                        else {
+                            $("#chkTaxStatus").prop("checked", false);
                         }
 
                       //  $("#chkStatus").ch

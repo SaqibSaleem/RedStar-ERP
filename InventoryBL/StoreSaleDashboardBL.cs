@@ -50,5 +50,29 @@ namespace InventoryBL
                 throw;
             }
         }
+        public List<StoreSaleSummary> GetStoreSaleList(DateTime pStartDate, DateTime pEndDate,int Status, string sPaymentType)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@StartDate", pStartDate);
+                parameter.Add("@EndDate", pEndDate);
+                parameter.Add("@Status", Status);
+                parameter.Add("@PaymentType", sPaymentType);
+                IList<StoreSaleSummary> attendanceDashboardBOs = SqlMapper.Query<StoreSaleSummary>(
+                                 con, "RPT_Daily_Weekly_Yearly_Sale_Invoices", parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return attendanceDashboardBOs.ToList();
+
+
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
     }
 }

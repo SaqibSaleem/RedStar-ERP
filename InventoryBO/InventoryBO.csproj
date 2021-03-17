@@ -79,6 +79,7 @@
     <Compile Include="CategoryBO.cs" />
     <Compile Include="ContactMessageBO.cs" />
     <Compile Include="CustomerBO.cs" />
+    <Compile Include="CustomerInvoiceBO.cs" />
     <Compile Include="CustomerTypeBO.cs" />
     <Compile Include="DemandNoteBO.cs" />
     <Compile Include="DiscountTypeBO.cs" />
@@ -104,6 +105,7 @@
     <Compile Include="StoreRequisitionDetailBO.cs" />
     <Compile Include="StoreRequisitionIssueItemBO.cs" />
     <Compile Include="StoreSaleDashboardBO.cs" />
+    <Compile Include="StoreSaleSummary.cs" />
     <Compile Include="TagBO.cs" />
     <Compile Include="UnitBO.cs" />
     <Compile Include="UserBO.cs" />
