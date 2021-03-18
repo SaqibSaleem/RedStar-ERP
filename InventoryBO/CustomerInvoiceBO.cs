@@ -39,6 +39,7 @@ namespace InventoryBO
         public DateTime SaleOrderDate { set; get; }
         public DateTime GatePassDate { set; get; }
         public string sStatus { get; set; }
+        public DateTime BookingDate { set; get; }
     }
     public class CustomerInvoiceMasterDetail
     {

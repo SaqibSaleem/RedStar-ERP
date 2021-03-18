@@ -22,7 +22,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 140098;
+            objSecZoneGateBO.FormId = 10117;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -54,7 +54,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
             }
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 140098;
+            objSecZoneGateBO.FormId = 10117;
             SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
             DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
             DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
@@ -79,7 +79,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
         {
             CustomerInvoiceMaster CustomerInvoiceMaster = new CustomerInvoiceMaster();
             CustomerInvoiceMaster.Id = Convert.ToInt32(collection["Id"]);
+            CustomerInvoiceMaster.CustomerId= Convert.ToInt32(collection["CustomerId"]);
             CustomerInvoiceMaster.Status = Convert.ToInt32(collection["Status"]);
+            CustomerInvoiceMaster.BookingDate = Convert.ToDateTime(collection["dteBookingDate"]);
+            CustomerInvoiceMaster.NetAmount = Convert.ToDouble(collection["txtNetAmount"]);
             CustomerInvoiceBL CustomerInvoiceBL = new CustomerInvoiceBL();
             CustomerInvoiceBL.SaveCustomerInvoiceStatus(CustomerInvoiceMaster);
             return RedirectToAction("Index", "CustomerInvoice");

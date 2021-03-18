@@ -1,5 +1,6 @@
 ﻿@model IEnumerable<InventoryBO.CustomerInvoiceBO>
 @{ var Id = 0;
+    int CustomerId = 0;
     var CustomerName = "";
     var SaleOrderNo = "";
     var GrossAmount = 0;
@@ -12,15 +13,17 @@
     var DiscountPerFlat = 0;
     var DiscountValue = 0;
     var GatePassNo = "";
-    
+
     var Counter = 0;
     foreach (var item in Model)
     {
         foreach (var itemList in item.cCustomerInvoiceMaster)
         {
+
+            CustomerId = itemList.CustomerId;
             CustomerName = itemList.CustomerName;
             SaleOrderNo = itemList.SaleOrderNo;
-           
+
             GrossAmount =Convert.ToInt32(itemList.GrossAmount);
             SaleTax = Convert.ToInt32(itemList.SaleTax);
             TaxRate = Convert.ToInt32(itemList.TaxRate);
@@ -31,7 +34,7 @@
             DiscountPerFlat = Convert.ToInt32(itemList.DiscountPerFlat);
             DiscountValue = Convert.ToInt32(itemList.DiscountValue);
             GatePassNo =itemList.GatePassNo;
-            
+
             Id = itemList.Id;
 
         }
@@ -46,7 +49,7 @@
 
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>Employee Management</h1>
+                    <h1>Customer Invoice</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
@@ -89,6 +92,7 @@
                                         <div class="form-group">
                                             <label>Customer Name</label>
                                             <input type="text" readonly value="@CustomerName" class="form-control">
+                                            <input type="text" name="txtCustomerId" value="@CustomerId" class="form-control">
                                             <input type="hidden" value="@Id" name="Id" id="Id" />
                                         </div>
 
@@ -145,7 +149,7 @@
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Net Amount</label>
-                                            <input type="number" readonly class="form-control" value="@NetAmount">
+                                            <input type="number" name="txtNetAmount" readonly class="form-control" value="@NetAmount">
                                         </div>
 
                                     </div>
@@ -193,8 +197,15 @@
                                         </div>
 
                                     </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Booking Date</label>
+                                            <input type="date" name="dteBookingDate" class="form-control">
+                                        </div>
+
+                                    </div>
                                     <!-- /.col -->
-                                    
+
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Status</label>
@@ -220,9 +231,11 @@
                                                         <tr>
                                                             <th>Sr #</th>
                                                             <th>Item Name</th>
-                                                            <th>Sale Price</th>
+                                                            <th>Price</th>
                                                             <th>Quantity</th>
-                                                            
+                                                            <th>Total Amount</th>
+                                                            <th>Discount Value</th>
+                                                            <th>Net Amount</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="tbCmsType">
@@ -233,8 +246,11 @@
                                                         <tr>
                                                             <td>@Counter</td>
                                                             <td>@itemList.ItemName</td>
-                                                            <td>@itemList.SalePrice</td>
+                                                            <td>@String.Format("{0:N0}", itemList.PurchasePrice)</td>
                                                             <td>@itemList.Quantity</td>
+                                                            <td>@String.Format("{0:N0}", itemList.TotalAmount)</td>
+                                                            <td>@String.Format("{0:N0}", itemList.DiscountValue)</td>
+                                                            <td>@String.Format("{0:N0}", itemList.NetAmount)</td>
                                                         </tr>
                                                             }
                                                             Counter++;

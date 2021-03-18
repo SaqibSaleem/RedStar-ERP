@@ -75,6 +75,9 @@ namespace InventoryBL
                 parameter.Add("@Status", pObjCustomerInvoiceMaster.Status);
                 parameter.Add("@Id", pObjCustomerInvoiceMaster.Id);
                 parameter.Add("@RptStatus", 1);
+                parameter.Add("@BookingDate", pObjCustomerInvoiceMaster.BookingDate);
+                parameter.Add("@NetAmount", pObjCustomerInvoiceMaster.NetAmount);
+                parameter.Add("@CustomerId", pObjCustomerInvoiceMaster.CustomerId);
                 //DataTable dt=       co( "usp_hr_load_Zone");
 
                 IList<CustomerInvoiceMaster> TrainingCourseList = con.Query<CustomerInvoiceMaster>("usp_inv_customer_invoice_load_Details_status_update", parameter, commandType: CommandType.StoredProcedure).ToList();
