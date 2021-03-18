@@ -80,6 +80,8 @@
     <Compile Include="ContactMessageBO.cs" />
     <Compile Include="CustomerBO.cs" />
     <Compile Include="CustomerInvoiceBO.cs" />
+    <Compile Include="CustomerPaymentBO.cs" />
+    <Compile Include="CustomerPaymentLookUpBO.cs" />
     <Compile Include="CustomerTypeBO.cs" />
     <Compile Include="DemandNoteBO.cs" />
     <Compile Include="DiscountTypeBO.cs" />

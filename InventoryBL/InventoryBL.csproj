@@ -81,6 +81,7 @@
     <Compile Include="ContactMessageBL.cs" />
     <Compile Include="CustomerBL.cs" />
     <Compile Include="CustomerInvoiceBL.cs" />
+    <Compile Include="CustomerPaymentBL.cs" />
     <Compile Include="CustomerTypeBL.cs" />
     <Compile Include="DemandNoteBL.cs" />
     <Compile Include="DiscountTypeBL.cs" />

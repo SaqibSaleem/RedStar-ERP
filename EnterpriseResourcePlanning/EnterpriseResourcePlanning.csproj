@@ -225,6 +225,7 @@
     <Compile Include="Controllers\InventoryManagment\BrandManagement\BrandController.cs" />
     <Compile Include="Controllers\InventoryManagment\CategoryManagement\InvCategoryController.cs" />
     <Compile Include="Controllers\InventoryManagment\CustomerManagement\CustomerController.cs" />
+    <Compile Include="Controllers\InventoryManagment\CustomerManagement\CustomerPaymentController.cs" />
     <Compile Include="Controllers\InventoryManagment\CustomerManagement\CustomerTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\DemandNoteManagement\DemandNoteController.cs" />
     <Compile Include="Controllers\InventoryManagment\DiscountTypeManagement\DiscountTypeController.cs" />
@@ -576,6 +577,7 @@
     <Content Include="Views\Customer\CustomerInvoiceIndex.cshtml" />
     <Content Include="Views\CustomerInvoice\Index.cshtml" />
     <Content Include="Views\CustomerInvoice\InvoiceDetails.cshtml" />
+    <Content Include="Views\CustomerPayment\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
