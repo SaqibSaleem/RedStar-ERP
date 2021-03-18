@@ -43,6 +43,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Dapper.2.0.78\lib\net461\Dapper.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
@@ -77,6 +80,7 @@
     <Compile Include="ECommContentBL.cs" />
     <Compile Include="ECommContentTypeBL.cs" />
     <Compile Include="EcommFaqBL.cs" />
+    <Compile Include="EcommNewsLetterBL.cs" />
     <Compile Include="FaqBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

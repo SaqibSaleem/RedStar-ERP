@@ -93,6 +93,31 @@ namespace InventoryBL
                 throw;
             }
         }
+        public IEnumerable<CustomerInvoiceBO> CustomerInvoicePrint(CustomerInvoiceMaster objCustomerInvoiceMaster)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", objCustomerInvoiceMaster.Id);
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_inv_customer_invoice_Print_load", parameter, commandType: CommandType.StoredProcedure);
+                CustomerInvoiceBO ObjMaster = new CustomerInvoiceBO();
+                ObjMaster.cCustomerInvoiceMaster = objDetails.Read<CustomerInvoiceMaster>().ToList();
+                ObjMaster.cCustomerInvoiceMasterDetail = objDetails.Read<CustomerInvoiceMasterDetail>().ToList();
+
+                List<CustomerInvoiceBO> CustomerObj = new List<CustomerInvoiceBO>();
+                //Add list of records into MasterDetails list  
+                CustomerObj.Add(ObjMaster);
+                con.Close();
+                return CustomerObj;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
 
     }
 
