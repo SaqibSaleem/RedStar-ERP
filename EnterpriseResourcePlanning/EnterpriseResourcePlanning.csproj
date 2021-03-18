@@ -578,6 +578,7 @@
     <Content Include="Views\CustomerInvoice\Index.cshtml" />
     <Content Include="Views\CustomerInvoice\InvoiceDetails.cshtml" />
     <Content Include="Views\CustomerPayment\Index.cshtml" />
+    <Content Include="Views\CustomerInvoice\CustomerInvoicePrint.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

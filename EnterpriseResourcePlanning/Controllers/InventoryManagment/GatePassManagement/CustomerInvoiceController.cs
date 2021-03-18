@@ -85,6 +85,17 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
             return RedirectToAction("Index", "CustomerInvoice");
 
         }
+        public ActionResult CustomerInvoicePrint(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            CustomerInvoiceMaster objCustomerInvoiceMaster = new CustomerInvoiceMaster();
+            objCustomerInvoiceMaster.Id = Convert.ToInt32(id);
+            CustomerInvoiceBL objCustomerInvoiceBL = new CustomerInvoiceBL();
+            return View(objCustomerInvoiceBL.CustomerInvoicePrint(objCustomerInvoiceMaster).ToList());
+        }
 
     }
 }
