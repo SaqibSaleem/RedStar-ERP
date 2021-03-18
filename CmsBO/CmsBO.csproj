@@ -78,6 +78,7 @@
     <Compile Include="ECommContentTypeBO.cs" />
     <Compile Include="EcommFaqBO.cs" />
     <Compile Include="FaqBO.cs" />
+    <Compile Include="EcommNewsLetterBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
