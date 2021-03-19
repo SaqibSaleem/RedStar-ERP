@@ -9,6 +9,7 @@ using InventoryBO;
 using CmsBL;
 using CmsBO;
 using System.IO;
+using System.Web.SessionState;
 
 namespace EComApplicationSuperMax.Controllers
 {
@@ -45,6 +46,11 @@ namespace EComApplicationSuperMax.Controllers
                 Session["ECommWebTitle"] = "";
                 Session["ECommCopyRight"] = "";
                 Session["ECommSlider"] = "";
+            }
+            if (Session["User"] == null)
+            {
+                //  HttpSessionState sessionValue = HttpContext.Current.Session;
+                Session["User"] = HttpContext.Session.SessionID; /*DateTime.Now.ToString("yyMMddHHmmssffff");*/
             }
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
             DataSet dsa = objECommInventoryBL.LoadIndexLookup();

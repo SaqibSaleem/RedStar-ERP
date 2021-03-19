@@ -1,4 +1,13 @@
-﻿<div role="main" class="main">
+﻿@model IEnumerable<InventoryBO.CartDataBO>
+@{ double SubTotal = 0;
+                var Counter = 1;
+                foreach (var item in Model)
+                {
+                    SubTotal = item.Total;
+                }
+}
+
+<div role="main" class="main">
     <section class="page-header mb-0">
         <div class="container">
             <div class="row">
@@ -91,7 +100,7 @@
             <div class="row">
                 <div class="col">
                     <form id="shopCheckout" action="~/Product/SaveOrderDetail" method="post">
-                        
+
                         <div class="row mb-5">
                             <div class="col-md-6 mb-5 mb-md-0">
                                 <h2 class="font-weight-bold mb-3">Billing Address</h2>
@@ -99,39 +108,39 @@
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="billing_name">NAME:<span style="color:red">*</span></label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillName" id="BillName" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillName" id="BillName">
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="billing_last_name">LAST NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillLastName" id="BillLastName" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillLastName" id="BillLastName">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="billing_company">COMPANY NAME:<span style="color:red">*</span></label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillCompanyName" id="BillCompanyName" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillCompanyName" id="BillCompanyName">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="billing_address">ADDRESS:<span style="color:red">*</span></label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillAddress" id="BillAddress" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillAddress" id="BillAddress">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="billing_city">CITY / TOWN:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillCity" id="BillCity" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillCity" id="BillCity">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="billing_email">EMAIL ADDRESS:<span style="color:red">*</span></label>
-                                        <input type="email" value="" class="form-control line-height-1 bg-light-5" name="BillEmailAddress" id="BillEmailAddress" >
+                                        <input type="email" value="" class="form-control line-height-1 bg-light-5" name="BillEmailAddress" id="BillEmailAddress">
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="billing_phone">PHONE:<span style="color:red">*</span></label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillNumber" id="BillNumber" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillNumber" id="BillNumber">
                                     </div>
                                 </div>
                             </div>
@@ -140,35 +149,35 @@
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_name">NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipName" id="ShipName" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipName" id="ShipName">
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_last_name">LAST NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipLastName" id="ShipLastName" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipLastName" id="ShipLastName">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_company">COMPANY NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipCompanyName" id="ShipCompanyName" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipCompanyName" id="ShipCompanyName">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_address">ADDRESS:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipAddress" id="ShipAddress" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipAddress" id="ShipAddress">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_city">CITY / TOWN:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipCity" id="ShipCity" >
+                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipCity" id="ShipCity">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_notes">NOTES:</label>
-                                        <textarea class="form-control line-height-1 bg-light-5" name="ShipNotes" id="ShipNotes" rows="7" ></textarea>
+                                        <textarea class="form-control line-height-1 bg-light-5" name="ShipNotes" id="ShipNotes" rows="7"></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -181,7 +190,7 @@
                                         <table class="shop-cart-table w-100">
                                             <thead>
                                                 <tr>
-                                                    <th class="product-thumbnail"></th>
+                                                    <th class="product-price"><strong>Sr#</strong></th>
                                                     <th class="product-name"><strong>Product</strong></th>
                                                     <th class="product-price"><strong>Unit Price</strong></th>
                                                     <th class="product-quantity"><strong>Quantity</strong></th>
@@ -189,7 +198,19 @@
                                                 </tr>
                                             </thead>
                                             <tbody id="tbCmsType">
-                                                
+                                                @foreach (var item in Model)
+                                                {
+                                            <tr class="cart-item">
+                                                <td class="product-price">@Counter<input type="hidden" value="@item.ItemId" name="txtItemId[]" id="ItemId" /></td>
+                                                <td class="product-name">@item.Name<input type="hidden" value="@item.Name" name="txtName[]" id="ItemName" /></td>
+                                                <td class="product-price">@item.SalePrice<input type="hidden" value="@item.SalePrice" name="txtItemPrice[]" id="ItemPrice" /></td>
+                                                <td class="product-quantity">@item.Quantity<input type="hidden" value="@item.Quantity" name="txtItemQty[]" id="ItemQty" /></td>
+                                                <td class="product-subtotal">@SubTotal<input type="hidden" value="@SubTotal" name="txtItemTotal[]" id="ItemTotal" /></td>
+
+
+                                            </tr>
+Counter++;
+                                        }
                                             </tbody>
                                         </table>
                                     </div>
@@ -221,8 +242,8 @@
                                                     <span class="cart-total-label">Total</span>
                                                 </td>
                                                 <td>
-                                                    <input type="hidden" id="GrandTotal" name="GrandTotal" />
-                                                    <span id="GTotal" class="cart-total-value text-color-primary text-4"></span>
+                                                    <input type="hidden" value="@SubTotal" id="GrandTotal" name="GrandTotal" />
+                                                    <span id="GTotal" class="cart-total-value text-color-primary text-4">value="@SubTotal"</span>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -235,7 +256,7 @@
                                         @*<input type="hidden" id="COD" name="COD">*@
                                         <label class="font-weight-semibold" id="COD" name="COD" for="shopPaymentBankTransfer">Cash on Delivery</label>
                                     </div>
-                                    
+
                                 </div>
                             </div>
                         </div>
@@ -279,79 +300,79 @@
     </section>
 </div>
 @{ Html.RenderPartial("footer"); }
-<script>
-    var GrandTotal = 0;
-    $(document).ready(function () {
+@*<script>
+        var GrandTotal = 0;
+        $(document).ready(function () {
 
-        LoadData();
-        $body = $("body");
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
+            LoadData();
+            $body = $("body");
+            $(document).on({
+                ajaxStart: function () { $body.addClass("loading"); },
+                ajaxStop: function () { $body.removeClass("loading"); }
+            });
+            $("#shopCheckout").validate({
+                rules: {
+                    BillName: {
+                        required: true
+                    },
+                    BillCompanyName: {
+                        required: true
+                    },
+                    BillAddress: {
+                        required: true
+                    },
+                    BillEmailAddress: {
+                        required: true
+                    },
+                    BillNumber: {
+                        required: true
+                    },
+                },
+                messages: {
+                    BillName: {
+                        required: "This field is required",
+                    },
+                    BillCompanyName: {
+                        required: "This field is required",
+                    },
+                    BillAddress: {
+                        required: "This field is required",
+                    },
+                    BillEmailAddress: {
+                        required: "This field is required",
+                    },
+                    BillNumber: {
+                        required: "This field is required",
+                    },
+                }
+            });
+
         });
-        $("#shopCheckout").validate({
-            rules: {
-                BillName: {
-                    required: true
-                },
-                BillCompanyName: {
-                    required: true
-                },
-                BillAddress: {
-                    required: true
-                },
-                BillEmailAddress: {
-                    required: true
-                },
-                BillNumber: {
-                    required: true
-                },
-            },
-            messages: {
-                BillName: {
-                    required: "This field is required",
-                },
-                BillCompanyName: {
-                    required: "This field is required",
-                },
-                BillAddress: {
-                    required: "This field is required",
-                },
-                BillEmailAddress: {
-                    required: "This field is required",
-                },
-                BillNumber: {
-                    required: "This field is required",
-                },
-            }
-        });
+        function LoadData() {
 
-    });
-    function LoadData() {
+            $.ajax({
+                type: "GET",
+                url: '/Product/GetCartValues',
+                data: $(this).serialize(),
+                success: function (response) {
+                    var html = '';
+                    $.each(response, function (key, item) {
+                        var UTotal = 1;
+                        html += '<tr>';
+                        html += '<td><input type="hidden" value=' + item.ItemId + ' name="txtItemId[]" id="ItemId"></td>';
+                        html += '<td>' + item.Name + '<input type="hidden" value=' + item.Name + ' name="txtName[]" id="ItemName"></td>';
+                        html += '<td>' + item.SalePrice + '<input type="hidden" value=' + item.SalePrice + ' name="txtItemPrice[]" id="ItemPrice"></td > ';
+                        html += '<td>' + item.Quantity + '<input type="hidden" value=' + item.Quantity + ' name="txtItemQty[]" id="ItemQty"></td >';
+                        UTotal = item.SalePrice * item.Quantity;
+                        html += '<td>' + UTotal + '<input type="hidden" value=' + UTotal + ' name="txtItemTotal[]" id="ItemTotal"></td >';
+                        GrandTotal = GrandTotal + UTotal;
+                        html += '</tr>';
+                    });
+                    $("#GTotal").html("Rs." + GrandTotal);
+                    $("#GrandTotal").val(GrandTotal);
+                    $('#tbCmsType').html(html);
 
-        $.ajax({
-            type: "GET",
-            url: '/Product/GetCartValues',
-            data: $(this).serialize(),
-            success: function (response) {
-                var html = '';
-                $.each(response, function (key, item) {
-                    var UTotal = 1;
-                    html += '<tr>';
-                    html += '<td><input type="hidden" value=' + item.ItemId + ' name="txtItemId[]" id="ItemId"></td>';
-                    html += '<td>' + item.Name + '<input type="hidden" value=' + item.Name + ' name="txtName[]" id="ItemName"></td>';
-                    html += '<td>' + item.SalePrice + '<input type="hidden" value=' + item.SalePrice + ' name="txtItemPrice[]" id="ItemPrice"></td > ';
-                    html += '<td>' + item.Quantity + '<input type="hidden" value=' + item.Quantity + ' name="txtItemQty[]" id="ItemQty"></td >';
-                    UTotal = item.SalePrice * item.Quantity;
-                    html += '<td>' + UTotal + '<input type="hidden" value=' + UTotal + ' name="txtItemTotal[]" id="ItemTotal"></td >';
-                    GrandTotal = GrandTotal + UTotal;
-                    html += '</tr>';
-                });
-                $("#GTotal").html("Rs." + GrandTotal);
-                $("#GrandTotal").val(GrandTotal);
-                $('#tbCmsType').html(html);
-
-            }
-        });
-    }
-</script>
+                }
+            });
+        }
+    </script>*@
