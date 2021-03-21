@@ -14,8 +14,6 @@ namespace EComApplicationSuperMax.Controllers
         // GET: Product
         public ActionResult Index()
         {
-
-
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
             DataSet ds = objECommInventoryBL.LoadIndexLookup();
             ViewData["Index"] = ds;
@@ -30,30 +28,7 @@ namespace EComApplicationSuperMax.Controllers
             ViewData["ProductDetail"] = ds;
             return View();
         }
-
-
-        [HttpPost]
-        //public ActionResult AddCart(FormCollection collection)
-        //{
-        //    CartBO objCartBO = new CartBO();
-        //    objCartBO.ItemId = Convert.ToInt32(collection["hdId"]);
-        //    objCartBO.UserId = Convert.ToInt32(Session["UserId"]);
-        //    if (collection["quantity"] == null)
-        //    {
-        //        objCartBO.Quantity = 1;
-        //    }
-        //    else
-        //    {
-        //        objCartBO.Quantity = Convert.ToInt32(collection["quantity"]);
-        //    }
-
-        //    objCartBO.Status = 1;
-        //    objCartBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
-        //    objCartBO.CreatedDate = System.DateTime.Now;
-        //    CartBL objCartBL = new CartBL();
-        //    return Json(objCartBL.SaveCart(objCartBO), JsonRequestBehavior.AllowGet);
-
-        //}
+        
         public ActionResult DeleteAllCart(FormCollection collection)
         {
             CartBO objCartBO = new CartBO();
@@ -62,8 +37,6 @@ namespace EComApplicationSuperMax.Controllers
             return Json(objCartBL.DeleteCart(objCartBO), JsonRequestBehavior.AllowGet);
 
         }
-
-
         public ActionResult ProductsByCategory(string id)
         {
             ItemBO objItemBO = new ItemBO();
@@ -352,101 +325,16 @@ namespace EComApplicationSuperMax.Controllers
                     return cart[i].ItemId;
             return -1;
         }
-        //public JsonResult DeleteCart(string id)
-        //{
-
-        //    CartDataBO objCartDataBO = new CartDataBO();
-        //    objCartDataBO.ItemId = Convert.ToInt32(id);
-        //    if (Session["Cart"] == null)
-        //    {
-        //        int ItemExist = isExist(objCartDataBO.ItemId);
-        //        if (objCartDataBO.ItemId == ItemExist)
-        //        {
-        //            List<CartDataBO> lst = (List<CartDataBO>)Session["Cart"];
-        //            foreach (var item in lst)
-        //            {
-        //                CartDataBO obj = new CartDataBO();
-        //                objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
-        //                item.Quantity = item.Quantity + objCartDataBO.Quantity;
-        //                objCartDataBO.SalePrice = Convert.ToDouble(collection["SalePrice"]);
-        //                item.SalePrice = item.SalePrice + objCartDataBO.SalePrice;
-        //                item.Total = item.SalePrice * item.Quantity;
-        //                string ss = Convert.ToString(Session["Cart"]);
-        //            }
-
-        //        }
-        //        List<CartDataBO> li = new List<CartDataBO>();
-        //        objCartDataBO.SessionId = HttpContext.Session.SessionID;
-        //        objCartDataBO.ItemId = Convert.ToInt32(collection["txtItemId"]);
-        //        objCartDataBO.Name = collection["Name"];
-        //        objCartDataBO.SalePrice = Convert.ToDouble(collection["SalePrice"]);
-        //        objCartDataBO.Picture = collection["txtPicture"];
-        //        objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
-        //        objCartDataBO.Total = objCartDataBO.SalePrice * objCartDataBO.Quantity;
-        //        li.Add(objCartDataBO);
-        //        Session["Cart"] = li;
-        //    }
-        //    else
-        //    {
-
-        //        int ItemExist = isExist(objCartDataBO.ItemId);
-        //        if (objCartDataBO.ItemId == ItemExist)
-        //        {
-        //            List<CartDataBO> lst = (List<CartDataBO>)Session["Cart"];
-        //            foreach (var item in lst)
-        //            {
-        //                CartDataBO obj = new CartDataBO();
-        //                objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
-        //                item.Quantity = item.Quantity + objCartDataBO.Quantity;
-        //                objCartDataBO.SalePrice = Convert.ToDouble(collection["SalePrice"]);
-        //                item.SalePrice = item.SalePrice + objCartDataBO.SalePrice;
-        //                item.Total = item.SalePrice * item.Quantity;
-        //                string ss = Convert.ToString(Session["Cart"]);
-        //            }
-
-        //        }
-        //        else
-        //        {
-        //            List<CartDataBO> list = (List<CartDataBO>)Session["Cart"];
-
-        //            objCartDataBO.SessionId = HttpContext.Session.SessionID;
-        //            objCartDataBO.ItemId = Convert.ToInt32(collection["txtItemId"]);
-        //            objCartDataBO.Name = collection["Name"];
-        //            objCartDataBO.SalePrice = Convert.ToDouble(collection["SalePrice"]);
-        //            objCartDataBO.Picture = collection["txtPicture"];
-        //            objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
-        //            objCartDataBO.Total = objCartDataBO.SalePrice * objCartDataBO.Quantity;
-        //            list.Add(objCartDataBO);
-        //            Session["Cart"] = list;
-        //        }
-
-        //    }
-        //    return RedirectToAction("Index");
-        //}
         public ActionResult Remove(int id)
         {
             CartDataBO objCartDataBO = new CartDataBO();
             List<CartDataBO> lst = (List<CartDataBO>)Session["Cart"];
-            var result = from s in lst where s.ItemId == id select s;
-            lst.RemoveAt(result);
-            foreach (var item in lst)
-            {
-                
-                int index = isExist(id);
-                if (item.ItemId == index)
-                {
-                    lst.Contains(index);
-                    item.Id = Convert.ToInt32(null);
-                    //item.ItemId = Convert.ToInt32(null);
-                    //item.Quantity = Convert.ToInt32(null);
-                    //item.SalePrice = Convert.ToDouble(null);
-                    //item.Name = null;
-                    //item.Picture = null;
-                    //item.Total = Convert.ToDouble(null);
-                }
-                return RedirectToAction("Index");
-            }
-            return RedirectToAction("Index");
+            var indexes = (from item1 in lst
+                                        where item1.ItemId == id
+                                        select lst.IndexOf(item1));
+            int a =Convert.ToInt32(indexes.FirstOrDefault());
+            lst.RemoveAt(a);
+            return RedirectToAction("Cart", "Product");
         }
     }
 }
