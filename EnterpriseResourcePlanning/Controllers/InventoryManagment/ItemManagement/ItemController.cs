@@ -592,16 +592,80 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             itemBO.CreatedDate = System.DateTime.Now;
             itemBO.ModifiedDate = System.DateTime.Now;
             itemBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
-            itemBO.SalePrice = Convert.ToDouble(collection["SalePrice"]);
-            itemBO.TaxValue = Convert.ToDouble(collection["TaxValue"]);
-            itemBO.PurchasePrice = Convert.ToDouble(collection["PurchasePrice"]);
-            itemBO.NetPrice = Convert.ToDouble(collection["NetPrice"]);
-            itemBO.TaxRate = Convert.ToDouble(collection["TaxRate"]);
-            itemBO.MinStockValue = Convert.ToDouble(collection["MinStockValue"]);
-            itemBO.UnitId = Convert.ToInt32(collection["cmbUnit"]);
-            itemBO.UnitName = collection["UnitName"];
+            if (collection["SalePrice"] == "" || collection["SalePrice"] == null)
+            {
+                itemBO.SalePrice = 0;
+            }
+            else
+            {
+                itemBO.SalePrice = Convert.ToDouble(collection["SalePrice"]);
+            }
+            if (collection["TaxValue"] == "" || collection["TaxValue"] == null)
+            {
+                itemBO.TaxValue = 0;
+            }
+            else
+            {
+                itemBO.TaxValue = Convert.ToDouble(collection["TaxValue"]);
+            }
+            if (collection["PurchasePrice"] == "" || collection["PurchasePrice"] == null)
+            {
+                itemBO.PurchasePrice = 0;
+            }
+            else
+            {
+                itemBO.PurchasePrice = Convert.ToDouble(collection["PurchasePrice"]);
+            }
+            if (collection["NetPrice"] == "" || collection["NetPrice"] == null)
+            {
+                itemBO.NetPrice = 0;
+            }
+            else
+            {
+                itemBO.NetPrice = Convert.ToDouble(collection["NetPrice"]);
+            }
+            if (collection["TaxRate"] == "" || collection["TaxRate"] == null)
+            {
+                itemBO.TaxRate = 0;
+            }
+            else
+            {
+                itemBO.TaxRate = Convert.ToDouble(collection["TaxRate"]);
+            }
+            if (collection["MinStockValue"] == "" || collection["MinStockValue"] == null)
+            {
+                itemBO.MinStockValue = 0;
+            }
+            else
+            {
+                itemBO.MinStockValue = Convert.ToDouble(collection["MinStockValue"]);
+            }
 
-            itemBO.PerUnitPrice = Convert.ToDouble(collection["PerUnitPrice"]);
+            if (collection["cmbUnit"] == null || collection["cmbUnit"] == "")
+            {
+                itemBO.UnitId = 0;
+            }
+            else
+            {
+                itemBO.UnitId = Convert.ToInt32(collection["cmbUnit"]);
+            }
+            if (collection["UnitName"] == null || collection["UnitName"] == "")
+            {
+                itemBO.UnitName = "";
+            }
+            else
+            {
+                itemBO.UnitName = collection["UnitName"];
+            }
+            if (collection["PerUnitPrice"] == "" || collection["PerUnitPrice"] == null)
+            {
+                itemBO.PerUnitPrice = 0;
+            }
+            else
+            {
+                itemBO.PerUnitPrice = Convert.ToDouble(collection["PerUnitPrice"]);
+            }
+            
             if(collection["ECommPrice"]==null || collection["ECommPrice"]=="")
             {
                 itemBO.EcomPrice = 0;
