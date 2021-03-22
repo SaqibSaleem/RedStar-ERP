@@ -83,7 +83,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             CustomerBO.PermanentAddress = collection["PermanentAddress"];
             CustomerBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             CustomerBO.CreatedDate = System.DateTime.Now;
-            if(collection["DiscountValue"]=="")
+            if (collection["DiscountValue"] == "")
             {
                 CustomerBO.DiscountValue = 0;
             }
@@ -100,7 +100,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             {
                 CustomerBO.CreditLimit = Convert.ToDouble(collection["CreditLimit"]);
             }
-            if(collection["chkTaxStatus"]==null)
+            if (collection["chkTaxStatus"] == null)
             {
                 CustomerBO.TaxStaus = 0;
             }
@@ -204,7 +204,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
 
             return View(objCustomerPaymentBL.LoadCustomerPaymentLookup().ToList());
         }
-        public ActionResult CustomerLedgarReport()
+        public ActionResult CustomerLedgarReport(FormCollection collection)
         {
             if (Session["UserId"] == null)
             {
@@ -229,12 +229,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
 
+            CustomerLedgerEntries objCustomerLedgerEntries = new CustomerLedgerEntries();
+            objCustomerLedgerEntries.CustomerId = Convert.ToInt32(collection["CustomerId"]);
+            objCustomerLedgerEntries.MonthNo = Convert.ToInt32(collection["MonthNo"]);
+            objCustomerLedgerEntries.YearNo = Convert.ToInt32(collection["YearNo"]);
             CustomerPaymentBL objCustomerPaymentBL = new CustomerPaymentBL();
+            return View(objCustomerPaymentBL.GetCustomerLedger(objCustomerLedgerEntries));
+            // CustomerInvoices
 
-            return View(objCustomerPaymentBL.LoadCustomerPaymentLookup().ToList());
+
         }
-        // CustomerInvoices
-
-
     }
 }

@@ -182,8 +182,34 @@ namespace InventoryBL
                 ObjMaster.cCustomer = objDetails.Read<Customer>().ToList();
                 ObjMaster.cPaymentType = objDetails.Read<PaymentType>().ToList();
                 ObjMaster.cBank = objDetails.Read<Bank>().ToList();
-
                 List<CustomerPaymentLookUpBO> CustomerObj = new List<CustomerPaymentLookUpBO>();
+                CustomerObj.Add(ObjMaster);
+                con.Close();
+                return CustomerObj;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
+        public IEnumerable<CustomerledgerBO> GetCustomerLedger(CustomerLedgerEntries objCustomerLedgerEntries)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@CustomerId", objCustomerLedgerEntries.CustomerId);
+                parameter.Add("@MonthNo", objCustomerLedgerEntries.MonthNo);
+                parameter.Add("@YearNo", objCustomerLedgerEntries.YearNo);
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_inv_load_customer_ledger", parameter, commandType: CommandType.StoredProcedure);
+                CustomerledgerBO ObjMaster = new CustomerledgerBO();
+                ObjMaster.cLedgerCustomer = objDetails.Read<LedgerCustomer>().ToList();
+                ObjMaster.cCustomerLedgerEntries = objDetails.Read<CustomerLedgerEntries>().ToList();
+                ObjMaster.cCustomerMaster = objDetails.Read<CustomerMaster>().ToList();
+
+                List<CustomerledgerBO> CustomerObj = new List<CustomerledgerBO>();
                 //Add list of records into MasterDetails list  
                 CustomerObj.Add(ObjMaster);
                 con.Close();

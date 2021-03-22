@@ -80,6 +80,7 @@
     <Compile Include="ContactMessageBO.cs" />
     <Compile Include="CustomerBO.cs" />
     <Compile Include="CustomerInvoiceBO.cs" />
+    <Compile Include="CustomerledgerBO.cs" />
     <Compile Include="CustomerPaymentBO.cs" />
     <Compile Include="CustomerPaymentLookUpBO.cs" />
     <Compile Include="CustomerTypeBO.cs" />
@@ -113,7 +114,9 @@
     <Compile Include="UserBO.cs" />
     <Compile Include="VehicleBO.cs" />
     <Compile Include="VendorBO.cs" />
+    <Compile Include="VendorledgerBO.cs" />
     <Compile Include="VendorPaymentBO.cs" />
+    <Compile Include="VendorPaymentLookUpBO.cs" />
     <Compile Include="WarehouseBO.cs" />
     <Compile Include="WishlistECommBO.cs" />
   </ItemGroup>
