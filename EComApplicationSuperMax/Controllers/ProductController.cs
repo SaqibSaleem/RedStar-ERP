@@ -335,24 +335,25 @@ namespace EComApplicationSuperMax.Controllers
             lst.RemoveAt(a);
             return RedirectToAction("Cart", "Product");
         }
-        [HttpPost]
+       
         public ActionResult UpdateCart(FormCollection collection)
         {
             CartDataBO objCartDataBO = new CartDataBO();
-            objCartDataBO.ItemId = Convert.ToInt32(collection["hdId"]);
+            string[] arrItemId = collection["hdId[]"].Split(',');
+            //objCartDataBO.ItemId = Convert.ToInt32(collection["hdId[]"]);
             int ItemExist = isExist(objCartDataBO.ItemId);
-                if (objCartDataBO.ItemId == ItemExist)
+            if (objCartDataBO.ItemId == ItemExist)
+            {
+                List<CartDataBO> lst = (List<CartDataBO>)Session["Cart"];
+                foreach (var item in lst)
                 {
-                    List<CartDataBO> lst = (List<CartDataBO>)Session["Cart"];
-                    foreach (var item in lst)
-                    {
-                        CartDataBO obj = new CartDataBO();
-                        objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
-                        item.Quantity = objCartDataBO.Quantity;
-                        item.Total = item.SalePrice * item.Quantity;
-                        string ss = Convert.ToString(Session["Cart"]);
-                    }
+                    CartDataBO obj = new CartDataBO();
+                    objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
+                    item.Quantity = objCartDataBO.Quantity;
+                    item.Total = item.SalePrice * item.Quantity;
+                    string ss = Convert.ToString(Session["Cart"]);
                 }
+            }
             return RedirectToAction("Cart", "Product");
         }
         
