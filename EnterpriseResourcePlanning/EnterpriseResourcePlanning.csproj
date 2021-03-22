@@ -582,6 +582,9 @@
     <Content Include="Views\CustomerInvoice\CustomerInvoicePrint.cshtml" />
     <Content Include="Views\EcommNewsLettee\Index.cshtml" />
     <Content Include="Views\Customer\CustomerLedgar.cshtml" />
+    <Content Include="Views\Vendor\VendorLedgar.cshtml" />
+    <Content Include="Views\Vendor\VendorLedgarReport.cshtml" />
+    <Content Include="Views\Customer\CustomerLedgarReport.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

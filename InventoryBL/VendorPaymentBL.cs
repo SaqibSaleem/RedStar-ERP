@@ -6,11 +6,22 @@ using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
 using InventoryBO;
+using Dapper;
 
 namespace InventoryBL
 {
     public class VendorPaymentBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+        }
+        static string strConnectionString = @"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword;
+
         public List<VendorPaymentBO> LoadVendorPayment()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -224,6 +235,57 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
-        
+        public IEnumerable<VendorPaymentLookUpBO> LoadVendorPaymentLookup()
+        {
+            try
+            {
+                connection();
+                con.Open();
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_inv_vendor_payment_lookup", commandType: CommandType.StoredProcedure);
+                VendorPaymentLookUpBO ObjMaster = new VendorPaymentLookUpBO();
+                ObjMaster.cVendorInvoice = objDetails.Read<VendorInvoice>().ToList();
+                ObjMaster.cVendor = objDetails.Read<Vendor>().ToList();
+                ObjMaster.cVendorPaymentType = objDetails.Read<VendorPaymentType>().ToList();
+                ObjMaster.cVendorBank = objDetails.Read<VendorBank>().ToList();
+                List<VendorPaymentLookUpBO> VendorObj = new List<VendorPaymentLookUpBO>();
+                VendorObj.Add(ObjMaster);
+                con.Close();
+                return VendorObj;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
+        public IEnumerable<VendorledgerBO> GetVendorLedger(VendorrLedgerEntries objVendorrLedgerEntries)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@VendorId", objVendorrLedgerEntries.VendorId);
+                parameter.Add("@MonthNo", objVendorrLedgerEntries.MonthNo);
+                parameter.Add("@YearNo", objVendorrLedgerEntries.YearNo);
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_inv_load_Vendor_ledger", parameter, commandType: CommandType.StoredProcedure);
+                VendorledgerBO ObjMaster = new VendorledgerBO();
+                ObjMaster.cLedgerVendor = objDetails.Read<LedgerVendor>().ToList();
+                ObjMaster.cVendorrLedgerEntries = objDetails.Read<VendorrLedgerEntries>().ToList();
+                ObjMaster.cVendorMaster = objDetails.Read<VendorMaster>().ToList();
+
+                List<VendorledgerBO> VendorObj = new List<VendorledgerBO>();
+                //Add list of records into MasterDetails list  
+                VendorObj.Add(ObjMaster);
+                con.Close();
+                return VendorObj;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
+
     }
 }
