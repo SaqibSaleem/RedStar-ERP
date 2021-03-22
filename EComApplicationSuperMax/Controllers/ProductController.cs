@@ -29,14 +29,14 @@ namespace EComApplicationSuperMax.Controllers
             return View();
         }
         
-        public ActionResult DeleteAllCart(FormCollection collection)
-        {
-            CartBO objCartBO = new CartBO();
-            objCartBO.UserId = Convert.ToInt32(Session["UserId"].ToString());
-            CartBL objCartBL = new CartBL();
-            return Json(objCartBL.DeleteCart(objCartBO), JsonRequestBehavior.AllowGet);
+        //public ActionResult DeleteAllCart(FormCollection collection)
+        //{
+        //    CartBO objCartBO = new CartBO();
+        //    objCartBO.UserId = Convert.ToInt32(Session["UserId"].ToString());
+        //    CartBL objCartBL = new CartBL();
+        //    return Json(objCartBL.DeleteCart(objCartBO), JsonRequestBehavior.AllowGet);
 
-        }
+        //}
         public ActionResult ProductsByCategory(string id)
         {
             ItemBO objItemBO = new ItemBO();
@@ -75,20 +75,20 @@ namespace EComApplicationSuperMax.Controllers
             ECommInventoryBL ECommInventoryBL = new ECommInventoryBL();
             return Json(ECommInventoryBL.LoadItemQuickView(ItemBO), JsonRequestBehavior.AllowGet);
         }
-        [HttpPost]
-        public ActionResult AddqCart(string id)
-        {
-            CartBO objCartBO = new CartBO();
-            objCartBO.ItemId = Convert.ToInt32(id);
-            objCartBO.UserId = Convert.ToInt32(Session["UserId"]);
-            objCartBO.Quantity = 1;
-            objCartBO.Status = 1;
-            objCartBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
-            objCartBO.CreatedDate = System.DateTime.Now;
-            CartBL objCartBL = new CartBL();
-            return Json(objCartBL.SaveCart(objCartBO), JsonRequestBehavior.AllowGet);
+        //[HttpPost]
+        //public ActionResult AddqCart(string id)
+        //{
+        //    CartBO objCartBO = new CartBO();
+        //    objCartBO.ItemId = Convert.ToInt32(id);
+        //    objCartBO.UserId = Convert.ToInt32(Session["UserId"]);
+        //    objCartBO.Quantity = 1;
+        //    objCartBO.Status = 1;
+        //    objCartBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+        //    objCartBO.CreatedDate = System.DateTime.Now;
+        //    CartBL objCartBL = new CartBL();
+        //    return Json(objCartBL.SaveCart(objCartBO), JsonRequestBehavior.AllowGet);
 
-        }
+        //}
         public ActionResult ProductsByBrands(string id)
         {
             ItemBO objItemBO = new ItemBO();
@@ -236,8 +236,7 @@ namespace EComApplicationSuperMax.Controllers
                 }
 
             }
-            return RedirectToAction("Index");
-
+            return RedirectToAction("Cart", "Product");
         }
 
         [HttpGet]
@@ -336,5 +335,27 @@ namespace EComApplicationSuperMax.Controllers
             lst.RemoveAt(a);
             return RedirectToAction("Cart", "Product");
         }
+        [HttpPost]
+        public ActionResult UpdateCart(FormCollection collection)
+        {
+            CartDataBO objCartDataBO = new CartDataBO();
+            objCartDataBO.ItemId = Convert.ToInt32(collection["hdId"]);
+            int ItemExist = isExist(objCartDataBO.ItemId);
+                if (objCartDataBO.ItemId == ItemExist)
+                {
+                    List<CartDataBO> lst = (List<CartDataBO>)Session["Cart"];
+                    foreach (var item in lst)
+                    {
+                        CartDataBO obj = new CartDataBO();
+                        objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
+                        item.Quantity = objCartDataBO.Quantity;
+                        item.Total = item.SalePrice * item.Quantity;
+                        string ss = Convert.ToString(Session["Cart"]);
+                    }
+                }
+            return RedirectToAction("Cart", "Product");
+        }
+        
+
     }
 }
