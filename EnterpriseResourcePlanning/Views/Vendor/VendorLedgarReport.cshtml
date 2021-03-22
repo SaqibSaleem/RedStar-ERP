@@ -13,7 +13,8 @@
     double OpeningBalance = 0;
     var CustomerType = "";
     var CustomerCode = "";
-
+    int YearNo = 0;
+    int MonthNo = 0;
 
     var Counter = 1;
     foreach (var item in Model)
@@ -39,9 +40,15 @@
         {
 
             OpeningBalance = Convert.ToDouble(itemList.OpeningBalance);
+            YearNo = itemList.YearNo;
+            MonthNo = itemList.MonthNo;
         }
 
     }
+    double dRunningTotal = 0;
+    double dNetBalance = 0;
+    dRunningTotal = 0;
+    dNetBalance = OpeningBalance;
 }
 <div class="wrapper">
     <!-- Content Header (Page header) -->
@@ -58,10 +65,12 @@
                 <img width="150" height="35" src="https://supermaxfilters.com/wp-content/uploads/2019/03/Super-Max-Logo.png" />
             </div>
             <div class="col-lg-8 col-md-8 text-center  invoice-col">
-                <h1>CUSTOMER LEDGER</h1>
+                <h1>VENDOR LEDGER</h1>
             </div>
-            <div class="col-lg-8 col-md-8 text-center  invoice-col">
-                <h5>Start Date: </h5><h5>End Date: </h5>
+            <div class="col-lg-12 col-md-12 text-center  invoice-col">
+                <strong>Year No: </strong>&nbsp;@YearNo&nbsp;&nbsp;&nbsp;&nbsp;
+                <strong>Month No: </strong>&nbsp;@MonthNo&nbsp;&nbsp;&nbsp;&nbsp;
+
             </div>
         </div>
         <div class="row">
@@ -77,7 +86,7 @@
                 @MobileNo
             </div>
             <div class="col-lg-4 col-md-4">
-                <strong>Customer</strong>
+                <strong>Vendor Name</strong>
             </div>
             <div class="col-lg-2 col-md-2">
                 @VendorName
@@ -92,7 +101,7 @@
 
             </div>
             <div class="col-lg-4 col-md-4">
-                <strong>Customer Code</strong>
+                <strong>Vendor Code</strong>
             </div>
             <div class="col-lg-2 col-md-2">
                 @CustomerCode
@@ -150,41 +159,46 @@
                                     </thead>
                                     <tbody class="text-center" id="tbCmsType">
                                         <tr>
-                                            <td>0</td>
+                                            <td></td>
                                             <td></td>
                                             <td>Opening Balance</td>
                                             <td></td>
                                             <td></td>
                                             <td></td>
-                                            <td>@OpeningBalance</td>
+                                            <td class="text-right">@OpeningBalance</tdclass="text-right">
                                         </tr>
                                         @foreach (var item in Model)
                                         {
                                             foreach (var itemList in item.cVendorrLedgerEntries)
                                             {
+                                                dRunningTotal = itemList.DebitAmount - itemList.CreditAmount;
+                                                dNetBalance = dNetBalance + dRunningTotal;
+                                        <tr>
+                                            <td class="text-left">@Counter</td>
+                                            <td class="text-left">@itemList.CustomerInvoiceId</td>
+                                            <td class="text-right">@itemList.Description</td>
 
-                                                <tr>
-                                                    <td class="text-left">@Counter</td>
-                                                    <td class="text-left">@itemList.CustomerInvoiceId</td>
-                                                    <td class="text-right">@itemList.Description</td>
+                                            <td class="text-right">
+                                               
+                                                @Convert.ToDateTime(itemList.BookingDate).ToShortDateString()
+                                            </td>
+                                            <td class="text-right">
+                                               
+                                                @string.Format("{0:N2}", itemList.DebitAmount)
 
-                                                    <td class="text-right">
-                                                        @itemList.BookingDate
+                                            </td>
+                                            <td class="text-right">
+                                                @string.Format("{0:N2}", itemList.CreditAmount)
+                                               
 
-                                                    </td>
-                                                    <td class="text-right">
-                                                        @itemList.DebitAmount
-
-                                                    </td>
-                                                    <td class="text-right">
-                                                        @itemList.CreditAmount
-
-                                                    </td>
-
-
+                                            </td>
+                                            <td class="text-right">
+                                                @string.Format("{0:N2}", dNetBalance)
+                                            </td>
 
 
-                                                </tr>
+
+                                        </tr>
                                                 //dGroudTotal = dGroudTotal + Convert.ToDouble(itemList.SalePrice);
                                                 //dQty = dQty + Convert.ToDouble(itemList.Quantity);
                                                 //dNetTotal = dNetTotal + Convert.ToDouble(itemList.NetAmount);
@@ -216,7 +230,10 @@
                                                 <strong>@*@string.Format("{0:N2}", dNetTotal)*@</strong>
 
                                             </td>
+                                            <td class="text-right">
+                                                <strong>@string.Format("{0:N2}", dNetBalance)</strong>
 
+                                            </td>
                                         </tr>
 
                                     </tbody>
