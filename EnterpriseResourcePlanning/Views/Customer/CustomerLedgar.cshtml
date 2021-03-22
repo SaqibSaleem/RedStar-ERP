@@ -1,0 +1,134 @@
+﻿@model IEnumerable<InventoryBO.CustomerPaymentLookUpBO>
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Customer Ledgar</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                        <li class="breadcrumb-item active">Customer Ledger</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["AddRight"] as String == "True")
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Customer Ledger</h3>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Edit Customer Payment</h3>
+                                </div>
+                            }
+                            <!-- /.card-header -->
+                            <!-- form start -->
+                            <form class="form-horizontal" method="post" id="typeform">
+                                <div class="card-body">
+                                    <div class="form-group row">
+
+                                        <div class="col-sm-10">
+                                            <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                       
+                                        <div class="col-md-6">
+
+                                            <div class="form-group">
+                                                <label>Customer</label>
+                                                <select id="CustomerId" name="CustomerId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="" selected="selected">Select Customer</option>
+
+                                                    @foreach (var item in Model)
+                                                    {
+                                                        foreach (var itemlist in item.cCustomer)
+                                                        {
+                                                            <option value="@itemlist.Id">@itemlist.CustomerName</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="CustomerName" id="CustomerName" />
+                                            </div>
+                                        </div>
+
+                                    </div>
+                               
+
+                              
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Start Date</label>
+                                                <input type="date" class="form-control" id="StartDate" name="StartDate" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>End Date</label>
+                                                <input type="date" class="form-control" id="EndDate" name="EndDate" />
+                                            </div>
+                                        </div>
+                                    </div>
+                               
+
+                                </div>
+                                <!-- /.card-body -->
+                                <div class="card-footer">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    }
+                                    <button type="button" class="btn btn-default float-right">Cancel</button>
+                                </div>
+                                <!-- /.card-footer -->
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+       
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+
+@{
+    Html.RenderPartial("footer");
+}
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+
+    .error {
+        color: red;
+    }
+</style>

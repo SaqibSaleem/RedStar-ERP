@@ -77,6 +77,8 @@ namespace InventoryBL
                 parameter.Add("@RptStatus", 1);
                 parameter.Add("@BookingDate", pObjCustomerInvoiceMaster.BookingDate);
                 parameter.Add("@NetAmount", pObjCustomerInvoiceMaster.NetAmount);
+                
+                
                 parameter.Add("@CustomerId", pObjCustomerInvoiceMaster.CustomerId);
                 //DataTable dt=       co( "usp_hr_load_Zone");
 
