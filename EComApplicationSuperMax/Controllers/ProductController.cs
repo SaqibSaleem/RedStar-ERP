@@ -339,20 +339,31 @@ namespace EComApplicationSuperMax.Controllers
         public ActionResult UpdateCart(FormCollection collection)
         {
             CartDataBO objCartDataBO = new CartDataBO();
-            objCartDataBO.ItemId = Convert.ToInt32(collection["hdId"]);
-            int ItemExist = isExist(objCartDataBO.ItemId);
-                if (objCartDataBO.ItemId == ItemExist)
+            //objCartDataBO.ItemId = Convert.ToInt32(collection["hdId"]);
+            string[] arrItemId = collection["hdId[]"].Split(',');
+            string[] arrItemQty = collection["quantity[]"].Split(',');
+            if (arrItemId.Length > 0)
+            {
+                for (int i = 0; i < arrItemId.Length; i++)
                 {
-                    List<CartDataBO> lst = (List<CartDataBO>)Session["Cart"];
-                    foreach (var item in lst)
+                    objCartDataBO.ItemId =Convert.ToInt32( arrItemId[i]);
+                    objCartDataBO.Quantity = Convert.ToInt32(arrItemQty[i]);
+                    int ItemExist = isExist(objCartDataBO.ItemId);
+
+                    if (objCartDataBO.ItemId == ItemExist)
                     {
-                        CartDataBO obj = new CartDataBO();
-                        objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
-                        item.Quantity = objCartDataBO.Quantity;
-                        item.Total = item.SalePrice * item.Quantity;
-                        string ss = Convert.ToString(Session["Cart"]);
+                        List<CartDataBO> lst = (List<CartDataBO>)Session["Cart"];
+                        foreach (var item in lst)
+                        {
+                            CartDataBO obj = new CartDataBO();
+                        //    objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
+                            item.Quantity = objCartDataBO.Quantity;
+                            item.Total = item.SalePrice * item.Quantity;
+                            string ss = Convert.ToString(Session["Cart"]);
+                        }
                     }
                 }
+            }
             return RedirectToAction("Cart", "Product");
         }
         
