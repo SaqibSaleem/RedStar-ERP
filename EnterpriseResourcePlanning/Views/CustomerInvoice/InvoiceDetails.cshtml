@@ -12,15 +12,16 @@
     var DiscountPerFlat = 0;
     var DiscountValue = 0;
     var GatePassNo = "";
-    
-    var Counter = 1;
+    int CustomerId = 0;
+    int Counter = 1;
     foreach (var item in Model)
     {
         foreach (var itemList in item.cCustomerInvoiceMaster)
         {
+            CustomerId = itemList.CustomerId;
             CustomerName = itemList.CustomerName;
             SaleOrderNo = itemList.SaleOrderNo;
-           
+
             GrossAmount =Convert.ToInt32(itemList.GrossAmount);
             SaleTax = Convert.ToInt32(itemList.SaleTax);
             TaxRate = Convert.ToInt32(itemList.TaxRate);
@@ -46,7 +47,7 @@
 
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>Employee Management</h1>
+                    <h1>Customer Invoice</h1>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
@@ -90,6 +91,7 @@
                                             <label>Customer Name</label>
                                             <input type="text" readonly value="@CustomerName" class="form-control">
                                             <input type="hidden" value="@Id" name="Id" id="Id" />
+                                            <input type="hidden" value="@CustomerId" name="CustomerId" id="CustomerId" />
                                         </div>
 
                                     </div>
@@ -145,7 +147,7 @@
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Net Amount</label>
-                                            <input type="number" readonly class="form-control" value="@NetAmount">
+                                            <input type="number" readonly class="form-control" name="txtNetAmount" value="@NetAmount">
                                         </div>
 
                                     </div>
@@ -193,15 +195,24 @@
                                         </div>
 
                                     </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Booking Date</label>
+                                            <input type="date" name="dteBookingDate" class="form-control">
+                                        </div>
+
+                                    </div>
                                     <!-- /.col -->
-                                    
+
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Status</label>
                                             <select class="form-control" id="Status" name="Status">
                                                 <option selected value="">Select Status</option>
+                                              
                                                 <option value="2">Finalize</option>
                                                 <option value="-1">Cancel</option>
+                                                <option value="1">Pendig</option>
                                             </select>
                                         </div>
 
@@ -236,8 +247,9 @@
                                                             <td>@itemList.SalePrice</td>
                                                             <td>@itemList.Quantity</td>
                                                         </tr>
+                                                                Counter = Counter + 1;
                                                             }
-                                                            Counter++;
+
                                                         }
 
                                                     </tbody>
