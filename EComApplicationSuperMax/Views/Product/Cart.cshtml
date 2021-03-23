@@ -27,11 +27,12 @@
             </div>
         </div>
     </section>
-    <section class="section pt-0">
-        <div class="container container-lg-custom">
-            <div class="row mb-5">
-                <div class="col">
-                    <form class="shop-cart" method="post" action="~/Product/UpdateCart" id="cartform">
+    <form class="shop-cart" id="CartUpdate" method="post" action="~/product/UpdateCart">
+        <section class="section pt-0">
+            <div class="container container-lg-custom">
+                <div class="row mb-5">
+                    <div class="col">
+
                         <input type="hidden" id="q" name="q" />
                         <div class="table-responsive">
                             <table class="shop-cart-table w-100">
@@ -50,100 +51,84 @@
                                 <tbody id="tbCmsType">
                                     @foreach (var item in Model)
                                     {
-                                    <tr class="cart-item">
-                                        <td class="product-price">@Counter<input type="hidden" value="@item.ItemId" id="hdId" name="hdId[]" /></td>
-                                        <td class="product-name">@item.Name</td>
-                                        <td class="product-price">@item.SalePrice</td>
-                                               
-                                        <td class="quantity">
-                                            <input type="button" value="-" class="minus">
-                                            <input type="number" step="1" min="1" name="quantity" id="quantity" value="@item.Quantity" title="Qty" class="qty" size="1">
-                                            <input type="button" value="+" class="plus">
-                                        </td>
-                                        <td class="product-subtotal">@item.Total</td>
-                                        <td><a href="~/Product/Remove/@item.ItemId"><i class="fas fa-times" aria-label="Remove"></i></a>
-                                        
-                                        </td>
-                                        <td>
-                                            <button type="submit" class="btn btn-dark btn-outline btn-rounded font-weight-bold btn-h-3 btn-v-3" >UPDATE CART</button>
-                                        </td>
-                                    </tr>
-                                    Counter++;
+                                        <tr class="cart-item">
+                                            <td class="product-price">@Counter<input type="hidden" value="@item.ItemId" id="hdId" name="hdId[]" /></td>
+                                            <td class="product-name">@item.Name</td>
+                                            <td class="product-price">@item.SalePrice</td>
+
+                                            <td class="quantity">
+                                                <input type="button" value="-" class="minus">
+                                                <input type="number" step="1" min="1" name="quantity[]" id="quantity" value="@item.Quantity" title="Qty" class="qty" size="1">
+                                                <input type="button" value="+" class="plus">
+                                            </td>
+                                            <td class="product-subtotal">@item.Total</td>
+                                            <td>
+                                                <a href="~/Product/Remove/@item.ItemId"><i class="fas fa-times" aria-label="Remove"></i></a>
+
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-dark btn-outline btn-rounded font-weight-bold btn-h-3 btn-v-3" type="submit">UPDATE CART</button>
+                                            </td>
+                                        </tr>Counter++;
                                     }
                                 </tbody>
                             </table>
                         </div>
-                    </form>
+
+                    </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 mb-5 mb-md-0">
-                    <h2 class="font-weight-bold text-4 mb-3">Calculate Shipping</h2>
-                    <form class="shipping-calculator" action="#" method="post">
-                        <div class="form-row">
-                            <div class="form-group col">
-                                <div class="custom-select-1">
-                                    <select class="form-control bg-light-5 text-color-dark border-0" aria-label="Choose a country" required>
-                                        <option value="">Choose a option...</option>
-                                        <option value="AX">Åland Islands</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-row mb-3">
-                            <div class="form-group col-md-6">
-                                <input type="text" value="" class="form-control bg-light-5 border-0" placeholder="State / Country" required>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <input type="text" value="" class="form-control bg-light-5 border-0" placeholder="PostCode / ZIP" required>
-                            </div>
-                        </div>
+                <div class="row">
+                    <div class="col-md-6 mb-5 mb-md-0">
+
+
+
                         <div class="form-row">
                             <div class="col">
-                                <button class="btn btn-dark btn-outline btn-rounded font-weight-bold btn-h-3 btn-v-3" type="submit">UPDATE CART</button>
+                                <button value="Update" class="btn btn-dark btn-outline btn-rounded font-weight-bold btn-h-3 btn-v-3" type="submit">UPDATE CART</button>
                             </div>
                             <div class="col">
                                 <a class="btn btn-dark btn-outline btn-rounded font-weight-bold btn-h-3 btn-v-3" href="~/Product/Order">CHECKOUT</a>
                             </div>
                         </div>
-                    </form>
-                </div>
-                <div class="col-md-6">
-                    <h2 class="font-weight-bold text-4 mb-3">Cart Totals</h2>
-                    <div class="table-responsive">
-                        <table class="cart-totals w-100">
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        <span class="cart-total-label">Cart Subtotal</span>
-                                    </td>
-                                    <td>
-                                        <span id="" class="cart-total-value">Rs. @SubTotal</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <span class="cart-total-label">Shipping</span>
-                                    </td>
-                                    <td>
-                                        <span class="cart-total-value">Free Delivery</span>
-                                    </td>
-                                </tr>
-                                <tr class="border-bottom-0">
-                                    <td>
-                                        <span class="cart-total-label">Total</span>
-                                    </td>
-                                    <td>
-                                        <span id="GTotal" class="cart-total-value text-color-primary text-4">Rs. @SubTotal</span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+
+                    </div>
+                    <div class="col-md-6">
+                        <h2 class="font-weight-bold text-4 mb-3">Cart Totals</h2>
+                        <div class="table-responsive">
+                            <table class="cart-totals w-100">
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <span class="cart-total-label">Cart Subtotal</span>
+                                        </td>
+                                        <td>
+                                            <span id="" class="cart-total-value">Rs. @SubTotal</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span class="cart-total-label">Shipping</span>
+                                        </td>
+                                        <td>
+                                            <span class="cart-total-value">Free Delivery</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-bottom-0">
+                                        <td>
+                                            <span class="cart-total-label">Total</span>
+                                        </td>
+                                        <td>
+                                            <span id="GTotal" class="cart-total-value text-color-primary text-4">Rs. @SubTotal</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </form>
     <section class="section bg-dark-4 py-5">
         <div class="container container-lg-custom">
             <div class="row align-items-center">
@@ -174,3 +159,91 @@
     </section>
 </div>
 @{ Html.RenderPartial("footer"); }
+<script>
+    $("#quantity").change(function () {
+        alert("asdsa");
+        var id = $('#hdId').html(html);
+        var qty = $('#Quantity').html(html);
+        $.ajax({
+            type: "GET",
+            url: '/Product/UpdateCart/' + id,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    alert();     
+                });
+               
+            }
+        });
+    })
+    function DeleteRecord(Id) {
+        $.ajax({
+            type: "GET",
+            url: '/Product/DeleteCart/' + Id,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    var UTotal = 1;
+                    html += '<tr>';
+                    html += '<td>' + item.Name + '</td>';
+                    html += '<td>' + item.SalePrice + '</td>';
+                    html += '<td>' + item.Quantity + '</td>';
+                    UTotal = item.SalePrice * item.Quantity;
+                    html += '<td>' + UTotal + '</td>';
+                    html += '<td class="product-remove"><a href="#" onclick=DeleteRecord(' + item.Id + ')><i class="fas fa-times" aria-label="Remove"></i></a></td>';
+                    GrandTotal = GrandTotal + UTotal;
+                    html += '</tr>';
+                });
+                $("#GTotal").html("Rs." + GrandTotal);
+                $('#tbCmsType').html(html);
+            }
+        });
+
+        location.reload();
+    }
+       @* var GrandTotal = 0;
+        $(document).ready(function () {
+
+            LoadData();
+            $body = $("body");
+            $(document).on({
+                ajaxStart: function () { $body.addClass("loading"); },
+                ajaxStop: function () { $body.removeClass("loading"); }
+            });
+
+        });
+        function LoadData() {
+
+                $.ajax({
+                    type: "GET",
+                    url: '/Product/GetCartValues',
+                    data: $(this).serialize(),
+                    success: function (response) {
+                        var html = '';
+                        var Counter = 0;
+                        $.each(response, function (key, item) {
+                            var UTotal = 1;
+                            html += '<tr>';
+                            html += '<td>' + item.Name + '</td>';
+                            html += '<td>' + item.SalePrice + '</td>';
+                            html += '<td>' + item.Quantity + '</td>';
+                            UTotal = item.SalePrice * item.Quantity;
+                            html += '<td>' + UTotal + '</td>';
+                            html += '<td class="product-remove"><a href="#" onclick=DeleteRecord(' + item.Id + ')><i class="fas fa-times" aria-label="Remove"></i></a></td>';
+                            GrandTotal = GrandTotal + UTotal;
+                            Counter++;
+                            sessionStorage.setItem("ItemNo", Counter);
+                            sessionStorage.setItem("TotalAmount", GrandTotal);
+                            html += '</tr>';
+                        });
+                        $("#GTotal").html("Rs." + GrandTotal);
+                        $('#tbCmsType').html(html);
+
+
+                    }
+                });
+        }*@
+        
+</script>

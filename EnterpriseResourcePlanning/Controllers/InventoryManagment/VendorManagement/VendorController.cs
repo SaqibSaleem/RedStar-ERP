@@ -201,8 +201,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
 
             VendorrLedgerEntries objVendorrLedgerEntries = new VendorrLedgerEntries();
             objVendorrLedgerEntries.VendorId = Convert.ToInt32(collection["VendorId"]);
-            objVendorrLedgerEntries.MonthNo = Convert.ToInt32(collection["MonthNo"]);
-            objVendorrLedgerEntries.YearNo = Convert.ToInt32(collection["YearNo"]);
+            objVendorrLedgerEntries.MonthNo = Convert.ToInt32(collection["cmbMonth"]);
+            objVendorrLedgerEntries.YearNo = Convert.ToInt32(collection["cmbYear"]);
             VendorPaymentBL objVendorPaymentBL = new VendorPaymentBL();
             return View(objVendorPaymentBL.GetVendorLedger(objVendorrLedgerEntries));
         }

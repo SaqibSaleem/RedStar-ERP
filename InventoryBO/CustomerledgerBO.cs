@@ -14,6 +14,8 @@ namespace InventoryBO
     public class LedgerCustomer
     {
         public double OpeningBalance { get; set; }
+        public int MonthNo { get; set; }
+        public int YearNo { get; set; }
     }
     public class CustomerLedgerEntries
     {
