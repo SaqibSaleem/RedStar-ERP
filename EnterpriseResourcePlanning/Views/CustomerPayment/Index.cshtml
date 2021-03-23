@@ -89,40 +89,11 @@
 
                                     </div>
                                     <div class="row">
-
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label>Bank</label>
-                                                <select id="BankId" name="BankId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                    <option value="" selected="selected">Select Bank</option>
-
-                                                    @foreach (var item in Model)
-                                                    {
-                                                        foreach (var itemlist in item.cBank)
-                                                        {
-                                                            <option value="@itemlist.Id">@itemlist.BankName</option>
-                                                        }
-                                                    }
-
-                                                </select>
-                                                <input type="hidden" name="BankName" id="BankName" />
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label>Bank Branch</label>
-                                                <input class="form-control" id="BankBranch" name="BankBranch" />
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="row">
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label>Payment Type</label>
                                                 <select id="PaymentTypeId" name="PaymentTypeId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                    <option value="-1">Select Type</option>
+                                                    <option value="">Select Type</option>
 
                                                     @foreach (var item in Model)
                                                     {
@@ -137,8 +108,37 @@
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
+                                                <label>Bank</label>
+                                                <select id="BankId" disabled name="BankId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="" selected="selected">Select Bank</option>
+
+                                                    @foreach (var item in Model)
+                                                    {
+                                                        foreach (var itemlist in item.cBank)
+                                                        {
+                                                            <option value="@itemlist.Id">@itemlist.Name</option>
+                                                        }
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="BankName" id="BankName" />
+                                            </div>
+                                        </div>
+                                       
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Bank Branch</label>
+                                                <input class="form-control" readonly id="BankBranch" name="BankBranch" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
                                                 <label>Cheque NO</label>
-                                                <input class="form-control" id="ChkNo" name="ChkNo" />
+                                                <input readonly class="form-control" id="ChkNo" name="ChkNo" />
                                             </div>
                                         </div>
                                     </div>
@@ -146,13 +146,13 @@
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label>Cheque Date</label>
-                                                <input type="date" class="form-control" id="ChkDate" name="ChkDate" />
+                                                <input type="date" readonly class="form-control" id="ChkDate" name="ChkDate" />
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label>Cheque Cash Date</label>
-                                                <input type="date" class="form-control" id="ChkCashDate" name="ChkCashDate" />
+                                                <input type="date" readonly class="form-control" id="ChkCashDate" name="ChkCashDate" />
                                             </div>
                                         </div>
                                     </div>
@@ -572,6 +572,24 @@
         $("#VendorId option[value='-1']").attr("selected", "selected");
         $("#hdHeading").text("Save Customer Payment");
     }
-
+    $("#PaymentTypeId").change(function () {
+        var valueof = $("#PaymentTypeId").val();
+        if (valueof == 6) {
+            $("#BankId").prop("disabled", false);
+            $("#BankBranch").prop("readonly", false);
+            $("#ChkNo").prop("readonly", false);
+            $("#ChkDate").prop("readonly", false);
+            $("#ChkCashDate").prop("readonly", false);
+        }
+        else
+        {
+            $("#BankId").prop("disabled", true);
+            $("#BankBranch").prop("readonly", true);
+            $("#ChkNo").prop("readonly", true);
+            $("#ChkDate").prop("readonly", true);
+            $("#ChkCashDate").prop("readonly", true);
+        }
+        
+    });
 
 </script>

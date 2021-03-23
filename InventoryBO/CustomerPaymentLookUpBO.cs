@@ -30,6 +30,6 @@ namespace InventoryBO
     public class Bank
     {
         public int Id { get; set; }
-        public string BankName { get; set; }
+        public string Name { get; set; }
     }
 }
