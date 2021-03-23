@@ -14,6 +14,10 @@
     var GatePassNo = "";
     int CustomerId = 0;
     int Counter = 1;
+    double dGroudTotal = 0;
+    double dDiscount = 0;
+    double dNetTotal = 0;
+    double dQty = 0;
     foreach (var item in Model)
     {
         foreach (var itemList in item.cCustomerInvoiceMaster)
@@ -32,7 +36,7 @@
             DiscountPerFlat = Convert.ToInt32(itemList.DiscountPerFlat);
             DiscountValue = Convert.ToInt32(itemList.DiscountValue);
             GatePassNo =itemList.GatePassNo;
-            
+
             Id = itemList.Id;
 
         }
@@ -233,7 +237,8 @@
                                                             <th>Item Name</th>
                                                             <th>Sale Price</th>
                                                             <th>Quantity</th>
-                                                            
+                                                            <th>Total</th>
+
                                                         </tr>
                                                     </thead>
                                                     <tbody id="tbCmsType">
@@ -241,16 +246,43 @@
                                                         {
                                                             foreach (var itemList in item.cCustomerInvoiceMasterDetail)
                                                             {
-                                                        <tr>
-                                                            <td>@Counter</td>
-                                                            <td>@itemList.ItemName</td>
-                                                            <td>@itemList.SalePrice</td>
-                                                            <td>@itemList.Quantity</td>
-                                                        </tr>
+                                                                dNetTotal = Convert.ToDouble(itemList.Quantity) * Convert.ToDouble(itemList.SalePrice);
+                                                                <tr>
+                                                                    <td>@Counter</td>
+                                                                    <td>@itemList.ItemName</td>
+                                                                    <td>@itemList.SalePrice</td>
+                                                                    <td>@itemList.Quantity</td>
+                                                                    <td>@dNetTotal</td>
+                                                                    
+                                                                </tr>
                                                                 Counter = Counter + 1;
+
+                                                                dQty = dQty + Convert.ToDouble(itemList.Quantity);
+                                                                dGroudTotal = dGroudTotal + Convert.ToDouble(itemList.SalePrice);
                                                             }
 
                                                         }
+                                                        <tr>
+                                                            <td class="text-left" colspan="2">
+
+                                                                <strong>Grand Total</strong>
+                                                            </td>
+
+                                                            <td class="text-left">
+                                                                <strong>@string.Format("{0:N2}", dGroudTotal)</strong>
+
+
+                                                            </td>
+                                                            <td class="text-left">
+                                                                <strong>@string.Format("{0:N2}", dQty)</strong>
+                                                            </td>
+                                                            
+                                                            <td class="text-left">
+                                                                <strong>@string.Format("{0:N2}", dNetTotal)</strong>
+
+                                                            </td>
+
+                                                        </tr>
 
                                                     </tbody>
                                                 </table>
