@@ -393,6 +393,7 @@
         $('#AccountManagerId').val("");
         $("#chkStatus").prop("checked", true);
         $('#btnSaveUpdate').text('Save');
+        $("#hdHeading").text("Bank");
     }
 
     function DeleteRecord(Id) {
@@ -418,7 +419,7 @@
     }
     function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
+            $("#hdHeading").text("Edit Bank");
 
             $.ajax({
                 type: "GET",
