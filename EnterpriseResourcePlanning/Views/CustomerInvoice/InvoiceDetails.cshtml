@@ -235,9 +235,9 @@
                                                         <tr>
                                                             <th>Sr #</th>
                                                             <th>Item Name</th>
-                                                            <th>Sale Price</th>
-                                                            <th>Quantity</th>
-                                                            <th>Total</th>
+                                                            <th class="text-right">Sale Price</th>
+                                                            <th class="text-right">Quantity</th>
+                                                            <th class="text-right">Total</th>
 
                                                         </tr>
                                                     </thead>
@@ -250,9 +250,9 @@
                                                                 <tr>
                                                                     <td>@Counter</td>
                                                                     <td>@itemList.ItemName</td>
-                                                                    <td>@itemList.SalePrice</td>
-                                                                    <td>@itemList.Quantity</td>
-                                                                    <td>@dNetTotal</td>
+                                                                    <td class="text-right">@string.Format("{0:N2}", itemList.SalePrice)</td>
+                                                                    <td class="text-right">@string.Format("{0:N2}", itemList.Quantity)</td>
+                                                                    <td class="text-right">@string.Format("{0:N2}", dNetTotal)</td>
                                                                     
                                                                 </tr>
                                                                 Counter = Counter + 1;
@@ -268,16 +268,16 @@
                                                                 <strong>Grand Total</strong>
                                                             </td>
 
-                                                            <td class="text-left">
+                                                            <td class="text-right">
                                                                 <strong>@string.Format("{0:N2}", dGroudTotal)</strong>
 
 
                                                             </td>
-                                                            <td class="text-left">
+                                                            <td class="text-right">
                                                                 <strong>@string.Format("{0:N2}", dQty)</strong>
                                                             </td>
                                                             
-                                                            <td class="text-left">
+                                                            <td class="text-right">
                                                                 <strong>@string.Format("{0:N2}", dNetTotal)</strong>
 
                                                             </td>

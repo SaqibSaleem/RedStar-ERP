@@ -234,6 +234,7 @@
     <Compile Include="Controllers\InventoryManagment\GatePassManagement\GatePassController.cs" />
     <Compile Include="Controllers\InventoryManagment\GatePassManagement\InvVehicleController.cs" />
     <Compile Include="Controllers\InventoryManagment\GRNOrderManagement\GRNOrderController.cs" />
+    <Compile Include="Controllers\InventoryManagment\InvBankManagement\InvBankController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemManagement\InvItemPicturesController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemPictureController.cs" />
@@ -585,6 +586,7 @@
     <Content Include="Views\Vendor\VendorLedgar.cshtml" />
     <Content Include="Views\Vendor\VendorLedgarReport.cshtml" />
     <Content Include="Views\Customer\CustomerLedgarReport.cshtml" />
+    <Content Include="Views\InvBank\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
