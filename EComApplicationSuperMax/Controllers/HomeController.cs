@@ -35,7 +35,7 @@ namespace EComApplicationSuperMax.Controllers
                     Session["Phone"] = ds.Tables[0].Rows[0]["Phone"].ToString();
                     Session["EmailAddress"] = ds.Tables[0].Rows[0]["EmailAddress"].ToString();
                     Session["Timing"] = ds.Tables[0].Rows[0]["Timing"].ToString();
-
+                    Session["OrderNo"] =ds.Tables[4].Rows[0]["OrderNo"].ToString();
 
                 }
                 
