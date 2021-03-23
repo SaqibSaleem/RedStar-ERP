@@ -156,5 +156,18 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             CustomerPaymentBL CustomerPaymentBL = new CustomerPaymentBL();
             return Json(CustomerPaymentBL.UpdateCustomerPayment(CustomerPaymentBO), JsonRequestBehavior.AllowGet);
         }
+        public ActionResult LoadCustomerPaymentPrint(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            CustomerPaymentBO objCustomerPaymentBO = new CustomerPaymentBO();
+            objCustomerPaymentBO.Id = Convert.ToInt32(id);
+
+             CustomerPaymentBL objCustomerPaymentBL = new CustomerPaymentBL();
+
+            return View(objCustomerPaymentBL.LoadCustomerPaymentPrint(objCustomerPaymentBO).ToList());
+        }
     }
 }

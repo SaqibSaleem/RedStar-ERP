@@ -182,6 +182,7 @@ namespace InventoryBL
                 ObjMaster.cCustomer = objDetails.Read<Customer>().ToList();
                 ObjMaster.cPaymentType = objDetails.Read<PaymentType>().ToList();
                 ObjMaster.cBank = objDetails.Read<Bank>().ToList();
+                ObjMaster.cCustomerPaymentComputerNo = objDetails.Read<CustomerPaymentComputerNo>().ToList();
                 List<CustomerPaymentLookUpBO> CustomerObj = new List<CustomerPaymentLookUpBO>();
                 CustomerObj.Add(ObjMaster);
                 con.Close();
@@ -220,6 +221,30 @@ namespace InventoryBL
                 con.Close();
                 throw;
             }
+        }
+        public List<CustomerPaymentPrintBO> LoadCustomerPaymentPrint(CustomerPaymentBO pObjCustomerPaymentBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", pObjCustomerPaymentBO.Id);
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<CustomerPaymentPrintBO> CustomerPaymentList = con.Query<CustomerPaymentPrintBO>("usp_inv_customer_payment_load_print_By_Id", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return CustomerPaymentList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+           
         }
     }
 }

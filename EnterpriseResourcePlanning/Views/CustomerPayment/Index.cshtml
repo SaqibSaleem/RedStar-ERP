@@ -1,4 +1,14 @@
 ﻿@model IEnumerable<InventoryBO.CustomerPaymentLookUpBO>
+    @{ 
+        var CompNo = 0;
+        foreach (var item in Model)
+        {
+            foreach (var itemList in item.cCustomerPaymentComputerNo)
+            {
+                CompNo = itemList.ComputerNo;
+            }
+        }
+    }
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -44,7 +54,7 @@
                             <form class="form-horizontal" method="post" id="typeform">
                                 <div class="card-body">
                                     <div class="form-group row">
-
+                                        <label>Computer No: &nbsp;</label><span>@CompNo</span>
                                         <div class="col-sm-10">
                                             <input type="hidden" class="form-control" id="hdId" name="hdId">
                                         </div>
@@ -287,13 +297,7 @@
                         html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
                                 </text>
                         }
-                        @if (Session["DeleteRight"] as String == "True")
-                         {
-                              <text>
-                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                </text>
-                        }
-                        html += ' <a href="DailyExpense/PrintDailyExpense/' + item.Id + '">Print</a>';
+                        html += ' <a href="CustomerPayment/LoadCustomerPaymentPrint/' + item.Id + '">Print</a>';
                         html += '</td>';
                             Counter++;
                         });
@@ -358,12 +362,36 @@
                 Amount: {
                     required: true
                 },
+                PaymentDate: {
+                    required: true
+                },
+                PaymentTypeId: {
+                    required: true
+                },
+                CustomerInvoiceId: {
+                    required: true
+                },
+                CustomerId: {
+                    required: true
+                },
 
 
             },
             messages: {
                 Amount: {
                     required: "Please fill this field",
+                },
+                PaymentDate: {
+                    required: "Please fill this field",
+                },
+                PaymentTypeId: {
+                    required: "Please Select Option",
+                },
+                CustomerInvoiceId: {
+                    required: "Please Select Option",
+                },
+                CustomerId: {
+                    required: "Please Select Option",
                 },
             },
 
@@ -392,17 +420,12 @@
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
-                                            </text>
-                                    }
-                            @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
+                         {
+                              <text>
+                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                </text>
+                        }
+                        html += ' <a href="CustomerPayment/LoadCustomerPaymentPrint/' + item.Id + '">Print</a>';
                             html += '</td>';
                             Counter++;
                         });
@@ -449,18 +472,13 @@
                             html += '<td>' + item.Amount + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>';
-                                   @if (Session["EditRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
-                                            </text>
-                                    }
-                            @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
+                                  @if (Session["EditRight"] as String == "True")
+                         {
+                              <text>
+                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                </text>
+                        }
+                        html += ' <a href="CustomerPayment/LoadCustomerPaymentPrint/' + item.Id + '">Print</a>';
                             html += '</td>';
                             Counter++;
                         });
@@ -574,7 +592,7 @@
     }
     $("#PaymentTypeId").change(function () {
         var valueof = $("#PaymentTypeId").val();
-        if (valueof == 6) {
+        if (valueof == 6 || valueof == 4 || valueof == 5) {
             $("#BankId").prop("disabled", false);
             $("#BankBranch").prop("readonly", false);
             $("#ChkNo").prop("readonly", false);
@@ -589,7 +607,7 @@
             $("#ChkDate").prop("readonly", true);
             $("#ChkCashDate").prop("readonly", true);
         }
-        
+
     });
 
 </script>
