@@ -1,9 +1,4 @@
-﻿@if (ViewData["Customer"] != null)
-{
-    System.Data.DataSet dsCustomerLookup = ViewData["Customer"] as System.Data.DataSet;
-    System.Data.DataTable dtCustomerType = dsCustomerLookup.Tables[0];
-    System.Data.DataTable dtKeyManager = dsCustomerLookup.Tables[1];
-    System.Data.DataTable dtCategory = dsCustomerLookup.Tables[2];
+﻿
    
     
     <div class="content-wrapper">
@@ -37,253 +32,17 @@
                                 @if (Session["AddRight"] as String == "True")
                                 {
                                     <div class="card-header">
-                                        <h3 class="card-title" id="hdHeading">Add New Customer</h3>
+                                        <a href="~/Customer/AddCustomer">
+                                            <h3 class="card-title" id="hdHeading">Add New Customer</h3>
+                                        </a>
                                     </div>
                                 }
-                                else
-                                {
-                                    <div class="card-header">
-                                        <h3 class="card-title" id="hdHeading">Edit Customer</h3>
-                                    </div>
-                                }
+                                
                                 <!-- /.card-header -->
                                 <!-- form start -->
-                                <form class="form-horizontal" method="post" id="typeform" action="~/Customer/SaveCustomer">
-                                    <div class="card-body">
-                                        <div class="form-group row">
+                                <!-- /.card-body -->
+                                <!-- /.card-footer -->
 
-                                            <div class="col-sm-10">
-                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Customer Type</label>
-                                            <div class="col-sm-10">
-                                                <select class="form-control" name="CustomerTypeId" id="CustomerTypeId">
-                                                    <option value="">Select Customer Type</option>
-                                                    @if (dtCustomerType.Rows.Count > 0)
-                                                    {
-                                                        foreach (System.Data.DataRow dr in dtCustomerType.Rows)
-                                                        {
-                                                            <option value="@dr["Id"].ToString()">@dr["CustomerTypeName"].ToString()</option>
-                                                        }
-                                                    }
-                                                </select>
-                                                <input type="hidden" name="CustomerTypeName" id="CustomerTypeName" />
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Account Manager</label>
-                                            <div class="col-sm-10">
-                                                <select class="form-control" name="KeyAccountManagerId" id="KeyAccountManagerId">
-                                                    <option value="">Select Manager</option>
-                                                    @if (dtCustomerType.Rows.Count > 0)
-                                                    {
-                                                        foreach (System.Data.DataRow dr in dtKeyManager.Rows)
-                                                        {
-                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
-                                                        }
-                                                    }
-                                                </select>
-                                                <input type="hidden" name="KeyAccountManagerName" id="KeyAccountManagerName" />
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Customer Code</label>
-                                            <div class="col-sm-10">
-                                                <input type="text" class="form-control" id="CustomerCode" name="CustomerCode" placeholder="Customer Code">
-
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Customer Name</label>
-                                            <div class="col-sm-10">
-                                                <input type="text" class="form-control" id="CustomerName" name="CustomerName" placeholder="Customer Name">
-
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Contact Person</label>
-                                            <div class="col-sm-10">
-                                                <input type="text" class="form-control" id="ContactPerson" name="ContactPerson" placeholder="Contact Person">
-
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Email Address</label>
-                                            <div class="col-sm-10">
-                                                <input type="email" class="form-control" id="EmailAddress" name="EmailAddress" placeholder="Email Address">
-
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Mobile No</label>
-                                            <div class="col-sm-10">
-                                                <input type="number" class="form-control" id="MobileNo" name="MobileNo" placeholder="Mobile Number">
-
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Phone No</label>
-                                            <div class="col-sm-10">
-                                                <input type="number" class="form-control" id="PhoneNo" name="PhoneNo" placeholder="Phone No">
-
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Temporary Address</label>
-                                            <div class="col-sm-10">
-                                                <input type="text" class="form-control" id="TempAddress" name="TempAddress" placeholder="Temporary Address">
-
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Permanent Address</label>
-                                            <div class="col-sm-10">
-                                                <input type="text" class="form-control" id="PermanentAddress" name="PermanentAddress" placeholder="Permanent Address">
-
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-2 col-form-label">Opening Balance</label>
-                                            <div class="col-sm-10">
-                                                <input type="number" class="form-control" id="OpeningBalance" name="OpeningBalance" placeholder="Opening Balance">
-
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
-                                            <div class="col-sm-9">
-                                                <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
-                                            </div>
-                                        </div>
-                                        <div class="form-group row">
-                                            <label for="inputEmail3" class="col-sm-3 col-form-label">Tax Status</label>
-                                            <div class="col-sm-9">
-                                                <input type="checkbox" checked class="form-check-input" id="chkTaxStatus" name="chkTaxStatus">
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    <label>Discount Value (%)</label>
-                                                    <input type="number" class="form-control" id="DiscountValue" name="DiscountValue">
-                                                </div>
-
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    <label>Credit Limit</label>
-                                                    <input type="number" class="form-control" id="CreditLimit" name="CreditLimit">
-                                                </div>
-
-                                            </div>
-                                            <!-- /.col -->
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12">
-                                                <div class="card card-info">
-
-                                                    <div class="card-header">
-                                                        <h3 class="card-title" id="hdHeading">Customer Discount</h3>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-12">
-                                                <div class="card">
-
-                                                    <!-- /.card-header -->
-                                                    <div class="card-body">
-
-                                                        <table id="tblDiscount" class="table table-bordered table-hover">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th>Category<span style="color:red">*</span></th>
-                                                                    <th>Discount Value</th>
-
-                                                                    <th></th>
-
-                                                                </tr>
-
-                                                            </thead>
-                                                            <tbody id="tbDiscount">
-                                                                <tr>
-                                                                    <td>
-                                                                        <select name="CategoryId" id="CategoryId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                                            <option value="">Select Category</option>
-
-                                                                            @if (dtCategory.Rows.Count > 0)
-                                                                            {
-                                                                                foreach (System.Data.DataRow dr in dtCategory.Rows)
-                                                                                {
-                                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
-                                                                                }
-                                                                            }
-                                                                        </select>
-                                                                        <input type="hidden" name="CatName" id="CatName" />
-                                                                    </td>
-                                                                    <td>
-                                                                        <input type="number" name="txtDiscount" id="txtDiscount" class="form-control" />
-                                                                    </td>
-                                                                    <td>
-                                                                        <button type="button" name="btnAdd" id="btnAdd" class="btn btn-primary">Add</button>
-                                                                    </td>
-                                                                </tr>
-
-                                                            </tbody>
-                                                        </table>
-
-                                                    </div>
-                                                    <!-- /.card-body -->
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="row">
-                                            <div class="col-12">
-                                                <div class="card">
-
-                                                    <!-- /.card-header -->
-                                                    <div class="card-body">
-
-                                                        <table id="CategoryDiscountdetail" class="table table-bordered table-hover">
-                                                            <thead>
-                                                                <tr>
-                                                                <tr>
-                                                                    <th>Category Name</th>
-                                                                    <th>Discount Value</th>
-                                                                    
-                                                                    <th></th>
-
-                                                                </tr>
-
-                                                            </thead>
-                                                            <tbody id="tbCategoryDiscountValue"></tbody>
-                                                        </table>
-
-                                                    </div>
-                                                    <!-- /.card-body -->
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- /.card-body -->
-                                    <div class="card-footer">
-                                        @if (Session["AddRight"] as String == "True")
-                                        {
-                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
-                                        }
-                                        else
-                                        {
-                                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
-                                        }
-                                        <button type="button" class="btn btn-default float-right">Cancel</button>
-                                    </div>
-                                    <!-- /.card-footer -->
-                                </form>
                             </div>
                         }
                     </div>
@@ -332,16 +91,12 @@
 
 
 
-}
+
     @{
         Html.RenderPartial("footer");
     }
     <script>
-        var RowId = 0;
-        function RemoveRow(RemoveRowId) {
-            var sRowId = "#tr" + RemoveRowId;
-            $(sRowId).remove();
-        }
+       
     function LoadData() {
 
             $.ajax({
@@ -404,18 +159,6 @@
 
     $(document).ready(function () {
 
-
-        $("#CustomerTypeId").change(function () {
-            $("#CustomerTypeName").val($("#CustomerTypeId option:selected").text());
-        }).change();
-        $("#KeyAccountManagerId").change(function () {
-            $("#KeyAccountManagerName").val($("#KeyAccountManagerId option:selected").text());
-        }).change();
-        $("#CategoryId").change(function () {
-            $("#CatName").val($("#CategoryId option:selected").text());
-        }).change();
-
-
         $body = $("body");
         $(document).on({
             ajaxStart: function () { $body.addClass("loading"); },
@@ -423,193 +166,10 @@
         });
         LoadData();
         
-        $("#btnAdd").click(function () {
-            var CategoryId = $("#CategoryId").val();
-            var CategoryName = $("#CatName").val();
-            var Discount = $("#txtDiscount").val();
-            var Html = '<tr id="tr' + RowId + '">';
-            Html += '<td hidden><input type="hidden" name="txtCategoryId[]" value=' + CategoryId + '></td>';
-            Html += '<td>' + CategoryName + '<input type="hidden" name="txtName[]" id="txtName" value=' + CategoryName + '></td>';
-            Html += '<td>' + Discount + '<input type="hidden" name="txtDiscount[]" value=' + Discount + '></td>';
-            Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button></td>';
-            Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
-
-            Html += "</tr>";
-
-            $("#tbCategoryDiscountValue").append(Html);
-
-            RowId = RowId + 1;
-
-        });
-        $("#typeform").validate({
-            rules: {
-                CustomerName: {
-                    required: true
-                },
-                MobileNo: {
-                    required: true
-                },
-                KeyAccountManagerId: {
-                    required: true
-                },
-                CustomerCode: {
-                    required: true
-                },
-                CustomerTypeId: {
-                    required: true
-                },
-
-            },
-            messages: {
-                CustomerName: {
-                    required: "Please fill this field",
-                },
-                MobileNo: {
-                    required: "Please fill this field",
-                },
-                KeyAccountManagerId: {
-                    required: "Please select option",
-                },
-                CustomerCode: {
-                    required: "Please fill this field",
-                },
-                CustomerTypeId: {
-                    required: "Please select option",
-                },
-
-            },
-
-        });
+       
+       
     });
-    @*$.validator.setDefaults({
-              submitHandler: function (e) {
-            if ($("#btnSaveUpdate").text() == "Save") {
-                $('#example2').dataTable().fnClearTable();
-                $('#example2').dataTable().fnDestroy();
-                $.ajax({
-                    type: "POST",
-                    url: '/Customer/SaveCustomer',
-                    data: $("#typeform").serialize(),
-                    success: function (response) {
-                        var html = '';
-                        var Counter = 1;
-                        $.each(response, function (key, item) {
-                            Clearfields();
-                            html += '<tr>';
-                            html += '<td>' + Counter + '</td>';
-                            html += '<td>' + item.CustomerName + '</td>';
-                            html += '<td>' + item.CustomerTypeName + '</td>';
-                            html += '<td>' + item.MobileNo + '</td>';
-                            html += '<td>' + item.KeyAccountManagerName + '</td>';
-                            html += '<td>' + item.PermanentAddress + '</td>';
-                            html += '<td>' + item.OpeningBalance + '</td>';
-                            html += '<td>' + item.sStatus + '</td>';
-                            html += '<td>';
-
-                                   @if (Session["EditRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
-                                            </text>
-                                    }
-                            @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
-                            html += '</td>';
-                            Counter++;
-                        });
-
-                        $('#tbCmsType').html(html);
-
-                        $('#example2').DataTable({
-                            dom: 'Bfrtip',
-                            buttons: [
-                                'copyHtml5',
-                                'excelHtml5',
-                                'csvHtml5',
-                                'pdfHtml5'
-                            ],
-                            "paging": true,
-                            "lengthChange": true,
-                            "searching": true,
-                            "ordering": true,
-                            "info": true,
-                            "autoWidth": false,
-                            "responsive": true,
-
-                        });
-                    }
-                });
-            }
-            else if ($("#btnSaveUpdate").text() == "Update") {
-                $('#example2').dataTable().fnClearTable();
-                $('#example2').dataTable().fnDestroy();
-                $.ajax({
-                    type: "POST",
-                    url: '/Customer/UpdateCustomer',
-                    data: $("#typeform").serialize(),
-                    success: function (response) {
-                        var html = '';
-                        var Counter = 1;
-                        $.each(response, function (key, item) {
-                            Clearfields();
-                            html += '<tr>';
-                            html += '<td>' + Counter + '</td>';
-                            html += '<td>' + item.CustomerName + '</td>';
-                            html += '<td>' + item.CustomerTypeName + '</td>';
-                            html += '<td>' + item.MobileNo + '</td>';
-                            html += '<td>' + item.KeyAccountManagerName + '</td>';
-                            html += '<td>' + item.PermanentAddress + '</td>';
-                            html += '<td>' + item.OpeningBalance + '</td>';
-                            html += '<td>' + item.sStatus + '</td>';
-                            html += '<td>';
-                                   @if (Session["EditRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
-                                            </text>
-                                    }
-                            @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
-                            html += '</td>';
-                            Counter++;
-                        });
-
-                        $('#tbCmsType').html(html);
-
-                        $('#example2').DataTable({
-                            dom: 'Bfrtip',
-                            buttons: [
-                                'copyHtml5',
-                                'excelHtml5',
-                                'csvHtml5',
-                                'pdfHtml5'
-                            ],
-                            "paging": true,
-                            "lengthChange": true,
-                            "searching": true,
-                            "ordering": true,
-                            "info": true,
-                            "autoWidth": false,
-                            "responsive": true,
-
-                        });
-                    }
-                });
-            }
-
-
-
-        } // submitHandler
-
-    });*@
+  
 
     function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
@@ -679,23 +239,6 @@
 
             }
         }
-    function Clearfields() {
-        $('#CustomerName').val(null);
-        $('#CustomerCode').val(null);
-        $('#ContactPerson').val(null);
-        $('#PhoneNo').val(null);
-        $('#MobileNo').val(null);
-        $('#EmailAddress').val(null);
-        $('#TempAddress').val(null);
-        $('#PermanentAddress').val(null);
-        $('#OpeningBalance').val(null);
-        $("#chkStatus").prop("checked", true);
-        $('#btnSaveUpdate').text('Save');
-        $('#CustomerTypeId').val('');
-        $('#KeyAccountManagerId').val('');
-        $('#DiscountValue').val(null);
-        $('#CreditLimit').val(null);
-    }
-       
+   
 
     </script>

@@ -589,6 +589,7 @@
     <Content Include="Views\InvBank\Index.cshtml" />
     <Content Include="Views\CustomerPayment\LoadCustomerPaymentPrint.cshtml" />
     <Content Include="Views\VendorPayment\LoadVendorPaymentPrint.cshtml" />
+    <Content Include="Views\Customer\AddCustomer.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
