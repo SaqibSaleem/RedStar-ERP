@@ -515,46 +515,47 @@
         $("#ItemName").change(function () {
             var ItemId = $("#ItemName").val();
             var CustomerId = $("#CustomerId").val();    
-            $("#load").addClass("loading");
-            $.ajax({
-                type: "GET",
-                url: '/Item/LoadItemByIdCustomerId/?id=' + ItemId + '&cid=' + CustomerId,
-                contentType: "application/json;charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    $("#load").removeClass("loading");
-                    $.each(response, function (key, item) {
-                        $("#cmbItem").val(item.Id);
-                        $('#cmbItem').select2({
+            if (CustomerId != "") {
+                $("#load").addClass("loading");
+                $.ajax({
+                    type: "GET",
+                    url: '/Item/LoadItemByIdCustomerId/?id=' + ItemId + '&cid=' + CustomerId,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        $("#load").removeClass("loading");
+                        $.each(response, function (key, item) {
+                            $("#cmbItem").val(item.Id);
+                            $('#cmbItem').select2({
 
-                            selectOnClose: true
+                                selectOnClose: true
+                            });
+
+                            $("#BarCodeId").val(item.Id);
+                            $('#BarCodeId').select2({
+                                selectOnClose: true
+                            });
+
+                            $("#hdId").val(item.Id);
+                            $("#Code").val(item.Code);
+                            $("#Name").val(item.Name);
+                            $("#BarCode").val(item.BarCode);
+                            $("#SalePrice").val(item.SalePrice);
+                            $("#TaxValue").val(item.TaxValue);
+                            $("#PurchasePrice").val(item.PurchasePrice);
+                            $("#NetPrice").val(item.NetPrice);
+                            $("#TaxRate").val(item.TaxRate);
+                            $("#MinStockValue").val(item.MinStockValue);
+                            $("#txtprice").val(item.SalePrice);
+
+                            $("#ICode").val(item.Code);
+
+                            $("#BarCodeName").val(item.BarCode);
                         });
-
-                        $("#BarCodeId").val(item.Id);
-                        $('#BarCodeId').select2({
-                            selectOnClose: true
-                        });
-
-                        $("#hdId").val(item.Id);
-                        $("#Code").val(item.Code);
-                        $("#Name").val(item.Name);
-                        $("#BarCode").val(item.BarCode);
-                        $("#SalePrice").val(item.SalePrice);
-                        $("#TaxValue").val(item.TaxValue);
-                        $("#PurchasePrice").val(item.PurchasePrice);
-                        $("#NetPrice").val(item.NetPrice);
-                        $("#TaxRate").val(item.TaxRate);
-                        $("#MinStockValue").val(item.MinStockValue);
-                        $("#txtprice").val(item.SalePrice);
-                      
-                        $("#ICode").val(item.Code);
-                      
-                        $("#BarCodeName").val(item.BarCode);
-                    });
-                    ;
-                }
-            });
-
+                        ;
+                    }
+                });
+            }
             //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
         }).change();
         $("#cmbItem").change(function () {
@@ -774,6 +775,7 @@
         $("#load").addClass("loading");
         var ItemId = $("#cmbItem").val();
         var CustomerId = $("#CustomerId").val();
+        if (CustomerId != "") {
         $.ajax({
             type: "GET",
             url: '/SaleOrder/GetDiscountValue',
@@ -788,7 +790,7 @@
 
             }
         });
-
+        }
         //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
     }).change();
     function Clearfields() {
