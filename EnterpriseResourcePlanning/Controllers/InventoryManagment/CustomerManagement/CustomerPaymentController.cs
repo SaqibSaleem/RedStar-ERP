@@ -136,9 +136,31 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             {
                 CustomerPaymentBO.Status = 1;
             }
-            CustomerPaymentBO.ChkDate = Convert.ToDateTime(collection["ChkDate"]);
-            CustomerPaymentBO.ChkCashDate = Convert.ToDateTime(collection["ChkCashDate"]);
-            CustomerPaymentBO.PaymentDate = Convert.ToDateTime(collection["PaymentDate"]);
+            if (collection["ChkDate"].ToString() == null || collection["ChkDate"].ToString() == "")
+            {
+                CustomerPaymentBO.ChkDate = System.DateTime.Now;
+            }
+            else
+            {
+                CustomerPaymentBO.ChkDate = Convert.ToDateTime(collection["ChkDate"]);
+            }
+            if (collection["ChkCashDate"].ToString() == null || collection["ChkCashDate"].ToString() == "")
+            {
+                CustomerPaymentBO.ChkCashDate = System.DateTime.Now;
+            }
+            else
+            {
+                CustomerPaymentBO.ChkCashDate = Convert.ToDateTime(collection["ChkCashDate"]);
+            }
+            if (collection["PaymentDate"].ToString() == null || collection["PaymentDate"].ToString() == "")
+            {
+                CustomerPaymentBO.PaymentDate = System.DateTime.Now;
+            }
+            else
+            {
+                CustomerPaymentBO.PaymentDate = Convert.ToDateTime(collection["PaymentDate"]);
+            }
+
             CustomerPaymentBO.CustomerInvoiceId = Convert.ToInt32(collection["CustomerInvoiceId"]);
             CustomerPaymentBO.CustomerInvoiceNo = collection["CustomerInvoiceNo"];
             CustomerPaymentBO.CustomerId = Convert.ToInt32(collection["CustomerId"]);
@@ -155,6 +177,19 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
 
             CustomerPaymentBL CustomerPaymentBL = new CustomerPaymentBL();
             return Json(CustomerPaymentBL.UpdateCustomerPayment(CustomerPaymentBO), JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult LoadCustomerPaymentPrint(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            CustomerPaymentBO objCustomerPaymentBO = new CustomerPaymentBO();
+            objCustomerPaymentBO.Id = Convert.ToInt32(id);
+
+             CustomerPaymentBL objCustomerPaymentBL = new CustomerPaymentBL();
+
+            return View(objCustomerPaymentBL.LoadCustomerPaymentPrint(objCustomerPaymentBO).ToList());
         }
     }
 }

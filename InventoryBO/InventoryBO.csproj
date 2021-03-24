@@ -83,6 +83,7 @@
     <Compile Include="CustomerledgerBO.cs" />
     <Compile Include="CustomerPaymentBO.cs" />
     <Compile Include="CustomerPaymentLookUpBO.cs" />
+    <Compile Include="CustomerPaymentPrintBO.cs" />
     <Compile Include="CustomerTypeBO.cs" />
     <Compile Include="DemandNoteBO.cs" />
     <Compile Include="DiscountTypeBO.cs" />
@@ -118,6 +119,7 @@
     <Compile Include="VendorledgerBO.cs" />
     <Compile Include="VendorPaymentBO.cs" />
     <Compile Include="VendorPaymentLookUpBO.cs" />
+    <Compile Include="VendorPaymentPrintBO.cs" />
     <Compile Include="WarehouseBO.cs" />
     <Compile Include="WishlistECommBO.cs" />
   </ItemGroup>

@@ -108,8 +108,34 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             {
                 CustomerBO.TaxStaus = 1;
             }
+            DataTable dtCustomerDiscount = new DataTable();
+            dtCustomerDiscount.Columns.Add("CategoryId", typeof(int));
+            dtCustomerDiscount.Columns.Add("Discount", typeof(int));
+
+            string[] arrCategoryId = collection["txtCategoryId[]"].Split(',');
+            string[] arrDiscount = collection["txtDiscount[]"].Split(',');
+           
+            for (int i = 0; i < arrCategoryId.Length; i++)
+            {
+                int dDiscount = 0;
+                if (arrDiscount[i] == "")
+                {
+                    dDiscount = 0;
+                }
+                else
+                {
+                    dDiscount = Convert.ToInt32(arrDiscount[i]);
+                }
+               
+                dtCustomerDiscount.Rows.Add(
+
+                    Convert.ToInt32(arrCategoryId[i].ToString()),
+                    Convert.ToDouble(arrDiscount[i].ToString())
+
+                    );
+            }
             CustomerBL CustomerBL = new CustomerBL();
-            return Json(CustomerBL.SaveCustomer(CustomerBO), JsonRequestBehavior.AllowGet);
+            return RedirectToAction("Index", "Customer");
         }
         [HttpGet]
         public ActionResult LoadCustomerById(string id)

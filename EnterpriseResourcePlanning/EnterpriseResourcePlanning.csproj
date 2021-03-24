@@ -587,6 +587,8 @@
     <Content Include="Views\Vendor\VendorLedgarReport.cshtml" />
     <Content Include="Views\Customer\CustomerLedgarReport.cshtml" />
     <Content Include="Views\InvBank\Index.cshtml" />
+    <Content Include="Views\CustomerPayment\LoadCustomerPaymentPrint.cshtml" />
+    <Content Include="Views\VendorPayment\LoadVendorPaymentPrint.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

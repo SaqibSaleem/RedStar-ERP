@@ -64,11 +64,35 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             {
                 VendorPaymentBO.Status = 1;
             }
-            VendorPaymentBO.ChkDate = Convert.ToDateTime(collection["ChkDate"]);
-            VendorPaymentBO.ChkCashDate = Convert.ToDateTime(collection["ChkCashDate"]);
-            VendorPaymentBO.PaymentDate = Convert.ToDateTime(collection["PaymentDate"]);
+            if (collection["ChkDate"].ToString() == null || collection["ChkDate"].ToString() == "")
+            {
+                VendorPaymentBO.ChkDate = System.DateTime.Now;
+            }
+            else
+            {
+                VendorPaymentBO.ChkDate = Convert.ToDateTime(collection["ChkDate"]);
+            }
+            if (collection["ChkCashDate"].ToString() == null || collection["ChkCashDate"].ToString() == "")
+            {
+                VendorPaymentBO.ChkCashDate = System.DateTime.Now;
+            }
+            else
+            {
+                VendorPaymentBO.ChkCashDate = Convert.ToDateTime(collection["ChkCashDate"]);
+            }
+           
+            if (collection["PaymentDate"].ToString() == null || collection["PaymentDate"].ToString() == "")
+            {
+                VendorPaymentBO.PaymentDate = System.DateTime.Now;
+            }
+            else
+            {
+                VendorPaymentBO.PaymentDate = Convert.ToDateTime(collection["PaymentDate"]);
+            }
+
             VendorPaymentBO.PurchaseOrderId = Convert.ToInt32(collection["PurchaseOrderId"]);
             VendorPaymentBO.PurchaseOrderNo = collection["PurchaseOrderNo"];
+            VendorPaymentBO.ChkNo = collection["ChkNo"];
             VendorPaymentBO.VendorId = Convert.ToInt32(collection["VendorId"]);
             VendorPaymentBO.VendorName = collection["VendorName"];
             VendorPaymentBO.PaymentTypeId = Convert.ToInt32(collection["PaymentTypeId"]);
@@ -77,7 +101,6 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             VendorPaymentBO.BankName = collection["BankName"];
             VendorPaymentBO.BankBranch = collection["BankBranch"];
             VendorPaymentBO.PaymentNote = collection["PaymentNote"];
-            VendorPaymentBO.ChkNo = collection["ChkNo"];
             VendorPaymentBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             VendorPaymentBO.CreatedDate = System.DateTime.Now;
             VendorPaymentBL VendorPaymentBL = new VendorPaymentBL();
@@ -115,11 +138,35 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             {
                 VendorPaymentBO.Status = 1;
             }
-            VendorPaymentBO.ChkDate = Convert.ToDateTime(collection["ChkDate"]);
-            VendorPaymentBO.ChkCashDate = Convert.ToDateTime(collection["ChkCashDate"]);
-            VendorPaymentBO.PaymentDate = Convert.ToDateTime(collection["PaymentDate"]);
+            if (collection["ChkDate"].ToString() == null || collection["ChkDate"].ToString() == "")
+            {
+                VendorPaymentBO.ChkDate = System.DateTime.Now;
+            }
+            else
+            {
+                VendorPaymentBO.ChkDate = Convert.ToDateTime(collection["ChkDate"]);
+            }
+            if (collection["ChkCashDate"].ToString() == null || collection["ChkCashDate"].ToString() == "")
+            {
+                VendorPaymentBO.ChkCashDate = System.DateTime.Now;
+            }
+            else
+            {
+                VendorPaymentBO.ChkCashDate = Convert.ToDateTime(collection["ChkCashDate"]);
+            }
+
+            if (collection["PaymentDate"].ToString() == null || collection["PaymentDate"].ToString() == "")
+            {
+                VendorPaymentBO.PaymentDate = System.DateTime.Now;
+            }
+            else
+            {
+                VendorPaymentBO.PaymentDate = Convert.ToDateTime(collection["PaymentDate"]);
+            }
+
             VendorPaymentBO.PurchaseOrderId = Convert.ToInt32(collection["PurchaseOrderId"]);
             VendorPaymentBO.PurchaseOrderNo = collection["PurchaseOrderNo"];
+            VendorPaymentBO.ChkNo = collection["ChkNo"];
             VendorPaymentBO.VendorId = Convert.ToInt32(collection["VendorId"]);
             VendorPaymentBO.VendorName = collection["VendorName"];
             VendorPaymentBO.PaymentTypeId = Convert.ToInt32(collection["PaymentTypeId"]);
@@ -128,12 +175,23 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             VendorPaymentBO.BankName = collection["BankName"];
             VendorPaymentBO.BankBranch = collection["BankBranch"];
             VendorPaymentBO.PaymentNote = collection["PaymentNote"];
-            VendorPaymentBO.ChkNo = collection["ChkNo"];
             VendorPaymentBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             VendorPaymentBO.ModifiedDate = System.DateTime.Now;
 
             VendorPaymentBL VendorPaymentBL = new VendorPaymentBL();
             return Json(VendorPaymentBL.UpdateVendorPayment(VendorPaymentBO), JsonRequestBehavior.AllowGet);
         }
-    } 
+        public ActionResult LoadVendorPaymentPrint(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            VendorPaymentBO objVendorPaymentBO = new VendorPaymentBO();
+            objVendorPaymentBO.Id = Convert.ToInt32(id);
+            VendorPaymentBL objVendorPaymentBL = new VendorPaymentBL();
+            return View(objVendorPaymentBL.LoadVendorPaymentPrint(objVendorPaymentBO));
+        }
+         
+} 
 }

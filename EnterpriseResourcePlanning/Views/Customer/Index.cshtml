@@ -3,6 +3,7 @@
     System.Data.DataSet dsCustomerLookup = ViewData["Customer"] as System.Data.DataSet;
     System.Data.DataTable dtCustomerType = dsCustomerLookup.Tables[0];
     System.Data.DataTable dtKeyManager = dsCustomerLookup.Tables[1];
+    System.Data.DataTable dtCategory = dsCustomerLookup.Tables[2];
    
     
     <div class="content-wrapper">
@@ -47,7 +48,7 @@
                                 }
                                 <!-- /.card-header -->
                                 <!-- form start -->
-                                <form class="form-horizontal" method="post" id="typeform">
+                                <form class="form-horizontal" method="post" id="typeform" action="~/Customer/SaveCustomer">
                                     <div class="card-body">
                                         <div class="form-group row">
 
@@ -180,7 +181,94 @@
                                             </div>
                                             <!-- /.col -->
                                         </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card card-info">
 
+                                                    <div class="card-header">
+                                                        <h3 class="card-title" id="hdHeading">Customer Discount</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card">
+
+                                                    <!-- /.card-header -->
+                                                    <div class="card-body">
+
+                                                        <table id="tblDiscount" class="table table-bordered table-hover">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Category<span style="color:red">*</span></th>
+                                                                    <th>Discount Value</th>
+
+                                                                    <th></th>
+
+                                                                </tr>
+
+                                                            </thead>
+                                                            <tbody id="tbDiscount">
+                                                                <tr>
+                                                                    <td>
+                                                                        <select name="CategoryId" id="CategoryId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                                            <option value="">Select Category</option>
+
+                                                                            @if (dtCategory.Rows.Count > 0)
+                                                                            {
+                                                                                foreach (System.Data.DataRow dr in dtCategory.Rows)
+                                                                                {
+                                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                                }
+                                                                            }
+                                                                        </select>
+                                                                        <input type="hidden" name="CatName" id="CatName" />
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="number" name="txtDiscount" id="txtDiscount" class="form-control" />
+                                                                    </td>
+                                                                    <td>
+                                                                        <button type="button" name="btnAdd" id="btnAdd" class="btn btn-primary">Add</button>
+                                                                    </td>
+                                                                </tr>
+
+                                                            </tbody>
+                                                        </table>
+
+                                                    </div>
+                                                    <!-- /.card-body -->
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card">
+
+                                                    <!-- /.card-header -->
+                                                    <div class="card-body">
+
+                                                        <table id="CategoryDiscountdetail" class="table table-bordered table-hover">
+                                                            <thead>
+                                                                <tr>
+                                                                <tr>
+                                                                    <th>Category Name</th>
+                                                                    <th>Discount Value</th>
+                                                                    
+                                                                    <th></th>
+
+                                                                </tr>
+
+                                                            </thead>
+                                                            <tbody id="tbCategoryDiscountValue"></tbody>
+                                                        </table>
+
+                                                    </div>
+                                                    <!-- /.card-body -->
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                     <!-- /.card-body -->
                                     <div class="card-footer">
@@ -249,6 +337,11 @@
         Html.RenderPartial("footer");
     }
     <script>
+        var RowId = 0;
+        function RemoveRow(RemoveRowId) {
+            var sRowId = "#tr" + RemoveRowId;
+            $(sRowId).remove();
+        }
     function LoadData() {
 
             $.ajax({
@@ -318,6 +411,9 @@
         $("#KeyAccountManagerId").change(function () {
             $("#KeyAccountManagerName").val($("#KeyAccountManagerId option:selected").text());
         }).change();
+        $("#CategoryId").change(function () {
+            $("#CatName").val($("#CategoryId option:selected").text());
+        }).change();
 
 
         $body = $("body");
@@ -326,8 +422,25 @@
             ajaxStop: function () { $body.removeClass("loading"); }
         });
         LoadData();
+        
+        $("#btnAdd").click(function () {
+            var CategoryId = $("#CategoryId").val();
+            var CategoryName = $("#CatName").val();
+            var Discount = $("#txtDiscount").val();
+            var Html = '<tr id="tr' + RowId + '">';
+            Html += '<td hidden><input type="hidden" name="txtCategoryId[]" value=' + CategoryId + '></td>';
+            Html += '<td>' + CategoryName + '<input type="hidden" name="txtName[]" id="txtName" value=' + CategoryName + '></td>';
+            Html += '<td>' + Discount + '<input type="hidden" name="txtDiscount[]" value=' + Discount + '></td>';
+            Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button></td>';
+            Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
 
+            Html += "</tr>";
 
+            $("#tbCategoryDiscountValue").append(Html);
+
+            RowId = RowId + 1;
+
+        });
         $("#typeform").validate({
             rules: {
                 CustomerName: {
@@ -368,7 +481,7 @@
 
         });
     });
-    $.validator.setDefaults({
+    @*$.validator.setDefaults({
               submitHandler: function (e) {
             if ($("#btnSaveUpdate").text() == "Save") {
                 $('#example2').dataTable().fnClearTable();
@@ -496,7 +609,7 @@
 
         } // submitHandler
 
-    });
+    });*@
 
     function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
@@ -583,6 +696,6 @@
         $('#DiscountValue').val(null);
         $('#CreditLimit').val(null);
     }
-
+       
 
     </script>

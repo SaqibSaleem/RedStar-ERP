@@ -5,6 +5,7 @@
     System.Data.DataTable dtVendor = dsVendorPaymentLookup.Tables[1];
     System.Data.DataTable dtPaymentType = dsVendorPaymentLookup.Tables[2];
     System.Data.DataTable dtBank = dsVendorPaymentLookup.Tables[3];
+    System.Data.DataTable dtComputerNo = dsVendorPaymentLookup.Tables[4];
     <div class="content-wrapper">
         <!-- Content Header (Page header) -->
         <section class="content-header">
@@ -50,8 +51,9 @@
                                 <form class="form-horizontal" method="post" id="typeform">
                                     <div class="card-body">
                                         <div class="form-group row">
-
+                                            <label>Computer No: </label><span>&nbsp;@dtComputerNo.Rows[0]["ComputerNo"].ToString()</span>
                                             <div class="col-sm-10">
+                                                
                                                 <input type="hidden" class="form-control" id="hdId" name="hdId">
                                             </div>
                                         </div>
@@ -59,8 +61,8 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Purchase Order</label>
-                                                    <select id="PurchaseOrderId" name="PurchaseOrderId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="-1">Select Purchase Order</option>
+                                                    <select id="PurchaseOrderId" name="PurchaseOrderId" class="form-control  select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                        <option value="">Select Purchase Order</option>
 
                                                         @foreach (System.Data.DataRow drPurchaseOrder in (dtPO as System.Data.DataTable).Rows)
                                                         {
@@ -74,8 +76,8 @@
 
                                                 <div class="form-group">
                                                     <label>Vendor</label>
-                                                    <select id="VendorId" name="VendorId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="-1" selected="selected">Select Vendor</option>
+                                                    <select id="VendorId" name="VendorId" class="form-control  select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                        <option value="" selected="selected">Select Vendor</option>
 
                                                         @foreach (System.Data.DataRow drVendor in (dtVendor as System.Data.DataTable).Rows)
                                                         {
@@ -89,41 +91,15 @@
 
                                         </div>
                                         <div class="row">
-
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    <label>Bank</label>
-                                                    <select id="BankId" name="BankId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="-1" selected="selected">Select Bank</option>
-
-                                                        @foreach (System.Data.DataRow drBank in (dtBank as System.Data.DataTable).Rows)
-                                                        {
-                                                            <option value="@drBank["Id"].ToString()">@drBank["BankName"].ToString()</option>
-                                                        }
-
-                                                    </select>
-                                                    <input type="hidden" name="BankName" id="BankName" />
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group">
-                                                    <label>Bank Branch</label>
-                                                    <input class="form-control" id="BankBranch" name="BankBranch" />
-                                                </div>
-                                            </div>
-
-                                        </div>
-
-                                        <div class="row">
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Payment Type</label>
-                                                    <select id="PaymentTypeId" name="PaymentTypeId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="-1">Select Type</option>
+                                                    <select id="PaymentTypeId" name="PaymentTypeId" class="form-control  select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                        <option value="">Select Type</option>
 
-                                                        @foreach (System.Data.DataRow drPaymentType in (dtPaymentType as System.Data.DataTable).Rows)
+                                                        @foreach (System.Data.DataRow dr in (dtPaymentType as System.Data.DataTable).Rows)
                                                         {
-                                                            <option value="@drPaymentType["Id"].ToString()">@drPaymentType["PaymentTypeName"].ToString()</option>
+                                                            <option value="@dr["Id"].ToString()">@dr["PaymentTypeName"].ToString()</option>
                                                         }
                                                     </select>
                                                     <input type="hidden" name="PaymentTypeName" id="PaymentTypeName" />
@@ -131,8 +107,34 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
+                                                    <label>Bank</label>
+                                                    <select id="BankId" disabled name="BankId" class="form-control  select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                        <option value="" selected="selected">Select Bank</option>
+
+                                                        @foreach (System.Data.DataRow dr in (dtBank as System.Data.DataTable).Rows)
+                                                        {
+                                                            <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                        }
+
+                                                    </select>
+                                                    <input type="hidden" name="BankName" id="BankName" />
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Bank Branch</label>
+                                                    <input class="form-control" readonly id="BankBranch" name="BankBranch" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
                                                     <label>Cheque NO</label>
-                                                    <input class="form-control" id="ChkNo" name="ChkNo" />
+                                                    <input readonly class="form-control" id="ChkNo" name="ChkNo" />
                                                 </div>
                                             </div>
                                         </div>
@@ -140,13 +142,13 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Cheque Date</label>
-                                                    <input type="date" class="form-control" id="ChkDate" name="ChkDate" />
+                                                    <input type="date" readonly class="form-control" id="ChkDate" name="ChkDate" />
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Cheque Cash Date</label>
-                                                    <input type="date" class="form-control" id="ChkCashDate" name="ChkCashDate" />
+                                                    <input type="date" readonly class="form-control" id="ChkCashDate" name="ChkCashDate" />
                                                 </div>
                                             </div>
                                         </div>
@@ -173,7 +175,7 @@
                                             </div>
 
                                         </div>
-                                        
+
                                         <div class="form-group row">
                                             <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
                                             <div class="col-sm-9">
@@ -281,13 +283,8 @@
                         html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
                                 </text>
                         }
-                        @if (Session["DeleteRight"] as String == "True")
-                         {
-                              <text>
-                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                </text>
-                        }
-                        html += ' <a href="DailyExpense/PrintDailyExpense/' + item.Id + '">Print</a>';
+                       
+                        html += ' <a href="VendorPayment/LoadVendorPaymentPrint/' + item.Id + '">Print</a>';
                         html += '</td>';
                             Counter++;
                         });
@@ -352,12 +349,35 @@
                 Amount: {
                     required: true
                 },
-               
+                PaymentDate: {
+                    required: true
+                },
+                PaymentTypeId: {
+                    required: true
+                },
+                PurchaseOrderId: {
+                    required: true
+                },
+                VendorId: {
+                    required: true
+                },
 
             },
             messages: {
                 Amount: {
                     required: "Please fill this field",
+                },
+                PaymentDate: {
+                    required: "Please fill this field",
+                },
+                PaymentTypeId: {
+                    required: "Please Select Option",
+                },
+                PurchaseOrderId: {
+                    required: "Please Select Option",
+                },
+                VendorId: {
+                    required: "Please Select Option",
                 },
             },
 
@@ -391,12 +411,8 @@
                             html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
                                             </text>
                                     }
-                            @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
+                           html += ' <a href="VendorPayment/LoadVendorPaymentPrint/' + item.Id + '">Print</a>';
+                        html += '</td>';
                             html += '</td>';
                             Counter++;
                         });
@@ -449,12 +465,8 @@
                             html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
                                             </text>
                                     }
-                            @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
+                           html += ' <a href="VendorPayment/LoadVendorPaymentPrint/' + item.Id + '">Print</a>';
+                        html += '</td>';
                             html += '</td>';
                             Counter++;
                         });
@@ -490,7 +502,7 @@
 
     function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
+        $("#hdHeading").text("Edit Vendor Payment Management");
 
             $.ajax({
                 type: "GET",
@@ -553,18 +565,37 @@
         $('#Amount').val(null);
         $("#chkStatus").prop("checked", true);
         $('#btnSaveUpdate').text('Save');
-        $('#PurchaseOrderId').val('-1');
-        $("#VendorId").val('-1');
-        $("#PaymentTypeId").val('-1');
-        $("#BankId").val(-1);
+        $('#PurchaseOrderId').val('');
+        $("#VendorId").val('');
+        $("#PaymentTypeId").val('');
+        $("#BankId").val('');
         $("#BankBranch").val(null);
         $("#ChkNo").val(null);
         $("#PaymentNote").val(null);
         $("#ChkDate").val(null);
         $("#ChkCashDate").val(null);
         $("#PaymentDate").val(null);
-        $("#VendorId option[value='-1']").attr("selected", "selected"); 
+        $("#VendorId option[value='']").attr("selected", "selected");
+        $("#hdHeading").text("Add New Vendor Payment");
     }
+    $("#PaymentTypeId").change(function () {
+        var valueof = $("#PaymentTypeId").val();
 
+        if (valueof == 6 || valueof == 4 || valueof==5) {
+            $("#BankId").prop("disabled", false);
+            $("#BankBranch").prop("readonly", false);
+            $("#ChkNo").prop("readonly", false);
+            $("#ChkDate").prop("readonly", false);
+            $("#ChkCashDate").prop("readonly", false);
+        }
+        else {
+            $("#BankId").prop("disabled", true);
+            $("#BankBranch").prop("readonly", true);
+            $("#ChkNo").prop("readonly", true);
+            $("#ChkDate").prop("readonly", true);
+            $("#ChkCashDate").prop("readonly", true);
+        }
+
+    });
 
 </script>
