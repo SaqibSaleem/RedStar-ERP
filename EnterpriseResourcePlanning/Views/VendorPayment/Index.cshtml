@@ -61,7 +61,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Purchase Order</label>
-                                                    <select id="PurchaseOrderId" name="PurchaseOrderId" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select id="PurchaseOrderId" name="PurchaseOrderId" class="form-control  select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="">Select Purchase Order</option>
 
                                                         @foreach (System.Data.DataRow drPurchaseOrder in (dtPO as System.Data.DataTable).Rows)
@@ -76,7 +76,7 @@
 
                                                 <div class="form-group">
                                                     <label>Vendor</label>
-                                                    <select id="VendorId" name="VendorId" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select id="VendorId" name="VendorId" class="form-control  select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="" selected="selected">Select Vendor</option>
 
                                                         @foreach (System.Data.DataRow drVendor in (dtVendor as System.Data.DataTable).Rows)
@@ -94,7 +94,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Payment Type</label>
-                                                    <select id="PaymentTypeId" name="PaymentTypeId" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select id="PaymentTypeId" name="PaymentTypeId" class="form-control  select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="">Select Type</option>
 
                                                         @foreach (System.Data.DataRow dr in (dtPaymentType as System.Data.DataTable).Rows)
@@ -108,7 +108,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Bank</label>
-                                                    <select id="BankId" disabled name="BankId" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select id="BankId" disabled name="BankId" class="form-control  select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="" selected="selected">Select Bank</option>
 
                                                         @foreach (System.Data.DataRow dr in (dtBank as System.Data.DataTable).Rows)
