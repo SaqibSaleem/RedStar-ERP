@@ -224,9 +224,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
                 CustomerBO.TaxStaus = 1;
             }
             DataTable dtCustomerDiscount = new DataTable();
+            dtCustomerDiscount.Columns.Add("Id", typeof(int));
             dtCustomerDiscount.Columns.Add("CategoryId", typeof(int));
             dtCustomerDiscount.Columns.Add("Discount", typeof(int));
-            dtCustomerDiscount.Columns.Add("Id", typeof(int));
+          
 
             string[] arrCategoryId = collection["txtCategoryId[]"].Split(',');
             string[] arrDiscount = collection["txtDiscount[]"].Split(',');
@@ -234,23 +235,20 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
 
             for (int i = 0; i < arrCategoryId.Length; i++)
             {
-                int dDiscount = 0;
+                double dDiscount = 0;
                 if (arrDiscount[i] == "")
                 {
                     dDiscount = 0;
                 }
                 else
                 {
-                    dDiscount = Convert.ToInt32(arrDiscount[i]);
+                    dDiscount = Convert.ToDouble(arrDiscount[i]);
                 }
 
                 dtCustomerDiscount.Rows.Add(
-
+                       Convert.ToDouble(arrId[i].ToString()),
                     Convert.ToInt32(arrCategoryId[i].ToString()),
-                    Convert.ToDouble(arrDiscount[i].ToString()),
-                    Convert.ToDouble(arrId[i].ToString())
-
-                    );
+                    Convert.ToDouble(arrDiscount[i].ToString()));
             }
             CustomerBL CustomerBL = new CustomerBL();
             CustomerBL.UpdateCustomer(CustomerBO, dtCustomerDiscount);

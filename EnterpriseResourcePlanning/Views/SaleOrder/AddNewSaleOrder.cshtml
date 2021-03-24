@@ -514,11 +514,11 @@
         
         $("#ItemName").change(function () {
             var ItemId = $("#ItemName").val();
-         
+            var CustomerId = $("#CustomerId").val();    
             $("#load").addClass("loading");
             $.ajax({
                 type: "GET",
-                url: '/Item/LoadItemById/' + ItemId,
+                url: '/Item/LoadItemByIdCustomerId/?id=' + ItemId + '&cid=' + CustomerId,
                 contentType: "application/json;charset=utf-8",
                 dataType: "json",
                 success: function (response) {

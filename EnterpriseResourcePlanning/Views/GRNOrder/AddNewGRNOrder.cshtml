@@ -498,11 +498,15 @@
     $(document).ready(function () {
         $(":input").inputmask();
         //Initialize Select2 Elements
-        $('.select2').select2()
+        $('#cmbItem').select2(
+            {
+                selectOnClose: true
+            }
+        )
 
         //Initialize Select2 Elements
-        $('.select2bs4').select2({
-            theme: 'bootstrap4'
+        $('#ItemName').select2({
+            selectOnClose: true
         })
 
         $("#VendorId").change(function () {
@@ -539,7 +543,11 @@
                         $("#NetPrice").val(item.NetPrice);
                         $("#TaxRate").val(item.TaxRate);
                         $("#MinStockValue").val(item.MinStockValue);
+                        $('#ItemName').val(ItemId);
+                        $('#ItemName').select2({
 
+                            selectOnClose: true
+                        });
 
                     });
                     ;
@@ -549,18 +557,14 @@
             //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
         }).change();
 
-        $body = $("body");
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
-        });
+      
         var RowId = 1;
 
         $("#btnAdd").click(function () {
             var ItemId = $("#cmbItem").val();
             var Qty = $("#txtQty").val();
             var Discount = $("#txtDiscount").val();
-            var ItemPrice = $("#SalePrice").val();
+            var ItemPrice = $("#PurchasePrice").val();
             var Total = ItemPrice * Qty;
             var TaxRate = $("#TaxRate").val();
             var TaxValue = $("#TaxValue").val();

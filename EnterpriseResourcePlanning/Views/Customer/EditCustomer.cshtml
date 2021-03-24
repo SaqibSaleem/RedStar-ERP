@@ -301,7 +301,9 @@
                                                             <input type="hidden" class="form-control" id="hdDetailId" name="hdDetailId[]" value="@dr["Id"].ToString()">
                                                         </td>
 
-                                                        <td><button type="button" onclick="RemoveItem(@dr["CategoryId"].ToString())" name="btnRemove" id="btnRemove" class="btn btn-danger">Remove</button></td>
+                                                        <td>
+                                                            <button type="button" onclick="RemoveItem(@dr["CategoryId"].ToString())" name="btnRemove" id="btnRemove" class="btn btn-danger">Remove</button>
+                                                        </td>
                                                     </tr>
                                                 }
                                             }
@@ -385,7 +387,7 @@
             Html += '<td>' + CategoryName + '<input type="hidden" name="txtName[]" id="txtName" value=' + CategoryName + '></td>';
             Html += '<td>' + Discount + '<input type="hidden" name="txtDiscount[]" value=' + Discount + '></td>';
             Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button></td>';
-            Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
+            Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdDetailId[]" value="0"></td>';
 
             Html += "</tr>";
 

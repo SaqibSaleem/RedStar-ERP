@@ -875,5 +875,13 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             ViewData["ItemDetail"] = dsItemDetail;
             return View();
         }
+        [HttpGet]
+        public ActionResult LoadItemByIdCustomerId(string id,string cid)
+        {
+            ItemBO itemBO = new ItemBO();
+            itemBO.Id = Convert.ToInt32(id);
+            ItemBL itemBL = new ItemBL();
+            return Json(itemBL.LoadItemById(itemBO), JsonRequestBehavior.AllowGet);
+        }
     }
 }
