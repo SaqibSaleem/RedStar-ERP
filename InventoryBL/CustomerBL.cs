@@ -115,7 +115,7 @@ namespace InventoryBL
             }
             return lst;
         }
-        public List<CustomerBO> UpdateCustomer(CustomerBO objCustomerBO)
+        public List<CustomerBO> UpdateCustomer(CustomerBO objCustomerBO, DataTable dtCategoryDiscount)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -143,6 +143,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@CreditLimit", objCustomerBO.CreditLimit);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@TaxStatus", objCustomerBO.TaxStaus);
+            sqlCmd.Parameters.AddWithValue("@typeCategoryDiscountEdit", dtCategoryDiscount);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<CustomerBO> lst = new List<CustomerBO>();
             objMSSQLDBHandler.Close();
@@ -302,6 +303,18 @@ namespace InventoryBL
 
             }
             return lst;
+        }
+        public DataSet LoadCustomerForEdit(CustomerBO objCustomerBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_customer_Edit_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", objCustomerBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
         }
 
     }

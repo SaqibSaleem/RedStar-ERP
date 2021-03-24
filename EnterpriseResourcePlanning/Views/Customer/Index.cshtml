@@ -122,15 +122,10 @@
                        @if (Session["EditRight"] as String == "True")
                          {
                               <text>
-                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                        html += '<a  href="~/Customer/EditCustomer/' + item.Id + '">Edit</a>';
                                 </text>
                         }
-                        @if (Session["DeleteRight"] as String == "True")
-                         {
-                              <text>
-                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                </text>
-                        }
+                        
                         html += '</td>';
                             Counter++;
                         });
@@ -171,53 +166,7 @@
     });
   
 
-    function EditRecord(Id) {
-            $("#btnSaveUpdate").text("Update");
-            $("#hdHeading").text("Edit Type");
-
-            $.ajax({
-                type: "GET",
-                url: '/Customer/LoadCustomerById/' + Id,
-                contentType: "application/json;charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    $.each(response, function (key, item) {
-
-                        $("#hdId").val(item.Id);
-                        $("#CustomerName").val(item.CustomerName);
-                        $("#PhoneNo").val(item.PhoneNo);
-                        $("#MobileNo").val(item.MobileNo);
-                        $("#EmailAddress").val(item.EmailAddress);
-                        $("#TempAddress").val(item.TempAddress);
-                        $("#PermanentAddress").val(item.PermanentAddress);
-                        $("#OpeningBalance").val(item.OpeningBalance);
-                        $("#CustomerCode").val(item.CustomerCode);
-                        $("#ContactPerson").val(item.ContactPerson);
-                        $("#CustomerTypeId").val(item.CustomerTypeId);
-                        $("#CustomerTypeName").val(item.CustomerTypeName);
-                        $("#KeyAccountManagerId").val(item.KeyAccountManagerId);
-                        $("#KeyAccountManagerName").val(item.KeyAccountManagerName);
-                        $("#DiscountValue").val(item.DiscountValue);
-                        $("#CreditLimit").val(item.CreditLimit);
-                        if (item.Status == 1) {
-                            $("#chkStatus").prop("checked", true);
-                        }
-                        else {
-                            $("#chkStatus").prop("checked", false);
-                        }
-                      
-                        if (item.TaxStaus == 1) {
-                            $("#chkTaxStatus").prop("checked", true);
-                        }
-                        else {
-                            $("#chkTaxStatus").prop("checked", false);
-                        }
-
-                      //  $("#chkStatus").ch
-                    });
-;                }
-            });
-    }
+    
 
     function DeleteRecord(Id) {
             var result = confirm("Are you sure want to delete?");

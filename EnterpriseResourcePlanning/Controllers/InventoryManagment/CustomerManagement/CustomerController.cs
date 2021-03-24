@@ -164,6 +164,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
                     );
             }
             CustomerBL CustomerBL = new CustomerBL();
+            CustomerBL.SaveCustomer(CustomerBO,dtCustomerDiscount);
             return RedirectToAction("Index", "Customer");
         }
         [HttpGet]
@@ -188,7 +189,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
         public ActionResult UpdateCustomer(FormCollection collection)
         {
             CustomerBO CustomerBO = new CustomerBO();
-            CustomerBO.Id = Convert.ToInt32(collection["hdId"]);
+            CustomerBO.Id = Convert.ToInt32(collection["hdOrderId"]);
             CustomerBO.OpeningBalance = Convert.ToDouble(collection["OpeningBalance"]);
             if (collection["Status"] == null)
             {
@@ -222,8 +223,38 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             {
                 CustomerBO.TaxStaus = 1;
             }
+            DataTable dtCustomerDiscount = new DataTable();
+            dtCustomerDiscount.Columns.Add("CategoryId", typeof(int));
+            dtCustomerDiscount.Columns.Add("Discount", typeof(int));
+            dtCustomerDiscount.Columns.Add("Id", typeof(int));
+
+            string[] arrCategoryId = collection["txtCategoryId[]"].Split(',');
+            string[] arrDiscount = collection["txtDiscount[]"].Split(',');
+            string[] arrId = collection["hdDetailId[]"].Split(',');
+
+            for (int i = 0; i < arrCategoryId.Length; i++)
+            {
+                int dDiscount = 0;
+                if (arrDiscount[i] == "")
+                {
+                    dDiscount = 0;
+                }
+                else
+                {
+                    dDiscount = Convert.ToInt32(arrDiscount[i]);
+                }
+
+                dtCustomerDiscount.Rows.Add(
+
+                    Convert.ToInt32(arrCategoryId[i].ToString()),
+                    Convert.ToDouble(arrDiscount[i].ToString()),
+                    Convert.ToDouble(arrId[i].ToString())
+
+                    );
+            }
             CustomerBL CustomerBL = new CustomerBL();
-            return Json(CustomerBL.UpdateCustomer(CustomerBO), JsonRequestBehavior.AllowGet);
+            CustomerBL.UpdateCustomer(CustomerBO, dtCustomerDiscount);
+            return RedirectToAction("Index", "Customer");
         }
         public ActionResult LoadCustomerByType(CustomerBO pObjCustomerBO)
         {
@@ -293,6 +324,37 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             // CustomerInvoices
 
 
+        }
+        public ActionResult EditCustomer(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10092;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+
+            CustomerBO objCustomerBO = new CustomerBO();
+            objCustomerBO.Id = Convert.ToInt32(id);
+            CustomerBL objCustomerBL = new CustomerBL();
+            DataSet ds = objCustomerBL.LoadCustomerForEdit(objCustomerBO);
+            ViewData["Customer"] = ds;
+            return View();
         }
     }
 }
