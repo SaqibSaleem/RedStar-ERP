@@ -220,5 +220,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
          
             return Json(objSaleOrderBL.LoadSaleOrderDetailBySaleOrderId(Convert.ToInt32(id)), JsonRequestBehavior.AllowGet);
         }
+        public ActionResult GetDiscountValue(int itemId,int CustomerId)
+        {
+            SaleOrderBO objSaleOrderBO = new SaleOrderBO();
+            objSaleOrderBO.Id = itemId;
+            objSaleOrderBO.CustomerId = CustomerId; /*Convert.ToInt32(collection["CustomerId"]);*/
+            SaleOrderBL objSaleOrderBL = new SaleOrderBL();
+            DataSet ds = objSaleOrderBL.GetDiscountValue(objSaleOrderBO);
+            ViewData["DiscountValue"] = ds;
+            return View();
+        }
     }
 }
