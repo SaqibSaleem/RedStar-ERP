@@ -286,6 +286,30 @@ namespace InventoryBL
                 throw;
             }
         }
+        public List<VendorPaymentPrintBO> LoadVendorPaymentPrint(VendorPaymentBO pObjVendorPaymentBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", pObjVendorPaymentBO.Id);
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<VendorPaymentPrintBO> VendorPaymenttList = con.Query<VendorPaymentPrintBO>("usp_inv_vendor_payment_load_print_By_Id", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return VendorPaymenttList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+
+        }
 
     }
 }

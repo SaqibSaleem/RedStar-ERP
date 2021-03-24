@@ -119,6 +119,7 @@
     <Compile Include="VendorledgerBO.cs" />
     <Compile Include="VendorPaymentBO.cs" />
     <Compile Include="VendorPaymentLookUpBO.cs" />
+    <Compile Include="VendorPaymentPrintBO.cs" />
     <Compile Include="WarehouseBO.cs" />
     <Compile Include="WishlistECommBO.cs" />
   </ItemGroup>

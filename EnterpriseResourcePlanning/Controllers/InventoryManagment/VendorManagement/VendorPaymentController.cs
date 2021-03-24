@@ -129,6 +129,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
         {
             VendorPaymentBO VendorPaymentBO = new VendorPaymentBO();
             VendorPaymentBO.Id = Convert.ToInt32(collection["hdId"]);
+            VendorPaymentBO.Amount = Convert.ToDouble(collection["Amount"]);
             if (collection["Status"] == null)
             {
                 VendorPaymentBO.Status = 0;
@@ -153,6 +154,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             {
                 VendorPaymentBO.ChkCashDate = Convert.ToDateTime(collection["ChkCashDate"]);
             }
+
             if (collection["PaymentDate"].ToString() == null || collection["PaymentDate"].ToString() == "")
             {
                 VendorPaymentBO.PaymentDate = System.DateTime.Now;
@@ -164,6 +166,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
 
             VendorPaymentBO.PurchaseOrderId = Convert.ToInt32(collection["PurchaseOrderId"]);
             VendorPaymentBO.PurchaseOrderNo = collection["PurchaseOrderNo"];
+            VendorPaymentBO.ChkNo = collection["ChkNo"];
             VendorPaymentBO.VendorId = Convert.ToInt32(collection["VendorId"]);
             VendorPaymentBO.VendorName = collection["VendorName"];
             VendorPaymentBO.PaymentTypeId = Convert.ToInt32(collection["PaymentTypeId"]);
@@ -178,5 +181,17 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             VendorPaymentBL VendorPaymentBL = new VendorPaymentBL();
             return Json(VendorPaymentBL.UpdateVendorPayment(VendorPaymentBO), JsonRequestBehavior.AllowGet);
         }
-    } 
+        public ActionResult LoadVendorPaymentPrint(string id)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            VendorPaymentBO objVendorPaymentBO = new VendorPaymentBO();
+            objVendorPaymentBO.Id = Convert.ToInt32(id);
+            VendorPaymentBL objVendorPaymentBL = new VendorPaymentBL();
+            return View(objVendorPaymentBL.LoadVendorPaymentPrint(objVendorPaymentBO));
+        }
+         
+} 
 }

@@ -61,7 +61,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Purchase Order</label>
-                                                    <select id="PurchaseOrderId" name="PurchaseOrderId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select id="PurchaseOrderId" name="PurchaseOrderId" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="">Select Purchase Order</option>
 
                                                         @foreach (System.Data.DataRow drPurchaseOrder in (dtPO as System.Data.DataTable).Rows)
@@ -76,7 +76,7 @@
 
                                                 <div class="form-group">
                                                     <label>Vendor</label>
-                                                    <select id="VendorId" name="VendorId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select id="VendorId" name="VendorId" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="" selected="selected">Select Vendor</option>
 
                                                         @foreach (System.Data.DataRow drVendor in (dtVendor as System.Data.DataTable).Rows)
@@ -94,7 +94,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Payment Type</label>
-                                                    <select id="PaymentTypeId" name="PaymentTypeId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select id="PaymentTypeId" name="PaymentTypeId" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="">Select Type</option>
 
                                                         @foreach (System.Data.DataRow dr in (dtPaymentType as System.Data.DataTable).Rows)
@@ -108,7 +108,7 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     <label>Bank</label>
-                                                    <select id="BankId" disabled name="BankId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <select id="BankId" disabled name="BankId" class="form-control" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                         <option value="" selected="selected">Select Bank</option>
 
                                                         @foreach (System.Data.DataRow dr in (dtBank as System.Data.DataTable).Rows)
@@ -283,13 +283,8 @@
                         html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
                                 </text>
                         }
-                        @if (Session["DeleteRight"] as String == "True")
-                         {
-                              <text>
-                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                </text>
-                        }
-                        html += ' <a href="DailyExpense/PrintDailyExpense/' + item.Id + '">Print</a>';
+                       
+                        html += ' <a href="VendorPayment/LoadVendorPaymentPrint/' + item.Id + '">Print</a>';
                         html += '</td>';
                             Counter++;
                         });
@@ -416,12 +411,8 @@
                             html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
                                             </text>
                                     }
-                            @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
+                           html += ' <a href="VendorPayment/LoadVendorPaymentPrint/' + item.Id + '">Print</a>';
+                        html += '</td>';
                             html += '</td>';
                             Counter++;
                         });
@@ -474,12 +465,8 @@
                             html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
                                             </text>
                                     }
-                            @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
+                           html += ' <a href="VendorPayment/LoadVendorPaymentPrint/' + item.Id + '">Print</a>';
+                        html += '</td>';
                             html += '</td>';
                             Counter++;
                         });
@@ -588,12 +575,12 @@
         $("#ChkDate").val(null);
         $("#ChkCashDate").val(null);
         $("#PaymentDate").val(null);
-        $("#VendorId option[value='']").attr("selected", "selected"); 
+        $("#VendorId option[value='']").attr("selected", "selected");
         $("#hdHeading").text("Add New Vendor Payment");
     }
     $("#PaymentTypeId").change(function () {
         var valueof = $("#PaymentTypeId").val();
-        
+
         if (valueof == 6 || valueof == 4 || valueof==5) {
             $("#BankId").prop("disabled", false);
             $("#BankBranch").prop("readonly", false);
