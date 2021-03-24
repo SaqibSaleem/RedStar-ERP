@@ -268,6 +268,7 @@ namespace InventoryBL
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_inv_customer_load_by_type";
             sqlCmd.Parameters.AddWithValue("@CustomerTypeId", objCustomerBO.CustomerTypeId);
+            sqlCmd.Parameters.AddWithValue("@KeyAccountManagerId", objCustomerBO.KeyAccountManagerId);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             List<CustomerBO> lst = new List<CustomerBO>();
