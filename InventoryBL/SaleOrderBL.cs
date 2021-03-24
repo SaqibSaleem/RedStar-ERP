@@ -252,5 +252,19 @@ namespace InventoryBL
                 throw;
             }
         }
+        public DataSet GetDiscountValue(SaleOrderBO objSaleOrderBOBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_customer_get_discount_value";
+            sqlCmd.Parameters.AddWithValue("@Id", objSaleOrderBOBO.Id);
+            sqlCmd.Parameters.AddWithValue("@CustomerId", objSaleOrderBOBO.CustomerId);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }
