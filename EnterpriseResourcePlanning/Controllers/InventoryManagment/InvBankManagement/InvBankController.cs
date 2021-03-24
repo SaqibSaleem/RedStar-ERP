@@ -117,5 +117,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.InvBankManag
             InvBankBL InvBankBL = new InvBankBL();
             return Json(InvBankBL.UpdateInvBank(InvBankBO), JsonRequestBehavior.AllowGet);
         }
+        public ActionResult LoadBankByKeyAccount(InvBankBO objInvBankBO)
+        {
+            InvBankBL InvBankBL = new InvBankBL();
+            return Json(InvBankBL.LoadBankByKeyAccount(objInvBankBO), JsonRequestBehavior.AllowGet);
+        }
     }
 }

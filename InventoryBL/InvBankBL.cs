@@ -163,11 +163,31 @@ namespace InventoryBL
             {
                 connection();
                 con.Open();
+               
                 //DataTable dt=       co( "usp_hr_load_Zone");
                 IList<AccountManagerBO> lst = SqlMapper.Query<AccountManagerBO>(
                                   con, "usp_inv_bank_lookup_load").ToList();
                 con.Close();
                 return lst.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public List<InvBankBO> LoadBankByKeyAccount(InvBankBO objInvBankBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@AccountManagerId", objInvBankBO.AccountManagerId);
+                //DataTable dt=       co( "usp_hr_load_Zone");
+                IList<InvBankBO> List = SqlMapper.Query<InvBankBO>(
+                                  con, "usp_inv_bank_load_By_KeyAccountManagerId", parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return List.ToList();
             }
             catch (Exception)
             {
