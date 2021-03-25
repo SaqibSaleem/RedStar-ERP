@@ -8,6 +8,10 @@
     System.Data.DataTable dtRequsition = dsStoreRequisitionIssueItemLookUp.Tables[0];
     System.Data.DataTable dtRequsitionDetail = dsStoreRequisitionIssueItemLookUp.Tables[1];
     int Counter = 1;
+    double dGroudTotal = 0;
+    double dDiscount = 0;
+    double dNetTotal = 0;
+    double dQty = 0;
     <div class="wrapper">
         <!-- Content Header (Page header) -->
         <sction class="invoice">
@@ -79,24 +83,79 @@
                                     <thead class="text-center">
                                         <tr>
                                             <th class="text-left">Sr #</th>
-                                            <th class="text-left">DESCRIPTION</th>
-                                            <th class="text-left">QTY</th>
-                                            <th class="text-left">REMARKS</th>
+                                            <th class="text-left">Item BarCode</th>
+                                            <th class="text-left">Item Code</th>
+                                            <th class="text-left">Item Name</th>
+                                            <th class="text-right">Price</th>
+                                            <th class="text-right">Qty</th>
+                                            <th class="text-right">Discount</th>
+                                            <th class="text-right">Net Amount</th>
+
                                         </tr>
                                     </thead>
                                     <tbody class="text-center" id="tbCmsType">
-                                        @foreach (System.Data.DataRow dr in dtRequsitionDetail.Rows)
+                                        @foreach (System.Data.DataRow drDetails in dtRequsitionDetail.Rows)
                                         {
-
                                             <tr>
                                                 <td class="text-left">@Counter</td>
-                                                <td class="text-left">@dr["ItemName"].ToString()</td>
-                                                <td class="text-left">@dr["Quantity"].ToString()</td>
-                                                <td></td>
+                                                <td class="text-left">@drDetails["BarCode"].ToString()</td>
+                                                <td class="text-left">@drDetails["Code"].ToString()</td>
+                                                <td class="text-left">@drDetails["ItemName"].ToString()</td>
+                                                <td class="text-right">
+                                                    @string.Format("{0:N2}", Convert.ToDouble(drDetails["SalePrice"].ToString()))
+
+                                                </td>
+                                                <td class="text-right">
+                                                    @string.Format("{0:N2}", Convert.ToDouble(drDetails["Quantity"].ToString()))
+
+                                                </td>
+                                                <td class="text-right">
+                                                    @string.Format("{0:N2}", Convert.ToDouble(drDetails["DiscountValue"].ToString()))
+
+                                                </td>
+                                                <td class="text-right">
+                                                    @string.Format("{0:N2}", Convert.ToDouble(drDetails["NetAmount"].ToString()))
+
+                                                </td>
+
+
+
+
                                             </tr>
+                                            dGroudTotal = dGroudTotal + Convert.ToDouble(drDetails["SalePrice"].ToString());
+                                            dDiscount = dDiscount + Convert.ToDouble(drDetails["DiscountValue"].ToString());
+                                            dQty = dQty + Convert.ToDouble(drDetails["Quantity"].ToString());
+                                            dNetTotal = dNetTotal + Convert.ToDouble(drDetails["NetAmount"].ToString());
                                             Counter++;
+
                                         }
 
+
+                                        <tr>
+                                            <td class="text-left" colspan="4">
+
+                                                <strong>Grand Total</strong>
+                                            </td>
+
+                                            <td class="text-right">
+                                                <strong>@string.Format("{0:N2}", dGroudTotal)</strong>
+
+
+                                            </td>
+                                            <td class="text-right">
+                                                <strong>@string.Format("{0:N2}", dQty)</strong>
+                                            </td>
+
+                                            <td class="text-right">
+                                                <strong>@string.Format("{0:N2}", dDiscount)</strong>
+
+                                            </td>
+                                            <td class="text-right">
+                                                <strong>@string.Format("{0:N2}", dNetTotal)</strong>
+
+                                            </td>
+
+                                        </tr>
 
                                     </tbody>
                                 </table>

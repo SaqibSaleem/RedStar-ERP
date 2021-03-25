@@ -96,10 +96,11 @@
                                         <thead class="text-center">
                                             <tr>
                                                 <th class="text-left">Sr #</th>
+                                                <th class="text-left">BarCode</th>
                                                 <th class="text-left">Item Code</th>
                                                 <th class="text-left">Item Name</th>
-                                                <th class="text-left">Cartoon</th>
-                                                <th class="text-left">Pcs Per Cartoon</th>
+                                                <th class="text-right">Cartoon</th>
+                                                <th class="text-right">Pcs Per Cartoon</th>
 
                                             </tr>
                                         </thead>
@@ -113,17 +114,32 @@
                                             {
                                                 <tr>
                                                     <td class="text-left">@Counter</td>
-                                                    <td class="text-left">@drDetails["ItemCode"].ToString()</td>
-                                                    <td class="text-left">@drDetails["ItemName"].ToString()</td>
-                                                    <td class="text-left">@drDetails["Cartoon"].ToString()</td>
-                                                    <td class="text-left">@drDetails["PcsPerCartoon"].ToString()</td>
+                                                    <td class="text-left">@drDetails["BarCode"].ToString()</td>
+                                                    <td class="text-left">@drDetails["Code"].ToString()</td>
+                                                    <td class="text-left">@drDetails["Name"].ToString()</td>
+                                                    <td class="text-right">@drDetails["Cartoon"].ToString()</td>
+                                                    <td class="text-right">@drDetails["PcsPerCartoon"].ToString()</td>
 
                                                 </tr>
                                                 dCartoon = dCartoon + Convert.ToDouble(drDetails["Cartoon"].ToString());
                                                 dCartoonPcs = dCartoonPcs + Convert.ToDouble(drDetails["PcsPerCartoon"].ToString());
                                                 Counter++;
                                             }
+                                            <tr>
+                                                <td class="text-left" colspan="4">
 
+                                                    <strong>Total</strong>
+                                                </td>
+
+                                                <td class="text-right">
+                                                    <strong>@string.Format("{0:N2}", dCartoon)</strong>
+
+
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong>@string.Format("{0:N2}", dCartoonPcs)</strong>
+                                                </td>
+                                            </tr>
 
 
 
@@ -131,16 +147,7 @@
 
 
                                         </tbody>
-                                        <tfoot>
-                                            <tr>
-                                                <th></th>
-                                                <th></th>
-                                                <th></th>
-                                                <th>@dCartoon</th>
-                                                <th>@dCartoonPcs</th>
-                                            </tr>
-
-                                        </tfoot>
+                                       
                                     </table>
 
                                 </div>

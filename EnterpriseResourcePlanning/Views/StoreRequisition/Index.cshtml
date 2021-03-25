@@ -144,12 +144,7 @@
                         html += '<td>';
                         html += ' <a href="StoreRequisition/PrintStoreRequistion/' + item.Id + '">Print</a>';
                         html += ' <a href="StoreRequisition/EditStoreRequisition/' + item.Id + '">Edit</a>';
-                        @if (Session["DeleteRight"] as String == "True")
-                         {
-                              <text>
-                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                </text>
-                        }
+                       
 
                         html += '</td>';
                             Counter++;
