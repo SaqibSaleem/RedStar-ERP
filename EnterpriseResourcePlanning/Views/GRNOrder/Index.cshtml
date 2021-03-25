@@ -130,13 +130,6 @@
                         html += '<td>' + item.VendorName + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';
-
-                        @if (Session["DeleteRight"] as String == "True")
-                         {
-                              <text>
-                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                </text>
-                        }
                         html += ' <a href="GRNOrder/EditGRNOrder/' + item.Id + '")>Edit</a>';
                         html += ' <a href="GRNOrder/PrintGRNOrderDetails/' + item.Id + '">Print</a>';
                         html += '</td>';

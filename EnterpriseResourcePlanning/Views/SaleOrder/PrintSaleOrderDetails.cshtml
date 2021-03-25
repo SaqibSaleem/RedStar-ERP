@@ -26,7 +26,7 @@
                     <img width="150" height="35" src="https://supermaxfilters.com/wp-content/uploads/2019/03/Super-Max-Logo.png" />
                 </div>
                 <div class="col-lg-8 col-md-8 text-center  invoice-col">
-                    <h1>Sale Order Details</h1>
+                    <h1>Sale Order Detail</h1>
                 </div>
                 <div class="col-md-2 col-lg-2 text-left"></div>
             </div>
@@ -112,6 +112,7 @@
                                         <thead class="text-center">
                                             <tr>
                                                 <th class="text-left">Sr #</th>
+                                                <th class="text-left">Item BarCode</th>
                                                 <th class="text-left">Item Code</th>
                                                 <th class="text-left">Item Name</th>
                                                 <th class="text-right">Price</th>
@@ -125,32 +126,33 @@
                                         <tbody class="text-center" id="tbCmsType">
                                             @foreach (System.Data.DataRow drDetails in dtOrderDetails.Rows)
                                             {
-                                                <tr>
-                                                    <td class="text-left">@Counter</td>
-                                                    <td class="text-left">@drDetails["ItemName"].ToString()</td>
-                                                    <td class="text-left">@drDetails["ItemName"].ToString()</td>
-                                                    <td class="text-right">
-                                                        @string.Format("{0:N2}",Convert.ToDouble(drDetails["SalePrice"].ToString()))
-                                                       
-                                                    </td>
-                                                    <td class="text-right">
-                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["Quantity"].ToString()))
-                                                       
-                                                    </td>
-                                                    <td class="text-right">@drDetails["DiscPerFlat"].ToString()</td>
-                                                    <td class="text-right">
-                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["DiscountValue"].ToString()))
-                                                       
-                                                    </td>
-                                                    <td class="text-right">
-                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["NetAmount"].ToString()))
-                                                       
-                                                    </td>
+                                            <tr>
+                                                <td class="text-left">@Counter</td>
+                                                <td class="text-left">@drDetails["BarCode"].ToString()</td>
+                                                <td class="text-left">@drDetails["Code"].ToString()</td>
+                                                <td class="text-left">@drDetails["ItemName"].ToString()</td>
+                                                <td class="text-right">
+                                                    @string.Format("{0:N2}", Convert.ToDouble(drDetails["SalePrice"].ToString()))
+
+                                                </td>
+                                                <td class="text-right">
+                                                    @string.Format("{0:N2}", Convert.ToDouble(drDetails["Quantity"].ToString()))
+
+                                                </td>
+                                                <td class="text-right">@drDetails["DiscPerFlat"].ToString()</td>
+                                                <td class="text-right">
+                                                    @string.Format("{0:N2}", Convert.ToDouble(drDetails["DiscountValue"].ToString()))
+
+                                                </td>
+                                                <td class="text-right">
+                                                    @string.Format("{0:N2}", Convert.ToDouble(drDetails["NetAmount"].ToString()))
+
+                                                </td>
 
 
 
 
-                                                </tr>
+                                            </tr>
                                                 dGroudTotal = dGroudTotal + Convert.ToDouble(drDetails["SalePrice"].ToString());
                                                 dDiscount= dDiscount + Convert.ToDouble(drDetails["DiscountValue"].ToString());
                                                 dQty= dQty+ Convert.ToDouble(drDetails["Quantity"].ToString());
@@ -161,7 +163,7 @@
 
 
                                             <tr>
-                                                <td class="text-left" colspan="3">
+                                                <td class="text-left" colspan="4">
 
                                                     <strong>Grand Total</strong>
                                                 </td>
