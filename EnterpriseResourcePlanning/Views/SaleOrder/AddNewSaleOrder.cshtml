@@ -519,18 +519,20 @@
 
         
         $("#ItemName").change(function () {
+            
             var ItemId = $("#ItemName").val();
             var CustomerId = $("#CustomerId").val();    
             if (CustomerId != "") {
                 $("#load").addClass("loading");
                 $.ajax({
                     type: "GET",
-                    url: '/Item/LoadItemByIdCustomerId/?id=' + ItemId + '&cid=' + CustomerId,
+                    url: '/SaleOrder/GetDiscountValue',
                     contentType: "application/json;charset=utf-8",
-                    dataType: "json",
+                    data: { ItemId: ItemId, CustomerId: CustomerId },
                     success: function (response) {
                         $("#load").removeClass("loading");
                         $.each(response, function (key, item) {
+                           
                             $("#cmbItem").val(item.Id);
                             $('#cmbItem').select2({
 
@@ -541,7 +543,7 @@
                             $('#BarCodeId').select2({
                                 selectOnClose: true
                             });
-
+                            $("#txtDiscount").val(item.DiscountValue);
                             $("#hdId").val(item.Id);
                             $("#Code").val(item.Code);
                             $("#Name").val(item.Name);
@@ -565,100 +567,108 @@
             //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
         }).change();
         $("#cmbItem").change(function () {
-      
+       
             $("#load").addClass("loading");
             var ItemId = $("#cmbItem").val();
-            
-            $.ajax({
-                type: "GET",
-                url: '/Item/LoadItemById/' + ItemId,
-                contentType: "application/json;charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    $("#load").removeClass("loading");
-                    $.each(response, function (key, item) {
-                       
-                      // $('#cmbItem').val(-1);
-                       // alert(item.Id);
-                        $("#ItemName").val(item.Id);
-                        $('#ItemName').select2({
-                           
-                            selectOnClose: true
-                        });
-                        $("#BarCodeId").val(item.Id);
-                        $('#BarCodeId').select2({
-                            selectOnClose: true
-                        });
-                      //  $("#ItemName").val(item.Id);
-                   ///    $("#BarCodeId").val(-1);
-                        $("#hdId").val(item.Id);
-                        $("#Code").val(item.Code);
-                        $("#Name").val(item.Name);
-                        $("#BarCode").val(item.BarCode);
-                        $("#SalePrice").val(item.SalePrice);
-                        $("#TaxValue").val(item.TaxValue);
-                        $("#PurchasePrice").val(item.PurchasePrice);
-                        $("#NetPrice").val(item.NetPrice);
-                        $("#TaxRate").val(item.TaxRate);
-                        $("#MinStockValue").val(item.MinStockValue);
-                    //    $("#BarCodeId").val(item.Id);
-                        $("#BarCodeName").val(item.BarCode);
-                     //   $("#ItemName").val(item.Id);
-                        $("#IName").val(item.Name);
-                        $("#txtprice").val(item.SalePrice);
-                    });
-                   
-                }
-            });
+            var CustomerId = $("#CustomerId").val();
+            if (CustomerId != "") {
+                $.ajax({
+                    type: "GET",
+                    url: '/SaleOrder/GetDiscountValue',
+                    contentType: "application/json;charset=utf-8",
+                    data: { ItemId: ItemId, CustomerId: CustomerId },
+                    success: function (response) {
+                        $("#load").removeClass("loading");
+                        $.each(response, function (key, item) {
 
+                            // $('#cmbItem').val(-1);
+                            // alert(item.Id);
+                            $("#ItemName").val(item.Id);
+                            $('#ItemName').select2({
+
+                                selectOnClose: true
+                            });
+                            $("#BarCodeId").val(item.Id);
+                            $('#BarCodeId').select2({
+                                selectOnClose: true
+                            });
+                            $("#txtDiscount").val(item.DiscountValue);
+                            //  $("#ItemName").val(item.Id);
+                            ///    $("#BarCodeId").val(-1);
+                            $("#hdId").val(item.Id);
+                            $("#Code").val(item.Code);
+                            $("#Name").val(item.Name);
+                            $("#BarCode").val(item.BarCode);
+                            $("#SalePrice").val(item.SalePrice);
+                            $("#TaxValue").val(item.TaxValue);
+                            $("#PurchasePrice").val(item.PurchasePrice);
+                            $("#NetPrice").val(item.NetPrice);
+                            $("#TaxRate").val(item.TaxRate);
+                            $("#MinStockValue").val(item.MinStockValue);
+                            //    $("#BarCodeId").val(item.Id);
+                            $("#BarCodeName").val(item.BarCode);
+                            //   $("#ItemName").val(item.Id);
+                            $("#IName").val(item.Name);
+                            $("#txtprice").val(item.SalePrice);
+                        });
+
+                    }
+                });
+            }
+            
             //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
         }).change();
         $("#BarCodeId").change(function () {
+            
             var ItemId = $("#BarCodeId").val();
-            $("#load").addClass("loading");
-            $.ajax({
-                type: "GET",
-                url: '/Item/LoadItemById/' + ItemId,
-                contentType: "application/json;charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    $("#load").removeClass("loading");
-                    $.each(response, function (key, item) {
-                        $("#cmbItem").val(item.Id);
-                        $('#cmbItem').select2({
+            var CustomerId = $("#CustomerId").val();
+            if (CustomerId != "") {
+                $("#load").addClass("loading");
+                $.ajax({
+                    type: "GET",
+                    url: '/SaleOrder/GetDiscountValue',
+                    contentType: "application/json;charset=utf-8",
+                    data: { ItemId: ItemId, CustomerId: CustomerId },
+                    success: function (response) {
+                        $("#load").removeClass("loading");
+                        $.each(response, function (key, item) {
+                            $("#cmbItem").val(item.Id);
+                            $('#cmbItem').select2({
 
-                            selectOnClose: true
+                                selectOnClose: true
+                            });
+                            $("#ItemName").val(item.Id);
+                            $('#ItemName').select2({
+                                selectOnClose: true
+                            });
+                            $("#txtDiscount").val(item.DiscountValue);
+                            //     $("#ItemName").val(item.Id);
+                            //     $("#cmbItem").val(item.Id);
+                            $("#hdId").val(item.Id);
+                            $("#Code").val(item.Code);
+                            $("#Name").val(item.Name);
+                            $("#BarCode").val(item.BarCode);
+                            $("#SalePrice").val(item.SalePrice);
+                            $("#TaxValue").val(item.TaxValue);
+                            $("#PurchasePrice").val(item.PurchasePrice);
+                            $("#NetPrice").val(item.NetPrice);
+                            $("#TaxRate").val(item.TaxRate);
+                            $("#MinStockValue").val(item.MinStockValue);
+                            $("#cmbItem").val(item.Id);
+                            $("#ICode").val(item.Code);
+                            $("#ItemName").val(item.Id);
+                            $("#IName").val(item.Name);
+                            $("#txtprice").val(item.SalePrice);
                         });
-                        $("#ItemName").val(item.Id);
-                        $('#ItemName').select2({
-                            selectOnClose: true
-                        });
-                   //     $("#ItemName").val(item.Id);
-                   //     $("#cmbItem").val(item.Id);
-                        $("#hdId").val(item.Id);
-                        $("#Code").val(item.Code);
-                        $("#Name").val(item.Name);
-                        $("#BarCode").val(item.BarCode);
-                        $("#SalePrice").val(item.SalePrice);
-                        $("#TaxValue").val(item.TaxValue);
-                        $("#PurchasePrice").val(item.PurchasePrice);
-                        $("#NetPrice").val(item.NetPrice);
-                        $("#TaxRate").val(item.TaxRate);
-                        $("#MinStockValue").val(item.MinStockValue);
-                        $("#cmbItem").val(item.Id);
-                        $("#ICode").val(item.Code);
-                        $("#ItemName").val(item.Id);
-                        $("#IName").val(item.Name);
-                        $("#txtprice").val(item.SalePrice);
-                    });
-                    ;
-                }
-            });
-
+                        ;
+                    }
+                });
+            }
+            
             //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
         }).change();
         $("#CustomerId").change(function () {
-            var CustomerId = $("#CustomerId").val();
+           var CustomerId = $("#CustomerId").val();
             $("#load").addClass("loading");
             $.ajax({
                 type: "GET",
@@ -676,7 +686,7 @@
                     ;
                 }
             });
-
+           
             //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
         }).change();
 
@@ -777,7 +787,7 @@
     });
 
     $("#cmbItem").change(function () {
-
+        
         $("#load").addClass("loading");
         var ItemId = $("#cmbItem").val();
         var CustomerId = $("#CustomerId").val();
@@ -788,8 +798,10 @@
             contentType: "application/json;charset=utf-8",
             data: { ItemId: ItemId, CustomerId: CustomerId },
             success: function (response) {
+               
                 $("#load").removeClass("loading");
                 $.each(response, function (key, item) {
+                   
                     $("#txtDiscount").val(item.DiscountValue);
                     
                 });

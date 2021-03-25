@@ -38,4 +38,9 @@ namespace InventoryBO
         public string WarehouseName { get; set; }
         public string LocalExport { get; set; }
     }
+    public class CustomerDiscuountBO
+    {
+        public int Id { set; get; }
+        public double DiscountValue { set; get; }
+    }
 }

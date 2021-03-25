@@ -252,19 +252,28 @@ namespace InventoryBL
                 throw;
             }
         }
-        public DataSet GetDiscountValue(SaleOrderBO objSaleOrderBOBO)
+        public List<CustomerDiscuountBO> GetDiscountValue(SaleOrderBO objSaleOrderBOBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
-            DataSet ds = new DataSet();
+            DataTable ds = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_inv_customer_get_discount_value";
             sqlCmd.Parameters.AddWithValue("@Id", objSaleOrderBOBO.Id);
             sqlCmd.Parameters.AddWithValue("@CustomerId", objSaleOrderBOBO.CustomerId);
-            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
-
+            ds = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<CustomerDiscuountBO> lst = new List<CustomerDiscuountBO>();
             objMSSQLDBHandler.Close();
-            return ds;
+            if(ds.Rows.Count>0)
+            {
+                lst.Add(new CustomerDiscuountBO
+                {
+                    Id=Convert.ToInt32(ds.Rows[0]["Id"].ToString()),
+                    DiscountValue = Convert.ToDouble(ds.Rows[0]["DiscountValue"].ToString()),
+                    
+                });
+            }
+            return lst;
         }
     }
 }
