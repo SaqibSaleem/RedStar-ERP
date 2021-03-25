@@ -226,9 +226,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             objSaleOrderBO.Id = itemId;
             objSaleOrderBO.CustomerId = CustomerId; /*Convert.ToInt32(collection["CustomerId"]);*/
             SaleOrderBL objSaleOrderBL = new SaleOrderBL();
-            DataSet ds = objSaleOrderBL.GetDiscountValue(objSaleOrderBO);
-            ViewData["DiscountValue"] = ds;
-            return View();
+           
+            return Json(objSaleOrderBL.GetDiscountValue(objSaleOrderBO), JsonRequestBehavior.AllowGet);
         }
     }
 }
