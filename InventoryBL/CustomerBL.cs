@@ -155,22 +155,7 @@ namespace InventoryBL
                     lst.Add(new CustomerBO
                     {
                         Id = Convert.ToInt32(dr["Id"].ToString()),
-                        CustomerName = dr["CustomerName"].ToString(),
-                        sStatus = dr["Status"].ToString(),
-                        CustomerTypeName = dr["CustomerTypeName"].ToString(),
-                        CustomerTypeId = Convert.ToInt32(dr["CustomerTypeId"].ToString()),
-                        MobileNo = dr["MobileNo"].ToString(),
-                        PhoneNo = dr["PhoneNo"].ToString(),
-                        EmailAddress = dr["EmailAddress"].ToString(),
-                        TempAddress = dr["TempAddress"].ToString(),
-                        PermanentAddress = dr["PermanentAddress"].ToString(),
-                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
-                        KeyAccountManagerName = dr["KeyAccountManagerName"].ToString(),
-                        KeyAccountManagerId = Convert.ToInt32(dr["KeyAccountManagerId"].ToString()),
-                        ContactPerson = dr["ContactPerson"].ToString(),
-                        CustomerCode = dr["CustomerCode"].ToString(),
-                        DiscountValue = Convert.ToDouble(dr["DiscountValue"].ToString()),
-                        CreditLimit = Convert.ToDouble(dr["CreditLimit"].ToString()),
+                       
                     });
                 }
 
