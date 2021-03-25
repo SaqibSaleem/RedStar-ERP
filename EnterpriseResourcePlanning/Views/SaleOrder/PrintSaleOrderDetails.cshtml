@@ -11,6 +11,7 @@
         double dDiscount = 0;
         double dNetTotal = 0;
         double dQty = 0;
+        double dDiscountflat = 0;
     <div class="wrapper">
         <!-- Content Header (Page header) -->
         <sction class="invoice">
@@ -155,7 +156,8 @@
                                             </tr>
                                                 dGroudTotal = dGroudTotal + Convert.ToDouble(drDetails["SalePrice"].ToString());
                                                 dDiscount= dDiscount + Convert.ToDouble(drDetails["DiscountValue"].ToString());
-                                                dQty= dQty+ Convert.ToDouble(drDetails["Quantity"].ToString());
+                                                dDiscountflat = dDiscountflat + Convert.ToDouble(drDetails["DiscPerFlat"].ToString());
+                                                dQty = dQty+ Convert.ToDouble(drDetails["Quantity"].ToString());
                                                 dNetTotal= dNetTotal+ Convert.ToDouble(drDetails["NetAmount"].ToString());
                                                 Counter++;
 
@@ -164,22 +166,17 @@
 
                                             <tr>
                                                 <td class="text-left" colspan="4">
-
                                                     <strong>Grand Total</strong>
                                                 </td>
-                                           
                                                 <td class="text-right">
                                                     <strong>@string.Format("{0:N2}", dGroudTotal)</strong>
-                                                 
-
                                                 </td>
                                                 <td class="text-right">
                                                     <strong>@string.Format("{0:N2}", dQty)</strong>
                                                 </td>
-                                                <td class="text-right"></td>
+                                                <td class="text-right"><strong>@string.Format("{0:N2}", dDiscountflat)</strong></td>
                                                 <td class="text-right">
                                                     <strong>@string.Format("{0:N2}", dDiscount)</strong>
-                                                   
                                                 </td>
                                                 <td class="text-right">
                                                     <strong>@string.Format("{0:N2}", dNetTotal)</strong>
