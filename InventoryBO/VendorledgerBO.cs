@@ -42,6 +42,8 @@ namespace InventoryBO
         public int VendorId { get; set; }
         public int MonthNo { get; set; }
         public int YearNo { get; set; }
+        public string GRNBillNo { set; get; }
+        public string PaymentRecieptNo { set; get; }
     }
     public class VendorMaster
     {

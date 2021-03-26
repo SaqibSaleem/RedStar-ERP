@@ -148,7 +148,7 @@
                                     <thead class="text-center">
                                         <tr>
                                             <th class="text-left">Sr #</th>
-                                            <th class="text-left">Order No</th>
+                                            <th class="text-left">Ref No (GRN/Payement Receipt No)</th>
                                             <th class="text-right">Description</th>
                                             <th class="text-right">Date</th>
                                             <th class="text-right">Debit</th>
@@ -165,17 +165,21 @@
                                             <td></td>
                                             <td></td>
                                             <td></td>
-                                            <td class="text-right">@OpeningBalance</tdclass="text-right">
+                                            <td class="text-right">
+                                                @String.Format("{0:#,##0.00;(#,##0.00);0}", OpeningBalance)
+                                             
+                                            </td>
                                         </tr>
                                         @foreach (var item in Model)
-                                        {
-                                            foreach (var itemList in item.cVendorrLedgerEntries)
-                                            {
-                                                dRunningTotal = itemList.DebitAmount - itemList.CreditAmount;
-                                                dNetBalance = dNetBalance + dRunningTotal;
+                                                    {
+                                                        
+                                                        foreach (var itemList in item.cVendorrLedgerEntries)
+                                                        {
+                                                            dRunningTotal = itemList.DebitAmount - itemList.CreditAmount;
+                                                            dNetBalance = dNetBalance + dRunningTotal;
                                         <tr>
                                             <td class="text-left">@Counter</td>
-                                            <td class="text-left">@itemList.CustomerInvoiceId</td>
+                                            <td class="text-left">@itemList.GRNBillNo</td>
                                             <td class="text-right">@itemList.Description</td>
 
                                             <td class="text-right">
@@ -193,7 +197,8 @@
 
                                             </td>
                                             <td class="text-right">
-                                                @string.Format("{0:N2}", dNetBalance)
+                                                @String.Format("{0:#,##0.00;(#,##0.00);0}", dNetBalance)
+                                              
                                             </td>
 
 
@@ -231,7 +236,10 @@
 
                                             </td>
                                             <td class="text-right">
-                                                <strong>@string.Format("{0:N2}", dNetBalance)</strong>
+                                                <strong>
+                                                    @String.Format("{0:#,##0.00;(#,##0.00);0}", dNetBalance)
+                                                   
+                                                </strong>
 
                                             </td>
                                         </tr>
