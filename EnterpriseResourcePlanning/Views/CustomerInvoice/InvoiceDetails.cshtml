@@ -17,6 +17,7 @@
     double dGroudTotal = 0;
     double dDiscount = 0;
     double dNetTotal = 0;
+    double Total = 0;
     double dQty = 0;
     foreach (var item in Model)
     {
@@ -253,15 +254,44 @@
                                                                     <td class="text-right">@string.Format("{0:N2}", itemList.SalePrice)</td>
                                                                     <td class="text-right">@string.Format("{0:N2}", itemList.Quantity)</td>
                                                                     <td class="text-right">@string.Format("{0:N2}", dNetTotal)</td>
-                                                                    
+
                                                                 </tr>
                                                                 Counter = Counter + 1;
 
                                                                 dQty = dQty + Convert.ToDouble(itemList.Quantity);
                                                                 dGroudTotal = dGroudTotal + Convert.ToDouble(itemList.SalePrice);
+                                                                Total = Total + Convert.ToDouble(dNetTotal);
+                                                                
+
+
                                                             }
 
                                                         }
+                                                        <tr>
+                                                            <td class="text-left" colspan="2">
+
+                                                                <strong>Discount</strong>
+                                                            </td>
+
+                                                            <td class="text-right">
+                                                                <select class="form-control" name="FinalDiscount" id="FinalDiscount">
+                                                                    <option value="">Select Discount</option>
+                                                                    <option value="1">Flat Per</option>
+                                                                    <option value="2">Discount Value</option>
+                                                                </select>
+
+
+                                                            </td>
+                                                            <td class="text-right">
+                                                                <input type="text" class="form-control" placeholder="Final Discount" name="FinalDiscountvalue" id="FinalDiscountvalue"/>
+                                                            </td>
+
+                                                            <td class="text-right">
+                                                                <strong><span id="sFinalDiscount"></span></strong>
+
+                                                            </td>
+
+                                                        </tr>
                                                         <tr>
                                                             <td class="text-left" colspan="2">
 
@@ -276,9 +306,9 @@
                                                             <td class="text-right">
                                                                 <strong>@string.Format("{0:N2}", dQty)</strong>
                                                             </td>
-                                                            
+
                                                             <td class="text-right">
-                                                                <strong>@string.Format("{0:N2}", dNetTotal)</strong>
+                                                                <strong><span id="netAmountafterdiscount">@string.Format("{0:N2}", Total)</span><input type="hidden" id="gTotal" name="gTotal" value="@Total" /></strong>
 
                                                             </td>
 
@@ -324,3 +354,27 @@
 @{
     Html.RenderPartial("footer");
 }
+<script>
+    $("#FinalDiscountvalue").change(function () {
+        var FinalDiscount = $("#FinalDiscount").val();
+        if (FinalDiscount == 1)
+        {
+            var Dvalue = $("#FinalDiscountvalue").val();
+            var Total = $("#gTotal").val();
+            var Result = 0;
+            Result = Total * Dvalue / 100;
+            $("#sFinalDiscount").html(Result);
+            var NetResult = Total - Result;
+            $("#netAmountafterdiscount").html(NetResult);
+        }
+        if (FinalDiscount == 2) {
+            var Dvalue = $("#FinalDiscountvalue").val();
+            var Total = $("#gTotal").val();
+            $("#sFinalDiscount").html(Dvalue);
+            var Result = 0;
+            Result = Total - Dvalue;
+            $("#netAmountafterdiscount").html(Result);
+        }
+
+    });
+</script>
