@@ -119,7 +119,7 @@
 
                                             </li>
                                             <li class="dropdown dropdown-mega dropdown-mega-style-2">
-                                                <a class="dropdown-item dropdown-toggle" href="#">
+                                                <a class="dropdown-item dropdown-toggle" href="~/Product/BestSelling">
                                                     Best Sellers
                                                 </a>
 
@@ -242,7 +242,7 @@
                                         foreach (System.Data.DataRow dr in dtCategory.Rows)
                                         {
                                             <li>
-                                                <a href="#">@dr["ParentCategoryName"]</a>
+                                                <a href="~/Product/ProductsByCategory/@dr["Id"]">@dr["ParentCategoryName"]</a>
 
                                             </li>
                                         }
