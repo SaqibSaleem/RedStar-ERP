@@ -270,7 +270,15 @@ namespace InventoryBL
                 {
                     Id=Convert.ToInt32(ds.Rows[0]["Id"].ToString()),
                     DiscountValue = Convert.ToDouble(ds.Rows[0]["DiscountValue"].ToString()),
-                    
+                    Code = ds.Rows[0]["Code"].ToString(),
+                    Name = ds.Rows[0]["Name"].ToString(),
+                    BarCode = ds.Rows[0]["BarCode"].ToString(),
+                    SalePrice = Convert.ToDouble(ds.Rows[0]["SalePrice"].ToString()),
+                    TaxValue= Convert.ToDouble(ds.Rows[0]["TaxValue"].ToString()),
+                    PurchasePrice= Convert.ToDouble(ds.Rows[0]["PurchasePrice"].ToString()),
+                    NetPrice = Convert.ToDouble(ds.Rows[0]["NetPrice"].ToString()),
+                    TaxRate = Convert.ToDouble(ds.Rows[0]["TaxRate"].ToString()),
+                    MinStockValue = Convert.ToDouble(ds.Rows[0]["MinStockValue"].ToString())
                 });
             }
             return lst;
