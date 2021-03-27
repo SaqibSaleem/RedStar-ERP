@@ -242,7 +242,7 @@
                                         foreach (System.Data.DataRow dr in dtCategory.Rows)
                                         {
                                             <li>
-                                                <a href="#">@dr["ParentCategoryName"]</a>
+                                                <a href="~/Product/ProductsByCategory/@dr["Id"]">@dr["ParentCategoryName"]</a>
 
                                             </li>
                                         }

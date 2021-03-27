@@ -44,7 +44,11 @@ namespace EComApplicationSuperMax.Controllers
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
             DataSet ds = objECommInventoryBL.ProductsByCategory(objItemBO);
             ViewData["ProductsByCategory"] = ds;
-            return View();
+            if (ds.Tables[0].Rows.Count>0)
+            {
+                return View();
+            }
+            return RedirectToAction("ProductError", "Product");
         }
         // Product Review
         [HttpPost]
