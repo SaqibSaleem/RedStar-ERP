@@ -26,7 +26,11 @@ namespace EComApplicationSuperMax.Controllers
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
             DataSet ds = objECommInventoryBL.LoadProductDetails(objItemBO);
             ViewData["ProductDetail"] = ds;
-            return View();
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                return View();
+            }
+            return RedirectToAction("ProductError", "Product");
         }
         
         //public ActionResult DeleteAllCart(FormCollection collection)
