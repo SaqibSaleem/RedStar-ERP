@@ -75,20 +75,6 @@ namespace EComApplicationSuperMax.Controllers
             ECommInventoryBL ECommInventoryBL = new ECommInventoryBL();
             return Json(ECommInventoryBL.LoadItemQuickView(ItemBO), JsonRequestBehavior.AllowGet);
         }
-        //[HttpPost]
-        //public ActionResult AddqCart(string id)
-        //{
-        //    CartBO objCartBO = new CartBO();
-        //    objCartBO.ItemId = Convert.ToInt32(id);
-        //    objCartBO.UserId = Convert.ToInt32(Session["UserId"]);
-        //    objCartBO.Quantity = 1;
-        //    objCartBO.Status = 1;
-        //    objCartBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
-        //    objCartBO.CreatedDate = System.DateTime.Now;
-        //    CartBL objCartBL = new CartBL();
-        //    return Json(objCartBL.SaveCart(objCartBO), JsonRequestBehavior.AllowGet);
-
-        //}
         public ActionResult ProductsByBrands(string id)
         {
             ItemBO objItemBO = new ItemBO();
@@ -371,7 +357,14 @@ namespace EComApplicationSuperMax.Controllers
             }
             return RedirectToAction("Cart", "Product");
         }
-        
+        public ActionResult BestSelling()
+        {
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.LoadBestSelling();
+            ViewData["BestSelling"] = ds;
+            return View();
+        }
+
 
     }
 }

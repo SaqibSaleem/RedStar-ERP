@@ -184,7 +184,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-4 mb-md-0">
-                                <h3 class="font-weight-bold text-4">Your Orders <input type="hidden" readonly value="@Session["OrderNo"]"  id="OrderNo" name="OrderNo" /></h3>
+                                <h3 class="font-weight-bold text-4">Your Orders <input type="hidden" readonly value="@Session["OrderNo"]" id="OrderNo" name="OrderNo" /></h3>
                                 <div class="shop-cart">
                                     <div class="table-responsive">
                                         <table class="shop-cart-table w-100">
@@ -200,17 +200,16 @@
                                             <tbody id="tbCmsType">
                                                 @foreach (var item in Model)
                                                 {
-                                            <tr class="cart-item">
-                                                <td class="product-price">@Counter<input type="hidden" value="@item.ItemId" name="txtItemId[]" id="ItemId" /></td>
-                                                <td class="product-name">@item.Name<input type="hidden" value="@item.Name" name="txtName[]" id="ItemName" /></td>
-                                                <td class="product-price">@item.SalePrice<input type="hidden" value="@item.SalePrice" name="txtItemPrice[]" id="ItemPrice" /></td>
-                                                <td class="product-quantity">@item.Quantity<input type="hidden" value="@item.Quantity" name="txtItemQty[]" id="ItemQty" /></td>
-                                                <td class="product-subtotal">@SubTotal<input type="hidden" value="@SubTotal" name="txtItemTotal[]" id="ItemTotal" /></td>
+                                    <tr class="cart-item">
+                                        <td class="product-price">@Counter<input type="hidden" value="@item.ItemId" name="txtItemId[]" id="ItemId" /></td>
+                                        <td class="product-name">@item.Name<input type="hidden" value="@item.Name" name="txtName[]" id="ItemName" /></td>
+                                        <td class="product-price">@item.SalePrice<input type="hidden" value="@item.SalePrice" name="txtItemPrice[]" id="ItemPrice" /></td>
+                                        <td class="product-quantity">@item.Quantity<input type="hidden" value="@item.Quantity" name="txtItemQty[]" id="ItemQty" /></td>
+                                        <td class="product-subtotal">@SubTotal<input type="hidden" value="@SubTotal" name="txtItemTotal[]" id="ItemTotal" /></td>
 
 
-                                            </tr>
-Counter++;
-                                        }
+                                    </tr>Counter++;
+                                                }
                                             </tbody>
                                         </table>
                                     </div>
@@ -270,34 +269,7 @@ Counter++;
             </div>
         </div>
     </section>
-    <section class="section bg-dark-4 py-5">
-        <div class="container container-lg-custom">
-            <div class="row align-items-center">
-                <div class="col-md-2">
-                    <h2 class="text-color-light text-4">NEWSLETTER</h2>
-                </div>
-                <div class="col-md-4">
-                    <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidun.</p>
-                </div>
-                <div class="col-md-6">
-                    <form class="newsletter-form" action="https://www.okler.net/previews/ezy/2.1.0/php/newsletter-subscribe.php" method="POST">
-                        <div class="newsletter-form-success alert alert-success d-none">
-                            <strong>Success!</strong> You've been added to our email list.
-                        </div>
-                        <div class="newsletter-form-error alert alert-danger d-none">
-                            <strong>Error!</strong> There was an error to add your email.
-                        </div>
-                        <div class="input-group bg-light rounded">
-                            <input type="email" class="newsletter-email form-control border-0 rounded" placeholder="Enter Email address" aria-label="Enter Email address" required>
-                            <span class="input-group-btn p-1">
-                                <button class="btn btn-primary font-weight-semibold btn-h-2 rounded h-100" type="submit">SUBSCRIBE</button>
-                            </span>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+    @{ Html.RenderPartial("NewsLetter"); }
 </div>
 @{ Html.RenderPartial("footer"); }
 @*<script>

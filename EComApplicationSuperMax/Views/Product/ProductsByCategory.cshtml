@@ -39,16 +39,16 @@
                                     {
                                         foreach (System.Data.DataRow dr in dtCategory.Rows)
                                         {
-                                                <li><a href="~/Product/ProductsByCategory/@dr["Id"]">@dr["Name"]</a></li>
+                                            <li><a href="~/Product/ProductsByCategory/@dr["Id"]">@dr["Name"]</a></li>
                                         }
                                     }
-                                    
-                                    
+
+
                                 </ul>
                             </div>
                         </div>
                     </div>
-                  
+
                     <div class="card">
                         <div class="card-header accordion-header" role="tab" id="brands">
                             <h5 class="mb-0">
@@ -66,7 +66,7 @@
                                         }
                                     }
 
-                                    
+
                                 </ul>
                             </div>
                         </div>
@@ -126,7 +126,7 @@
                                         <div class="product-info-title">
                                             <h3 class="text-color-default text-2 line-height-1 mb-1"><a href="shop-product-detail-right-sidebar.html">@dr["Name"]</a></h3>
                                             <span class="price font-primary text-4"><strong class="text-color-dark">@dr["SalePrice"]</strong></span>
-                                           
+
                                         </div>
                                         <div class="product-info-rate d-flex">
                                             <i class="fas fa-star text-color-default mr-1"></i>
@@ -140,7 +140,7 @@
                             </div>
                         }
                     }
-                        </div>
+                </div>
                 <hr class="mt-5 mb-4">
                 <div class="row align-items-center justify-content-between">
                     <div class="col-auto mb-3 mb-sm-0">
@@ -171,34 +171,7 @@
             </div>
         </div>
     </div>
-    <section class="section bg-dark-4 py-5 mt-5">
-        <div class="container container-lg-custom">
-            <div class="row align-items-center">
-                <div class="col-md-2">
-                    <h2 class="text-color-light text-4">NEWSLETTER</h2>
-                </div>
-                <div class="col-md-4">
-                    <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidun.</p>
-                </div>
-                <div class="col-md-6">
-                    <form class="newsletter-form" action="https://www.okler.net/previews/ezy/2.1.0/php/newsletter-subscribe.php" method="POST">
-                        <div class="newsletter-form-success alert alert-success d-none">
-                            <strong>Success!</strong> You've been added to our email list.
-                        </div>
-                        <div class="newsletter-form-error alert alert-danger d-none">
-                            <strong>Error!</strong> There was an error to add your email.
-                        </div>
-                        <div class="input-group bg-light rounded">
-                            <input type="email" class="newsletter-email form-control border-0 rounded" placeholder="Enter Email address" aria-label="Enter Email address" required>
-                            <span class="input-group-btn p-1">
-                                <button class="btn btn-primary font-weight-semibold btn-h-2 rounded h-100" type="submit">SUBSCRIBE</button>
-                            </span>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+    @{ Html.RenderPartial("NewsLetter"); }
 </div>
 
 

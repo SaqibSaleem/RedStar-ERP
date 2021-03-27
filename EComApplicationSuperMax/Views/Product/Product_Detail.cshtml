@@ -11,372 +11,345 @@
     System.Data.DataTable dtProductMainPicture = dsProductDetailLookup.Tables[7];
     System.Data.DataTable dtProductSamllPicture = dsProductDetailLookup.Tables[8];
 
-    <div role="main" class="main">
-        <div class="container container-lg-custom">
-            <div class="row">
-                <div class="col">
-                    <ul class="breadcrumb mt-3">
-                        <li><a href="#">Home</a></li>
-                        <li class="active">Shop</li>
-                    </ul>
-                </div>
+<div role="main" class="main">
+    <div class="container container-lg-custom">
+        <div class="row">
+            <div class="col">
+                <ul class="breadcrumb mt-3">
+                    <li><a href="#">Home</a></li>
+                    <li class="active">Shop</li>
+                </ul>
             </div>
-            <div class="row">
-                <aside class="sidebar col-md-4 col-lg-3 order-2">
-                    <div class="accordion accordion-default accordion-toggle accordion-style-1" role="tablist">
-                        <div class="card">
-                            <div class="card-header accordion-header" role="tab" id="categories">
-                                <h5 class="mb-0">
-                                    <a href="#" data-toggle="collapse" data-target="#toggleCategories" aria-expanded="false" aria-controls="toggleCategories">CATEGORIES</a>
-                                </h5>
-                            </div>
-                            <div id="toggleCategories" class="accordion-body collapse show" role="tabpanel" aria-labelledby="categories">
-                                <div class="card-body">
-                                    <ul class="list list-unstyled mb-0">
-                                        @if (dtCategory.Rows.Count > 0)
-                                        {
-                                            foreach (System.Data.DataRow dr in dtCategory.Rows)
-                                            {
-                                                <li><a href="#">@dr["ParentCategoryName"]</a></li>
-                                            }
-                                        }
-                                    </ul>
-                                </div>
-                            </div>
+        </div>
+        <div class="row">
+            <aside class="sidebar col-md-4 col-lg-3 order-2">
+                <div class="accordion accordion-default accordion-toggle accordion-style-1" role="tablist">
+                    <div class="card">
+                        <div class="card-header accordion-header" role="tab" id="categories">
+                            <h5 class="mb-0">
+                                <a href="#" data-toggle="collapse" data-target="#toggleCategories" aria-expanded="false" aria-controls="toggleCategories">CATEGORIES</a>
+                            </h5>
                         </div>
-                        <div class="card">
-                            <div class="card-header accordion-header" role="tab" id="price">
-                                <h5 class="mb-0">
-                                    <a href="#" data-toggle="collapse" data-target="#togglePrice" aria-expanded="false" aria-controls="togglePrice">FEATURED PRODUCTS</a>
-                                </h5>
-                            </div>
-                            
-                            <div id="togglePrice" class="accordion-body collapse show" role="tabpanel" aria-labelledby="price">
-                                <div class="card-body">
-                                    @if (dtFeatureProducts.Rows.Count > 0)
+                        <div id="toggleCategories" class="accordion-body collapse show" role="tabpanel" aria-labelledby="categories">
+                            <div class="card-body">
+                                <ul class="list list-unstyled mb-0">
+                                    @if (dtCategory.Rows.Count > 0)
                                     {
-                                        foreach (System.Data.DataRow dr in dtFeatureProducts.Rows)
+                                        foreach (System.Data.DataRow dr in dtCategory.Rows)
                                         {
-                                            <div class="product row align-items-center mb-4">
-                                                <div class="col-5 pr-0">
-                                                    <div class="image-frame image-frame-border image-frame-style-1 image-frame-effect-1">
-                                                        <span class="image-frame-wrapper">
-                                                            @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
-                                                            {
-                                                                <img src="~/img/Blank/images.png" class="img-fluid" alt="">
-                                                            }
-                                                            else
-                                                            {
-                                                                <img src="@dr["Picture"]" class="img-fluid" alt="">
-                                                            }
-
-                                                            <span class="image-frame-action image-frame-action-style-2 image-frame-action-effect-1 image-frame-action-md">
-                                                                <a href="shop-product-detail-right-sidebar.html">
-                                                                    <span class="image-frame-action-icon">
-                                                                        <i class="lnr lnr-link text-color-light"></i>
-                                                                    </span>
-                                                                </a>
-                                                            </span>
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                <div class="col-7">
-                                                    <h3 class="font-secondary text-color-default text-2 mb-0"><a href="#">@dr["Name"]</a></h3>
-                                                    <div class="product-info-rate product-info-rate-sm py-1 d-flex">
-                                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                                        <i class="fas fa-star text-color-default mr-1"></i>
-                                                        <i class="far fa-star-half text-color-default"></i>
-                                                    </div>
-                                                    <span class="price font-primary text-2"><strong class="text-color-dark">RS @dr["SalePrice"]</strong></span>
-                                                </div>
-                                            </div>
+                                            <li><a href="#">@dr["ParentCategoryName"]</a></li>
                                         }
                                     }
-                                    
-                                </div>
+                                </ul>
                             </div>
                         </div>
-                        <div class="card">
-                            
-                                <div id="toggleSizes" class="accordion-body collapse show" role="tabpanel" aria-labelledby="sizes">
-                                    <div class="card-body pt-4">
-                                        <div class="image-frame">
-                                            <div class="image-frame-wrapper align-items-start">
-                                                @if (dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == "" || dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == null)
-                                                {
-                                                    <img src="~/img/Blank/images.png" class="img-fluid" alt="">
-                                                }
-                                                else
-                                                {
-                                                    <input type="hidden" id="itempicture" name="" value="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" />
-                                                    <img src="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" class="img-fluid" alt="">
-                                                }
+                    </div>
+                    <div class="card">
+                        <div class="card-header accordion-header" role="tab" id="price">
+                            <h5 class="mb-0">
+                                <a href="#" data-toggle="collapse" data-target="#togglePrice" aria-expanded="false" aria-controls="togglePrice">FEATURED PRODUCTS</a>
+                            </h5>
+                        </div>
 
-                                                <div class="image-frame-info image-frame-info-show flex-column align-items-center mt-5">
-                                                    <span class="text-color-dark font-primary font-weight-semibold text-2 line-height-1">Amazing</span>
-                                                    <h2 class="text-color-dark font-weight-bold text-3 mb-2"></h2>
+                        <div id="togglePrice" class="accordion-body collapse show" role="tabpanel" aria-labelledby="price">
+                            <div class="card-body">
+                                @if (dtFeatureProducts.Rows.Count > 0)
+                                {
+                                    foreach (System.Data.DataRow dr in dtFeatureProducts.Rows)
+                                    {
+                                        <div class="product row align-items-center mb-4">
+                                            <div class="col-5 pr-0">
+                                                <div class="image-frame image-frame-border image-frame-style-1 image-frame-effect-1">
+                                                    <span class="image-frame-wrapper">
+                                                        @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
+                                                        {
+                                                            <img src="~/img/Blank/images.png" class="img-fluid" alt="">
+                                                        }
+                                                        else
+                                                        {
+                                                            <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                                        }
+
+                                                        <span class="image-frame-action image-frame-action-style-2 image-frame-action-effect-1 image-frame-action-md">
+                                                            <a href="shop-product-detail-right-sidebar.html">
+                                                                <span class="image-frame-action-icon">
+                                                                    <i class="lnr lnr-link text-color-light"></i>
+                                                                </span>
+                                                            </a>
+                                                        </span>
+                                                    </span>
                                                 </div>
-                                                <a href="#" class="btn btn-primary btn-outline btn-rounded font-weight-bold btn-h-2 btn-v-3 d-block absolute-x-center align-self-end shop-now-bottom">SHOP NOW!</a>
+                                            </div>
+                                            <div class="col-7">
+                                                <h3 class="font-secondary text-color-default text-2 mb-0"><a href="#">@dr["Name"]</a></h3>
+                                                <div class="product-info-rate product-info-rate-sm py-1 d-flex">
+                                                    <i class="fas fa-star text-color-default mr-1"></i>
+                                                    <i class="fas fa-star text-color-default mr-1"></i>
+                                                    <i class="fas fa-star text-color-default mr-1"></i>
+                                                    <i class="fas fa-star text-color-default mr-1"></i>
+                                                    <i class="far fa-star-half text-color-default"></i>
+                                                </div>
+                                                <span class="price font-primary text-2"><strong class="text-color-dark">RS @dr["SalePrice"]</strong></span>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
+                                    }
+                                }
+
+                            </div>
                         </div>
                     </div>
-                </aside>
-                <div class="col-md-8 col-lg-9 order-1 mb-5 mb-md-0">
-                    <div class="row mb-5">
-                        <div class="col-lg-5 mb-5 mb-lg-0">
-                            <div class="thumb-gallery-wrapper">
-                                <div class="thumb-gallery-detail owl-carousel owl-theme manual dots-style-2 nav-style-2 nav-color-dark mb-3">
-                                    @if (dtProductSamllPicture.Rows.Count > 0)
-                                    {
-                                        foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
-                                        {
-                                    <div>
-                                        @if (drSmallPic["PictureLargePath"].ToString() == "" || drSmallPic["PictureLargePath"].ToString() == null)
+                    <div class="card">
+
+                        <div id="toggleSizes" class="accordion-body collapse show" role="tabpanel" aria-labelledby="sizes">
+                            <div class="card-body pt-4">
+                                <div class="image-frame">
+                                    <div class="image-frame-wrapper align-items-start">
+                                        @if (dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == "" || dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == null)
                                         {
                                             <img src="~/img/Blank/images.png" class="img-fluid" alt="">
                                         }
                                         else
                                         {
-                                            <img src="@drSmallPic["PictureLargePath"].ToString()" class="img-fluid" alt="">
+                                            <input type="hidden" id="itempicture" name="" value="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" />
+                                            <img src="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" class="img-fluid" alt="">
                                         }
 
-                                    </div>
-                                        }
-                                    }
-
-                                </div>
-                                <div class="thumb-gallery-thumbs owl-carousel owl-theme manual thumb-gallery-thumbs">
-                                    @if (dtProductSamllPicture.Rows.Count > 0)
-                                    {
-                                        foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
-                                        {
-                                            <div>
-                                                <span class="d-block">
-                                                    @if (drSmallPic["PictureSmallPath"].ToString() == "" || drSmallPic["PictureSmallPath"].ToString() == null)
-                                                    {
-                                                        <img alt="Product Image" src="~/img/Blank/images.png" class="img-fluid">
-                                                    }
-                                                    else
-                                                    {
-                                                        <img alt="Product Image" src="@drSmallPic["PictureSmallPath"].ToString()" class="img-fluid">
-                                                    }
-
-                                                </span>
-                                            </div>
-                                        }
-                                    }
-
-                                    
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-7">
-                            <h2 class="line-height-1 font-weight-bold mb-2">@dtProductDetail.Rows[0]["Name"].ToString()</h2>
-
-                            <div class="product-info-rate d-flex mb-3">
-                                <i class="fas fa-star text-color-dark mr-1"></i>
-                                <i class="fas fa-star text-color-dark mr-1"></i>
-                                <i class="fas fa-star text-color-dark mr-1"></i>
-                                <i class="fas fa-star text-color-dark mr-1"></i>
-                                <i class="fas fa-star-half text-color-dark"></i>
-                            </div>
-                            <span class="price font-primary text-4"><strong class="text-color-dark">RS @dtProductDetail.Rows[0]["SalePrice"].ToString()</strong></span>
-                            <span class="old-price font-primary text-line-trough text-2"><strong class="text-color-default"></strong></span>
-                            <p class="mt-4">@dtItemDes.Rows[0]["Description"].ToString()</p>
-                            <hr class="my-4">
-                            <ul class="list list-unstyled">
-                                <li>AVAILABILITY: <strong>AVAILABLE</strong></li>
-                                <li>Product Code: <strong>@dtProductDetail.Rows[0]["Code"].ToString()</strong></li>
-                                <li>
-                                    @dtAttributes.Rows[0]["AttributeName"].ToString():
-                                    @if (dtAttributes.Rows.Count > 0)
-                                    {
-                                        foreach (System.Data.DataRow dr in dtAttributes.Rows)
-                                        {
-                                            <strong>@dr["AttributeValue"].ToString() </strong>
-                                        }
-                                    }
-                                </li>
-                            </ul>
-                            <hr class="my-4">
-                            <form class="shop-cart d-flex align-items-center" id="typeform" method="post" action="~/Product/AddCart">
-                                <div class="quantity">
-                                    <input type="button" value="-" class="minus">
-                                    <input type="number" step="1" min="1" name="quantity" id="quantity" value="1" title="Qty" class="qty" size="1">
-                                    <input type="button" value="+" class="plus">
-                                    <input type="hidden" id="hdId" name="hdId" value="@Session["User"]" />
-                                    <input type="hidden" id="txtItemId" name="txtItemId" value="@dtProductDetail.Rows[0]["Id"].ToString()" />
-                                    <input type="hidden" id="Name" name="Name" value="@dtProductDetail.Rows[0]["Name"].ToString()" />
-                                    <input type="hidden" id="SalePrice" name="SalePrice" value="@dtProductDetail.Rows[0]["SalePrice"].ToString()" />
-                                    <input type="hidden" id="txtPicture" name="txtPicture" value="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" />
-                                </div>
-                                <button type="submit" class="add-to-cart btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-h-2 btn-fs-2 ml-3">ADD TO CART</button>
-                            </form>
-                            <hr class="my-4">
-                            <div class="d-flex align-items-center">
-                                <span class="text-2">SHARE</span>
-                                <ul class="social-icons social-icons-dark social-icons-1 ml-3">
-                                    <li class="social-icons-facebook"><a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a></li>
-                                    <li class="social-icons-twitter"><a href="https://www.twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a></li>
-                                    <li class="social-icons-instagram"><a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mb-5">
-                        <div class="col">
-                            <ul class="nav nav-tabs nav-tabs-default" id="productDetailTab" role="tablist">
-                                <li class="nav-item">
-                                    <a class="nav-link font-weight-bold active" id="productDetailDescTab" data-toggle="tab" href="#productDetailDesc" role="tab" aria-controls="productDetailDesc" aria-expanded="true">DESCRIPTION</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link font-weight-bold" id="productDetailMoreInfoTab" data-toggle="tab" href="#productDetailMoreInfo" role="tab" aria-controls="productDetailMoreInfo">SPECIFICATIONS</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link font-weight-bold" id="productDetailReviewsTab" data-toggle="tab" href="#productDetailReviews" role="tab" aria-controls="productDetailReviews">REVIEWS</a>
-                                </li>
-                            </ul>
-                            <div class="tab-content" id="contentTabProductDetail">
-                                <div class="tab-pane fade pt-4 pb-4 show active" id="productDetailDesc" role="tabpanel" aria-labelledby="productDetailDescTab">
-                                    <p class="text-color-light-3">@dtProductDetail.Rows[0]["Description"].ToString().</p>
-                                </div>
-                                <div class="tab-pane fade pt-4 pb-4" id="productDetailMoreInfo" role="tabpanel" aria-labelledby="productDetailMoreInfoTab">
-                                    <table class="table">
-                                        <tbody>
-                                            @if (dtSpecification.Rows.Count > 0)
-                                            {
-                                                foreach (System.Data.DataRow dr in dtSpecification.Rows)
-                                                {
-                                                    <tr>
-                                                        <th class="border-top-0" scope="row">@dr["Name"]</th>
-                                                        <td class="border-top-0">@dr["SpecificationName"]</td>
-                                                    </tr>
-                                                }
-                                            }
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="tab-pane fade pt-4 pb-4" id="productDetailReviews" role="tabpanel" aria-labelledby="productDetailReviewsTab">
-                                    <ul class="comments">
-                                        @if (dtItemReview.Rows.Count > 0)
-                                        {
-                                            foreach (System.Data.DataRow dr in dtItemReview.Rows)
-                                            {
-                                                <li>
-                                                    <div class="comment">
-                                                        <div class="d-none d-sm-block">
-                                                            <img class="avatar rounded-circle" alt="" src="~/img/authors/author-2.jpg">
-                                                        </div>
-                                                        <div class="comment-block">
-                                                            <span class="comment-by">
-                                                                <span class="comment-rating">
-                                                                    <i class="fas fa-star text-color-dark mr-1"></i>
-                                                                    <i class="fas fa-star text-color-dark mr-1"></i>
-                                                                    <i class="fas fa-star text-color-dark mr-1"></i>
-                                                                    <i class="fas fa-star text-color-dark mr-1"></i>
-                                                                    <i class="fas fa-star text-color-dark"></i>
-                                                                </span>
-                                                                <strong class="comment-author text-color-dark">@dr["Name"]</strong>
-                                                                <span class="comment-date border-right-0 text-color-light-3">@dr["CreatedDate"]</span>
-                                                            </span>
-                                                            <p>@dr["Review"]</p>
-                                                        </div>
-                                                    </div>
-                                                </li>
-                                            }
-                                        }
-
-
-                                    </ul>
-                                    <div class="row mt-4 pt-2">
-                                        <div class="col">
-                                            <h2 class="font-weight-bold text-3 mb-3">LEAVE A REVIEW</h2>
-                                            <form class="form-style-2" action="#" id="ReviewForm" method="post">
-                                                <div class="form-row">
-                                                    <div class="form-group">
-                                                        <div class="rating p-1">
-                                                            <label>
-                                                                <input type="radio" name="rating" value="5" title="5 stars"> 5
-                                                            </label>
-                                                            <label>
-                                                                <input type="radio" name="rating" value="4" title="4 stars"> 4
-                                                            </label>
-                                                            <label>
-                                                                <input type="radio" name="rating" value="3" title="3 stars"> 3
-                                                            </label>
-                                                            <label>
-                                                                <input type="radio" name="rating" value="2" title="2 stars"> 2
-                                                            </label>
-                                                            <label>
-                                                                <input type="radio" name="rating" value="1" title="1 star"> 1
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="form-row">
-                                                    <div class="form-group col">
-                                                        <textarea class="form-control bg-light-5 border-0 rounded-0" placeholder="Review" rows="6" name="Review" id="Review" required></textarea>
-                                                    </div>
-                                                </div>
-                                                <div class="form-row">
-                                                    <div class="form-group col-md-6">
-                                                        <input type="text" value="" class="form-control border-0 rounded-0" name="Name" id="Name" placeholder="Name" required>
-                                                        <input type="hidden" name="ReviewId" id="ReviewId" value="@dtProductDetail.Rows[0]["Id"].ToString()" />
-                                                    </div>
-                                                    <div class="form-group col-md-6">
-                                                        <input type="email" value="" class="form-control border-0 rounded-0" id="EmailAddress" name="EmailAddress" placeholder="E-mail" required>
-                                                    </div>
-                                                </div>
-                                                <div class="form-row mt-2">
-                                                    <div class="col">
-                                                        <input type="submit" id="SaveReview" value="POST REVIEW" class="btn btn-primary btn-rounded btn-h-2 btn-v-2 font-weight-bold">
-                                                    </div>
-                                                </div>
-                                            </form>
+                                        <div class="image-frame-info image-frame-info-show flex-column align-items-center mt-5">
+                                            <span class="text-color-dark font-primary font-weight-semibold text-2 line-height-1">Amazing</span>
+                                            <h2 class="text-color-dark font-weight-bold text-3 mb-2"></h2>
                                         </div>
+                                        <a href="#" class="btn btn-primary btn-outline btn-rounded font-weight-bold btn-h-2 btn-v-3 d-block absolute-x-center align-self-end shop-now-bottom">SHOP NOW!</a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    
                 </div>
+            </aside>
+            <div class="col-md-8 col-lg-9 order-1 mb-5 mb-md-0">
+                <div class="row mb-5">
+                    <div class="col-lg-5 mb-5 mb-lg-0">
+                        <div class="thumb-gallery-wrapper">
+                            <div class="thumb-gallery-detail owl-carousel owl-theme manual dots-style-2 nav-style-2 nav-color-dark mb-3">
+                                @if (dtProductSamllPicture.Rows.Count > 0)
+                                {
+                                    foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                    {
+                                        <div>
+                                            @if (drSmallPic["PictureLargePath"].ToString() == "" || drSmallPic["PictureLargePath"].ToString() == null)
+                                            {
+                                                <img src="~/img/Blank/images.png" class="img-fluid" alt="">
+                                            }
+                                            else
+                                            {
+                                                <img src="@drSmallPic["PictureLargePath"].ToString()" class="img-fluid" alt="">
+                                            }
+
+                                        </div>
+                                    }
+                                }
+
+                            </div>
+                            <div class="thumb-gallery-thumbs owl-carousel owl-theme manual thumb-gallery-thumbs">
+                                @if (dtProductSamllPicture.Rows.Count > 0)
+                                {
+                                    foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                    {
+                                        <div>
+                                            <span class="d-block">
+                                                @if (drSmallPic["PictureSmallPath"].ToString() == "" || drSmallPic["PictureSmallPath"].ToString() == null)
+                                                {
+                                                    <img alt="Product Image" src="~/img/Blank/images.png" class="img-fluid">
+                                                }
+                                                else
+                                                {
+                                                    <img alt="Product Image" src="@drSmallPic["PictureSmallPath"].ToString()" class="img-fluid">
+                                                }
+
+                                            </span>
+                                        </div>
+                                    }
+                                }
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <h2 class="line-height-1 font-weight-bold mb-2">@dtProductDetail.Rows[0]["Name"].ToString()</h2>
+
+                        <div class="product-info-rate d-flex mb-3">
+                            <i class="fas fa-star text-color-dark mr-1"></i>
+                            <i class="fas fa-star text-color-dark mr-1"></i>
+                            <i class="fas fa-star text-color-dark mr-1"></i>
+                            <i class="fas fa-star text-color-dark mr-1"></i>
+                            <i class="fas fa-star-half text-color-dark"></i>
+                        </div>
+                        <span class="price font-primary text-4"><strong class="text-color-dark">RS @dtProductDetail.Rows[0]["SalePrice"].ToString()</strong></span>
+                        <span class="old-price font-primary text-line-trough text-2"><strong class="text-color-default"></strong></span>
+                        <p class="mt-4">@dtItemDes.Rows[0]["Description"].ToString()</p>
+                        <hr class="my-4">
+                        <ul class="list list-unstyled">
+                            <li>AVAILABILITY: <strong>AVAILABLE</strong></li>
+                            <li>Product Code: <strong>@dtProductDetail.Rows[0]["Code"].ToString()</strong></li>
+                            <li>
+                                @dtAttributes.Rows[0]["AttributeName"].ToString():
+                                @if (dtAttributes.Rows.Count > 0)
+                                {
+                                    foreach (System.Data.DataRow dr in dtAttributes.Rows)
+                                    {
+                                        <strong>@dr["AttributeValue"].ToString() </strong>
+                                    }
+                                }
+                            </li>
+                        </ul>
+                        <hr class="my-4">
+                        <form class="shop-cart d-flex align-items-center" id="typeform" method="post" action="~/Product/AddCart">
+                            <div class="quantity">
+                                <input type="button" value="-" class="minus">
+                                <input type="number" step="1" min="1" name="quantity" id="quantity" value="1" title="Qty" class="qty" size="1">
+                                <input type="button" value="+" class="plus">
+                                <input type="hidden" id="hdId" name="hdId" value="@Session["User"]" />
+                                <input type="hidden" id="txtItemId" name="txtItemId" value="@dtProductDetail.Rows[0]["Id"].ToString()" />
+                                <input type="hidden" id="Name" name="Name" value="@dtProductDetail.Rows[0]["Name"].ToString()" />
+                                <input type="hidden" id="SalePrice" name="SalePrice" value="@dtProductDetail.Rows[0]["SalePrice"].ToString()" />
+                                <input type="hidden" id="txtPicture" name="txtPicture" value="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" />
+                            </div>
+                            <button type="submit" class="add-to-cart btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-h-2 btn-fs-2 ml-3">ADD TO CART</button>
+                        </form>
+                        <hr class="my-4">
+                        <div class="d-flex align-items-center">
+                            <span class="text-2">SHARE</span>
+                            <ul class="social-icons social-icons-dark social-icons-1 ml-3">
+                                <li class="social-icons-facebook"><a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                                <li class="social-icons-twitter"><a href="https://www.twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a></li>
+                                <li class="social-icons-instagram"><a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-5">
+                    <div class="col">
+                        <ul class="nav nav-tabs nav-tabs-default" id="productDetailTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link font-weight-bold active" id="productDetailDescTab" data-toggle="tab" href="#productDetailDesc" role="tab" aria-controls="productDetailDesc" aria-expanded="true">DESCRIPTION</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link font-weight-bold" id="productDetailMoreInfoTab" data-toggle="tab" href="#productDetailMoreInfo" role="tab" aria-controls="productDetailMoreInfo">SPECIFICATIONS</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link font-weight-bold" id="productDetailReviewsTab" data-toggle="tab" href="#productDetailReviews" role="tab" aria-controls="productDetailReviews">REVIEWS</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="contentTabProductDetail">
+                            <div class="tab-pane fade pt-4 pb-4 show active" id="productDetailDesc" role="tabpanel" aria-labelledby="productDetailDescTab">
+                                <p class="text-color-light-3">@dtProductDetail.Rows[0]["Description"].ToString().</p>
+                            </div>
+                            <div class="tab-pane fade pt-4 pb-4" id="productDetailMoreInfo" role="tabpanel" aria-labelledby="productDetailMoreInfoTab">
+                                <table class="table">
+                                    <tbody>
+                                        @if (dtSpecification.Rows.Count > 0)
+                                        {
+                                            foreach (System.Data.DataRow dr in dtSpecification.Rows)
+                                            {
+                                                <tr>
+                                                    <th class="border-top-0" scope="row">@dr["Name"]</th>
+                                                    <td class="border-top-0">@dr["SpecificationName"]</td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane fade pt-4 pb-4" id="productDetailReviews" role="tabpanel" aria-labelledby="productDetailReviewsTab">
+                                <ul class="comments">
+                                    @if (dtItemReview.Rows.Count > 0)
+                                    {
+                                        foreach (System.Data.DataRow dr in dtItemReview.Rows)
+                                        {
+                                            <li>
+                                                <div class="comment">
+                                                    <div class="d-none d-sm-block">
+                                                        <img class="avatar rounded-circle" alt="" src="~/img/authors/author-2.jpg">
+                                                    </div>
+                                                    <div class="comment-block">
+                                                        <span class="comment-by">
+                                                            <span class="comment-rating">
+                                                                <i class="fas fa-star text-color-dark mr-1"></i>
+                                                                <i class="fas fa-star text-color-dark mr-1"></i>
+                                                                <i class="fas fa-star text-color-dark mr-1"></i>
+                                                                <i class="fas fa-star text-color-dark mr-1"></i>
+                                                                <i class="fas fa-star text-color-dark"></i>
+                                                            </span>
+                                                            <strong class="comment-author text-color-dark">@dr["Name"]</strong>
+                                                            <span class="comment-date border-right-0 text-color-light-3">@dr["CreatedDate"]</span>
+                                                        </span>
+                                                        <p>@dr["Review"]</p>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        }
+                                    }
+
+
+                                </ul>
+                                <div class="row mt-4 pt-2">
+                                    <div class="col">
+                                        <h2 class="font-weight-bold text-3 mb-3">LEAVE A REVIEW</h2>
+                                        <form class="form-style-2" action="#" id="ReviewForm" method="post">
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <div class="rating p-1">
+                                                        <label>
+                                                            <input type="radio" name="rating" value="5" title="5 stars"> 5
+                                                        </label>
+                                                        <label>
+                                                            <input type="radio" name="rating" value="4" title="4 stars"> 4
+                                                        </label>
+                                                        <label>
+                                                            <input type="radio" name="rating" value="3" title="3 stars"> 3
+                                                        </label>
+                                                        <label>
+                                                            <input type="radio" name="rating" value="2" title="2 stars"> 2
+                                                        </label>
+                                                        <label>
+                                                            <input type="radio" name="rating" value="1" title="1 star"> 1
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group col">
+                                                    <textarea class="form-control bg-light-5 border-0 rounded-0" placeholder="Review" rows="6" name="Review" id="Review" required></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group col-md-6">
+                                                    <input type="text" value="" class="form-control border-0 rounded-0" name="Name" id="Name" placeholder="Name" required>
+                                                    <input type="hidden" name="ReviewId" id="ReviewId" value="@dtProductDetail.Rows[0]["Id"].ToString()" />
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <input type="email" value="" class="form-control border-0 rounded-0" id="EmailAddress" name="EmailAddress" placeholder="E-mail" required>
+                                                </div>
+                                            </div>
+                                            <div class="form-row mt-2">
+                                                <div class="col">
+                                                    <input type="submit" id="SaveReview" value="POST REVIEW" class="btn btn-primary btn-rounded btn-h-2 btn-v-2 font-weight-bold">
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
-        <section class="section bg-dark-4 py-5 mt-5">
-            <div class="container container-lg-custom">
-                <div class="row align-items-center">
-                    <div class="col-md-2">
-                        <h2 class="text-color-light text-4">NEWSLETTER</h2>
-                    </div>
-                    <div class="col-md-4">
-                        <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidun.</p>
-                    </div>
-                    <div class="col-md-6">
-                        <form class="newsletter-form" action="https://www.okler.net/previews/ezy/2.1.0/php/newsletter-subscribe.php" method="POST">
-                            <div class="newsletter-form-success alert alert-success d-none">
-                                <strong>Success!</strong> You've been added to our email list.
-                            </div>
-                            <div class="newsletter-form-error alert alert-danger d-none">
-                                <strong>Error!</strong> There was an error to add your email.
-                            </div>
-                            <div class="input-group bg-light rounded">
-                                <input type="email" class="newsletter-email form-control border-0 rounded" placeholder="Enter Email address" aria-label="Enter Email address" required>
-                                <span class="input-group-btn p-1">
-                                    <button class="btn btn-primary font-weight-semibold btn-h-2 rounded h-100" type="submit">SUBSCRIBE</button>
-                                </span>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
     </div>
+    @{ Html.RenderPartial("NewsLetter"); }
+</div>
 
 
 
