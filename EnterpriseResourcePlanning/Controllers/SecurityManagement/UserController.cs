@@ -15,6 +15,8 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
 
         public ActionResult Index(FormCollection collection)
         {
+
+
             Users objUsers = new Users();
             UserBL objUserBL = new UserBL();
             objUsers.UserName = collection["txtUserName"];

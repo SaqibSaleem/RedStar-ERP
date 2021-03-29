@@ -110,12 +110,30 @@
 }
 <script>
     $(document).ready(function () {
-        $('#example2').DataTable({
+       /* $('#example2').DataTable({
 
             "paging": false,
             "lengthChange": true,
             "searching": false,
             "ordering": false,
+            "info": true,
+            "autoWidth": false,
+            "responsive": true,
+
+        });*/
+
+        $('#example2').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'copyHtml5',
+                'excelHtml5',
+                'csvHtml5',
+                'pdfHtml5'
+            ],
+            "paging": true,
+            "lengthChange": true,
+            "searching": true,
+            "ordering": true,
             "info": true,
             "autoWidth": false,
             "responsive": true,
