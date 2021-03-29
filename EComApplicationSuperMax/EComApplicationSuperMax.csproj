@@ -406,6 +406,7 @@
     <Content Include="img\logos\logo-8.png" />
     <Content Include="img\logos\logo-9.png" />
     <Content Include="img\menu-featured-image-1.png" />
+    <Content Include="img\NoImage.jpg" />
     <Content Include="img\others\coming-soon-bg-1.jpg" />
     <Content Include="img\others\desktop-concept-1.png" />
     <Content Include="img\others\desktop-mask.png" />

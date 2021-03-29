@@ -186,7 +186,7 @@
             <div class="container container-lg-custom">
                 <div class="row mb-5">
                     <div class="col-md-4 mb-4 mb-md-0 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="200">
-                        <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Featured Productsss</h2>
+                        <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Featured Products</h2>
                         @if (dtECommFeature.Rows.Count > 0)
                         {
                             foreach (System.Data.DataRow dr in dtECommFeature.Rows)
@@ -210,7 +210,7 @@
                                     </div>
                                     <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
                                         <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
-                                        <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="shop-product-detail-right-sidebar.html" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
+                                        <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
                                         <div class="star-rating text-0 line-height-1 my-2">
                                             <i class="fas fa-star"></i>
                                             <i class="fas fa-star"></i>
@@ -274,10 +274,19 @@
                             {
                                 <div class="product row row-gutter-sm align-items-center mb-4">
                                     <div class="col-4 col-md-12 col-lg-4">
-                                        <a href="shop-product-detail-left-sidebar.html">
+                                        <a href="~/Product/Product_Detail/@dr["Id"]">
                                             <div class="image-frame">
                                                 <div class="image-frame-wrapper">
-                                                    <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                    @if (dr["Picture"].ToString() == "NoUpdate" || dr["Picture"].ToString() == null || dr["Picture"].ToString() == "")
+                                                    {
+
+                                                        <img src="~/img/NoImage.jpg" height="106" width="106" class="img-fluid">
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                    }
+
                                                 </div>
                                             </div>
                                         </a>

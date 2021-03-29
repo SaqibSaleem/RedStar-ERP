@@ -104,15 +104,25 @@
                             <div class="card-body pt-4">
                                 <div class="image-frame">
                                     <div class="image-frame-wrapper align-items-start">
-                                        @if (dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == "" || dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == null)
+                                        @if (dsProductDetailLookup.Tables[7].Rows.Count > 0)
                                         {
-                                            <img src="~/img/Blank/images.png" class="img-fluid" alt="">
+                                            foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                            {
+                                        <div>
+                                            @if (dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == "" || dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == null)
+                                            {
+                                                <img src="~/img/NoImage.jpg" class="img-fluid" alt="">
+                                            }
+                                            else
+                                            {
+                                                <input type="hidden" id="itempicture" name="" value="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" />
+                                                <img src="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" class="img-fluid" alt="">
+                                            }
+
+                                        </div>
+                                            }
                                         }
-                                        else
-                                        {
-                                            <input type="hidden" id="itempicture" name="" value="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" />
-                                            <img src="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" class="img-fluid" alt="">
-                                        }
+                                       
 
                                         <div class="image-frame-info image-frame-info-show flex-column align-items-center mt-5">
                                             <span class="text-color-dark font-primary font-weight-semibold text-2 line-height-1">Amazing</span>
@@ -198,7 +208,7 @@
                                 {
                                     foreach (System.Data.DataRow dr in dtAttributes.Rows)
                                     {
-                                        <strong>@dr["AttributeValue"].ToString() </strong>
+                                        <strong>@dr["AttributeValue"].ToString()</strong>
                                     }
                                 }
                             </li>

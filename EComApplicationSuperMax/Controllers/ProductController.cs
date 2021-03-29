@@ -32,15 +32,7 @@ namespace EComApplicationSuperMax.Controllers
             }
             return RedirectToAction("ProductError", "Product");
         }
-        
-        //public ActionResult DeleteAllCart(FormCollection collection)
-        //{
-        //    CartBO objCartBO = new CartBO();
-        //    objCartBO.UserId = Convert.ToInt32(Session["UserId"].ToString());
-        //    CartBL objCartBL = new CartBL();
-        //    return Json(objCartBL.DeleteCart(objCartBO), JsonRequestBehavior.AllowGet);
-
-        //}
+      
         public ActionResult ProductsByCategory(string id)
         {
             ItemBO objItemBO = new ItemBO();
