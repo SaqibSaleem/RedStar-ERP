@@ -571,18 +571,21 @@
             $("#load").addClass("loading");
             var ItemId = $("#cmbItem").val();
             var CustomerId = $("#CustomerId").val();
+           
             if (CustomerId != "") {
+                //alert(CustomerId);
                 $.ajax({
                     type: "GET",
                     url: '/SaleOrder/GetDiscountValue',
                     contentType: "application/json;charset=utf-8",
                     data: { ItemId: ItemId, CustomerId: CustomerId },
                     success: function (response) {
+                       // alert(response);
                         $("#load").removeClass("loading");
                         $.each(response, function (key, item) {
 
                             // $('#cmbItem').val(-1);
-                            // alert(item.Id);
+                        //    alert(item.Id);
                             $("#ItemName").val(item.Id);
                             $('#ItemName').select2({
 
@@ -785,7 +788,7 @@
         //});
         
     });
-
+    /*
     $("#cmbItem").change(function () {
         
         $("#load").addClass("loading");
@@ -810,7 +813,7 @@
         });
         }
         //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
-    }).change();
+    }).change();*/
     function Clearfields() {
         $('#JobTitle').val(null);
         $('#JobDescription').val(null);

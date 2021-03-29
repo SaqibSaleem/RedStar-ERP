@@ -41,6 +41,16 @@ namespace InventoryBO
     public class CustomerDiscuountBO
     {
         public int Id { set; get; }
+        public string Code { set; get; }
+        public string Name { set; get; }
+        public string BarCode { get; set; }
+        public string Picture { set; get; }
+        public double SalePrice { get; set; }
+        public double TaxValue { get; set; }
+        public double PurchasePrice { get; set; }
+        public double NetPrice { get; set; }
+        public double TaxRate { get; set; }
         public double DiscountValue { set; get; }
+        public double MinStockValue { get; set; }
     }
 }
