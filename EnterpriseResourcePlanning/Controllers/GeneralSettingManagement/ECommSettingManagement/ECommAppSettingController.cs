@@ -19,7 +19,7 @@ namespace EnterpriseResourcePlanning.Controllers.GeneralSettingManagement.ECommS
         {
             if (Session["UserId"] == null)
             {
-                return RedirectToAction("../User/Login");
+                return RedirectToAction("../User");
             }
             HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
             cookie["LastVisited"] = "ECommAppSetting";
