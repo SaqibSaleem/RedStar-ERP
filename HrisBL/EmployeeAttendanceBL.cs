@@ -502,7 +502,7 @@ namespace HrisBL
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "Rpt_Daily_Attendance_Summary";
             sqlCmd.Parameters.AddWithValue("@AttendanceDate", pObjEmployeeAttendanceBO.AttendanceDate);
-            sqlCmd.Parameters.AddWithValue("@EndDate", pObjEmployeeAttendanceBO.EndDate);
+            
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             List<EmployeeAttendanceBO> lst = new List<EmployeeAttendanceBO>();

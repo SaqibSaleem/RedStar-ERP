@@ -252,17 +252,45 @@
 
     });
 
-    function LoadData(aDate) {
+    //function LoadData(aDate) {
 
-        //aDate = "2020-11-25";
+    //    //aDate = "2020-11-25";
+    //    $.ajax({
+    //        type: "POST",
+    //        url: "https://app.a5lahore.pk/EmployeeAttendance/LoadAttendanceDailySummary",
+    //        data: { AttendanceDate: aDate },
+    //        success: function (response) {
+    //            var html = '';
+    //            var Counter = 1;
+    //            $.each(response, function (key, item) {
+    //                var OT = item.OverTime;
+    //                $("#lblPresent").text(item.TotalPresent);
+    //                $("#lblAbsent").text(item.TotalAbsent);
+    //                $("#lblLate").text(item.LateIn);
+    //                $("#lblEarlyExit").text(item.EarlyOut);
+    //                $("#lbllatesiting").text(item.OverTime);
+
+
+
+    //            });
+    //        }
+    //    });
+
+
+    //}
+    $("#btnadd").click(function () {
+        aDate = $("#txtDate").val();
+        status = 1;
+        alert(aDate);
         $.ajax({
             type: "POST",
-            url: "https://app.a5lahore.pk/EmployeeAttendance/LoadAttendanceDailySummary",
-            data: { AttendanceDate: aDate },
+            url: "http://95.216.241.20:1234/EmployeeAttendance/LoadEmployeeAttendanceStatusByDate",
+            data: { AttendanceDate: aDate, Status: status },
             success: function (response) {
                 var html = '';
                 var Counter = 1;
                 $.each(response, function (key, item) {
+                    alert(response);
                     var OT = item.OverTime;
                     $("#lblPresent").text(item.TotalPresent);
                     $("#lblAbsent").text(item.TotalAbsent);
@@ -275,8 +303,33 @@
                 });
             }
         });
+    })
+    //function LoadData(aDate) {
+
+    //    aDate = $("#txtDate").val();
+    //    alert(aDate);
+    //    $.ajax({
+    //        type: "POST",
+    //        url: "",
+    //        data: { AttendanceDate: aDate },
+    //        success: function (response) {
+    //            var html = '';
+    //            var Counter = 1;
+    //            $.each(response, function (key, item) {
+    //                var OT = item.OverTime;
+    //                $("#lblPresent").text(item.TotalPresent);
+    //                $("#lblAbsent").text(item.TotalAbsent);
+    //                $("#lblLate").text(item.LateIn);
+    //                $("#lblEarlyExit").text(item.EarlyOut);
+    //                $("#lbllatesiting").text(item.OverTime);
 
 
-    }
+
+    //            });
+    //        }
+    //    });
+
+
+    //}
 
 </script>

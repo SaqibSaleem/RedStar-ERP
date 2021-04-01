@@ -192,6 +192,7 @@
                                                         }
                                                     </select>
                                                 </td>
+                                               
                                                 <td>
                                                     <input type="number" name="txtQty" id="txtQty" class="form-control" />
                                                 </td>
@@ -479,7 +480,8 @@
                         $("#PurchasePrice").val(item.PurchasePrice);
                         $("#NetPrice").val(item.NetPrice);
                         $("#TaxRate").val(item.TaxRate);
-                        $("#MinStockValue").val(item.MinStockValue);
+                        $("#MinStockValue").val(item.MinStockValue); 
+                        
 
 
                     });
@@ -498,12 +500,15 @@
             var Qty = $("#txtQty").val();
             var cCode = $("#Code").val();
             var nName = $("#Name").val();
+            var bcode = $("#BarCode").val();
             var Cartoon = $("#txtCartoon").val();
             var PcsPerCartoon = $("#txtPcsPerCartoon").val();
             var Html = '<tr id="tr' + RowId + '">';
             Html += '<td>' + cCode + '<input type="hidden" name="txtdItemCode[]" value=' + cCode + '></td>';
             Html += '<td>' + nName + '<input type="hidden" name="txtName[]" id="txtName" value=' + nName + '></td>';
+            Html += '<td>' + bcode + '</td>';
             Html += '<td>' + Qty + '<input type="hidden" name="txtdQty[]" value=' + Qty + '></td>';
+            Html += '<td><input type="text" onclick="CheckBarCode(' + RowId + ')" name="txtScnnedBarCode[]" id="txtScnnedBarCode' + RowId + '"></td>';
             Html += '<td>' + Cartoon + '<input type="hidden" name="txtdCartoon[]" value=' + Cartoon + '></td>';
             Html += '<td>' + PcsPerCartoon + '<input type="hidden" name="txtdPcsPerCartoon[]" value=' + PcsPerCartoon + '></td>';
             Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button></td>';
