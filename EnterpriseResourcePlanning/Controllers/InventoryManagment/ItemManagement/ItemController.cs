@@ -883,5 +883,45 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             ItemBL itemBL = new ItemBL();
             return Json(itemBL.LoadItemById(itemBO), JsonRequestBehavior.AllowGet);
         }
+        public ActionResult InverntoryItemList()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "SaleOrder";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10122;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            ItemBL objItemBL = new ItemBL();
+            return View(objItemBL.LoadItemInventory().ToList());
+        }
+        public ActionResult InverntoryItemListPrint()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            
+            ItemBL objItemBL = new ItemBL();
+            return View(objItemBL.LoadItemInventory().ToList());
+        }
     }
 }

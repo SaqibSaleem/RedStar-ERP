@@ -6,11 +6,20 @@ using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
 using InventoryBO;
+using Dapper;
 
 namespace InventoryBL
 {
     public class ItemBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+        }
         public List<ItemBO> LoadItem()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -476,7 +485,6 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
-
         public List<ItemBO> LoadItemByType(ItemBO pObjItemBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -521,6 +529,24 @@ namespace InventoryBL
 
             }
             return lst;
+        }
+        public List<ItemInventoryBO> LoadItemInventory()
+        {
+            try
+            {
+                connection();
+                con.Open();
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<ItemInventoryBO> ItemInventoryList = con.Query<ItemInventoryBO>("usp_rpt_inv_item_inventory", commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return ItemInventoryList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+
         }
     }
 }
