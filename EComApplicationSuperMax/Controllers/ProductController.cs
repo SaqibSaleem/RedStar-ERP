@@ -190,6 +190,7 @@ namespace EComApplicationSuperMax.Controllers
                 
                 li.Add(objCartDataBO);
                 Session["Cart"] = li;
+                
             }
             else
             {
@@ -206,6 +207,7 @@ namespace EComApplicationSuperMax.Controllers
                         objCartDataBO.SalePrice = Convert.ToDouble(collection["SalePrice"]);
                         item.SalePrice = item.SalePrice + objCartDataBO.SalePrice;
                         item.Total = item.SalePrice * item.Quantity;
+                       
                         string ss = Convert.ToString(Session["Cart"]);
                     }
 
