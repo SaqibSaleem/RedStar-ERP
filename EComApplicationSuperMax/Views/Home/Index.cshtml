@@ -7,20 +7,26 @@
     System.Data.DataTable dtECommFeature = dsIndexLookup.Tables[3];
     System.Data.DataTable dtECommFeature0 = dsIndexLookup.Tables[4];
     System.Data.DataTable dtECommbestSelling = dsIndexLookup.Tables[5];
+    System.Data.DataTable dtSlider = dsIndexLookup.Tables[6];
 
 <div role="main" class="main">
     <div class="slider-container slider-container-height-600 rev_slider_wrapper">
         <div id="revolutionSlider" class="slider rev_slider" data-version="5.4.8" data-plugin-revolution-slider data-plugin-options="{'delay': 9000, 'sliderLayout': 'standard', 'gridwidth': [1200,960,720,540], 'gridheight': [600,600,600,600], 'disableProgressBar': 'on', 'responsiveLevels': [4096,1200,992,576], 'navigation' : {'arrows': { 'enable': true, 'hide_under': 767, 'style': 'slider-arrows-style-1 slider-arrows-light' }, 'bullets': {'enable': true, 'style': 'bullets-style-1', 'h_align': 'center', 'v_align': 'bottom', 'space': 7, 'v_offset': 35, 'h_offset': 0}}}">
             <ul>
-                <li data-transition="fade">
-                    <img src="@Session["ECommSlider"]" alt="" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" data-kenburns="on" data-duration="2500" data-ease="Power2.easeInOut" data-scalestart="125" data-scaleend="100" data-rotatestart="0" data-rotateend="0" data-blurstart="20" data-blurend="0" data-offsetstart="0 0" data-offsetend="0 0" class="rev-slidebg">
-                    <div class="tp-caption text-color-light font-alternative font-weight-light" data-x="left" data-hoffset="['52','52','15','15']" data-y="center" data-voffset="['-83','-83','-83','-83']" data-start="1000" data-fontsize="['28','28','28','28']" data-lineheight="['32','32','32','32']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">Shop the Best Prices</div>
-                    <div class="tp-caption text-color-light font-alternative font-weight-extra-bold" data-x="left" data-hoffset="['50','50','17','17']" data-y="center" data-voffset="['-30','-30','-30','-30']" data-start="1300" data-fontsize="['72','72','72','72']" data-lineheight="['78','78','78','78']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">CLEARANCE</div>
-                    <div class="tp-caption text-color-light font-primary font-weight-light" data-x="left" data-hoffset="['52','52','15','15']" data-y="center" data-voffset="['20','20','20','15']" data-start="1600" data-fontsize="['18','18','18','18']" data-lineheight="['25','25','25','25']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">Up to 75% OFF Everything</div>
-                    <a class="tp-caption btn btn-rounded btn-primary font-alternative font-weight-semibold letter-spacing-0" href="~/Product/Shop" data-x="left" data-hoffset="['50','50','15','15']" data-y="center" data-voffset="['95','95','95','95']" data-start="2000" data-whitespace="nowrap" data-fontsize="['16','16','16','16']" data-paddingtop="['17','17','17','17']" data-paddingbottom="['17','17','17','17']" data-paddingleft="['70','70','70','70']" data-paddingright="['70','70','70','70']" data-transform_in="y:[-50%];opacity:0;s:500;" data-transform_out="y:[50%];opacity:0;s:500;">Shop Now</a>
-                </li>
-
-            </ul>
+                @if (dtSlider.Rows.Count > 0)
+                {
+                    foreach (System.Data.DataRow dr in dtSlider.Rows)
+                    {
+                        <li data-transition="fade">
+                            <img src="@dr["ImagePath"]" alt="" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" data-kenburns="on" data-duration="2500" data-ease="Power2.easeInOut" data-scalestart="125" data-scaleend="100" data-rotatestart="0" data-rotateend="0" data-blurstart="20" data-blurend="0" data-offsetstart="0 0" data-offsetend="0 0" class="rev-slidebg">
+                            <div class="tp-caption text-color-light font-alternative font-weight-light" data-x="left" data-hoffset="['52','52','15','15']" data-y="center" data-voffset="['-83','-83','-83','-83']" data-start="1000" data-fontsize="['28','28','28','28']" data-lineheight="['32','32','32','32']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">Shop the Best Prices</div>
+                            <div class="tp-caption text-color-light font-alternative font-weight-extra-bold" data-x="left" data-hoffset="['50','50','17','17']" data-y="center" data-voffset="['-30','-30','-30','-30']" data-start="1300" data-fontsize="['72','72','72','72']" data-lineheight="['78','78','78','78']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">CLEARANCE</div>
+                            <div class="tp-caption text-color-light font-primary font-weight-light" data-x="left" data-hoffset="['52','52','15','15']" data-y="center" data-voffset="['20','20','20','15']" data-start="1600" data-fontsize="['18','18','18','18']" data-lineheight="['25','25','25','25']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">Up to 75% OFF Everything</div>
+                            <a class="tp-caption btn btn-rounded btn-primary font-alternative font-weight-semibold letter-spacing-0" href="~/Product/Shop" data-x="left" data-hoffset="['50','50','15','15']" data-y="center" data-voffset="['95','95','95','95']" data-start="2000" data-whitespace="nowrap" data-fontsize="['16','16','16','16']" data-paddingtop="['17','17','17','17']" data-paddingbottom="['17','17','17','17']" data-paddingleft="['70','70','70','70']" data-paddingright="['70','70','70','70']" data-transform_in="y:[-50%];opacity:0;s:500;" data-transform_out="y:[50%];opacity:0;s:500;">Shop Now</a>
+                        </li>
+                    }
+                }
+                    </ul>
         </div>
     </div>
     <section class="section pt-4 pb-5 mt-3">

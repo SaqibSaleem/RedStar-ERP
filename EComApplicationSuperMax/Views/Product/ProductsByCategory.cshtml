@@ -62,7 +62,7 @@
                                     {
                                         foreach (System.Data.DataRow dr in dtBrands.Rows)
                                         {
-                                            <li><a href="~/Product/ProductsByBrands/@dr["Id"]">@dr["Name"] <span class="float-right">18</span></a></li>
+                                            <li><a href="~/Product/ProductsByBrands/@dr["Id"]">@dr["Name"] <span class="float-right">@dr["TotalBrandProduct"]</span></a></li>
                                         }
                                     }
 
@@ -107,7 +107,7 @@
                                         <form class="shop-cart d-flex align-items-center" id="typeform" method="post" action="~/Product/AddCart">
                                             <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
                                                 <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                    @if (dr["Picture"].ToString() == "" || dr["Picture"] == null)
+                                                    @if (dr["Picture"].ToString() == "" || dr["Picture"] == null || dr["Picture"].ToString()=="NoUpdate")
                                                     {
                                                         <img src="~/img/Blank/images.png" class="img-fluid" alt="">
                                                     }
