@@ -469,7 +469,7 @@
     }
     $("#ItemId").change(function () {
         var ProductId = $("#ItemId").val();
-        alert(ProductId);
+       
         $.ajax({
             type: "GET",
             url: '/Item/LoadItemById/' + ProductId,

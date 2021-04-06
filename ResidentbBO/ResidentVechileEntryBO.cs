@@ -26,6 +26,8 @@ namespace ResidentbBO
         public DateTime EntryTime { set; get; }
         public DateTime ExitTime { set; get; }
         public string VehicleStatus { set; get; }
+        public DateTime ExitDateTime { set; get; }
+        public string EntryOut { set; get; }
     }
     public class VehicleDashboardKPI
     {

@@ -126,6 +126,8 @@ namespace ResidentsBL
             sqlCmd.Parameters.AddWithValue("@RemoteId", pObjResidentVechileEntryBO.Id);
             sqlCmd.Parameters.AddWithValue("@VehicleTypeId", pObjResidentVechileEntryBO.VehicleTypeId);
             sqlCmd.Parameters.AddWithValue("@VehicleTypeName", pObjResidentVechileEntryBO.VehicleTypeName);
+            sqlCmd.Parameters.AddWithValue("@ExitDateTime", pObjResidentVechileEntryBO.ExitDateTime);
+            sqlCmd.Parameters.AddWithValue("@EntryOut", pObjResidentVechileEntryBO.EntryOut);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             List<ResidentVechileEntryBO> lst = new List<ResidentVechileEntryBO>();

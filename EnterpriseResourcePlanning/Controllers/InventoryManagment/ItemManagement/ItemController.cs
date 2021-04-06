@@ -157,7 +157,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             ItemBL itemBL = new ItemBL();
             return Json(itemBL.DeleteItem(itemBO), JsonRequestBehavior.AllowGet);
         }
-        [HttpPost]
+//        [HttpPost]
+        [HttpPost, ValidateInput(false)]
         public ActionResult SaveItem(FormCollection collection)
         {
             ItemBO itemBO = new ItemBO();
@@ -226,7 +227,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             return Json(itemBL.SaveItem(itemBO), JsonRequestBehavior.AllowGet);
 
         }
-        [HttpPost]
+        [HttpPost, ValidateInput(false)]
         public ActionResult SaveInventoryItem(FormCollection collection)
         {
             ItemBO itemBO = new ItemBO();

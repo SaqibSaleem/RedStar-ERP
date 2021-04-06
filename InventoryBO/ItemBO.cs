@@ -40,6 +40,7 @@ namespace InventoryBO
         public string UnitName { set; get; }
         public double EcomPrice { set; get; }
         public string ItemSlug { set; get; }
+      
         public string Description { set; get; }
         public int BranchId { set; get; }
         public int CustomerId { set; get; }
