@@ -131,8 +131,8 @@
                                                 <tbody>
                                                     @if (dtOrder.Rows.Count > 0)
                                                     {
-                                                           foreach (System.Data.DataRow dr in dtOrder.Rows)
-                                                           {
+                                                        foreach (System.Data.DataRow dr in dtOrder.Rows)
+                                                        {
                                                                 <tr>
                                                                     <th>@OrderCounter</th>
                                                                     <td>@Convert.ToDateTime(dr["OrderDate"].ToString()).ToString("dd-MM-yyyy")</td>
@@ -141,8 +141,8 @@
                                                                     <td>@dr["Status"].ToString()</td>
                                                                     <td><a href="~/Product/UpdateOrderDetails/@dr["Id"]">Details</a></td>
                                                                 </tr>
-                                                                OrderCounter++;
-                                                            }
+                                                            OrderCounter++;
+                                                        }
                                                     }
                                                     </tbody>
                                             </table>
@@ -152,100 +152,198 @@
                                 <div class="tab-pane fade pt-4 pb-4" id="productDetailReviews" role="tabpanel" aria-labelledby="productDetailReviewsTab">
                                     <section class="section">
                                         <div class="container container-lg-custom">
-                                            
-                                            <div class="row">
-                                                <div class="col">
-                                                    <form id="shopCheckout" action="#" method="post">
+                                            @if (dtBillingAddress.Rows.Count > 0)
+                                            {
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <form id="shopCheckout" action="#" method="post">
 
-                                                        <div class="row mb-5">
-                                                            <div class="col-md-6 mb-5 mb-md-0">
-                                                                <h2 class="font-weight-bold mb-3">Billing Address</h2>
-                                                                <div class="form-row">
-                                                                    <div class="form-group col-md-6">
-                                                                        <label class="text-color-dark font-weight-semibold" for="billing_name">NAME:</label>
-                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["Name"].ToString()" class="form-control line-height-1 bg-light-5" name="BillName" id="BillName">
+                                                            <div class="row mb-5">
+                                                                <div class="col-md-6 mb-5 mb-md-0">
+                                                                    <h2 class="font-weight-bold mb-3">Billing Address</h2>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_name">NAME:</label>
+                                                                            <input type="text" value="@dtBillingAddress.Rows[0]["Name"].ToString()" class="form-control line-height-1 bg-light-5" name="BillName" id="BillName">
+                                                                        </div>
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_last_name">LAST NAME:</label>
+                                                                            <input type="text" value="@dtBillingAddress.Rows[0]["LastName"].ToString()" class="form-control line-height-1 bg-light-5" name="BillLastName" id="BillLastName">
+                                                                        </div>
                                                                     </div>
-                                                                    <div class="form-group col-md-6">
-                                                                        <label class="text-color-dark font-weight-semibold" for="billing_last_name">LAST NAME:</label>
-                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["LastName"].ToString()" class="form-control line-height-1 bg-light-5" name="BillLastName" id="BillLastName">
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_company">COMPANY NAME:<span style="color:red">*</span></label>
+                                                                            <input type="text" value="@dtBillingAddress.Rows[0]["CompanyName"].ToString()" class="form-control line-height-1 bg-light-5" name="BillCompanyName" id="BillCompanyName">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_address">ADDRESS:<span style="color:red">*</span></label>
+                                                                            <input type="text" value="@dtBillingAddress.Rows[0]["Address"].ToString()" class="form-control line-height-1 bg-light-5" name="BillAddress" id="BillAddress">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_city">CITY / TOWN:</label>
+                                                                            <input type="text" value="@dtBillingAddress.Rows[0]["City"].ToString()" class="form-control line-height-1 bg-light-5" name="BillCity" id="BillCity">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_email">EMAIL ADDRESS:<span style="color:red">*</span></label>
+                                                                            <input type="email" value="@dtBillingAddress.Rows[0]["EmailAddress"].ToString()" class="form-control line-height-1 bg-light-5" name="BillEmailAddress" id="BillEmailAddress">
+                                                                        </div>
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_phone">PHONE:<span style="color:red">*</span></label>
+                                                                            <input type="text" value="@dtBillingAddress.Rows[0]["Number"].ToString()" class="form-control line-height-1 bg-light-5" name="BillNumber" id="BillNumber">
+                                                                        </div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="form-row">
-                                                                    <div class="form-group col">
-                                                                        <label class="text-color-dark font-weight-semibold" for="billing_company">COMPANY NAME:<span style="color:red">*</span></label>
-                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["CompanyName"].ToString()" class="form-control line-height-1 bg-light-5" name="BillCompanyName" id="BillCompanyName">
+                                                                <div class="col-md-6">
+                                                                    <h2 class="font-weight-bold mb-3">Shipping Address</h2>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_name">NAME:</label>
+                                                                            <input type="text" value="@dtShippingAddress.Rows[0]["Name"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipName" id="ShipName">
+                                                                        </div>
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_last_name">LAST NAME:</label>
+                                                                            <input type="text" value="@dtShippingAddress.Rows[0]["LastName"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipLastName" id="ShipLastName">
+                                                                        </div>
                                                                     </div>
-                                                                </div>
-                                                                <div class="form-row">
-                                                                    <div class="form-group col">
-                                                                        <label class="text-color-dark font-weight-semibold" for="billing_address">ADDRESS:<span style="color:red">*</span></label>
-                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["Address"].ToString()" class="form-control line-height-1 bg-light-5" name="BillAddress" id="BillAddress">
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_company">COMPANY NAME:</label>
+                                                                            <input type="text" value="@dtShippingAddress.Rows[0]["CompanyName"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipCompanyName" id="ShipCompanyName">
+                                                                        </div>
                                                                     </div>
-                                                                </div>
-                                                                <div class="form-row">
-                                                                    <div class="form-group col">
-                                                                        <label class="text-color-dark font-weight-semibold" for="billing_city">CITY / TOWN:</label>
-                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["City"].ToString()" class="form-control line-height-1 bg-light-5" name="BillCity" id="BillCity">
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_address">ADDRESS:</label>
+                                                                            <input type="text" value="@dtShippingAddress.Rows[0]["Address"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipAddress" id="ShipAddress">
+                                                                        </div>
                                                                     </div>
-                                                                </div>
-                                                                <div class="form-row">
-                                                                    <div class="form-group col-md-6">
-                                                                        <label class="text-color-dark font-weight-semibold" for="billing_email">EMAIL ADDRESS:<span style="color:red">*</span></label>
-                                                                        <input type="email" value="@dtBillingAddress.Rows[0]["EmailAddress"].ToString()" class="form-control line-height-1 bg-light-5" name="BillEmailAddress" id="BillEmailAddress">
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_city">CITY / TOWN:</label>
+                                                                            <input type="text" value="@dtShippingAddress.Rows[0]["City"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipCity" id="ShipCity">
+                                                                        </div>
                                                                     </div>
-                                                                    <div class="form-group col-md-6">
-                                                                        <label class="text-color-dark font-weight-semibold" for="billing_phone">PHONE:<span style="color:red">*</span></label>
-                                                                        <input type="text" value="@dtBillingAddress.Rows[0]["Number"].ToString()" class="form-control line-height-1 bg-light-5" name="BillNumber" id="BillNumber">
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_notes">NOTES:</label>
+                                                                            <textarea class="form-control line-height-1 bg-light-5" name="ShipNotes" id="ShipNotes" rows="7">@dtShippingAddress.Rows[0]["Notes"].ToString()</textarea>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-6">
-                                                                <h2 class="font-weight-bold mb-3">Shipping Address</h2>
-                                                                <div class="form-row">
-                                                                    <div class="form-group col-md-6">
-                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_name">NAME:</label>
-                                                                        <input type="text" value="@dtShippingAddress.Rows[0]["Name"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipName" id="ShipName">
-                                                                    </div>
-                                                                    <div class="form-group col-md-6">
-                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_last_name">LAST NAME:</label>
-                                                                        <input type="text" value="@dtShippingAddress.Rows[0]["LastName"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipLastName" id="ShipLastName">
-                                                                    </div>
-                                                                </div>
-                                                                <div class="form-row">
-                                                                    <div class="form-group col">
-                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_company">COMPANY NAME:</label>
-                                                                        <input type="text" value="@dtShippingAddress.Rows[0]["CompanyName"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipCompanyName" id="ShipCompanyName">
-                                                                    </div>
-                                                                </div>
-                                                                <div class="form-row">
-                                                                    <div class="form-group col">
-                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_address">ADDRESS:</label>
-                                                                        <input type="text" value="@dtShippingAddress.Rows[0]["Address"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipAddress" id="ShipAddress">
-                                                                    </div>
-                                                                </div>
-                                                                <div class="form-row">
-                                                                    <div class="form-group col">
-                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_city">CITY / TOWN:</label>
-                                                                        <input type="text" value="@dtShippingAddress.Rows[0]["City"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipCity" id="ShipCity">
-                                                                    </div>
-                                                                </div>
-                                                                <div class="form-row">
-                                                                    <div class="form-group col">
-                                                                        <label class="text-color-dark font-weight-semibold" for="shipping_notes">NOTES:</label>
-                                                                        <textarea class="form-control line-height-1 bg-light-5" name="ShipNotes" id="ShipNotes" rows="7">@dtShippingAddress.Rows[0]["Notes"].ToString()</textarea>
-                                                                    </div>
+
+                                                            <div class="row">
+                                                                <div class="col text-right">
+                                                                    <button class="btn btn-primary btn-rounded font-weight-bold btn-h-2 btn-v-3" type="submit">Update Address</button>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                        
-                                                        <div class="row">
-                                                            <div class="col text-right">
-                                                                <button class="btn btn-primary btn-rounded font-weight-bold btn-h-2 btn-v-3" type="submit">Update Address</button>
-                                                            </div>
-                                                        </div>
-                                                    </form>
+                                                        </form>
+                                                    </div>
                                                 </div>
-                                            </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <form id="shopCheckout" action="#" method="post">
+
+                                                            <div class="row mb-5">
+                                                                <div class="col-md-6 mb-5 mb-md-0">
+                                                                    <h2 class="font-weight-bold mb-3">Billing Address</h2>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_name">NAME:</label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillName" id="BillName">
+                                                                        </div>
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_last_name">LAST NAME:</label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillLastName" id="BillLastName">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_company">COMPANY NAME:<span style="color:red">*</span></label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillCompanyName" id="BillCompanyName">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_address">ADDRESS:<span style="color:red">*</span></label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillAddress" id="BillAddress">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_city">CITY / TOWN:</label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillCity" id="BillCity">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_email">EMAIL ADDRESS:<span style="color:red">*</span></label>
+                                                                            <input type="email" value="" class="form-control line-height-1 bg-light-5" name="BillEmailAddress" id="BillEmailAddress">
+                                                                        </div>
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="billing_phone">PHONE:<span style="color:red">*</span></label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillNumber" id="BillNumber">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-6">
+                                                                    <h2 class="font-weight-bold mb-3">Shipping Address</h2>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_name">NAME:</label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipName" id="ShipName">
+                                                                        </div>
+                                                                        <div class="form-group col-md-6">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_last_name">LAST NAME:</label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipLastName" id="ShipLastName">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_company">COMPANY NAME:</label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipCompanyName" id="ShipCompanyName">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_address">ADDRESS:</label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipAddress" id="ShipAddress">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_city">CITY / TOWN:</label>
+                                                                            <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipCity" id="ShipCity">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-row">
+                                                                        <div class="form-group col">
+                                                                            <label class="text-color-dark font-weight-semibold" for="shipping_notes">NOTES:</label>
+                                                                            <textarea class="form-control line-height-1 bg-light-5" name="ShipNotes" id="ShipNotes" rows="7"></textarea>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="row">
+                                                                <div class="col text-right">
+                                                                    <button class="btn btn-primary btn-rounded font-weight-bold btn-h-2 btn-v-3" type="submit">Update Address</button>
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            }
                                         </div>
                                     </section>
                                 </div>
