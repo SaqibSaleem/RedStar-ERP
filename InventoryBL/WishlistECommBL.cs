@@ -23,7 +23,6 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@Status", pObjWishlistECommBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedBy", pObjWishlistECommBO.CreatedBy);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", pObjWishlistECommBO.CreatedDate);
-            sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<WishlistECommBO> lst = new List<WishlistECommBO>();
             objMSSQLDBHandler.Close();
