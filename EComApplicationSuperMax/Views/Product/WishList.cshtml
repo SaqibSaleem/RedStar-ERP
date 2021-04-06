@@ -46,7 +46,7 @@
                                         <tr>
                                             <td>@Counter</td>
                                             <td>@dr["Name"]</td>
-                                            @if (dr["Picture"].ToString() == "NoUpdate")
+                                            @if (dr["Picture"].ToString() == "NoUpdate" || dr["Picture"].ToString() == "" || dr["Picture"].ToString() == null)
                                             {
                                                 <td><img src="~/img/Blank/images.png" width="120"></td>
                                                 ;
