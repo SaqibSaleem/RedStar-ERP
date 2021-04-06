@@ -4,7 +4,8 @@
     var Counter = 1;
     foreach (var item in Model)
     {
-        SubTotal = item.Total;
+        SubTotal =SubTotal+ item.Total;
+        Session["GTotal"] = SubTotal;
     }
 
 }
@@ -44,7 +45,7 @@
                                         <th class="product-quantity"><strong>Quantity</strong></th>
                                         <th class="product-subtotal"><strong>Total</strong></th>
                                         <th class="product-remove">Remove</th>
-                                        <th class="product-remove">Action</th>
+                                        
 
                                     </tr>
                                 </thead>
@@ -66,12 +67,13 @@
                                                 <a href="~/Product/Remove/@item.ItemId"><i class="fas fa-times" aria-label="Remove"></i></a>
 
                                             </td>
-                                            <td>
-                                                <button class="btn btn-dark btn-outline btn-rounded font-weight-bold btn-h-3 btn-v-3" type="submit">UPDATE CART</button>
-                                            </td>
+
                                         </tr>
+                                        Session["Counter"] = Counter;
 Counter++;
-                                    }
+
+}
+
                                 </tbody>
                             </table>
                         </div>
