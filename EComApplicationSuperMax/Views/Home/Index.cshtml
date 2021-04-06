@@ -511,7 +511,8 @@
 
         function SaveWishList(ItemId) {
             var Id = ItemId;
-            console.log(Id);
+          
+          //  console.log(Id);
             $.ajax({
                 type: "POST",
                 url: '/Product/AddItemInWishList/' + Id,
