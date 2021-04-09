@@ -1,6 +1,7 @@
 ﻿@model IEnumerable<InventoryBO.ItemInventoryBO>
     @{ 
         var Counter = 1;
+        double dStockQty = 0;
     }
 <div class="content-wrapper">
 
@@ -67,16 +68,18 @@
                                                 <th>Item BarCode</th>
                                                 <th>SalePrice</th>
                                                 <th>PurchasePrice</th>
-                                                <th>BrandName</th>
-                                                <th>CategoryName</th>
-                                                <th>ItemTypeName</th>
-                                                <th>Sale Quantity</th>
-                                                <th>Grn Quantity</th>
+                                                <th>Brand</th>
+                                                <th>Category</th>
+                                                <th>Item Type</th>
+                                                <th>Sale Qty</th>
+                                                <th>Grn Qty</th>
+                                                <th>Stock Qty</th>
                                             </tr>
                                         </thead>
                                         <tbody id="tbCmsType">
                                             @foreach (var item in Model)
                                             {
+                                                dStockQty = item.GrnQty - item.SaleQty;
                                                 <tr>
                                                     <td>@Counter</td>
                                                     <td>@item.Code</td>
@@ -89,6 +92,9 @@
                                                     <td>@item.ItemTypeName</td>
                                                     <td>@item.SaleQty</td>
                                                     <td>@item.GrnQty</td>
+                                                    <td>
+                                                        @dStockQty
+                                                    </td>
                                                 </tr>
                                                 Counter++;
                                             }

@@ -283,5 +283,32 @@ namespace InventoryBL
             }
             return lst;
         }
+        public List<SaleOrderBO> UpdateSaleOrderForRemoteByCustomerId(SaleOrderBO objSaleOrderBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_sale_order_sync_update_by_saleOrderId";
+            sqlCmd.Parameters.AddWithValue("@SaleOrderId", objSaleOrderBO.Id);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<SaleOrderBO> lst = new List<SaleOrderBO>();
+            //  List<SaleOrderDetail> saleorderdetail = new List<SaleOrderDetail>();
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in ds.Tables[0].Rows)
+                {
+                    
+                    lst.Add(new SaleOrderBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                    });
+                }
+
+            }
+            return lst;
+        }
     }
 }

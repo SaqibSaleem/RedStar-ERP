@@ -92,6 +92,7 @@
     <Compile Include="InvBankBO.cs" />
     <Compile Include="ItemBO.cs" />
     <Compile Include="ItemInventoryBO.cs" />
+    <Compile Include="ItemLedgerBO.cs" />
     <Compile Include="ItemPictureBO.cs" />
     <Compile Include="ItemSpecificationBO.cs" />
     <Compile Include="ItemTagBO.cs" />

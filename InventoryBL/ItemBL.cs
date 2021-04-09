@@ -548,5 +548,24 @@ namespace InventoryBL
             }
 
         }
+        public List<ItemBO> LoadItemDapper()
+        {
+            try
+            {
+                connection();
+                con.Open();
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<ItemBO> ItemInventoryList = con.Query<ItemBO>("usp_inv_load_item_dapper", commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return ItemInventoryList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+
+        }
+       
     }
 }
