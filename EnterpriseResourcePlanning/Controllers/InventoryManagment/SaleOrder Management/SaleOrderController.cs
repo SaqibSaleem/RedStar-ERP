@@ -183,6 +183,11 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             SaleOrderBL objSaleOrderBL = new SaleOrderBL();
             return Json(objSaleOrderBL.LoadSaleOrderForRemoteByCustomerId(pObjSaleOrderBO), JsonRequestBehavior.AllowGet);
         }
+        public ActionResult UpdateSaleOrderForRemoteByCustomerId(SaleOrderBO pObjSaleOrderBO)
+        {
+            SaleOrderBL objSaleOrderBL = new SaleOrderBL();
+            return Json(objSaleOrderBL.UpdateSaleOrderForRemoteByCustomerId(pObjSaleOrderBO), JsonRequestBehavior.AllowGet);
+        }
         public ActionResult EditSaleOrder(string id)
         {
             if (Session["UserId"] == null)

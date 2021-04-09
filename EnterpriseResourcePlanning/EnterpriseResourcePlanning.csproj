@@ -594,6 +594,7 @@
     <Content Include="Views\ResidentDashboard\Index.cshtml" />
     <Content Include="Views\Item\InverntoryItemList.cshtml" />
     <Content Include="Views\Item\InverntoryItemListPrint.cshtml" />
+    <Content Include="Views\Item\InventoryItemLedger.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

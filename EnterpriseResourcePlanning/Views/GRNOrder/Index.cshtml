@@ -130,8 +130,9 @@
                         html += '<td>' + item.VendorName + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';
-                        html += ' <a href="GRNOrder/EditGRNOrder/' + item.Id + '")>Edit</a>';
-                        html += ' <a href="GRNOrder/PrintGRNOrderDetails/' + item.Id + '">Print</a>';
+                        html += ' <a href="GRNOrder/EditGRNOrder/' + item.Id + '")>Edit</a> ';
+                        html += ' <a href="GRNOrder/PrintGRNOrderDetails/' + item.Id + '">Print</a> ';
+                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
                         html += '</td>';
                             Counter++;
                         });
@@ -168,7 +169,7 @@
                 $('#example2').dataTable().fnDestroy();
                 $.ajax({
                     type: "GET",
-                    url: '/InvPurchaseOrder/DeletePurchaseOrder/' + Id,
+                    url: '/GRNOrder/DeleteGRNOrder/' + Id,
                     contentType: "application/json;charset=utf-8",
                     dataType: "json",
                     success: function (response) {

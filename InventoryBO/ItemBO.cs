@@ -48,6 +48,7 @@ namespace InventoryBO
         public double PerUnitPrice { set; get; }
         public double QuantityBoxLitre { set; get; }
         public int FeaturedForECom { set; get; }
-
+        public DateTime StartDate { set; get; }
+        public DateTime EndDate { set; get; }
     }
 }

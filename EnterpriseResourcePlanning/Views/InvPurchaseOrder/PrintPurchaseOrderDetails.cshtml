@@ -100,7 +100,7 @@
                                                 <th class="text-left">Item BarCode</th>
                                                 <th class="text-left">Item Code</th>
                                                 <th class="text-left">Item Name</th>
-                                                <th class="text-right">Price</th>
+                                                <th class="text-right">Purchase Price</th>
                                                 <th class="text-right">Qty</th>
                                                 <th class="text-right">Discount</th>
                                                 <th class="text-right">Net Amount</th>
@@ -110,13 +110,15 @@
                                         <tbody class="text-center" id="tbCmsType">
                                             @foreach (System.Data.DataRow drDetails in dtOrderDetails.Rows)
                                             {
+                                                var dTotal = Convert.ToDouble(drDetails["Quantity"].ToString()) * Convert.ToDouble(drDetails["PurchasePrice"].ToString());
+
                                                 <tr>
                                                     <td class="text-left">@Counter</td>
                                                     <td class="text-left">@drDetails["BarCode"].ToString()</td>
                                                     <td class="text-left">@drDetails["Code"].ToString()</td>
                                                     <td class="text-left">@drDetails["ItemName"].ToString()</td>
                                                     <td class="text-right">
-                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["SalePrice"].ToString()))
+                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["PurchasePrice"].ToString()))
 
                                                     </td>
                                                     <td class="text-right">
@@ -128,7 +130,7 @@
 
                                                     </td>
                                                     <td class="text-right">
-                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["NetAmount"].ToString()))
+                                                        @string.Format("{0:N2}", dTotal)
 
                                                     </td>
 

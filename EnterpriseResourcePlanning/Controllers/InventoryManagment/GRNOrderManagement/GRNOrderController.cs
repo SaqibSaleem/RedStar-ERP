@@ -367,5 +367,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             ViewData["dsGRNOrder"] = dsGRNOrder;
             return View();
         }
+        [HttpGet]
+        public ActionResult DeleteGRNOrder(string id)
+        {
+            GRNOrderBO GrnOrderBo = new GRNOrderBO();
+            GrnOrderBo.Id = Convert.ToInt32(id);
+
+            GRNOrderBL PurchaseOrderBL = new GRNOrderBL();
+            return Json(PurchaseOrderBL.DeleteGRNOrder(GrnOrderBo), JsonRequestBehavior.AllowGet);
+        }
     }
 }
