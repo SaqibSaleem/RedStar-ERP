@@ -3,7 +3,7 @@
                 var Counter = 1;
                 foreach (var item in Model)
                 {
-                    SubTotal = item.Total;
+                    SubTotal =SubTotal+ item.Total;
                 }
 }
 
@@ -205,7 +205,7 @@
                                         <td class="product-name">@item.Name<input type="hidden" value="@item.Name" name="txtName[]" id="ItemName" /></td>
                                         <td class="product-price">@item.SalePrice<input type="hidden" value="@item.SalePrice" name="txtItemPrice[]" id="ItemPrice" /></td>
                                         <td class="product-quantity">@item.Quantity<input type="hidden" value="@item.Quantity" name="txtItemQty[]" id="ItemQty" /></td>
-                                        <td class="product-subtotal">@SubTotal<input type="hidden" value="@SubTotal" name="txtItemTotal[]" id="ItemTotal" /></td>
+                                        <td class="product-subtotal">@item.Total<input type="hidden" value="@item.Total" name="txtItemTotal[]" id="ItemTotal" /></td>
 
 
                                     </tr>Counter++;
@@ -225,7 +225,7 @@
                                                     <span class="cart-total-label">Cart Subtotal</span>
                                                 </td>
                                                 <td>
-                                                    <span class="cart-total-value">$135</span>
+                                                    <span class="cart-total-value">Rs. @SubTotal</span>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -242,7 +242,7 @@
                                                 </td>
                                                 <td>
                                                     <input type="hidden" value="@SubTotal" id="GrandTotal" name="GrandTotal" />
-                                                    <span id="GTotal" class="cart-total-value text-color-primary text-4">value="@SubTotal"</span>
+                                                    <span id="GTotal" class="cart-total-value text-color-primary text-4">@SubTotal</span>
                                                 </td>
                                             </tr>
                                         </tbody>

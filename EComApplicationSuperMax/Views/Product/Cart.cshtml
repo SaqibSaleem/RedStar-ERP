@@ -2,6 +2,7 @@
 @{ 
     double SubTotal = 0;
     var Counter = 1;
+    
     foreach (var item in Model)
     {
         SubTotal =SubTotal+ item.Total;
@@ -54,14 +55,15 @@
                                     {
                                         <tr class="cart-item">
                                             <td class="product-price">@Counter<input type="hidden" value="@item.ItemId" id="hdId" name="hdId[]" /></td>
-                                            <td class="product-name">@item.Name</td>
-                                            <td class="product-price">@item.SalePrice</td>
+                                            <td class="product-name">@item.Name<input type="hidden" value="@item.Name" id="name" name="name[]" /></td>
+                                            <td class="product-price">@item.SalePrice<input type="hidden" value="@item.SalePrice" id="SalePrice" name="SalePrice[]" /></td>
 
                                             <td class="quantity">
                                                 <input type="button" value="-" class="minus">
                                                 <input type="number" step="1" min="1" name="quantity[]" id="quantity" value="@item.Quantity" title="Qty" class="qty" size="1">
                                                 <input type="button" value="+" class="plus">
                                             </td>
+                                            
                                             <td class="product-subtotal">@item.Total</td>
                                             <td>
                                                 <a href="~/Product/Remove/@item.ItemId"><i class="fas fa-times" aria-label="Remove"></i></a>
