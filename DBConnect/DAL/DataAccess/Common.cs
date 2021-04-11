@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Data;
+
 namespace DBConnect.Models.DL.DataAccess
 {
     public static class Common

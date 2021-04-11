@@ -306,7 +306,8 @@ namespace EComApplicationSuperMax.Controllers
             }
             CartBL objCartBL = new CartBL();
             objCartBL.SaveOrderDetail(OrderBO, dtOrderDetail, objBilligAddressBO, objShippingAddressBO);
-            return RedirectToAction("Index", "Product");
+            Session["Cart"] = null;
+            return RedirectToAction("Index", "Home");
         }
         private int isExist(int ItemID)
         {
