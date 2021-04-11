@@ -192,6 +192,7 @@
                                                 <tr>
                                                     <th class="product-price"><strong>Sr#</strong></th>
                                                     <th class="product-name"><strong>Product</strong></th>
+                                                    <th class="product-name"><strong>Attribute</strong></th>
                                                     <th class="product-price"><strong>Unit Price</strong></th>
                                                     <th class="product-quantity"><strong>Quantity</strong></th>
                                                     <th class="product-subtotal"><strong>Total</strong></th>
@@ -203,6 +204,7 @@
                                     <tr class="cart-item">
                                         <td class="product-price">@Counter<input type="hidden" value="@item.ItemId" name="txtItemId[]" id="ItemId" /></td>
                                         <td class="product-name">@item.Name<input type="hidden" value="@item.Name" name="txtName[]" id="ItemName" /></td>
+                                        <td class="product-price">@item.Attribute<input type="hidden" value="@item.Attribute" name="txtAttribute[]" id="Attribute" /></td>
                                         <td class="product-price">@item.SalePrice<input type="hidden" value="@item.SalePrice" name="txtItemPrice[]" id="ItemPrice" /></td>
                                         <td class="product-quantity">@item.Quantity<input type="hidden" value="@item.Quantity" name="txtItemQty[]" id="ItemQty" /></td>
                                         <td class="product-subtotal">@item.Total<input type="hidden" value="@item.Total" name="txtItemTotal[]" id="ItemTotal" /></td>

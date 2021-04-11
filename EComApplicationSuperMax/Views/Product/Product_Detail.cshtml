@@ -203,13 +203,31 @@
                             <li>AVAILABILITY: <strong>AVAILABLE</strong></li>
                             <li>Product Code: <strong>@dtProductDetail.Rows[0]["Code"].ToString()</strong></li>
                             <li>
-                                @dtAttributes.Rows[0]["AttributeName"].ToString():
+                                <div class="row">
+                                    <div class="col-2">
+                                        <label>@dtAttributes.Rows[0]["AttributeName"].ToString():</label>
+                                    </div>
+                                    <div class="col-10">
+                                        <select class="form-group" name="Attribute" id="Attribute">
+                                            <option value="">Select Attribute</option>
+                                            
+                                                @foreach (System.Data.DataRow dr in dtAttributes.Rows)
+                                                {
+                                                    <option>
+                                                     @dr["AttributeValue"].ToString()
+                                                                            </option>
+                                            
+                                                                                            }
+                                                                                        
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                               
+
                                 @if (dtAttributes.Rows.Count > 0)
                                 {
-                                    foreach (System.Data.DataRow dr in dtAttributes.Rows)
-                                    {
-                                        <strong>@dr["AttributeValue"].ToString()</strong>
-                                    }
+
                                 }
                             </li>
                         </ul>
@@ -224,6 +242,7 @@
                                 <input type="hidden" id="Name" name="Name" value="@dtProductDetail.Rows[0]["Name"].ToString()" />
                                 <input type="hidden" id="SalePrice" name="SalePrice" value="@dtProductDetail.Rows[0]["SalePrice"].ToString()" />
                                 <input type="hidden" id="txtPicture" name="txtPicture" value="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" />
+                                <input type="hidden" id="txtattName" name="txtattName"  />
                             </div>
                             <button type="submit" class="add-to-cart btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-h-2 btn-fs-2 ml-3">ADD TO CART</button>
                         </form>
@@ -387,39 +406,7 @@
         });
 
     });
-    //function AddCart.(ProductId) {
-    //    alert();
-    //    var Id = ProductId;
-    //    var Name = ProductName;
-    //    var Price = ProductPrice,
-    //    var Image = ProductImage;
-    //    var Quantity = $(".qty").val();
-    //    console.log(Id);
-    //    $.ajax({
-    //        type: "POST",
-    //        url: '/Product/AddCart/' + Id /*+ Name + Price + Image + Quantity*/,
-    //        contentType: "application/json;charset=utf-8",
-    //        dataType: "json",
-    //        success: function (response) {
-    //            //$('#exampleModal').modal('toggle');
-    //            $.each(response, function (key, item) {
-    //            });
-    //            ;
-    //        }
-    //    });
-
-    //}
-    //$("#btnCart").click(function () {
-    //    var id = $("#hdId").val();
-    //    $.ajax({
-    //        type: "POST",
-    //        url: '/Product/AddCart',
-    //        data: $("#typeform").serialize(),
-    //        success: function (response) {
-    //            alert("Youe Item is Added into Cart Successfully");
-    //        }
-    //    });
-    //});
+   
     $(document).ready(function () {
         $('.thumb-gallery-detail').owlCarousel({
             loop: true,
@@ -448,33 +435,13 @@
                         var Counter = 1;
                         $.each(response, function (key, item) {
                             alert("Your Review is submitted successfully");
-                            @*html += '<tr>';
-                            html += '<td>' + Counter + '</td>';
-                            html += '<td>' + item.ReligionName + '</td>';
-                            html += '<td>' + item.Description + '</td>';
-                            html += '<td>' + item.sStatus + '</td>';
-                            html += '<td>';
-                                   @if (Session["EditRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
-                                            </text>
-                                    }
-                            @if (Session["DeleteRight"] as String == "True")
-                                     {
-                                          <text>
-                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
-                                            </text>
-                                    }
-                            html += '</td>';
-                            Counter++;*@
                         });
-
-                        //$('#tbCmsType').html(html);
-
-                        
                     }
                 });
+    });
+    $("#Attribute").change(function () {
+        var att = $("#Attribute").val();
+        $("#txtattName").val(att);
     });
 
 </script>

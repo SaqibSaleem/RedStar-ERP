@@ -17,6 +17,7 @@ namespace InventoryBO
         public double SalePrice { get; set; }
         public double Total { get; set; }
         public string SessionId { get; set; }
+        public string Attribute { get; set; }
         public int index { get; set; }
         public double GrandTotal { get; set; }
     }
