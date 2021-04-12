@@ -137,7 +137,22 @@ namespace EComApplicationSuperMax.Controllers
                 {
                     Session["UserId"] = dtUserLogin.Rows[0]["Id"].ToString();
                     Session["Name"] = dtUserLogin.Rows[0]["FirstName"].ToString();
-                    return RedirectToAction("Index", "Product");
+                    
+
+                    HttpCookie cookie;
+                    cookie = Request.Cookies["StoredURLFromLastSession"];
+                    if (cookie == null)
+                    {
+                        return RedirectToAction("Index", "Product");
+                    }
+                    else
+                    {
+                        ViewData["UserName"] = Session["Name"].ToString();
+                        String StoredURLFromLastSession = cookie["LastVisitedPage"];
+                        return RedirectToAction("../" + StoredURLFromLastSession);
+                        
+
+                    }
                 }
                 else if (dtUserLogin.Rows[0]["Status"].ToString() == "3")
                 {
@@ -152,7 +167,7 @@ namespace EComApplicationSuperMax.Controllers
             {
                 return RedirectToAction("Register/1", "Home");
             }
-
+            
 
         }
         [HttpPost]

@@ -236,6 +236,11 @@ namespace EComApplicationSuperMax.Controllers
         [HttpGet]
         public ActionResult Cart()
         {
+           
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisitedPage"] = "/Product/Order";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
             if (Session["Cart"] != null)
             {
                 List<CartDataBO> li = (List<CartDataBO>)Session["Cart"];
@@ -246,6 +251,10 @@ namespace EComApplicationSuperMax.Controllers
         [HttpGet]
         public ActionResult Order()
         {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("Register", "Home");
+            }
             if (Session["Cart"] != null)
             {
                 List<CartDataBO> li = (List<CartDataBO>)Session["Cart"];
