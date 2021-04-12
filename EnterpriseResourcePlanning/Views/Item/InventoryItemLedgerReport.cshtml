@@ -8,6 +8,11 @@
     var itemName = "";
     var ItemBarcode = "";
     double ItemSalePrice = 0;
+    double ItemPurchasePrice = 0;
+    double OpeningBalance = 0;
+    var ItemCategory = "";
+    var ItemBrand = "";
+    double ItemSaleTax = 0;
     var Counter = 1;
     double GrnTotalQty = 0;
     double SaleTotalQty = 0;
@@ -19,6 +24,11 @@
             itemName = itemList.Name;
             ItemBarcode = itemList.BarCode;
             ItemSalePrice = itemList.SalePrice;
+            ItemPurchasePrice = itemList.PurchasePrice;
+            OpeningBalance = itemList.OpeningBalance;
+            ItemCategory = itemList.CategoryName;
+            ItemBrand = itemList.BrandName;
+            ItemSaleTax = itemList.TaxValue;
         }
     }
 }
@@ -55,11 +65,11 @@
                 @System.DateTime.Now
 
             </div>
-            <div class="col-lg-4 col-md-4">
-
+            <div class="col-lg-2 col-md-2  invoice-col">
+                <strong>Opening Balance:</strong>
             </div>
-            <div class="col-lg-2 col-md-2">
-
+            <div class="col-lg-4 col-md-4">
+                @string.Format("{0:N2}", Convert.ToDouble(OpeningBalance.ToString()))
             </div>
         </div>
         <div class="row invoice-info">
@@ -86,13 +96,47 @@
 
             </div>
             <div class="col-lg-4 col-md-4">
-                <strong>Item Price:</strong>
+                <strong>Item Sale Price:</strong>
             </div>
             <div class="col-lg-2 col-md-2">
                 @string.Format("{0:N2}", Convert.ToDouble(@ItemSalePrice.ToString()))
-                
+
             </div>
         </div>
+        <div class="row invoice-info">
+            <div class="col-lg-2 col-md-2  invoice-col">
+                <strong>Purchase Price:</strong>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                @string.Format("{0:N2}", Convert.ToDouble(ItemPurchasePrice.ToString()))
+
+
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <strong>Tax Value:</strong>
+            </div>
+            <div class="col-lg-2 col-md-2">
+                @string.Format("{0:N2}", Convert.ToDouble(ItemSaleTax.ToString()))
+
+            </div>
+        </div>
+        <div class="row invoice-info">
+            <div class="col-lg-2 col-md-2  invoice-col">
+                <strong>Item Category:</strong>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                @ItemCategory;
+
+
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <strong>Item Brand:</strong>
+            </div>
+            <div class="col-lg-2 col-md-2">
+                @ItemBrand
+            </div>
+        </div>
+       
         @*<div class="row">
             <div class="col-lg-2 col-md-2">
                 <strong>SECTION:</strong>
@@ -122,8 +166,8 @@
                                     <thead class="text-center">
                                         <tr>
                                             <th class="text-left">Sr #</th>
-                                            <th class="text-left">Item Code</th>
-                                            <th class="text-left">Item Name</th>
+                                            <th class="text-left">Store Code</th>
+                                            <th class="text-left">Store Name</th>
                                             <th class="text-left">Store Name</th>
                                             <th class="text-left">Rack No</th>
                                             <th class="text-left">Location</th>
