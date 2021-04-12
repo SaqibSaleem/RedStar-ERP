@@ -113,13 +113,14 @@
                                         <tbody class="text-center" id="tbCmsType">
                                             @foreach (System.Data.DataRow drDetails in dtOrderDetails.Rows)
                                             {
+                                                double dNetPrice = Convert.ToDouble(drDetails["PurchasePrice"].ToString()) * Convert.ToDouble(drDetails["Quantity"].ToString());
                                                 <tr>
                                                     <td class="text-left">@Counter</td>
                                                     <td class="text-left">@drDetails["BarCode"].ToString()</td>
                                                     <td class="text-left">@drDetails["Code"].ToString()</td>
                                                     <td class="text-left">@drDetails["ItemName"].ToString()</td>
                                                     <td class="text-right">
-                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["SalePrice"].ToString()))
+                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["PurchasePrice"].ToString()))
 
                                                     </td>
                                                     <td class="text-right">
@@ -132,7 +133,7 @@
 
                                                     </td>
                                                     <td class="text-right">
-                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["NetAmount"].ToString()))
+                                                        @string.Format("{0:N2}", dNetPrice)
 
                                                     </td>
 

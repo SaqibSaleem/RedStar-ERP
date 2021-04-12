@@ -19,22 +19,13 @@ namespace InventoryBO
         public string Name { set; get; }
 
     }
-    public class ItemSaleOrderLedger
-    {
-        public int ItemId { set; get; }
-        public string SaleOrderNo { set; get; }
-        public DateTime InvoiceDate { set; get; }
-        public string GatePassNo { set; get; }
-        public double SaleQty { set; get; }
-
-
-    }
-    public class ItemGrnLedger
+        public class ItemGrnLedger
     {
         public int ItemId { set; get; }
         public string BillNo { set; get; }
         public DateTime OrderDate { set; get; }
-        public string PurchaseOrderNo { set; get; }
+        public string GatePasNo { set; get; }
         public double GrnQty { set; get; }
+        public double SaleQty { set; get; }
     }
 }

@@ -308,7 +308,7 @@
                                             <th>Resident No</th>
                                             <th>Entry Time</th>
                                             <th>Type</th>
-                                            <th>In/Out</th>
+                                           
                                             <th>Exit Time</th>
                                             <th>Detail</th>
                                             <th>Black List/Under Observation</th>
@@ -337,18 +337,25 @@
                                                 }
                                                                                     </td>
                                             <td>@drVehicleLog["VehicleTypeName"]</td>
-                                            <td>@drVehicleLog["EntryInOut"]</td>
+                                           
                                             <td>
 
                                                 @if (drVehicleLog["ExitTime"].ToString() != "")
                                                 {
-                                                    @Convert.ToDateTime(drVehicleLog["ExitTime"]).ToString("dd-MM-yyyy HH:mm:ss");
+                                                    if (@Convert.ToDateTime(drVehicleLog["ExitTime"]).ToString("dd-MM-yyyy HH:mm:ss") == "01-01-1900 00:00:00")
+                                                    {
+
+                                                    }
+                                                    else
+                                                    {
+                                                         @Convert.ToDateTime(drVehicleLog["ExitTime"]).ToString("dd-MM-yyyy HH:mm:ss");
+                                                    }
                                                 }
                                                 else
                                                 {
                                                     @drVehicleLog["ExitTime"].ToString();
                                                 }
-                                           
+
                                             </td>
                                             
 
@@ -656,8 +663,9 @@
                       //  }
                         //   html += '<td>' + item.EntryTime + '</td>';
                         html += '<td>' + item.VehicleTypeName + '</td>';
-                        html += '<td>' + item.EntryInOut + '</td>';
-                            var completedEndDate = new Date(parseInt(item.ExitTime.replace("/Date(", "").replace(")/")));
+                       
+                    var completedEndDate = new Date(parseInt(item.ExitTime.replace("/Date(", "").replace(")/")));
+               
                             var iMonthNo = parseInt(completedEndDate.getMonth()) + 1;
 
                             var comStartMin = "";
