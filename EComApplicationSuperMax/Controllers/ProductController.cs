@@ -257,6 +257,11 @@ namespace EComApplicationSuperMax.Controllers
             }
             if (Session["Cart"] != null)
             {
+                OrderBO objOrderBO = new OrderBO();
+                objOrderBO.Id = Convert.ToInt32(Session["UserId"]);
+                CartBL objCartBL = new CartBL();
+                DataSet ds=  objCartBL.LoadBillingAddressLookup(objOrderBO);
+                ViewData["OrderAddress"] = ds;
                 List<CartDataBO> li = (List<CartDataBO>)Session["Cart"];
                 return View(li);
             }
