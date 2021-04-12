@@ -8,6 +8,8 @@ namespace InventoryBO
     public class ItemLedgerBO
     {
         public List<ItemBO> cItem { set; get; }
+        public List<ItemStoreBO> cItemStoreBO { set; get; }
+        public List<ItemGrnLedger> cItemGrnLedger { set; get; }
 
 
     }
@@ -24,7 +26,7 @@ namespace InventoryBO
         public int ItemId { set; get; }
         public string BillNo { set; get; }
         public DateTime OrderDate { set; get; }
-        public string GatePasNo { set; get; }
+        public string GatePassNo { set; get; }
         public double GrnQty { set; get; }
         public double SaleQty { set; get; }
     }

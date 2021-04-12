@@ -566,6 +566,33 @@ namespace InventoryBL
             }
 
         }
-       
+        public IEnumerable<ItemLedgerBO> GetItemLedger(ItemBO objItemBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@ItemId", objItemBO.Id);
+                parameter.Add("@StartDate", objItemBO.StartDate);
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_inv_item_ledger", parameter, commandType: CommandType.StoredProcedure);
+                ItemLedgerBO ObjMaster = new ItemLedgerBO();
+                ObjMaster.cItem = objDetails.Read<ItemBO>().ToList();
+                ObjMaster.cItemStoreBO = objDetails.Read<ItemStoreBO>().ToList();
+                ObjMaster.cItemGrnLedger = objDetails.Read<ItemGrnLedger>().ToList();
+
+                List<ItemLedgerBO> ObjItemLedgerBO = new List<ItemLedgerBO>();
+                //Add list of records into MasterDetails list  
+                ObjItemLedgerBO.Add(ObjMaster);
+                con.Close();
+                return ObjItemLedgerBO;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
+
     }
 }

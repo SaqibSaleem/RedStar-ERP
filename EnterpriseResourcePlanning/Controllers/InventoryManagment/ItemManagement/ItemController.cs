@@ -955,6 +955,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             ItemBL objItemBL = new ItemBL();
             return View(objItemBL.LoadItemDapper().ToList());
         }
+        [HttpPost]
         public ActionResult InventoryItemLedgerReport(FormCollection formCollection)
         {
             if (Session["UserId"] == null)
@@ -984,10 +985,9 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             }
             ItemBL objItemBL = new ItemBL();
             ItemBO objItemBO = new ItemBO();
-            objItemBO.Id = Convert.ToInt32(formCollection["ItemId"]);
+            objItemBO.Id = Convert.ToInt32(formCollection["ItemId"]); ;
             objItemBO.StartDate = Convert.ToDateTime(formCollection["txtStartDate"]);
-            objItemBO.EndDate = Convert.ToDateTime(formCollection["txtEndDate"]);
-            return View(objItemBL.LoadItemDapper().ToList());
+            return View(objItemBL.GetItemLedger(objItemBO).ToList());
         }
     }
 }
