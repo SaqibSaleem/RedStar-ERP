@@ -146,6 +146,14 @@
                             </div>
                             <div class="col-md-6">
                                 <h2 class="font-weight-bold mb-3">Shipping Address</h2>
+                                <div id="sameaddress">
+                                    <div class="radio-custom">
+                                        <input type="radio" id="samebilling" name="samebilling">
+                                    <label class="font-weight-semibold" id="COD" name="COD" for="shopPaymentBankTransfer">Same As Billing Address:</label>
+                                    </div>
+
+                                </div>
+                                
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_name">NAME:</label>
@@ -263,7 +271,7 @@
                         </div>
                         <div class="row">
                             <div class="col text-right">
-                                <button class="btn btn-primary btn-rounded font-weight-bold btn-h-2 btn-v-3" type="submit">PLACE ORDER</button>
+                                <button id="placeOrder" class="btn btn-primary btn-rounded font-weight-bold btn-h-2 btn-v-3" type="submit">PLACE ORDER</button>
                             </div>
                         </div>
                     </form>
@@ -274,79 +282,19 @@
     @{ Html.RenderPartial("NewsLetter"); }
 </div>
 @{ Html.RenderPartial("footer"); }
-@*<script>
-        var GrandTotal = 0;
-        $(document).ready(function () {
-
-            LoadData();
-            $body = $("body");
-            $(document).on({
-                ajaxStart: function () { $body.addClass("loading"); },
-                ajaxStop: function () { $body.removeClass("loading"); }
-            });
-            $("#shopCheckout").validate({
-                rules: {
-                    BillName: {
-                        required: true
-                    },
-                    BillCompanyName: {
-                        required: true
-                    },
-                    BillAddress: {
-                        required: true
-                    },
-                    BillEmailAddress: {
-                        required: true
-                    },
-                    BillNumber: {
-                        required: true
-                    },
-                },
-                messages: {
-                    BillName: {
-                        required: "This field is required",
-                    },
-                    BillCompanyName: {
-                        required: "This field is required",
-                    },
-                    BillAddress: {
-                        required: "This field is required",
-                    },
-                    BillEmailAddress: {
-                        required: "This field is required",
-                    },
-                    BillNumber: {
-                        required: "This field is required",
-                    },
-                }
-            });
-
-        });
-        function LoadData() {
-
-            $.ajax({
-                type: "GET",
-                url: '/Product/GetCartValues',
-                data: $(this).serialize(),
-                success: function (response) {
-                    var html = '';
-                    $.each(response, function (key, item) {
-                        var UTotal = 1;
-                        html += '<tr>';
-                        html += '<td><input type="hidden" value=' + item.ItemId + ' name="txtItemId[]" id="ItemId"></td>';
-                        html += '<td>' + item.Name + '<input type="hidden" value=' + item.Name + ' name="txtName[]" id="ItemName"></td>';
-                        html += '<td>' + item.SalePrice + '<input type="hidden" value=' + item.SalePrice + ' name="txtItemPrice[]" id="ItemPrice"></td > ';
-                        html += '<td>' + item.Quantity + '<input type="hidden" value=' + item.Quantity + ' name="txtItemQty[]" id="ItemQty"></td >';
-                        UTotal = item.SalePrice * item.Quantity;
-                        html += '<td>' + UTotal + '<input type="hidden" value=' + UTotal + ' name="txtItemTotal[]" id="ItemTotal"></td >';
-                        GrandTotal = GrandTotal + UTotal;
-                        html += '</tr>';
-                    });
-                    $("#GTotal").html("Rs." + GrandTotal);
-                    $("#GrandTotal").val(GrandTotal);
-                    $('#tbCmsType').html(html);
-
-                }
-            });
-        }
-    </script>*@
+<script>
+   
+    $("#samebilling").click(function () {
+        var companyName = $("#BillCompanyName").val();
+        var Name = $("#BillName").val();
+        var companyAddress = $("#BillAddress").val();
+        var Number = $("#BillNumber").val(); 
+        var LName = $("#BillLastName").val(); 
+        var City = $("#BillCity").val();
+        $("#ShipName").val(Name);
+        $("#ShipLastName").val(LName);
+        $("#ShipCompanyName").val(companyName);
+        $("#ShipAddress").val(companyAddress);
+        $("#ShipCity").val(City);
+    });
+</script>
