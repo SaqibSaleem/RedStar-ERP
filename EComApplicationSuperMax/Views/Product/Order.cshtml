@@ -1,12 +1,15 @@
 ﻿@model IEnumerable<InventoryBO.CartDataBO>
 @{ double SubTotal = 0;
-                var Counter = 1;
-                foreach (var item in Model)
-                {
-                    SubTotal =SubTotal+ item.Total;
-                }
-}
-
+    var Counter = 1;
+    foreach (var item in Model)
+    {
+        SubTotal = SubTotal + item.Total;
+    } }
+@if (ViewData["OrderAddress"] != null)
+{
+    System.Data.DataSet dsOrderAddressLookup = ViewData["OrderAddress"] as System.Data.DataSet;
+    System.Data.DataTable dtBilling = dsOrderAddressLookup.Tables[0];
+    System.Data.DataTable dtShipping = dsOrderAddressLookup.Tables[1];
 <div role="main" class="main">
     <section class="page-header mb-0">
         <div class="container">
@@ -108,70 +111,78 @@
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="billing_name">NAME:<span style="color:red">*</span></label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillName" id="BillName">
+                                        <input type="text" value="@dtBilling.Rows[0]["Name"].ToString()" class="form-control line-height-1 bg-light-5" name="BillName" id="BillName">
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="billing_last_name">LAST NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillLastName" id="BillLastName">
+                                        <input type="text" value="@dtBilling.Rows[0]["LastName"].ToString()" class="form-control line-height-1 bg-light-5" name="BillLastName" id="BillLastName">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="billing_company">COMPANY NAME:<span style="color:red">*</span></label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillCompanyName" id="BillCompanyName">
+                                        <input type="text" value="@dtBilling.Rows[0]["CompanyName"].ToString()" class="form-control line-height-1 bg-light-5" name="BillCompanyName" id="BillCompanyName">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="billing_address">ADDRESS:<span style="color:red">*</span></label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillAddress" id="BillAddress">
+                                        <input type="text" value="@dtBilling.Rows[0]["Address"].ToString()" class="form-control line-height-1 bg-light-5" name="BillAddress" id="BillAddress">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="billing_city">CITY / TOWN:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillCity" id="BillCity">
+                                        <input type="text" value="@dtBilling.Rows[0]["City"].ToString()" class="form-control line-height-1 bg-light-5" name="BillCity" id="BillCity">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="billing_email">EMAIL ADDRESS:<span style="color:red">*</span></label>
-                                        <input type="email" value="" class="form-control line-height-1 bg-light-5" name="BillEmailAddress" id="BillEmailAddress">
+                                        <input type="email" value="@dtBilling.Rows[0]["EmailAddress"].ToString()" class="form-control line-height-1 bg-light-5" name="BillEmailAddress" id="BillEmailAddress">
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="billing_phone">PHONE:<span style="color:red">*</span></label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="BillNumber" id="BillNumber">
+                                        <input type="text" value="@dtBilling.Rows[0]["Number"].ToString()" class="form-control line-height-1 bg-light-5" name="BillNumber" id="BillNumber">
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <h2 class="font-weight-bold mb-3">Shipping Address</h2>
+                                <div id="sameaddress">
+                                    <div class="radio-custom">
+                                        <input type="radio" id="samebilling" name="samebilling">
+                                        <label class="font-weight-semibold" id="COD" name="COD" for="shopPaymentBankTransfer">Same As Billing Address:</label>
+                                    </div>
+
+                                </div>
+
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_name">NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipName" id="ShipName">
+                                        <input type="text" value="@dtShipping.Rows[0]["Name"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipName" id="ShipName">
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_last_name">LAST NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipLastName" id="ShipLastName">
+                                        <input type="text" value="@dtShipping.Rows[0]["LastName"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipLastName" id="ShipLastName">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_company">COMPANY NAME:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipCompanyName" id="ShipCompanyName">
+                                        <input type="text" value="@dtShipping.Rows[0]["CompanyName"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipCompanyName" id="ShipCompanyName">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_address">ADDRESS:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipAddress" id="ShipAddress">
+                                        <input type="text" value="@dtShipping.Rows[0]["Address"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipAddress" id="ShipAddress">
                                     </div>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group col">
                                         <label class="text-color-dark font-weight-semibold" for="shipping_city">CITY / TOWN:</label>
-                                        <input type="text" value="" class="form-control line-height-1 bg-light-5" name="ShipCity" id="ShipCity">
+                                        <input type="text" value="@dtShipping.Rows[0]["City"].ToString()" class="form-control line-height-1 bg-light-5" name="ShipCity" id="ShipCity">
                                     </div>
                                 </div>
                                 <div class="form-row">
@@ -192,6 +203,7 @@
                                                 <tr>
                                                     <th class="product-price"><strong>Sr#</strong></th>
                                                     <th class="product-name"><strong>Product</strong></th>
+                                                    <th class="product-name"><strong>Attribute</strong></th>
                                                     <th class="product-price"><strong>Unit Price</strong></th>
                                                     <th class="product-quantity"><strong>Quantity</strong></th>
                                                     <th class="product-subtotal"><strong>Total</strong></th>
@@ -200,15 +212,17 @@
                                             <tbody id="tbCmsType">
                                                 @foreach (var item in Model)
                                                 {
-                                    <tr class="cart-item">
-                                        <td class="product-price">@Counter<input type="hidden" value="@item.ItemId" name="txtItemId[]" id="ItemId" /></td>
-                                        <td class="product-name">@item.Name<input type="hidden" value="@item.Name" name="txtName[]" id="ItemName" /></td>
-                                        <td class="product-price">@item.SalePrice<input type="hidden" value="@item.SalePrice" name="txtItemPrice[]" id="ItemPrice" /></td>
-                                        <td class="product-quantity">@item.Quantity<input type="hidden" value="@item.Quantity" name="txtItemQty[]" id="ItemQty" /></td>
-                                        <td class="product-subtotal">@item.Total<input type="hidden" value="@item.Total" name="txtItemTotal[]" id="ItemTotal" /></td>
+                                <tr class="cart-item">
+                                    <td class="product-price">@Counter<input type="hidden" value="@item.ItemId" name="txtItemId[]" id="ItemId" /></td>
+                                    <td class="product-name">@item.Name<input type="hidden" value="@item.Name" name="txtName[]" id="ItemName" /></td>
+                                    <td class="product-price">@item.Attribute<input type="hidden" value="@item.Attribute" name="txtAttribute[]" id="Attribute" /></td>
+                                    <td class="product-price">@item.SalePrice<input type="hidden" value="@item.SalePrice" name="txtItemPrice[]" id="ItemPrice" /></td>
+                                    <td class="product-quantity">@item.Quantity<input type="hidden" value="@item.Quantity" name="txtItemQty[]" id="ItemQty" /></td>
+                                    <td class="product-subtotal">@item.Total<input type="hidden" value="@item.Total" name="txtItemTotal[]" id="ItemTotal" /></td>
 
 
-                                    </tr>Counter++;
+                                </tr>
+                                                    Counter++;
                                                 }
                                             </tbody>
                                         </table>
@@ -261,7 +275,7 @@
                         </div>
                         <div class="row">
                             <div class="col text-right">
-                                <button class="btn btn-primary btn-rounded font-weight-bold btn-h-2 btn-v-3" type="submit">PLACE ORDER</button>
+                                <button id="placeOrder" class="btn btn-primary btn-rounded font-weight-bold btn-h-2 btn-v-3" type="submit">PLACE ORDER</button>
                             </div>
                         </div>
                     </form>
@@ -271,80 +285,21 @@
     </section>
     @{ Html.RenderPartial("NewsLetter"); }
 </div>
-@{ Html.RenderPartial("footer"); }
-@*<script>
-        var GrandTotal = 0;
-        $(document).ready(function () {
+}
+                @{ Html.RenderPartial("footer"); }
+                                <script>
 
-            LoadData();
-            $body = $("body");
-            $(document).on({
-                ajaxStart: function () { $body.addClass("loading"); },
-                ajaxStop: function () { $body.removeClass("loading"); }
-            });
-            $("#shopCheckout").validate({
-                rules: {
-                    BillName: {
-                        required: true
-                    },
-                    BillCompanyName: {
-                        required: true
-                    },
-                    BillAddress: {
-                        required: true
-                    },
-                    BillEmailAddress: {
-                        required: true
-                    },
-                    BillNumber: {
-                        required: true
-                    },
-                },
-                messages: {
-                    BillName: {
-                        required: "This field is required",
-                    },
-                    BillCompanyName: {
-                        required: "This field is required",
-                    },
-                    BillAddress: {
-                        required: "This field is required",
-                    },
-                    BillEmailAddress: {
-                        required: "This field is required",
-                    },
-                    BillNumber: {
-                        required: "This field is required",
-                    },
-                }
-            });
-
-        });
-        function LoadData() {
-
-            $.ajax({
-                type: "GET",
-                url: '/Product/GetCartValues',
-                data: $(this).serialize(),
-                success: function (response) {
-                    var html = '';
-                    $.each(response, function (key, item) {
-                        var UTotal = 1;
-                        html += '<tr>';
-                        html += '<td><input type="hidden" value=' + item.ItemId + ' name="txtItemId[]" id="ItemId"></td>';
-                        html += '<td>' + item.Name + '<input type="hidden" value=' + item.Name + ' name="txtName[]" id="ItemName"></td>';
-                        html += '<td>' + item.SalePrice + '<input type="hidden" value=' + item.SalePrice + ' name="txtItemPrice[]" id="ItemPrice"></td > ';
-                        html += '<td>' + item.Quantity + '<input type="hidden" value=' + item.Quantity + ' name="txtItemQty[]" id="ItemQty"></td >';
-                        UTotal = item.SalePrice * item.Quantity;
-                        html += '<td>' + UTotal + '<input type="hidden" value=' + UTotal + ' name="txtItemTotal[]" id="ItemTotal"></td >';
-                        GrandTotal = GrandTotal + UTotal;
-                        html += '</tr>';
-                    });
-                    $("#GTotal").html("Rs." + GrandTotal);
-                    $("#GrandTotal").val(GrandTotal);
-                    $('#tbCmsType').html(html);
-
-                }
-            });
-        }
-    </script>*@
+                                    $("#samebilling").click(function () {
+                                        var companyName = $("#BillCompanyName").val();
+                                        var Name = $("#BillName").val();
+                                        var companyAddress = $("#BillAddress").val();
+                                        var Number = $("#BillNumber").val();
+                                        var LName = $("#BillLastName").val();
+                                        var City = $("#BillCity").val();
+                                        $("#ShipName").val(Name);
+                                        $("#ShipLastName").val(LName);
+                                        $("#ShipCompanyName").val(companyName);
+                                        $("#ShipAddress").val(companyAddress);
+                                        $("#ShipCity").val(City);
+                                    });
+                                </script>

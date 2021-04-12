@@ -44,6 +44,7 @@
                                         <th class="product-name"><strong>Product</strong></th>
                                         <th class="product-price"><strong>Unit Price</strong></th>
                                         <th class="product-quantity"><strong>Quantity</strong></th>
+                                        <th class="product-quantity"><strong>Attribute Name</strong></th>
                                         <th class="product-subtotal"><strong>Total</strong></th>
                                         <th class="product-remove">Remove</th>
                                         
@@ -63,7 +64,7 @@
                                                 <input type="number" step="1" min="1" name="quantity[]" id="quantity" value="@item.Quantity" title="Qty" class="qty" size="1">
                                                 <input type="button" value="+" class="plus">
                                             </td>
-                                            
+                                            <td class="product-price">@item.Attribute<input type="hidden" value="@item.Attribute" id="Attribute" name="Attribute[]" /></td>
                                             <td class="product-subtotal">@item.Total</td>
                                             <td>
                                                 <a href="~/Product/Remove/@item.ItemId"><i class="fas fa-times" aria-label="Remove"></i></a>
@@ -92,7 +93,7 @@ Counter++;
                                 <button value="Update" class="btn btn-dark btn-outline btn-rounded font-weight-bold btn-h-3 btn-v-3" type="submit">UPDATE CART</button>
                             </div>
                             <div class="col">
-                                <a class="btn btn-dark btn-outline btn-rounded font-weight-bold btn-h-3 btn-v-3" href="~/Product/Order">CHECKOUT</a>
+                                <a id="CHECKOUT" class="btn btn-dark btn-outline btn-rounded font-weight-bold btn-h-3 btn-v-3" href="~/Product/Order">CHECKOUT</a>
                             </div>
                         </div>
 
@@ -181,47 +182,6 @@ Counter++;
 
         location.reload();
     }
-       @* var GrandTotal = 0;
-        $(document).ready(function () {
-
-            LoadData();
-            $body = $("body");
-            $(document).on({
-                ajaxStart: function () { $body.addClass("loading"); },
-                ajaxStop: function () { $body.removeClass("loading"); }
-            });
-
-        });
-        function LoadData() {
-
-                $.ajax({
-                    type: "GET",
-                    url: '/Product/GetCartValues',
-                    data: $(this).serialize(),
-                    success: function (response) {
-                        var html = '';
-                        var Counter = 0;
-                        $.each(response, function (key, item) {
-                            var UTotal = 1;
-                            html += '<tr>';
-                            html += '<td>' + item.Name + '</td>';
-                            html += '<td>' + item.SalePrice + '</td>';
-                            html += '<td>' + item.Quantity + '</td>';
-                            UTotal = item.SalePrice * item.Quantity;
-                            html += '<td>' + UTotal + '</td>';
-                            html += '<td class="product-remove"><a href="#" onclick=DeleteRecord(' + item.Id + ')><i class="fas fa-times" aria-label="Remove"></i></a></td>';
-                            GrandTotal = GrandTotal + UTotal;
-                            Counter++;
-                            sessionStorage.setItem("ItemNo", Counter);
-                            sessionStorage.setItem("TotalAmount", GrandTotal);
-                            html += '</tr>';
-                        });
-                        $("#GTotal").html("Rs." + GrandTotal);
-                        $('#tbCmsType').html(html);
-
-
-                    }
-                });
-        }*@
+    
         
 </script>

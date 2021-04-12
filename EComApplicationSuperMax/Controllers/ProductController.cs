@@ -186,6 +186,8 @@ namespace EComApplicationSuperMax.Controllers
                 objCartDataBO.SalePrice = Convert.ToDouble(collection["SalePrice"]);
                 objCartDataBO.Picture = collection["txtPicture"];
                 objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
+                objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
+                objCartDataBO.Attribute = collection["txtattName"];
                 objCartDataBO.Total = objCartDataBO.SalePrice * objCartDataBO.Quantity;
                 
                 li.Add(objCartDataBO);
@@ -207,7 +209,6 @@ namespace EComApplicationSuperMax.Controllers
                         objCartDataBO.SalePrice = Convert.ToDouble(collection["SalePrice"]);
                         item.SalePrice = item.SalePrice + objCartDataBO.SalePrice;
                         item.Total = item.SalePrice * item.Quantity;
-                       
                         string ss = Convert.ToString(Session["Cart"]);
                     }
 
@@ -222,6 +223,7 @@ namespace EComApplicationSuperMax.Controllers
                     objCartDataBO.SalePrice = Convert.ToDouble(collection["SalePrice"]);
                     objCartDataBO.Picture = collection["txtPicture"];
                     objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
+                    objCartDataBO.Attribute = collection["txtattName"];
                     objCartDataBO.Total = objCartDataBO.SalePrice * objCartDataBO.Quantity;
                     list.Add(objCartDataBO);
                     Session["Cart"] = list;
@@ -234,6 +236,11 @@ namespace EComApplicationSuperMax.Controllers
         [HttpGet]
         public ActionResult Cart()
         {
+           
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisitedPage"] = "/Product/Order";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
             if (Session["Cart"] != null)
             {
                 List<CartDataBO> li = (List<CartDataBO>)Session["Cart"];
@@ -244,8 +251,17 @@ namespace EComApplicationSuperMax.Controllers
         [HttpGet]
         public ActionResult Order()
         {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("Register", "Home");
+            }
             if (Session["Cart"] != null)
             {
+                OrderBO objOrderBO = new OrderBO();
+                objOrderBO.Id = Convert.ToInt32(Session["UserId"]);
+                CartBL objCartBL = new CartBL();
+                DataSet ds=  objCartBL.LoadBillingAddressLookup(objOrderBO);
+                ViewData["OrderAddress"] = ds;
                 List<CartDataBO> li = (List<CartDataBO>)Session["Cart"];
                 return View(li);
             }
@@ -286,12 +302,14 @@ namespace EComApplicationSuperMax.Controllers
             dtOrderDetail.Columns.Add("SalePrice", typeof(double));
             dtOrderDetail.Columns.Add("Quantity", typeof(int));
             dtOrderDetail.Columns.Add("ItemTotal", typeof(double));
+            dtOrderDetail.Columns.Add("Attribute", typeof(string));
 
             string[] arrItemId = collection["txtItemId[]"].Split(',');
             string[] arrItemName = collection["txtName[]"].Split(',');
             string[] arrSalePrice = collection["txtItemPrice[]"].Split(',');
             string[] arrQuantity = collection["txtItemQty[]"].Split(',');
             string[] arrItemTotal = collection["txtItemTotal[]"].Split(',');
+            string[] arrAttribute = collection["txtAttribute[]"].Split(',');
             for (int i = 0; i < arrItemId.Length; i++)
             {
                 dtOrderDetail.Rows.Add(
@@ -300,13 +318,15 @@ namespace EComApplicationSuperMax.Controllers
                     arrItemName[i].ToString(),
                     Convert.ToDouble(arrSalePrice[i].ToString()),
                     Convert.ToInt32(arrQuantity[i].ToString()),
-                    Convert.ToDouble(arrItemTotal[i].ToString())
+                    Convert.ToDouble(arrItemTotal[i].ToString()),
+                    arrAttribute[i].ToString()
 
                     );
             }
             CartBL objCartBL = new CartBL();
             objCartBL.SaveOrderDetail(OrderBO, dtOrderDetail, objBilligAddressBO, objShippingAddressBO);
-            return RedirectToAction("Index", "Product");
+            Session["Cart"] = null;
+            return RedirectToAction("Index", "Home");
         }
         private int isExist(int ItemID)
         {
@@ -371,46 +391,6 @@ namespace EComApplicationSuperMax.Controllers
                     }
                 }
             }
-
-            //objCartDataBO.ItemId = Convert.ToInt32(collection["hdId"]);
-           
-            
-
-            //    //objCartDataBO.ItemId = Convert.ToInt32(collection["hdId"]);
-            //string[] arrItemId =collection["hdId[]"].Split(',');
-            //string[] arrItemQty = collection["quantity[]"].Split(',');
-            //if (arrItemId.Length > 0)
-            //{
-            //    startLoop:
-            //    for (int i = 0; i < arrItemId.Length; i++)
-            //    {
-            //        List<CartDataBO> lst = (List<CartDataBO>)Session["Cart"];
-
-            //        foreach (var item in lst)
-
-            //            {
-
-
-            //            objCartDataBO.ItemId =Convert.ToInt32( arrItemId[i]);
-            //        objCartDataBO.Quantity = Convert.ToInt32(arrItemQty[i]);
-            //        int ItemExist = isExist(objCartDataBO.ItemId);
-
-            //        if (objCartDataBO.ItemId == ItemExist)
-            //        {
-
-
-            //                CartDataBO obj = new CartDataBO();
-            //                //    objCartDataBO.Quantity = Convert.ToInt32(collection["quantity"]);
-            //                item.Quantity = (from L in lst where item.ItemId == objCartDataBO.ItemId select item.Quantity = objCartDataBO.Quantity).FirstOrDefault();
-            //                //item.Quantity = objCartDataBO.Quantity;
-            //                item.Total = item.SalePrice * item.Quantity;
-            //                string ss = Convert.ToString(Session["Cart"]);
-            //                goto startLoop;
-
-            //        }
-            //        }
-            //    }
-            //}
             return RedirectToAction("Cart", "Product");
         }
         public ActionResult BestSelling()
