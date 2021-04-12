@@ -75,35 +75,6 @@ namespace InventoryBL
             }
             return lst;
         }
-        //public List<CartBO> LoadCartDetails(CartBO objCartBO)
-        //{
-        //    DataSet ds = new DataSet();
-        //    SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
-        //    DBHandler objDBHandler = new DBHandler();
-        //    DataTable dt = new DataTable();
-        //    SqlCommand sqlCmd = new SqlCommand();
-        //    sqlCmd.CommandText = "usp_comm_cart_Detail";
-        //    sqlCmd.Parameters.AddWithValue("@Id", objCartBO.Id);
-        //    ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
-        //    objMSSQLDBHandler.Close();
-        //    List<CartBO> lst = new List<CartBO>();
-        //    if (dt.Rows.Count > 0)
-        //    {
-
-        //        foreach (DataRow dr in dt.Rows)
-        //        {
-        //            lst.Add(new CartBO
-        //            {
-        //                Id = Convert.ToInt32(dr["Id"].ToString()),
-                        
-        //                Status = Convert.ToInt32(dr["Status"].ToString()),
-
-        //            });
-        //        }
-
-        //    }
-        //    return lst;
-        //}
         public List<CartBO> DeleteCart(CartBO pObjCartBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
