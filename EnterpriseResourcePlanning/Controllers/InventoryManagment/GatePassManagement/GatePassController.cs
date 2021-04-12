@@ -150,5 +150,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
             ViewData["GatePass"] = dsGatePass;
             return View();
         }
+        [HttpGet]
+        public ActionResult DeleteGatePass(string id)
+        {
+
+            GatePassBO GatePassBO = new GatePassBO();
+            GatePassBO.Id = Convert.ToInt32(id);
+
+            GatePassBL objGatePassBL = new GatePassBL();
+            return Json(objGatePassBL.DeleteGatePass(GatePassBO), JsonRequestBehavior.AllowGet);
+        }
     }
 }

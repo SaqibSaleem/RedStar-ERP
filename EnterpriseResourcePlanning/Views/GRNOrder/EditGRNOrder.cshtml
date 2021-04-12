@@ -1,6 +1,7 @@
 ﻿<div class="content-wrapper">
     @if (ViewData["GRNOrderInfo"] != null)
     {
+        double dGrandTotal = 0;
         System.Data.DataSet dsGRNOrderLookUp = ViewData["GRNOrderInfo"] as System.Data.DataSet;
         System.Data.DataTable dtVendor = dsGRNOrderLookUp.Tables[0];
         System.Data.DataTable dtPurchaseOrder = dsGRNOrderLookUp.Tables[1];
@@ -281,8 +282,8 @@
                                                 <th>Item Code<span style="color:red">*</span></th>
                                                 <th class="IN">Item Name</th>
                                                 <th>Quantity<span style="color:red">*</span></th>
-                                              
-
+                                                <th class="IN">Purchase Price</th>
+                                                <th class="IN">Net Total</th>
                                                 <th></th>
 
                                             </tr>
@@ -323,7 +324,8 @@
                                                 <td>
                                                     <input type="number" name="txtQty" id="txtQty" class="form-control" />
                                                 </td>
-                                              
+                                                <td></td>
+                                                <td></td>
                                                 <td>
                                                     <input type="hidden" name="txtDiscount" id="txtDiscount" class="form-control" />
                                                     <button type="button" name="btnAdd" id="btnAdd" class="btn btn-primary">Add</button>
@@ -331,23 +333,29 @@
                                             </tr>
                                             @if (dtGrnOrderDetail.Rows.Count > 0)
                                             {
+                                               
                                                 foreach (System.Data.DataRow dr in dtGrnOrderDetail.Rows)
                                                 {
+                                                    double dNetTotal = Convert.ToDouble(dr["PurchasePrice"].ToString()) * Convert.ToDouble(dr["Quantity"].ToString());
+                                                    dGrandTotal = dGrandTotal + dNetTotal;
                                             <tr>
-                                                
+
+
                                                 <td>
                                                     <input type="hidden" name="txtdItemId[]" value="@dr["ItemId"].ToString()">
                                                     @dr["ItemCode"].ToString()
                                                 </td>
-                                                
+
+
                                                 <td> @dr["ItemName"].ToString()
                                                 <input type="hidden" name="txtName[]" id="txtName" value="@dr["ItemName"].ToString()">
                                                     </td>
                                                 <td>
-                                                  
+
+
                                                     <input type="number" class="form-control" name="txtdQty[]" value=" @dr["Quantity"].ToString()">
 
-                                                    <input type="hidden" value="@dr["SalePrice"].ToString()" name="txtItemPrice[]" id="ItemPrice">
+                                                    <input type="hidden" value="@dr["PurchasePrice"].ToString()" name="txtItemPrice[]" id="ItemPrice">
                                                     <input type="hidden" id="trTxtGrandTotal" name="txtTotal[]" value="@dr["TotalAmount"].ToString()">
                                                     <input type="hidden" name="txtTaxRate[]" value="@dr["TaxRate"].ToString()">
                                                     <input type="hidden" name="txtTaxValue[]" value="@dr["TaxValue"].ToString()">
@@ -355,7 +363,8 @@
                                                     <input type="hidden" name="txtNetAmount[]" value="@dr["NetAmount"].ToString()">
                                                     <input type="hidden" class="form-control" id="hdDetailId" name="hdDetailId[]" value="@dr["Id"].ToString()">
                                                 </td>
-                                               
+                                                <td>@dr["PurchasePrice"].ToString()</td>
+                                                <td>@dNetTotal</td>
                                                 <td><button type="button" onclick="RemoveItem(@dr["ItemId"].ToString())" name="btnRemove" id="btnRemove" class="btn btn-danger">Remove</button></td>
                                             </tr>
                                                 }
@@ -383,7 +392,7 @@
                                     <table class="table table-bordered table-hover">
                                         <tr>
                                             <td>Grand Total</td>
-                                            <td><input readonly type="text" name="txtGrandTotal" id="txtGrandTotal" /></td>
+                                            <td><input readonly type="text" name="txtGrandTotal" id="txtGrandTotal" value="@dGrandTotal" /></td>
                                         </tr>
                                         <tr>
                                             <td>Item Discount</td>
@@ -399,7 +408,7 @@
                                         </tr>
                                         <tr>
                                             <td>Net Amount</td>
-                                            <td><input readonly type="text" name="txtNetAmount" id="txtNetAmount" /></td>
+                                            <td><input readonly type="text" name="txtNetAmount" id="txtNetAmount" value="@dGrandTotal" /></td>
                                         </tr>
                                     </table>
 

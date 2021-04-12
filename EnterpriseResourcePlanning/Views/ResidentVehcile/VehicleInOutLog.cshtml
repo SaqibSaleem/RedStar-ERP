@@ -110,7 +110,7 @@
                                             <th>Resident No</th>
                                             <th>Entry Time</th>
                                             <th>Type</th>
-                                            <th>In/Out</th>
+                                           
                                             <th>Exit Time</th>
                                             <th>Detail</th>
                                             <th>Black List/Under Observation</th>
@@ -144,13 +144,9 @@
                                             <td>
                                                 @Html.DisplayFor(modelItem => item.VehicleTypeName)
                                             </td>
+                                            
                                             <td>
-                                               
-                                                    @Html.DisplayFor(modelItem => item.EntryInOut)
-                                               
-                                                </td>
-                                            <td>
-                                                @if (item.ExitTime.ToString() != "1/1/0001 12:00:00 AM")
+                                                @if (Convert.ToString(string.Format("{0:dd/MM/yyyy HH:mm:ss}", item.ExitTime)) != "01/01/1900 00:00:00")
                                                 {
                                                     @Convert.ToString(string.Format("{0:dd/MM/yyyy HH:mm:ss}", item.ExitTime))
                                                     // @Html.DisplayFor(modelItem => item.ExitTime)

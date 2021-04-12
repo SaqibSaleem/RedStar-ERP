@@ -50,5 +50,6 @@ namespace InventoryBO
         public int FeaturedForECom { set; get; }
         public DateTime StartDate { set; get; }
         public DateTime EndDate { set; get; }
+        public double OpeningBalance { set; get; }
     }
 }

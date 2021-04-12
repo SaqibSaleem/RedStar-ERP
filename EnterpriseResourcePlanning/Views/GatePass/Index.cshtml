@@ -129,12 +129,12 @@
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';
 
-                        @*@if (Session["DeleteRight"] as String == "True")
+                        @if (Session["DeleteRight"] as String == "True")
                          {
                               <text>
                         html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
                                 </text>
-                        }*@
+                        }
                         html += ' <a href="GatePass/PrintGatePassDetails/' + item.Id + '">Print</a>';
                         html += '</td>';
                             Counter++;
@@ -160,5 +160,25 @@
                     });
                 }
             });
+    }
+    function DeleteRecord(Id) {
+        var result = confirm("Are you sure want to delete?");
+        if (result) {
+            //Logic to delete the item
+
+            $('#example2').dataTable().fnClearTable();
+            $('#example2').dataTable().fnDestroy();
+            $.ajax({
+                type: "GET",
+                url: '/GatePass/DeleteGatePass/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    LoadData();
+                    Clearfields();
+                }
+            });
+
+        }
     }
 </script>
