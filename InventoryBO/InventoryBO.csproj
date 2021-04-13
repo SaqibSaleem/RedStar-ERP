@@ -95,6 +95,7 @@
     <Compile Include="ItemLedgerBO.cs" />
     <Compile Include="ItemPictureBO.cs" />
     <Compile Include="ItemSpecificationBO.cs" />
+    <Compile Include="ItemStockAdjustmentBO.cs" />
     <Compile Include="ItemTagBO.cs" />
     <Compile Include="ItemTypeBO.cs" />
     <Compile Include="NewsLetterBO.cs" />
