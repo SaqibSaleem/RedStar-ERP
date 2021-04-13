@@ -96,6 +96,7 @@
     <Compile Include="ItemTagBL.cs" />
     <Compile Include="ItemTypeBL.cs" />
     <Compile Include="NewsLetterBL.cs" />
+    <Compile Include="ProductDiscountBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PurchaseOrderBL.cs" />
     <Compile Include="SaleOrderBL.cs" />

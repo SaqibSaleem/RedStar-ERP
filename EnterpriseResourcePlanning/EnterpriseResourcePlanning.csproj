@@ -240,6 +240,7 @@
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemPictureController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemReviewController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemManagement\ItemStockAdjustmentController.cs" />
+    <Compile Include="Controllers\InventoryManagment\ItemManagement\ProductDiscountController.cs" />
     <Compile Include="Controllers\InventoryManagment\ItemTypeManagement\ItemTypeController.cs" />
     <Compile Include="Controllers\InventoryManagment\KeyAccountManagerManagement\AccountManagerController.cs" />
     <Compile Include="Controllers\InventoryManagment\OrderManagement\ECommOrderController.cs" />
@@ -598,6 +599,8 @@
     <Content Include="Views\Item\InventoryItemLedger.cshtml" />
     <Content Include="Views\Item\InventoryItemLedgerReport.cshtml" />
     <Content Include="Views\ItemStockAdjustment\Index.cshtml" />
+    <Content Include="Views\ProductDiscount\Index.cshtml" />
+    <Content Include="Views\ProductDiscount\AddProductCoupon.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
