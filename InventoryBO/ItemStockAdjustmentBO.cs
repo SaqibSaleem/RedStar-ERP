@@ -10,6 +10,8 @@ namespace InventoryBO
         public int Id { set; get; }
         public int ItemId { set; get; }
         public string ItemCode { set; get; }
+        public int ReasonId { set; get; }
+        public string Reason { set; get; }
         public double Quantity { set; get; }
         public int Status { set; get; }
         public int CreatedBy { set; get; }

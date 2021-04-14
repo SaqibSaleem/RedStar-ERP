@@ -39,19 +39,24 @@ namespace InventoryBL
                 throw;
             }
         }
-        public List<ItemBO> LoadItemStockAdjustmentLookup()
+        public List<ItemStockAdjustmentLookUp> LoadItemStockAdjustmentLookup()
         {
             try
             {
                 connection();
                 con.Open();
-                IList<ItemBO> List = SqlMapper.Query<ItemBO>(
-                                  con, "usp_inv_item_stock_adjustment_load_lookup").ToList();
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_inv_item_stock_adjustment_load_lookup", commandType: CommandType.StoredProcedure);
+                ItemStockAdjustmentLookUp ObjMaster = new ItemStockAdjustmentLookUp();
+                ObjMaster.iItemStockAdjustmentItem = objDetails.Read<ItemStockAdjustmentItem>().ToList();
+                ObjMaster.iItemStockAdjustmentReason = objDetails.Read<ItemStockAdjustmentReason>().ToList();
+                List<ItemStockAdjustmentLookUp> ItemStockAdjustment = new List<ItemStockAdjustmentLookUp>();
+                ItemStockAdjustment.Add(ObjMaster);
                 con.Close();
-                return List.ToList();
+                return ItemStockAdjustment;
             }
             catch (Exception)
             {
+                con.Close();
                 throw;
             }
         }
@@ -69,6 +74,8 @@ namespace InventoryBL
                 parameter.Add("@Quantity", pObjItemStockAdjustmentBO.Quantity);
                 parameter.Add("@CreatedBy", pObjItemStockAdjustmentBO.CreatedBy);
                 parameter.Add("@CreatedDate", pObjItemStockAdjustmentBO.CreatedDate);
+                parameter.Add("@ReasonId", pObjItemStockAdjustmentBO.ReasonId);
+                parameter.Add("@Reason", pObjItemStockAdjustmentBO.Reason);
                 IList<ItemStockAdjustmentBO> List = con.Query<ItemStockAdjustmentBO>("usp_inv_item_stock_adjustment_insert", parameter, commandType: CommandType.StoredProcedure).ToList();
                 con.Close();
                 return List.ToList();
@@ -93,6 +100,8 @@ namespace InventoryBL
                 parameter.Add("@Quantity", pObjItemStockAdjustmentBO.Quantity);
                 parameter.Add("@ModifiedBy", pObjItemStockAdjustmentBO.ModifiedBy);
                 parameter.Add("@ModifiedDate", pObjItemStockAdjustmentBO.ModifiedDate);
+                parameter.Add("@ReasonId", pObjItemStockAdjustmentBO.ReasonId);
+                parameter.Add("@Reason", pObjItemStockAdjustmentBO.Reason);
                 IList<ItemStockAdjustmentBO> List = con.Query<ItemStockAdjustmentBO>("usp_inv_item_stock_adjustment_Update", parameter, commandType: CommandType.StoredProcedure).ToList();
                 con.Close();
                 return List.ToList();

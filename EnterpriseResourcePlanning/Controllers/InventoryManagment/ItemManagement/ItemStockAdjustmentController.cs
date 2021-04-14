@@ -73,6 +73,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             ItemStockAdjustmentBO ItemStockAdjustmentBO = new ItemStockAdjustmentBO();
             ItemStockAdjustmentBO.ItemId =Convert.ToInt32(collection["ItemId"]);
             ItemStockAdjustmentBO.ItemCode = collection["ItemCode"];
+            ItemStockAdjustmentBO.ReasonId = Convert.ToInt32(collection["ReasonId"]);
+            ItemStockAdjustmentBO.Reason = collection["Reason"];
             ItemStockAdjustmentBO.Quantity =Convert.ToDouble(collection["Quantity"]);
             if (collection["Status"] == null)
             {
@@ -95,6 +97,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             ItemStockAdjustmentBO.Id = Convert.ToInt32(collection["hdId"]);
             ItemStockAdjustmentBO.ItemId = Convert.ToInt32(collection["ItemId"]);
             ItemStockAdjustmentBO.ItemCode = collection["ItemCode"];
+            ItemStockAdjustmentBO.ReasonId = Convert.ToInt32(collection["ReasonId"]);
+            ItemStockAdjustmentBO.Reason = collection["Reason"];
             ItemStockAdjustmentBO.Quantity = Convert.ToDouble(collection["Quantity"]);
             if (collection["Status"] == null)
             {

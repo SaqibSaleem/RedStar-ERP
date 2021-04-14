@@ -1,4 +1,4 @@
-﻿@model IEnumerable<InventoryBO.ItemBO>
+﻿@model IEnumerable<InventoryBO.ItemStockAdjustmentLookUp>
 <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -43,7 +43,7 @@
                             <!-- form start -->
                             <form class="form-horizontal" method="post" id="typeform">
                                 <div class="card-body">
-                                   
+
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="form-group">
@@ -52,7 +52,11 @@
                                                     <option value="">Select Item</option>
                                                     @foreach (var item in Model)
                                                     {
-                                                        <option value="@item.Id">@item.Code</option>
+                                                        foreach (var itemList in item.iItemStockAdjustmentItem)
+                                                        {
+                                                            <option value="@itemList.Id">@itemList.Code</option>
+                                                        }
+
 
                                                     }
 
@@ -69,7 +73,28 @@
                                                 <input type="hidden" id="hdId" name="hdId" />
                                             </div>
                                         </div>
-                                       
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Reason</label>
+                                                <select id="ReasonId" name="ReasonId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="">Select Reason</option>
+                                                    @foreach (var item in Model)
+                                                    {
+                                                        foreach (var itemList in item.iItemStockAdjustmentReason)
+                                                        {
+                                                            <option value="@itemList.Id">@itemList.Reason</option>
+                                                        }
+
+
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="Reason" id="Reason" />
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
@@ -219,6 +244,9 @@
 
         $("#ItemId").change(function () {
             $("#ItemCode").val($("#ItemId option:selected").text());
+        }).change();
+        $("#ReasonId").change(function () {
+            $("#Reason").val($("#ReasonId option:selected").text());
         }).change();
 
 
@@ -390,6 +418,8 @@
                         $("#hdId").val(item.Id);
                         $("#ItemId").val(item.ItemId);
                         $("#ItemCode").val(item.ItemCode);
+                        $("#ReasonId").val(item.ReasonId);
+                        $("#Reason").val(item.Reason);
                         $("#Quantity").val(item.Quantity);
                         if (item.Status == 1) {
                             $("#Status").prop("checked", true);
@@ -429,6 +459,7 @@
         $("#Status").prop("checked", true);
         $('#btnSaveUpdate').text('Save');
         $('#ItemId').val("");
+        $("#ReasonId").val("");
         $("#hdHeading").text("Item Stock Adjustment");
     }
 
