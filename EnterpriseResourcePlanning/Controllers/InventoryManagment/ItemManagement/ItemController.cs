@@ -962,32 +962,21 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             {
                 return RedirectToAction("../User");
             }
-            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
-            cookie["LastVisited"] = "InventoryItemLedger";
-            cookie.Expires = DateTime.Now.AddDays(1);
-            Response.Cookies.Add(cookie);
-            SecZoneGate objSecZoneGateBO = new SecZoneGate();
-            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
-            objSecZoneGateBO.FormId = 10123;
-            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
-            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
-            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
-            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
-            if (dtSecurity.Rows.Count > 0)
-            {
-                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
-                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
-                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
-                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
-                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
-                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
-                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
-            }
+            
             ItemBL objItemBL = new ItemBL();
             ItemBO objItemBO = new ItemBO();
-            objItemBO.Id = Convert.ToInt32(formCollection["ItemId"]); ;
-            objItemBO.StartDate = Convert.ToDateTime(formCollection["txtStartDate"]);
-            return View(objItemBL.GetItemLedger(objItemBO).ToList());
+            objItemBO.Id = Convert.ToInt32(formCollection["ItemId"]);
+            if (formCollection["txtStartDate"].ToString() == "")
+            {
+                objItemBO.StartDate = System.DateTime.Now;
+            }
+            else
+            {
+                objItemBO.StartDate = Convert.ToDateTime(formCollection["txtStartDate"]);
+            }
+            List<ItemLedgerBO> lItemLedgerBO =  objItemBL.GetItemLedger(objItemBO).ToList();
+            return View(lItemLedgerBO);
+            
         }
     }
 }

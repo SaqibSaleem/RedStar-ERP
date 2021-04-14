@@ -168,7 +168,6 @@
     function LoadItemData(ItemId) {
         var Id = ItemId;
         var txtStartDate = $("#txtStartDate").val();
-        alert(txtStartDate);
         $.ajax({
             type: "POST",
             url: '/Item/InventoryItemLedgerReport/',
