@@ -80,6 +80,35 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             ViewData["SaleOrderInfo"] = dsSaleOrder;
             return View();
         }
+        public ActionResult ReturnSaleOrder()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10094;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            // GRN Order LookUp
+            SaleOrderBL objSaleOrderBL = new SaleOrderBL();
+            DataSet dsSaleOrder = objSaleOrderBL.LoadSaleOrderLookup();
+            ViewData["SaleOrderInfo"] = dsSaleOrder;
+            return View();
+        }
         public ActionResult SaveSaleOrderDetail(FormCollection collection)
         {
             SaleOrderBO saleOrderBO = new SaleOrderBO();
@@ -113,6 +142,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             }
             saleOrderBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             saleOrderBO.CreatedDate = System.DateTime.Now;
+            saleOrderBO.IsReturn = Convert.ToInt32(collection["IsReturn"]);
             SaleOrderBL SaleOrderBL = new SaleOrderBL();
 
             DataTable dtSaleOrderDetail = new DataTable();
@@ -152,10 +182,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
                 {
                     dDiscountValue = Convert.ToDouble(arrDiscountVal[i]);
                 }
+                double dQty =Convert.ToDouble( arrQty[i].ToString());
+                if(saleOrderBO.IsReturn==1)
+                {
+                    dQty = dQty * -1;
+                }
                 dtSaleOrderDetail.Rows.Add(
 
                     Convert.ToInt32(arrItemId[i].ToString()),
-                    Convert.ToDouble(arrQty[i].ToString()),
+                   dQty,
                     Convert.ToDouble(arrPrice[i].ToString()),
                      Convert.ToDouble(arrPrice[i].ToString()),
                     dDiscount, dDiscountValue,

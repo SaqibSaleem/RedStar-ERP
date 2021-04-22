@@ -1,0 +1,110 @@
+﻿<div class="header-row">
+    <div class="header-column justify-content-end">
+        <div class="header-nav header-nav-border-top header-nav-light-dropdown justify-content-start">
+            <div class="header-nav-main header-nav-main-effect-1 header-nav-main-sub-effect-1 w-100">
+                <nav class="collapse">
+                    <ul class="nav flex-column flex-lg-row pl-3" id="mainNav">
+                        <li class="dropdown dropdown-mega">
+                            <a class="dropdown-item dropdown-toggle active" href="~/">
+                                Home
+                            </a>
+
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Our Company</a>
+                            <div class="dropdown-menu">
+                                <a href="#" class="dropdown-item">Company History</a>
+                                <a href="#" class="dropdown-item">Who We Are</a>
+                                <a href="#" class="dropdown-item">Mission Statement</a>
+                                <a href="#" class="dropdown-item">Our Clients</a>
+                                <a href="#" class="dropdown-item">Corporate Social Responsibility</a>
+
+                            </div>
+                        </li>
+                        <li class="dropdown dropdown-mega dropdown-mega-2-columns">
+                            <a class="dropdown-item dropdown-toggle" href="~/Product/NewArrival">
+                                <!--New Arrivals-->
+                                Our Products
+                            </a>
+
+                        </li>
+                        
+                        <li class="dropdown">
+                            <a class="dropdown-item dropdown-toggle" href="~/Home/PageContent/1">
+                                Find a Store
+                            </a>
+
+                        </li>
+                        <li class="dropdown">
+                            <a class="dropdown-item dropdown-toggle" href="~/Home/PageContent/1">
+                                R & D
+                            </a>
+
+                        </li>
+                        <li class="dropdown">
+                            <a class="dropdown-item dropdown-toggle" href="~/Home/PageContent/1">
+                                Our Awards
+                            </a>
+
+                        </li>
+                        <li class="dropdown">
+                            <a class="dropdown-item dropdown-toggle" href="~/Home/PageContent/1">
+                                FAQs
+                            </a>
+
+                        </li>
+                        <li class="dropdown">
+                            <a class="dropdown-item dropdown-toggle" href="~/Home/Contact">
+                                Contact Us
+                            </a>
+
+                        </li>
+
+
+                        <li>
+                            <a href="~/Product/WishList/@Session["UserId"]" class="dropdown-item">Wishlist</a>
+                        </li>
+                        <li>
+                            @if (Session["UserId"] == null)
+                            {
+                                <a href="~/Home/Register" class="dropdown-item">Login</a>
+                            }
+                            else
+                            {
+                                <a href="~/Home/UpdateUserView/@Session["UserId"]" class="dropdown-item">@Session["Name"]</a>
+
+                            }
+
+                            @*<a href="#" class="dropdown-item">Login</a>*@
+                        </li>
+                        <li>
+
+                            @if (Session["UserId"] == null)
+                            {
+                                <a href="~/Home/Register" class="dropdown-item">Signup</a>
+                            }
+                            else
+                            {
+                                <a href="#" class="dropdown-item">Logout</a>
+
+                            }
+
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <button class="header-btn-collapse-nav my-4 ml-3" data-toggle="collapse" data-target=".header-nav-main nav">
+            <span class="hamburguer">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span class="close">
+                <span></span>
+                <span></span>
+            </span>
+        </button>
+    </div>
+</div>
+

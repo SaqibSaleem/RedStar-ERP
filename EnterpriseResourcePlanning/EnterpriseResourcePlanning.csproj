@@ -601,6 +601,9 @@
     <Content Include="Views\ItemStockAdjustment\Index.cshtml" />
     <Content Include="Views\ProductDiscount\Index.cshtml" />
     <Content Include="Views\ProductDiscount\AddProductCoupon.cshtml" />
+    <Content Include="Views\Item\InventoryLinkItemLedgerReport.cshtml" />
+    <Content Include="Views\GRNOrder\ReturnGRNOrder.cshtml" />
+    <Content Include="Views\SaleOrder\ReturnSaleOrder.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

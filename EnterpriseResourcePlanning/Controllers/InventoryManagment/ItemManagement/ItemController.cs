@@ -70,6 +70,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             {
                 return RedirectToAction("../User");
             }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "Item";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
             objSecZoneGateBO.FormId = 10064;
@@ -99,6 +103,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             {
                 return RedirectToAction("../User");
             }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "Item";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
             objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
             objSecZoneGateBO.FormId = 10065;
@@ -891,7 +899,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                 return RedirectToAction("../User");
             }
             HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
-            cookie["LastVisited"] = "InverntoryItemList";
+            cookie["LastVisited"] = "Item/InverntoryItemList";
             cookie.Expires = DateTime.Now.AddDays(1);
             Response.Cookies.Add(cookie);
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
@@ -932,7 +940,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                 return RedirectToAction("../User");
             }
             HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
-            cookie["LastVisited"] = "InventoryItemLedger";
+            cookie["LastVisited"] = "Item/InventoryItemLedger";
             cookie.Expires = DateTime.Now.AddDays(1);
             Response.Cookies.Add(cookie);
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
@@ -963,7 +971,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                 return RedirectToAction("../User");
             }
             HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
-            cookie["LastVisited"] = "InventoryItemLedger";
+            cookie["LastVisited"] = "Item/InventoryItemLedger";
             cookie.Expires = DateTime.Now.AddDays(1);
             Response.Cookies.Add(cookie);
             SecZoneGate objSecZoneGateBO = new SecZoneGate();
@@ -987,6 +995,40 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             ItemBO objItemBO = new ItemBO();
             objItemBO.Id = Convert.ToInt32(formCollection["ItemId"]); ;
             objItemBO.StartDate = Convert.ToDateTime(formCollection["txtStartDate"]);
+            return View(objItemBL.GetItemLedger(objItemBO).ToList());
+        }
+        [HttpGet]
+        public ActionResult InventoryLinkItemLedgerReport(string id,string sDate)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "Item/InventoryItemLedger";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10123;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            ItemBL objItemBL = new ItemBL();
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.Id = Convert.ToInt32(id); ;
+            objItemBO.StartDate = Convert.ToDateTime(sDate);
             return View(objItemBL.GetItemLedger(objItemBO).ToList());
         }
     }

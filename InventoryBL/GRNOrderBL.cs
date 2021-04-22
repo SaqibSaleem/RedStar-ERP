@@ -93,6 +93,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@typeGRNOrderDetail", dtGRNOrderDetail);
             sqlCmd.Parameters.AddWithValue("@WareHouseId", objGRNOrderBO.WareHoueId);
             sqlCmd.Parameters.AddWithValue("@WareHouseName", objGRNOrderBO.WareHouseName);
+            sqlCmd.Parameters.AddWithValue("@IsReturn", objGRNOrderBO.IsReturn);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<GRNOrderBO> lst = new List<GRNOrderBO>();
             objMSSQLDBHandler.Close();

@@ -178,6 +178,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             }
             GRNOrderBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             GRNOrderBO.CreatedDate = System.DateTime.Now;
+            GRNOrderBO.IsReturn = Convert.ToInt32(collection["IsReturn"]);
             GRNOrderBL GRNOrderBL = new GRNOrderBL();
 
             DataTable dtGRNOrderDetail = new DataTable();
@@ -218,10 +219,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
                     {
                         dDetailDiscount = Convert.ToDouble(arrDiscount[i].ToString());
                     }
+                    double dQty = Convert.ToDouble(arrQty[i].ToString());
+                    if (GRNOrderBO.IsReturn == 1)
+                    {
+                        dQty = dQty * -1;
+                    }
                     dtGRNOrderDetail.Rows.Add(
                       
                         Convert.ToInt32(arrItemId[i].ToString()),
-                        Convert.ToDouble(arrQty[i].ToString()),
+                      dQty,
                         Convert.ToDouble(arrPrice[i].ToString()),
                        dDetailDiscount, 1,
                         Convert.ToDouble(arrTotal[i].ToString()),
@@ -375,6 +381,36 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
 
             GRNOrderBL PurchaseOrderBL = new GRNOrderBL();
             return Json(PurchaseOrderBL.DeleteGRNOrder(GrnOrderBo), JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult ReturnGRNOrder()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10088;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+
+            // GRN Order LookUp
+            GRNOrderBL objGRNOrderBL = new GRNOrderBL();
+            DataSet dsGRNOrder = objGRNOrderBL.LoadGRNOrderLookup();
+            ViewData["GRNOrderInfo"] = dsGRNOrder;
+            return View();
         }
     }
 }

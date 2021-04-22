@@ -41,5 +41,6 @@ namespace InventoryBO
 
         public int WareHoueId { get; set; }
         public string WareHouseName { get; set; }
+        public int IsReturn { set; get; }
     }
 }
