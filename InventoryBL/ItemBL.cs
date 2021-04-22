@@ -593,20 +593,5 @@ namespace InventoryBL
                 throw;
             }
         }
-        public DataSet LoadItemLedgerLookUp(ItemBO objItemBO)
-        {
-            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
-            DBHandler objDBHandler = new DBHandler();
-            DataSet ds = new DataSet();
-            SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_inv_item_ledger";
-            sqlCmd.Parameters.AddWithValue("@ItemId", objItemBO.Id);
-            sqlCmd.Parameters.AddWithValue("@StartDate", objItemBO.StartDate);
-            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
-
-            objMSSQLDBHandler.Close();
-            return ds;
-        }
-
     }
 }
