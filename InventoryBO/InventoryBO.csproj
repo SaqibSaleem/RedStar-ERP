@@ -109,7 +109,9 @@
     <Compile Include="SaleOrderDetail.cs" />
     <Compile Include="ShippingAddressBO.cs" />
     <Compile Include="SpecificationBO.cs" />
+    <Compile Include="StoreBankDepositBO.cs" />
     <Compile Include="StoreBO.cs" />
+    <Compile Include="StoreExpenseBO.cs" />
     <Compile Include="StoreLocatorBO.cs" />
     <Compile Include="StoreRequisitionBO.cs" />
     <Compile Include="StoreRequisitionDetailBO.cs" />

@@ -74,5 +74,53 @@ namespace InventoryBL
                 throw;
             }
         }
+        public List<StoreBankDepositBO> GetStoreBankDeposit(DateTime pStartDate, DateTime pEndDate)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@StartDate", pStartDate);
+                parameter.Add("@EndDate", pEndDate);
+          
+               
+                IList<StoreBankDepositBO> attendanceDashboardBOs = SqlMapper.Query<StoreBankDepositBO>(
+                                 con, "usp_Load_Store_Bank_Deposit_List", parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return attendanceDashboardBOs.ToList();
+
+
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
+        public List<StoreExpenseBO> GetStoreExpenseList(DateTime pStartDate, DateTime pEndDate)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@StartDate", pStartDate);
+                parameter.Add("@EndDate", pEndDate);
+
+
+                IList<StoreExpenseBO> attendanceDashboardBOs = SqlMapper.Query<StoreExpenseBO>(
+                                 con, "usp_Load_Store_Expense_List", parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return attendanceDashboardBOs.ToList();
+
+
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
     }
 }

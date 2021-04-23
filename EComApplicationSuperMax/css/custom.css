@@ -12,11 +12,711 @@
     /* border-radius: .3rem; */
     /* outline: 0; */
 }
+
 .modal-dialog {
-     max-width: 800px; 
-     margin: 1.75rem auto; 
-     height: 800px;
+    max-width: 800px;
+    margin: 1.75rem auto;
+    height: 800px;
 }
+
 .bg-primary-new {
     background-color: #ee2e34;
+}
+
+.HomePageHeading {
+    color: #ee2e34;
+}
+
+#mainNav {
+    background-color: #000000;
+}
+
+.filters h2 span {
+    color: #cc2229;
+}
+
+#product_detail #prod_image {
+    border-bottom: 1px solid #ccc;
+}
+
+#product_detail #prod_image {
+    display: table;
+    margin: 0 auto;
+    width: 100%;
+}
+
+#findafilter select {
+    width: 32.5%;
+    margin-bottom: 20px;
+    padding: 7px 0 8px 10px;
+}
+
+#findafilter select {
+    text-transform: uppercase;
+    padding-right: 45px !important;
+}
+
+select {
+    background-color: white !important;
+    border: 1px solid #DBDFE6 !important;
+    display: inline-block !important;
+    font: inherit !important;
+    line-height: 1.5em;
+    padding: 0.5em 3.5em 0.5em 1em;
+    margin: 0;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, gray 50%), linear-gradient(135deg, gray 50%, transparent 50%), linear-gradient(to right, #ccc, #ccc) !important;
+    background-position: calc(100% - 20px) calc(1em + 2px), calc(100% - 15px) calc(1em + 2px), calc(100% - 2.5em) 0.5em;
+    background-size: 5px 5px, 5px 5px, 1px 1.5em;
+    background-repeat: no-repeat;
+}
+
+.events-home .thumbnail {
+    border-radius: 0;
+}
+
+.events-home .thumbnail:hover {
+    border-color: #cc2229;
+}
+
+.events-home .caption {
+    padding-left: 0;
+}
+
+.recent-events h5 {
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.recent-events span {
+    float: right;
+    color: #cc2229;
+}
+
+@media (max-width: 767px) {
+    .recent-events img {
+        display: table;
+        margin: 0 auto;
+    }
+}
+
+.upcoming-events h5 {
+    line-height: 24px;
+}
+
+.upcoming-events .event {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.upcoming-events .event:last-child {
+    border-bottom: 0;
+}
+
+.more_events,
+.video-sec .detail_news {
+    background: #cc2229;
+    color: #ffffff;
+    padding: 10px 30px;
+    transition: all 0.7s;
+}
+
+.more_events:hover,
+.video-sec .detail_news:hover {
+    color: #ffffff;
+    background: #000;
+    transition: all 0.7s;
+}
+
+.recent-events .thumbnail {
+    min-height: auto !important;
+}
+
+.recent-events .thumbnail p {
+    font-size: 16px;
+    line-height: 28px;
+    color: #666;
+}
+
+.dark-overlay::before {
+    background: #d20205 !important;
+}
+
+.normal-overlay::before {
+    background: #cc2229 !important;
+}
+
+
+/*===================================================
+   Award/Video section
+===================================================*/
+
+.av-section h2 {
+    border-bottom: 2px solid #cccccc;
+    padding-bottom: 3px;
+    margin-bottom: 35px;
+}
+
+.av-section h2 span {
+    color: #cc2229;
+}
+
+.av-section iframe {
+    width: 100%;
+    height: 420px;
+}
+
+.av-section h4 {
+    color: #cc2229;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.av-section a {
+    color: #cc2229;
+    font-style: italic;
+}
+
+.av-section p {
+    color: #777777;
+    margin-top: 20px;
+}
+
+
+/*===================================================
+    Award list Section
+===================================================*/
+
+@media (min-width: 992px) {
+    .award-slider {
+        background: url("../img/awards-bg.jpg") no-repeat;
+        background-position: -250px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .award-slider {
+        background-position: -50px;
+    }
+}
+
+.award-slider h2 {
+    color: #ffffff;
+}
+
+.award-slider .carousel {
+    padding: 0 10%;
+}
+
+.award-slider .carousel .carousel-control {
+    top: 15%;
+    text-shadow: none;
+    font-size: 40px;
+    color: #000000;
+    background-image: none;
+}
+
+.carousel-control {
+    z-index: 999;
+}
+
+.award-slider .carousel img {
+    display: table;
+    margin: 3px auto 3px;
+}
+
+@media (max-width: 767px) {
+    .award-slider .carousel img {
+        width: 100%;
+    }
+    .award-slider .carousel {
+        padding: 0;
+    }
+    .award-slider .carousel .carousel-control {
+        display: none;
+    }
+}
+
+@media (max-width: 991px) {
+    .award-slider {
+        border-top: 1px solid #cccccc;
+    }
+}
+
+.fancybox-inner div {
+    width: 100px;
+    height: 100px;
+}
+
+.fancybox-overlay-fixed:after,
+.fancybox-overlay-fixed:before {
+    width: 5px;
+    height: 25px;
+    background: #cc2229;
+    display: inline-block;
+    content: '';
+    position: absolute;
+    right: 2%;
+    top: 0;
+    cursor: pointer;
+}
+
+.fancybox-overlay-fixed:after {
+    transform: rotate(45deg)
+}
+
+.fancybox-overlay-fixed:before {
+    transform: rotate(-45deg)
+}
+
+
+/*===================================================
+    Video Section
+===================================================*/
+
+.video-sec {
+    position: relative;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.video-sec video {
+    min-width: 100%;
+    min-height: 100%;
+    width: 100%;
+    height: auto;
+    z-index: -100;
+    background: url('../img/video.jpg') no-repeat;
+    background-size: cover;
+    transition: 1s opacity;
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%) translateY(-50);
+    background: black;
+}
+
+@media(max-width: 991px) {
+    .video-sec {
+        background: url('../img/video-bg.png') no-repeat;
+        background-size: cover;
+        height: 330px;
+    }
+}
+
+.video-sec {
+    color: #ffffff;
+    height: 450px;
+    overflow: hidden;
+}
+
+@media(min-width: 1200px) {
+    .video-sec {
+        height: 400px;
+    }
+    .video-sec video {
+        top: -270px;
+    }
+}
+
+.video-sec h2 {
+    font-weight: 300;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+}
+
+.video-sec h5 {
+    font-weight: 600;
+}
+
+.video-sec p {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+}
+
+.video-sec p a {
+    color: #cc2229;
+}
+
+.video-sec .detail_news {
+    background: #cc2229;
+    color: #ffffff;
+    padding: 10px 30px;
+}
+
+.video-sec h2,
+.video-sec p {
+    position: relative;
+}
+
+.video-sec h2:after,
+.video-sec p:after {
+    background: #ffffff;
+    bottom: 0;
+    content: "";
+    height: 1px;
+    left: 0;
+    position: absolute;
+    width: 50%;
+}
+
+.video-sec p:last-child:after {
+    background: transparent;
+}
+
+
+/*===================================================
+    Filters Section
+===================================================*/
+
+@media(min-width: 480px) {
+    .box:nth-child(3n+3) {
+        margin-right: 0 !important;
+    }
+}
+
+.filters .box {
+    margin-right: 5%;
+    position: relative;
+    width: 30%;
+    margin-bottom: 5%;
+    border: 1px solid #b6b6b6;
+    overflow: hidden;
+    float: left;
+}
+
+@media (max-width: 479px) {
+    .filters .box {
+        width: 48%;
+        margin-right: 4%;
+        margin-bottom: 4%;
+    }
+    .box:nth-child(2n+2) {
+        margin-right: 0 !important;
+    }
+    #findafilter>div:first-child input {
+        width: 70% !important;
+        margin: 0 auto 20px;
+        display: table;
+    }
+    #findafilter select {
+        width: 100% !important;
+    }
+}
+
+@media (min-width: 480px) and (max-width: 639px) {
+    #findafilter>div:first-child input {
+        width: 49% !important;
+        height: 200px !important;
+    }
+}
+
+.filters .box * {
+    width: 100%;
+}
+
+.filters h2 {
+    border-bottom: 2px solid #cccccc;
+    padding-bottom: 3px;
+    margin-bottom: 35px;
+}
+
+.filters h2 span {
+    color: #cc2229;
+}
+
+#prod_image+div>div:first-child,
+#prod_image+div>div h4 {
+    color: #cc2229;
+    font-size: 20px;
+}
+
+#prod_image+div>div:nth-child(3),
+#prod_image+div>div:nth-child(2) {
+    word-break: break-all;
+}
+
+#prod_image+div>div:nth-child(3) {
+    border-top: 1px solid #ccc;
+}
+
+#prod_image+div>div:last-child {
+    width: 100%;
+    padding-bottom: 2px;
+    min-height: 95px;
+}
+
+#prod_image+div>div {
+    width: 50%;
+    float: left;
+    padding: 13px;
+}
+
+.filters h2 span {
+    color: #cc2229;
+}
+
+.thumbnail {
+    display: block;
+    padding: 4px;
+    margin-bottom: 20px;
+    line-height: 1.42857143;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    -webkit-transition: border 0.2s ease-in-out;
+    -o-transition: border 0.2s ease-in-out;
+    transition: border 0.2s ease-in-out;
+}
+
+.thumbnail {
+    display: block;
+    padding: 4px;
+    margin-bottom: 20px;
+    line-height: 1.42857143;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    -webkit-transition: border .2s ease-in-out;
+    -o-transition: border .2s ease-in-out;
+    transition: border .2s ease-in-out;
+}
+
+.recent-events .thumbnail {
+    min-height: auto !important;
+}
+
+.events-home .thumbnail {
+    border-radius: 0;
+}
+
+.events-home .recent-events img {
+    width: 150px;
+    height: 100px;
+}
+
+.upcoming-events-page .recent-events img {
+    padding: 15px;
+    padding-top: 25px;
+    padding-right: 0;
+}
+
+.upcoming-events-page .event {
+    margin-bottom: 14px;
+}
+
+.gallery-page h2~span {
+    margin-bottom: 20px;
+    margin-right: 10px;
+    position: relative;
+    top: -35px;
+}
+
+.gallery-page span+br {
+    display: none;
+}
+
+.gallery-page span {}
+
+.gallery-page span i {
+    margin-right: 7px;
+}
+
+#currentloc {
+    display: none;
+}
+
+.fancybox-opened .fancybox-title *,
+.thumbnail .caption {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    -ms-word-break: break-all;
+    word-break: break-all;
+    word-break: break-word;
+    -ms-hyphens: auto;
+    -moz-hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+}
+
+.fancybox-opened {
+    min-width: 300px;
+}
+
+.fancybox-inner {
+    margin: 0 auto;
+    display: table;
+}
+
+html .video-page .thumbnail img {
+    display: table;
+    margin: 0 auto;
+}
+
+.filters h2 {
+    border-bottom: 2px solid #cccccc;
+    padding-bottom: 3px;
+    margin-bottom: 35px;
+}
+
+.filters h2 span {
+    color: #cc2229;
+}
+
+.pull-right {
+    float: right;
+}
+
+#findafilter>div:first-child input {
+    background-color: transparent;
+    border: none;
+    width: 24.2%;
+    text-indent: -99999px;
+    height: 150px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+    background-size: 100% 100% !important;
+}
+
+#findafilter>div:first-child input.active {
+    opacity: 1;
+}
+
+#findafilter input#car {
+    background: url('../img/filters/01-cars.png') no-repeat;
+}
+
+#findafilter input#motorbike {
+    background: url('../img/filters/02-bike.png') no-repeat;
+}
+
+#findafilter input#LTV {
+    background: url('../img/filters/03-truck.png') no-repeat;
+}
+
+#findafilter input#HTV {
+    background: url('../img/filters/04-bus.png') no-repeat;
+}
+
+#findafilter select {
+    width: 32.5%;
+    margin-bottom: 20px;
+    padding: 7px 0 8px 10px;
+}
+
+#filter_image>img {
+    display: table;
+    margin: 20px auto;
+    border: 1px solid #cc2229;
+    padding: 20px;
+    width: 80%;
+}
+
+.filters .box {
+    display: none;
+}
+
+.filters .box:nth-child(-n+6) {
+    display: block;
+}
+
+.spacer10 {
+    height: 10px;
+}
+
+.spacer20 {
+    height: 20px;
+}
+
+.spacer30 {
+    height: 30px;
+}
+
+.spacer40 {
+    height: 40px;
+}
+
+.spacer50 {
+    height: 50px;
+}
+
+.spacer60 {
+    height: 60px;
+}
+
+.spacer70 {
+    height: 70px;
+}
+
+.spacer80 {
+    height: 80px;
+}
+
+.spacer90 {
+    height: 90px;
+}
+
+#prod_image+div>div:nth-child(3) {
+    border-top: 1px solid #ccc;
+}
+
+#prod_image+div>div:nth-child(3),
+#prod_image+div>div:nth-child(2) {
+    word-break: break-all;
+}
+
+
+/*===================================================
+    Tiny slider
+===================================================*/
+
+#slideshow {
+    position: relative;
+    width: 100%;
+}
+
+#slideshow>div {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+}
+
+
+/*===================================================
+    Footer slider
+===================================================*/
+
+#slideshow {
+    height: 170px;
+}
+
+@media(max-width: 1199px) {
+    #slideshow {
+        height: 285px;
+    }
+}
+
+footer #slideshow+img {
+    display: table;
+    margin: 0 auto;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .footer-widget {
+        margin-bottom: 40px;
+    }
+    .footer-widget:nth-child(2) {
+        margin-bottom: 54px;
+    }
+}
+
+@media (max-width: 991px) {
+    .footer-widget {
+        margin-bottom: 40px;
+    }
 }

@@ -91,6 +91,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@NetAmount", objSaleOrderBO.NetAmount);
             sqlCmd.Parameters.AddWithValue("@SaleTax", objSaleOrderBO.SalesTax);
             sqlCmd.Parameters.AddWithValue("@FurtherTax", objSaleOrderBO.FurtherTax);
+            sqlCmd.Parameters.AddWithValue("@IsReturn", objSaleOrderBO.IsReturn);
+            
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<SaleOrderBO> lst = new List<SaleOrderBO>();
             objMSSQLDBHandler.Close();

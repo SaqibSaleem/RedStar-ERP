@@ -97,7 +97,7 @@
                                                 dStockQty = item.GrnQty - item.SaleQty;
                                                 <tr>
                                                     <td>@Counter</td>
-                                                    <td><a onclick="LoadItemData(@item.Id)" id="data" name="data">@item.Code</a></td>
+                                                    <td><a href="#" onclick="LoadItemData(@item.Id)">@item.Code</a></td>
                                                     <td>@item.Name</td>
                                                     <td>@item.BarCode</td>
                                                     <td>@item.SalePrice</td>
@@ -168,17 +168,7 @@
     function LoadItemData(ItemId) {
         var Id = ItemId;
         var txtStartDate = $("#txtStartDate").val();
-        $.ajax({
-            type: "POST",
-            url: '/Item/InventoryItemLedgerReport/',
-            data: { ItemId: Id, txtStartDate: txtStartDate },
-            success: function (response) {
-                $.each(response, function (key, item) {
-                    
-                });
-                ;
-            }
-        });
-
+        var url = "InventoryLinkItemLedgerReport/?id=" + Id + "&sDate=" + txtStartDate;
+        window.location = url;
     }
 </script>

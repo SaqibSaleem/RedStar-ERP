@@ -30,24 +30,31 @@
                             <div class="card card-info">
                                 @if (Session["AddRight"] as String == "True")
                                 {
-                                    <div class="card-header">
+                                <div class="card-header">
+                                    <div class="text-left">
                                         <a href="~/GRNOrder/AddNewGRNOrder">
                                             <h3 class="card-title" id="hdHeading">Add New GRN Order</h3>
                                         </a>
                                     </div>
-                                }
-                                else
-                                {
+                                    <div class="text-right">
+                                        <a href="~/GRNOrder/ReturnGRNOrder">
+                                            <h3 style="margin-left:60px;" class="card-title" id="hdHeading">Return GRN Order</h3>
+                                        </a>
+                                      </div>
+                                    </div>
+                                    }
+                                    else
+                                    {
                                     <div class="card-header">
                                         <h3 class="card-title" id="hdHeading">Edit GRN Order</h3>
                                     </div>
-                                }
-                                <!-- /.card-header -->
-                                <!-- form start -->
-                                <!-- /.card-body -->
-                                <!-- /.card-footer -->
+                                    }
+                                    <!-- /.card-header -->
+                                    <!-- form start -->
+                                    <!-- /.card-body -->
+                                    <!-- /.card-footer -->
 
-                            </div>
+                                </div>
                         }
                     </div>
                 </div>

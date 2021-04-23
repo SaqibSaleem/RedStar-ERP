@@ -602,7 +602,6 @@
     <Content Include="Views\ItemStockAdjustment\Index.cshtml" />
     <Content Include="Views\ProductDiscount\Index.cshtml" />
     <Content Include="Views\ProductDiscount\AddProductCoupon.cshtml" />
-    <Content Include="Views\EmployeeExcludeAttendance\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
