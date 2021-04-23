@@ -194,6 +194,32 @@ namespace InventoryBL
                 throw;
             }
         }
+        public IEnumerable<CustomerPaymentLookUpBO> LoadCustomerCashLedgerPaymentLookup()
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Status", 1);
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_inv_customer_payment_lookup", parameter, commandType: CommandType.StoredProcedure);
+                CustomerPaymentLookUpBO ObjMaster = new CustomerPaymentLookUpBO();
+                ObjMaster.cCustomerInvoice = objDetails.Read<CustomerInvoice>().ToList();
+                ObjMaster.cCustomer = objDetails.Read<Customer>().ToList();
+                ObjMaster.cPaymentType = objDetails.Read<PaymentType>().ToList();
+                ObjMaster.cBank = objDetails.Read<Bank>().ToList();
+                ObjMaster.cCustomerPaymentComputerNo = objDetails.Read<CustomerPaymentComputerNo>().ToList();
+                List<CustomerPaymentLookUpBO> CustomerObj = new List<CustomerPaymentLookUpBO>();
+                CustomerObj.Add(ObjMaster);
+                con.Close();
+                return CustomerObj;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
         public IEnumerable<CustomerledgerBO> GetCustomerLedger(CustomerLedgerEntries objCustomerLedgerEntries)
         {
             try

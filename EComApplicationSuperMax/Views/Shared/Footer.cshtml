@@ -1,4 +1,17 @@
-﻿<script src="~/vendor/jquery/jquery.min.js"></script>
+﻿<script>
+    // slider for footer
+    $("#slideshow > div:gt(0)").hide();
+
+    setInterval(function () {
+        $('#slideshow > div:first')
+            .fadeOut(1000)
+            .next()
+            .fadeIn(1000)
+            .end()
+            .appendTo('#slideshow');
+    }, 3000);
+</script>
+<script src="~/vendor/jquery/jquery.min.js"></script>
 <script src="~/vendor/jquery.appear/jquery.appear.min.js"></script>
 <script src="~/vendor/jquery.easing/jquery.easing.min.js"></script>
 <script src="~/vendor/jquery.cookie/jquery.cookie.js"></script>

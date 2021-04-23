@@ -604,6 +604,7 @@
     <Content Include="Views\Item\InventoryLinkItemLedgerReport.cshtml" />
     <Content Include="Views\GRNOrder\ReturnGRNOrder.cshtml" />
     <Content Include="Views\SaleOrder\ReturnSaleOrder.cshtml" />
+    <Content Include="Views\Customer\CustomerCashRegister.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

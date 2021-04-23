@@ -100,7 +100,8 @@
                                                     <div class="inner">
                                                         <h3>
                                                             <span id="spIn">
-                                                                @CashSale
+                                                                @string.Format("{0:N2}", CashSale)
+                                                                
                                                             </span>
 
                                                         </h3>
@@ -124,7 +125,8 @@
                                                     <div class="inner">
                                                         <h3>
                                                             <span id="spNotOut">
-                                                                @CreditSale
+                                                                @string.Format("{0:N2}", CreditSale)
+                                                               
                                                             </span>
                                                         </h3>
 
@@ -145,8 +147,8 @@
                                                     <div class="inner">
                                                         <h3>
                                                             <span id="spUnderOb">
-
-                                                                @BankDeposit
+                                                                @string.Format("{0:N2}", BankDeposit)
+                                                               
                                                             </span>
                                                         </h3>
                                                         <p>Bank Deposit</p>
@@ -167,7 +169,8 @@
                                                     <div class="inner">
                                                         <h3>
                                                             <span class="spBlackList">
-                                                                @DailyExpense
+                                                                @string.Format("{0:N2}", DailyExpense)
+                                                               
                                                             </span>
                                                         </h3>
 
