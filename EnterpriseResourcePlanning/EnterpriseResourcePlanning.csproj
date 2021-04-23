@@ -178,6 +178,7 @@
     <Compile Include="Controllers\AccountManagement\ExpenseController.cs" />
     <Compile Include="Controllers\AttendanceManagement\AttendanceDashboard\AttendanceDashboardController.cs" />
     <Compile Include="Controllers\AttendanceManagement\EmployeeAttendance\EmployeeAttendanceController.cs" />
+    <Compile Include="Controllers\AttendanceManagement\EmployeeExcludeAttendanceManagement\EmployeeExcludeAttendanceController.cs" />
     <Compile Include="Controllers\AttendanceManagement\EmployeeLeaveApplication\EmployeeLeaveApplicationController.cs" />
     <Compile Include="Controllers\AttendanceManagement\EmployeeShortLeave\EmployeeShortLeaveController.cs" />
     <Compile Include="Controllers\AttendanceManagement\EmployeeTourManagement\EmployeeTourController.cs" />
@@ -601,6 +602,7 @@
     <Content Include="Views\ItemStockAdjustment\Index.cshtml" />
     <Content Include="Views\ProductDiscount\Index.cshtml" />
     <Content Include="Views\ProductDiscount\AddProductCoupon.cshtml" />
+    <Content Include="Views\EmployeeExcludeAttendance\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

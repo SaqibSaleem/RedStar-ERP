@@ -83,6 +83,7 @@
     <Compile Include="EmployeeAttendanceBL.cs" />
     <Compile Include="EmployeeBL.cs" />
     <Compile Include="EmployeeDocumentBL.cs" />
+    <Compile Include="EmployeeExcludeAttendanceBL.cs" />
     <Compile Include="EmployeeLeaveApplicationBL.cs" />
     <Compile Include="EmployeeProgramTourBL.cs" />
     <Compile Include="EmployeeShiftBL.cs" />
