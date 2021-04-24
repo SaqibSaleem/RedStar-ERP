@@ -106,6 +106,7 @@
     <Compile Include="StoreRequisitionBL.cs" />
     <Compile Include="StoreRequisitionIssueItemBL.cs" />
     <Compile Include="StoreSaleDashboardBL.cs" />
+    <Compile Include="StoreSaleInvoiceBL.cs" />
     <Compile Include="StoreSaleLedgerBL.cs" />
     <Compile Include="TagBL.cs" />
     <Compile Include="UnitBL.cs" />

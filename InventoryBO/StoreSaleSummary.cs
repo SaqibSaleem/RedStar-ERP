@@ -7,6 +7,7 @@ namespace InventoryBO
 {
     public class StoreSaleSummary
     {
+        public Int64 TransactionId { set; get; }
         public int StoreId { set; get; }
         public string StoreName { set; get; }
         public string BillNo { set; get; }
