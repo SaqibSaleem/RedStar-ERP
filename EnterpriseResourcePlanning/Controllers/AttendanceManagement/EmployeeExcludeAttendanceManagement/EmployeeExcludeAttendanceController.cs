@@ -66,6 +66,14 @@ namespace EnterpriseResourcePlanning.Controllers.AttendanceManagement.EmployeeEx
             EmployeeExcludeAttendanceBL EmployeeExcludeAttendanceBL = new EmployeeExcludeAttendanceBL();
             return Json(EmployeeExcludeAttendanceBL.SaveEmployeeExcludeAttendance(EmployeeExcludeAttendanceBO), JsonRequestBehavior.AllowGet);
         }
-        
+        [HttpGet]
+        public ActionResult GetEmployeeExcludeAttendanceLookupbyId(int id = 0)
+        {
+            EmployeeBO objEmployeeBO = new EmployeeBO();
+            objEmployeeBO.Id = id;
+            EmployeeExcludeAttendanceBL EmployeeExcludeAttendanceBL = new EmployeeExcludeAttendanceBL();
+            return Json(EmployeeExcludeAttendanceBL.GetEmployeeExcludeAttendanceLookupbyId(objEmployeeBO), JsonRequestBehavior.AllowGet);
+        }
+
     }
 }

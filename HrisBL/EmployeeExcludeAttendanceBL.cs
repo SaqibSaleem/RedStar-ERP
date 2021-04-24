@@ -87,5 +87,29 @@ namespace HrisBL
                 throw;
             }
         }
+
+        public List<EmployeeBO> GetEmployeeExcludeAttendanceLookupbyId(EmployeeBO objEmployeeBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", objEmployeeBO.Id);
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<EmployeeBO> List = con.Query<EmployeeBO>("usp_Employee_exclude_attendance_lookUp_load_by_id", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
     }
 }

@@ -44,11 +44,11 @@
                             <form class="form-horizontal" method="post" id="typeform">
                                 <div class="card-body">
                                     <div class="row">
-                                        <div class="col-md-12">
+                                        <div class="col-md-6">
                                             <div class="form-group">
-                                                <label>Purchase Order</label>
+                                                <label>Control No</label>
                                                 <select id="EmployeeId" name="EmployeeId" class="form-control  select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                    <option value="">Select Purchase Order</option>
+                                                    <option value="">Select Control Number</option>
 
                                                     @foreach (var item in Model)
                                                     {
@@ -58,7 +58,20 @@
                                                 <input type="hidden" name="ControlNo" id="ControlNo" />
                                             </div>
                                         </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Employee Name</label>
+                                                <select id="EmployeeNameId" name="" class="form-control  select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="">Select Employee Name</option>
 
+                                                    @foreach (var item in Model)
+                                                    {
+                                                        <option value="@item.Id">@item.FullName</option>
+                                                    }
+                                                </select>
+                                                <input type="hidden" name="EmployeeName" id="EmployeeName" />
+                                            </div>
+                                        </div>
 
                                     </div>
 
@@ -191,8 +204,13 @@
         //Initialize Select2 Elements
         $('.select2bs4').select2({
             theme: 'bootstrap4'
-        })
-
+        });
+        $('#EmployeeId').select2({
+            selectOnClose: true
+        });
+        $('#EmployeeNameId').select2({
+            selectOnClose: true
+        });
 
         $("#EmployeeId").change(function () {
             $("#ControlNo").val($("#EmployeeId option:selected").text());
@@ -272,7 +290,72 @@
         } // submitHandler
 
     });
+    $("#EmployeeId").change(function () {
 
+       
+        var id = $("#EmployeeId").val();
+       
+        $.ajax({
+            type: "GET",
+            url: '/EmployeeExcludeAttendance/GetEmployeeExcludeAttendanceLookupbyId',
+            contentType: "application/json;charset=utf-8",
+            data: { id: id},
+            success: function (response) {
+                // alert(response);
+                $("#load").removeClass("loading");
+                $.each(response, function (key, item) {
+                    $("#EmployeeNameId").val(item.Id);
+                    $('#EmployeeNameId').select2({
+                        selectOnClose: true
+                    });
+                    $("#EmployeeNameId").val(item.Id);
+                    $("#EmployeeName").val(item.FullName);
+                    
+                });
+
+            }
+        });
+
+     
+            //alert(CustomerId);
+            
+        
+
+        //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+    }).change();
+    $("#EmployeeNameId").change(function () {
+
+
+        var id = $("#EmployeeNameId").val();
+       
+        $.ajax({
+            type: "GET",
+            url: '/EmployeeExcludeAttendance/GetEmployeeExcludeAttendanceLookupbyId',
+            contentType: "application/json;charset=utf-8",
+            data: { id: id },
+            success: function (response) {
+                // alert(response);
+                $("#load").removeClass("loading");
+                $.each(response, function (key, item) {
+                    $("#EmployeeId").val(item.Id);
+                    $('#EmployeeId').select2({
+                        selectOnClose: true
+                    });
+                    $("#EmployeeId").val(item.Id);
+                    $("#ControlNo").val(item.ControlNumber);
+
+                });
+
+            }
+        });
+
+
+        //alert(CustomerId);
+
+
+
+        //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
+    }).change();
 
 
 
