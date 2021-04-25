@@ -11,9 +11,11 @@ namespace InventoryBO
         public List<StoreLedgerBO> cStoreLedgerBO { set; get; }
     }
     public class StoreLedgerBO {
-        public DateTime TransactionDate { set; get; }
+        public DateTime TransactionDetail { set; get; }
         public string Description { set; get; }
         public double DebitAmount { set; get; }
         public double CreditAmount { set; get; }
+        public int CustomerId { get; set; }
+        public DateTime StartDate { get; set; }
     }
 }

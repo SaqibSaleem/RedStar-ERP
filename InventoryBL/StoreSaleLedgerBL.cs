@@ -28,7 +28,7 @@ namespace InventoryBL
                 connection();
                 con.Open();
                 DynamicParameters parameter = new DynamicParameters();
-                parameter.Add("@CustomerTypeId", 1);
+                parameter.Add("@CustomerTypeId", 2);
 
                 IList<CustomerBO> CustomerList = SqlMapper.Query<CustomerBO>(
                                   con, "usp_inv_customer_load_by_type_Id", parameter, commandType: CommandType.StoredProcedure).ToList();
@@ -41,7 +41,7 @@ namespace InventoryBL
                 throw;
             }
         }
-        public IEnumerable<StoreSaleLedgerBO> GetStoreSaleLedger(int CustomerId, DateTime pStartDate)
+        public IEnumerable<StoreSaleLedgerBO> GetStoreSaleLedger(StoreLedgerBO objStoreLedgerBO)
         {
             try
             {
@@ -49,8 +49,8 @@ namespace InventoryBL
                 con.Open();
                 DynamicParameters parameter = new DynamicParameters();
                 
-                parameter.Add("@StartDate", pStartDate);
-                parameter.Add("@StoreId", CustomerId);
+                parameter.Add("@StartDate", objStoreLedgerBO.StartDate);
+                parameter.Add("@StoreId", objStoreLedgerBO.CustomerId);
 
                 //IList<VehicleSearchRecord> EmpList = SqlMapper.QueryMultiple<VehicleSearchRecord>(
                 //                  con, "usp_load_resident_vehicle_entryexit_log_dashboard_search", parameter, commandType: CommandType.StoredProcedure).ToList();

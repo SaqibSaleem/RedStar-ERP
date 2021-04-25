@@ -606,12 +606,13 @@
     <Content Include="Views\EmployeeExcludeAttendance\Index.cshtml" />
     <Content Include="Views\StoreSaleDashboard\StoreBankDepoistList.cshtml" />
     <Content Include="Views\StoreSaleDashboard\StoreExpenseList.cshtml" />
+    <Content Include="Views\StoreSaleLedger\Index.cshtml" />
+    <Content Include="Views\StoreSaleLedger\StoreSaleLedgerReport.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
     <Folder Include="Views\EditType\" />
-    <Folder Include="Views\StoreSaleLedger\" />
     <Folder Include="Views\ZkTecho\" />
   </ItemGroup>
   <ItemGroup>
