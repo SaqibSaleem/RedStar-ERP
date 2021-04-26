@@ -58,6 +58,13 @@
                                         </div>
                                     </div>
                                     <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Vendor Opening Balance</label>
+                                        <div class="col-sm-10">
+                                            <input type="number" class="form-control" id="OpeningBalance" name="OpeningBalance" placeholder="Vendor Opening Balance">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-2 col-form-label">Address</label>
                                         <div class="col-sm-10">
                                             <input type="text" class="form-control" id="Address" name="Address" placeholder="Address">
@@ -164,7 +171,7 @@
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
                                         <div class="col-sm-9">
-                                            <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                            <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
                                         </div>
                                     </div>
 
@@ -202,12 +209,8 @@
                                             <th>Sr #</th>
                                             <th>Code</th>
                                             <th>Vendor Name</th>
-                                            <th>Address</th>
                                             <th>Mobile</th>
-                                            <th>Phone</th>
-                                            <th>Country</th>
-                                            <th>State</th>
-                                            <th>City</th>
+                                            <th>Opening Balance</th>
                                             <th>Status</th>
                                             <th>Manage</th>
                                         </tr>
@@ -306,12 +309,8 @@
                             html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.Code + '</td>';
                             html += '<td>' + item.Name + '</td>';
-                            html += '<td>' + item.Address + '</td>';
                             html += '<td>' + item.MobileNo + '</td>';
-                            html += '<td>' + item.PhoneNo + '</td>';
-                            html += '<td>' + item.CountryName + '</td>';
-                            html += '<td>' + item.StateName + '</td>';
-                            html += '<td>' + item.CityName + '</td>';
+                            html += '<td>' + item.OpeningBalance + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
@@ -368,12 +367,8 @@
                             html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.Code + '</td>';
                             html += '<td>' + item.Name + '</td>';
-                            html += '<td>' + item.Address + '</td>';
                             html += '<td>' + item.MobileNo + '</td>';
-                            html += '<td>' + item.PhoneNo + '</td>';
-                            html += '<td>' + item.CountryName + '</td>';
-                            html += '<td>' + item.StateName + '</td>';
-                            html += '<td>' + item.CityName + '</td>';
+                            html += '<td>' + item.OpeningBalance + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
@@ -434,14 +429,10 @@
 
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
-                            html += '<td>' + item.Code + '</td>';
-                            html += '<td>' + item.Name + '</td>';
-                            html += '<td>' + item.Address + '</td>';
-                            html += '<td>' + item.MobileNo + '</td>';
-                            html += '<td>' + item.PhoneNo + '</td>';
-                            html += '<td>' + item.CountryName + '</td>';
-                            html += '<td>' + item.StateName + '</td>';
-                            html += '<td>' + item.CityName + '</td>';
+                        html += '<td>' + item.Code + '</td>';
+                        html += '<td>' + item.Name + '</td>';
+                        html += '<td>' + item.MobileNo + '</td>';
+                        html += '<td>' + item.OpeningBalance + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';
                        @if (Session["EditRight"] as String == "True")
@@ -508,6 +499,7 @@
                         $("#MobileNo").val(item.MobileNo);
                         $("#EmailAddress").val(item.EmailAddress);
                         $("#Description").val(item.Description);
+                        $("#OpeningBalance").val(item.OpeningBalance);
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
                         }
@@ -546,7 +538,7 @@
         $('#Name').val(null);
         $('#Code').val(null);
         $('#Address').val(null);
-        $("#chkStatus").prop("checked", false);
+        $("#chkStatus").prop("checked", true);
         $('#btnSaveUpdate').text('Save');
         $('#cmbCountry').val('-1');
         $('#cmbState').val('-1');
@@ -556,6 +548,7 @@
         $("#MobileNo").val(null);
         $("#EmailAddress").val(null);
         $("#Description").val(null);
+         $("#OpeningBalance").val(null);
     }
 
 </script>

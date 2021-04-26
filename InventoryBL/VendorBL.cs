@@ -45,6 +45,7 @@ namespace InventoryBL
                         StateId = Convert.ToInt32(dr["StateId"].ToString()),
                         CityName = dr["CityName"].ToString(),
                         CityId = Convert.ToInt32(dr["CityId"].ToString()),
+                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
                     });
                 }
 
@@ -77,6 +78,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@PhonNo", objVendorBO.PhoneNo);
             sqlCmd.Parameters.AddWithValue("@MobileNo", objVendorBO.MobileNo);
             sqlCmd.Parameters.AddWithValue("@EmailAddress", objVendorBO.EmailAddress);
+            sqlCmd.Parameters.AddWithValue("@OpeningBalance", objVendorBO.OpeningBalance);
 
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
@@ -104,6 +106,7 @@ namespace InventoryBL
                         StateId = Convert.ToInt32(dr["StateId"].ToString()),
                         CityName = dr["CityName"].ToString(),
                         CityId = Convert.ToInt32(dr["CityId"].ToString()),
+                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
                     });
                 }
 
@@ -136,6 +139,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@PhonNo", objVendorBO.PhoneNo);
             sqlCmd.Parameters.AddWithValue("@MobileNo", objVendorBO.MobileNo);
             sqlCmd.Parameters.AddWithValue("@EmailAddress", objVendorBO.EmailAddress);
+            sqlCmd.Parameters.AddWithValue("@OpeningBalance", objVendorBO.OpeningBalance);
 
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
@@ -163,6 +167,7 @@ namespace InventoryBL
                         StateId = Convert.ToInt32(dr["StateId"].ToString()),
                         CityName = dr["CityName"].ToString(),
                         CityId = Convert.ToInt32(dr["CityId"].ToString()),
+                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
                     });
                 }
 
@@ -232,6 +237,7 @@ namespace InventoryBL
                         StateId = Convert.ToInt32(dr["StateId"].ToString()),
                         CityName = dr["CityName"].ToString(),
                         CityId = Convert.ToInt32(dr["CityId"].ToString()),
+                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
                     });
                 }
 

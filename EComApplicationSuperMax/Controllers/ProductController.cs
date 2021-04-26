@@ -33,10 +33,10 @@ namespace EComApplicationSuperMax.Controllers
             return RedirectToAction("ProductError", "Product");
         }
       
-        public ActionResult ProductsByCategory(string id)
+        public ActionResult ProductsByCategory(int id)
         {
             ItemBO objItemBO = new ItemBO();
-            objItemBO.Id = Convert.ToInt32(id);
+            objItemBO.Id = id;
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
             DataSet ds = objECommInventoryBL.ProductsByCategory(objItemBO);
             ViewData["ProductsByCategory"] = ds;
@@ -92,18 +92,10 @@ namespace EComApplicationSuperMax.Controllers
         public ActionResult ProductsSearch(FormCollection collection)
         {
             ItemBO objItemBO = new ItemBO();
-            objItemBO.Name = collection["txtSearch"];
+            objItemBO.Name = collection["keyword"];
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
-            DataSet ds = objECommInventoryBL.ProductsSearch(objItemBO);
-            if (ds.Tables[0].Rows.Count > 0)
-            {
-                ViewData["ProductsBySearch"] = ds;
-                return View();
-            }
-            else
-            {
-                return RedirectToAction("ProductError", "Product");
-            }
+            return Json(objECommInventoryBL.ProductsSearch(objItemBO), JsonRequestBehavior.AllowGet);
+           
         }
         [HttpGet]
         public ActionResult WishList()
@@ -400,7 +392,28 @@ namespace EComApplicationSuperMax.Controllers
             ViewData["BestSelling"] = ds;
             return View();
         }
-
+        public ActionResult LoadAllCategories()
+        {
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.LoadAllCategories();
+            ViewData["AllCategories"] = ds;
+            return View();
+        }
+        [HttpPost]
+        public ActionResult ProductsByCategoryAndBrand(FormCollection collection)
+        {
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.CategoryId = Convert.ToInt32(collection["CategoryId"]);
+            objItemBO.BrandId = Convert.ToInt32(collection["BrandId"]);
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.ProductsByCategoryAndBrand(objItemBO);
+            ViewData["ProductsByCategoryAndBrand"] = ds;
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                return View();
+            }
+            return RedirectToAction("ProductError", "Product");
+        }
 
     }
 }

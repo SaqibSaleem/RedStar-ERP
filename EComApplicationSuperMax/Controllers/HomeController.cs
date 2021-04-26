@@ -322,6 +322,7 @@ namespace EComApplicationSuperMax.Controllers
             return Json(objContactMessageBL.SaveContactMessage(objContactMessageBO), JsonRequestBehavior.AllowGet);
 
         }
+        
 
     }
 }
