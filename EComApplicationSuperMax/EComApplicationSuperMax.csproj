@@ -811,6 +811,7 @@
     <Content Include="Views\Shared\headerbarsupermax.cshtml" />
     <Content Include="Views\Home\RedStar.cshtml" />
     <Content Include="Views\Product\LoadAllCategories.cshtml" />
+    <Content Include="Views\Product\ProductsByCategoryAndBrand.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

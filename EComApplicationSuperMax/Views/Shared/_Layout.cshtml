@@ -67,6 +67,54 @@
                                 </a>
                             </div>
                         </div>
+                        @*Filters*@
+                        @if (ViewData["FooterCat"] != null)
+                        {
+                            System.Data.DataSet dsFooterCatLookup = ViewData["FooterCat"] as System.Data.DataSet;
+                            System.Data.DataTable dtBrands = dsFooterCatLookup.Tables[4];
+                            System.Data.DataTable dtCategory = dsFooterCatLookup.Tables[5];
+                            <div class="header-column justify-content-end">
+                                <form id="SearchCategoryAndBrand" name="SearchCategoryAndBrand" method="post" action="~/Product/ProductsByCategoryAndBrand">
+
+                                    <select id="BrandId" name="BrandId">
+                                        <option value="">Brand</option>
+                                        @if (dtBrands.Rows.Count > 0)
+                                        {
+                                            foreach (System.Data.DataRow dr in dtBrands.Rows)
+                                            {
+                                                <option value="@dr["Id"]">@dr["Name"]</option>
+                                            }
+                                        }
+                                    </select>
+                                    <input type="hidden" id="selected_make" name="selected_make" value="" />
+
+                                    <select id="CategoryId" name="CategoryId">
+                                        <option value="">Category</option>
+                                        @if (dtCategory.Rows.Count > 0)
+                                        {
+                                            foreach (System.Data.DataRow dr in dtCategory.Rows)
+                                            {
+                                                <option value="@dr["Id"]">@dr["ParentCategoryName"]</option>
+                                            }
+                                        }
+                                    </select>
+                                    @*<input type="hidden" id="selected_model" name="selected_model" value="" />
+
+                                    <select id="filtertype" name="filtertype" onchange="putFilterType(this.value)">
+                                        <option value="">Filter Type</option>
+                                    </select>*@
+                                    <button type="submit" class="btn btn-danger" id="btnFind" name="btnFind">Find</button>
+
+                                    <div class="row">
+                                        <div class="col-xs-3">
+                                        </div>
+                                    </div>
+
+                                </form>
+                            </div>
+                        }
+
+
                         <div class="header-column justify-content-end">
                             <form class="search-form d-none d-md-block" id="SearchForm" method="post" action="~/Product/ProductsSearch">
                                 <div class="mobile-search-toggle"></div>

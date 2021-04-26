@@ -244,5 +244,19 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public DataSet ProductsByCategoryAndBrand(ItemBO objItemBO)
+        {
+            DataSet ds = new DataSet();
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_Ecomm_Products_By_Category_and_brand";
+            sqlCmd.Parameters.AddWithValue("@CategoryId", objItemBO.CategoryId);
+            sqlCmd.Parameters.AddWithValue("@BrandId", objItemBO.BrandId);
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
     }
 }

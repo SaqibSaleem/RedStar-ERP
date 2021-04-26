@@ -407,7 +407,21 @@ namespace EComApplicationSuperMax.Controllers
             ViewData["AllCategories"] = ds;
             return View();
         }
-
+        [HttpPost]
+        public ActionResult ProductsByCategoryAndBrand(FormCollection collection)
+        {
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.CategoryId = Convert.ToInt32(collection["CategoryId"]);
+            objItemBO.BrandId = Convert.ToInt32(collection["BrandId"]);
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.ProductsByCategoryAndBrand(objItemBO);
+            ViewData["ProductsByCategoryAndBrand"] = ds;
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                return View();
+            }
+            return RedirectToAction("ProductError", "Product");
+        }
 
     }
 }
