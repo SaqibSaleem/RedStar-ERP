@@ -33,10 +33,10 @@ namespace EComApplicationSuperMax.Controllers
             return RedirectToAction("ProductError", "Product");
         }
       
-        public ActionResult ProductsByCategory(string id)
+        public ActionResult ProductsByCategory(int id)
         {
             ItemBO objItemBO = new ItemBO();
-            objItemBO.Id = Convert.ToInt32(id);
+            objItemBO.Id = id;
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
             DataSet ds = objECommInventoryBL.ProductsByCategory(objItemBO);
             ViewData["ProductsByCategory"] = ds;
@@ -398,6 +398,13 @@ namespace EComApplicationSuperMax.Controllers
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
             DataSet ds = objECommInventoryBL.LoadBestSelling();
             ViewData["BestSelling"] = ds;
+            return View();
+        }
+        public ActionResult LoadAllCategories()
+        {
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet ds = objECommInventoryBL.LoadAllCategories();
+            ViewData["AllCategories"] = ds;
             return View();
         }
 
