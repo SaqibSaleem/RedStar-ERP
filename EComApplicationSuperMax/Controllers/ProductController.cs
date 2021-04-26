@@ -92,18 +92,10 @@ namespace EComApplicationSuperMax.Controllers
         public ActionResult ProductsSearch(FormCollection collection)
         {
             ItemBO objItemBO = new ItemBO();
-            objItemBO.Name = collection["txtSearch"];
+            objItemBO.Name = collection["keyword"];
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
-            DataSet ds = objECommInventoryBL.ProductsSearch(objItemBO);
-            if (ds.Tables[0].Rows.Count > 0)
-            {
-                ViewData["ProductsBySearch"] = ds;
-                return View();
-            }
-            else
-            {
-                return RedirectToAction("ProductError", "Product");
-            }
+            return Json(objECommInventoryBL.ProductsSearch(objItemBO), JsonRequestBehavior.AllowGet);
+           
         }
         [HttpGet]
         public ActionResult WishList()

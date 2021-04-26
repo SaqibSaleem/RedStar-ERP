@@ -120,6 +120,9 @@
                                 <div class="mobile-search-toggle"></div>
                                 <div class="input-group">
                                     <input type="text" name="txtSearch" id="txtSearch" placeholder="Search..." aria-label="Search...">
+                                    @*<input type="text" name="txtSearchResult" id="txtSearchResult">*@
+                                    <ul id="product_list">
+                                    </ul>
                                     <span class="input-group-btn">
                                         <button class="btn" id="Search" name="Search" @*href="~/Product/ProductsSearch"*@ type="submit"><i class="lnr lnr-magnifier"></i></button>
                                     </span>
@@ -272,7 +275,52 @@
 <!-- Mirrored from www.okler.net/previews/ezy/2.1.0/shop-1.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 29 Jan 2021 14:16:52 GMT -->
 </html>
 <script>
-   
+    $(document).on('input', "#txtSearch", function () {
+
+        var keyword = $('#txtSearch').val();
+       
+       
+        $.ajax({
+            type: "POST",
+            url: '/Product/ProductsSearch',
+            data: { keyword: keyword},
+            success: function (response) {
+                var html = '';
+                var Counter = 1;
+                $.each(response, function (key, item) {
+                    html += '<li>' + item.Name + '</li>';
+                });
+                $('#product_list').html(html);
+            }
+        });
+        //$.ajax({
+        //    headers: {
+        //        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        //    },
+
+        //    url: "https://www.nukarshop.pk/prod_serach_live",
+        //    type: 'get',
+        //    data: {
+        //        id: shopId,
+        //        keyword: keyword
+        //    },
+
+        //    success: function (data) {
+        //        if ($.isEmptyObject(data.error)) {
+        //            //console.log(data)
+        //            $("#product_list").html(data);
+
+
+        //        } else {
+        //            //console.log(data.error)
+        //            $("#product_list").html(data.error);
+        //            //printErrorMsg(data.error);
+        //        }
+        //    },
+        //}); //ajex 
+
+
+    });
 </script>
 
 

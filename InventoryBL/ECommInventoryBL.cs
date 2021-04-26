@@ -198,18 +198,35 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
-        public DataSet ProductsSearch(ItemBO objItemBO)
+        public List<ItemBO> ProductsSearch(ItemBO objItemBO)
         {
-            DataSet ds = new DataSet();
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
             DataTable dt = new DataTable();
             SqlCommand sqlCmd = new SqlCommand();
             sqlCmd.CommandText = "usp_Ecomm_Products_By_Search";
             sqlCmd.Parameters.AddWithValue("@Name", objItemBO.Name);
-            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            List<ItemBO> lst = new List<ItemBO>();
             objMSSQLDBHandler.Close();
-            return ds;
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ItemBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                        Name = dr["Name"].ToString(),
+                        Code = dr["Code"].ToString(),
+                        SalePrice =Convert.ToDouble(dr["SalePrice"].ToString()),
+                       
+
+                    });
+                }
+
+            }
+            return lst;
         }
         public DataSet LoadNewArrival()
         {
