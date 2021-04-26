@@ -102,6 +102,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             VendorBO.StateId = Convert.ToInt32(collection["cmbState"]);
             VendorBO.StateName = collection["StateName"];
             VendorBO.CityId = Convert.ToInt32(collection["cmbCity"]);
+            VendorBO.OpeningBalance = Convert.ToDouble(collection["OpeningBalance"]);
             VendorBO.CityName = collection["CityName"];
             VendorBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             VendorBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
@@ -139,6 +140,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             VendorBO.CityName = collection["CityName"];
             VendorBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             VendorBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
+            VendorBO.OpeningBalance = Convert.ToDouble(collection["OpeningBalance"]);
             VendorBO.CreatedDate = System.DateTime.Now;
             VendorBO.ModifiedDate = System.DateTime.Now;
 

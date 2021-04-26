@@ -27,5 +27,6 @@ namespace InventoryBO
         public int CreatedBy { set; get; }
         public DateTime ModifiedDate { set; get; }
         public int ModifiedBy { set; get; }
+        public double OpeningBalance { set; get; }
     }
 }
