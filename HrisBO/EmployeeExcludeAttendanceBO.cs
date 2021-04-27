@@ -16,6 +16,7 @@ namespace HrisBO
         public string sStatus { set; get; }
         public int EmployeeId { set; get; }
         public string ControlNo { get; set; }
+        public string FullName { set; get; }
 
     }
 }

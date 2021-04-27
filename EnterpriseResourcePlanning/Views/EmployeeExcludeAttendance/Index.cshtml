@@ -115,6 +115,7 @@
                                         <tr>
                                             <th>Sr #</th>
                                             <th>Control No</th>
+                                            <th>Name</th>
                                             <th>Status</th>
                                             <th>Manage</th>
                                         </tr>
@@ -167,6 +168,7 @@
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
                         html += '<td>' + item.ControlNo + '</td>';
+                        html += '<td>' + item.FullName + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';
                         html += ' <a href="#">Action</a>';
@@ -254,6 +256,7 @@
                             html += '<tr>';
                             html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.ControlNo + '</td>';
+                            html += '<td>' + item.FullName + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                             html += ' <a href="#">Action</a>';
                             html += '</td>';
