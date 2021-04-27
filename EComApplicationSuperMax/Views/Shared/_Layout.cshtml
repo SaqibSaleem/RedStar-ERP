@@ -119,9 +119,9 @@
                             <form class="search-form d-none d-md-block" id="SearchForm" method="post" action="~/Product/ProductsSearch">
                                 <div class="mobile-search-toggle"></div>
                                 <div class="input-group">
-                                    <input type="text" name="txtSearch" id="txtSearch" placeholder="Search..." aria-label="Search...">
+                                    <input type="text"  name="txtSearch" id="txtSearch" placeholder="Search..." aria-label="Search...">
                                     @*<input type="text" name="txtSearchResult" id="txtSearchResult">*@
-                                    <ul id="product_list">
+                                    <ul class="list list-unstyled list-icons list-tertiary" id="product_list">
                                     </ul>
                                     <span class="input-group-btn">
                                         <button class="btn" id="Search" name="Search" @*href="~/Product/ProductsSearch"*@ type="submit"><i class="lnr lnr-magnifier"></i></button>
@@ -171,9 +171,9 @@
             <div class="container-fluid">
                 <div class="row">
                     <div class="col-lg-2 align-self-center text-center mb-5 mb-lg-0">
-                        <a href="index.html" class="logo">
+                        @*<a href="index.html" class="logo">
                             <img src="@Session["ECommWebLogo"]" class="img-fluid mb-lg-5" width="92" height="35" alt="Super MAX">
-                        </a>
+                        </a>*@
                        
                     </div>
                     <div class="col-lg-2 text-center text-lg-left mb-5 mb-lg-0">
@@ -231,14 +231,14 @@
                         </div>
                     </div>
                     <div class="col-lg-3 text-center text-lg-left">
-                        <h4 class="font-weight-bold text-4-5 pb-1 mb-3 mt-3">Our Clients</h4>
-                        <div class="recent-posts">
+                        @*<h4 class="font-weight-bold text-4-5 pb-1 mb-3 mt-3">Our Clients</h4>*@
+                        @*<div class="recent-posts">
                           
                             <div id="slideshow">
                                 <div>
                                     <a href="#"><img class="img-responsive" src="~/img/AK-Service-Online-Landing-Page-Toyota.jpg" alt="Logo" /></a>
                                 </div>
-                                <!--  <div>
+                                  <div>
           <a href="#"><img class="img-responsive" src="~/img/logo_suzuki.png_480_480_0_64000_0_1_0.jpg" alt="Logo" /></a>
       </div>
       <div>
@@ -253,12 +253,12 @@
       <div>
           <a href="#"><img class="img-responsive" src="~/img/nissan.jpg" alt="Logo" /></a>
       </div>
-        -->
+        
                             </div>
 
 
                             
-                        </div>
+                        </div>*@
                     </div>
                 </div>
             </div>
@@ -278,8 +278,8 @@
     $(document).on('input', "#txtSearch", function () {
 
         var keyword = $('#txtSearch').val();
-       
-       
+
+
         $.ajax({
             type: "POST",
             url: '/Product/ProductsSearch',
@@ -288,7 +288,17 @@
                 var html = '';
                 var Counter = 1;
                 $.each(response, function (key, item) {
-                    html += '<li>' + item.Name + '</li>';
+                    var pic = item.Picture;
+                    
+                    if (pic == null)
+                    {
+                        html += '<a href="Product/Product_Detail/' + item.Id + '"><li style="margin-bottom:5px"><i class="fas fa-angle-right ml-1 mr-1 pr-2"></i><img src="/img/Blank/images.png" class="img-fluid" width="70">&emsp;&emsp;' + item.Name + '</li></a>';
+                    }
+                    else
+                    {
+                        html += '<a href="Product/Product_Detail/' + item.Id + '"><li style="margin-bottom:5px"><i class="fas fa-angle-right ml-1 mr-1 pr-2"></i><img src="' + item.Picture + '" class="img-fluid" width="70">&emsp;&emsp;' + item.Name + '</li></a>';
+                    }
+                    
                 });
                 $('#product_list').html(html);
             }
@@ -317,7 +327,7 @@
         //            //printErrorMsg(data.error);
         //        }
         //    },
-        //}); //ajex 
+        //}); //ajex
 
 
     });
