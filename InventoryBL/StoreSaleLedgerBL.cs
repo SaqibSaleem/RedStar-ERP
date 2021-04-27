@@ -28,7 +28,7 @@ namespace InventoryBL
                 connection();
                 con.Open();
                 DynamicParameters parameter = new DynamicParameters();
-                parameter.Add("@CustomerTypeId", 2);
+                parameter.Add("@CustomerTypeId",1);
 
                 IList<CustomerBO> CustomerList = SqlMapper.Query<CustomerBO>(
                                   con, "usp_inv_customer_load_by_type_Id", parameter, commandType: CommandType.StoredProcedure).ToList();
