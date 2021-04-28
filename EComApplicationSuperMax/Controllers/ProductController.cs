@@ -397,6 +397,9 @@ namespace EComApplicationSuperMax.Controllers
             ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
             DataSet ds = objECommInventoryBL.LoadAllCategories();
             ViewData["AllCategories"] = ds;
+            UserBL objUserBL = new UserBL();
+            DataSet dsa = objUserBL.LoadECommActiveAppSetting();
+            ViewData["FooterCat"] = dsa;
             return View();
         }
         [HttpPost]
