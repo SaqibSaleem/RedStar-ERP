@@ -74,6 +74,7 @@
     <Compile Include="DeductionBO.cs" />
     <Compile Include="EmployeeAllowanceBO.cs" />
     <Compile Include="EmployeeDeductionBO.cs" />
+    <Compile Include="PayrollEmployeeAllowanceDetailBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
