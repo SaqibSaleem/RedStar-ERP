@@ -84,65 +84,34 @@
                 </div>
 
             </div>
+            <div class="separator">
+                <h2>Her Shoe Cabninet</h2>
+            </div>
             <div class="container-fluid">
-                <div class="row text-center mb-4">
-                    <div class="col">
-                        <div class="overflow-hidden mb-0">
-                            <h2 class="font-weight-extra-bold text-5 mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Categories</h2>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                    <div class="col-md-6 img-hover-zoom">
-                        <img src="~/img/Summer.jpg" style="" class="img-fluid Index_Cat article-img-holder:hover" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400" />
-                    </div>
-                    <div class="col-md-6 img-hover-zoom">
-                        <img src="~/img/Summer.jpg" class="img-fluid Index_Cat " data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400" />
-                    </div>
-                </div>
-                <div class="row appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                    <div class="col-md-6 img-hover-zoom">
-                        <img src="~/img/Summer.jpg" style="" class="img-fluid Index_Cat article-img-holder:hover" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400" />
-                       
-                    </div>
-                    <div class="col-md-6 img-hover-zoom">
-                        <img src="~/img/Summer.jpg" class="img-fluid Index_Cat " data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400" />
-                    </div>
-                </div>
-                <div class="row appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                    <div class="col-md-6 img-hover-zoom">
-                        <img src="~/img/Summer.jpg" style="" class="img-fluid Index_Cat article-img-holder:hover" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400" />
-                        <div class="text"></div>
-                    </div>
-                    <div class="col-md-6 img-hover-zoom">
-                        <img src="~/img/Summer.jpg" class="img-fluid Index_Cat " data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400" />
-                    </div>
-                </div>
-                @*<div class="row appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-            <div class="col-md-7">
-                <img src="~/img/Pret.jpg" class="img-fluid"/>
-            </div>
-            <div class="col-md-5 col-lg-5">
-
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12 col-lg-12">
-                            <img src="~/img/Bridal.jpg" class="img-fluid" />
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 col-lg-6">
-                            <img src="~/img/kids.jpg" class="img-fluid" />
+                <div class="row">
+                    <div class="col-md-9 pic">
+                        <div class="zoom">
+                            <img src="~/img/women-shoe-cabinet.jpg" width="100%">
                         </div>
 
-                        <div class="col-md-6 col-lg-6">
-                            <img src="~/img/Athleisure.jpg" class="img-fluid" />
+                    </div>
+                    <div class="col-md-3 list">
+                        <h2>Shop By Category</h2>
+                        <div class="separator"></div>
+                        <ul>
+                            @if (dtCategory.Rows.Count > 0)
+                            {
+                                foreach (System.Data.DataRow dr in dtCategory.Rows)
+                                {
+                                    <li> <a href="~/Product/ProductsByCategory/@dr["Id"]">@dr["Name"]</a> </li>
+                                }
+                            }
+                        </ul>
+                        <div class="zoom">
+                            <img src="~/img/left1_350x.png" >
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>*@
             </div>
 
             <div class="container container-lg-custom">

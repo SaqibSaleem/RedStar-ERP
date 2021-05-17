@@ -1,0 +1,46 @@
+.shoe-cabinet
+    {
+        width: 100% !important;
+        background-color: #f7f7f7;
+    }
+
+
+.pic{
+    padding: 0;
+    margin: 0;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .separator::before,
+  .separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #b3b3b3;
+  }
+  
+  .separator:not(:empty)::before {
+    margin-right: .25em;
+  }
+  
+  .separator:not(:empty)::after {
+    margin-left: .25em;
+  }
+
+  .list ul li{
+list-style: none;
+margin-top: 20px;
+  }
+  .list a{
+    color: #665f59;
+    padding-top: 20px;
+  }
+h2{
+    color:#2d2522
+}
+
+  
