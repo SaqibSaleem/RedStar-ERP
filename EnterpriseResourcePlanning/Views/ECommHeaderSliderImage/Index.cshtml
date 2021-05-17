@@ -90,6 +90,27 @@
                                         </div>
                                     </div>
                                     <div class="form-group row">
+                                        <label for="Color1" class="col-sm-2 col-form-label">Color 1</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="Color1" name="Color1" placeholder="Color 1">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="Color2" class="col-sm-2 col-form-label">Color 2</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="Color2" name="Color2" placeholder="Color 2">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="Color3" class="col-sm-2 col-form-label">Color 3</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="Color3" name="Color3" placeholder="Color 3">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
                                         <div class="col-sm-9">
                                             <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
@@ -210,6 +231,9 @@
                 formData.append("TextOne", $('#TextOne').val());
                 formData.append("TextTwo", $('#TextTwo').val());
                 formData.append("TextThree", $('#TextThree').val());
+                formData.append("Color1", $('#Color1').val());
+                formData.append("Color2", $('#Color2').val());
+                formData.append("Color3", $('#Color3').val());
                     formData.append("Status", $("input[name='Status']:checked").val());
                     $.ajax({
                         type: "POST",
@@ -297,6 +321,9 @@
                 formData.append("TextOne", $('#TextOne').val());
                 formData.append("TextTwo", $('#TextTwo').val());
                 formData.append("TextThree", $('#TextThree').val());
+                formData.append("Color1", $('#Color1').val());
+                formData.append("Color2", $('#Color2').val());
+                formData.append("Color3", $('#Color3').val());
                     formData.append("Status", $("input[name='Status']:checked").val());
                     $.ajax({
                         type: "POST",
@@ -431,6 +458,9 @@
                         $("#TextOne").val(item.TextOne);
                         $("#TextTwo").val(item.TextTwo);
                         $("#TextThree").val(item.TextThree);
+                        $("#Color1").val(item.Color1);
+                        $("#Color2").val(item.Color2);
+                        $("#Color3").val(item.Color3);
                         $("#imgSrc").attr("src", item.ImagePath);
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
@@ -476,6 +506,9 @@
         $('#ImagePath').val("");
         $("#imgSrc").attr("src", null);
         $('#Title').val(null);
+        $('#Color1').val(null);
+        $('#Color2').val(null);
+        $('#Color3').val(null);
     }
 
 </script>

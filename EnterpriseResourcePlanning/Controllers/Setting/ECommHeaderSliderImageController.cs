@@ -73,6 +73,9 @@ namespace EnterpriseResourcePlanning.Controllers.Setting
             HeaderSliderImageBO.TextOne = collection["TextOne"];
             HeaderSliderImageBO.TextTwo = collection["TextTwo"];
             HeaderSliderImageBO.TextThree = collection["TextThree"];
+            HeaderSliderImageBO.Color1 = collection["Color1"];
+            HeaderSliderImageBO.Color2 = collection["Color2"];
+            HeaderSliderImageBO.Color3 = collection["Color3"];
             HttpFileCollectionBase files = Request.Files;
             if (files.Count > 0)
             {
@@ -119,6 +122,9 @@ namespace EnterpriseResourcePlanning.Controllers.Setting
             HeaderSliderImageBO.TextOne = collection["TextOne"];
             HeaderSliderImageBO.TextTwo = collection["TextTwo"];
             HeaderSliderImageBO.TextThree = collection["TextThree"];
+            HeaderSliderImageBO.Color1 = collection["Color1"];
+            HeaderSliderImageBO.Color2 = collection["Color2"];
+            HeaderSliderImageBO.Color3 = collection["Color3"];
             HttpFileCollectionBase files = Request.Files;
             if (files.Count > 0)
             {

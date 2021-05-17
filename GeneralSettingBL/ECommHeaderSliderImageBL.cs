@@ -59,6 +59,9 @@ namespace GeneralSettingBL
             sqlCmd.Parameters.AddWithValue("@TextOne", objHeaderSliderImageBO.TextOne);
             sqlCmd.Parameters.AddWithValue("@TextTwo", objHeaderSliderImageBO.TextTwo);
             sqlCmd.Parameters.AddWithValue("@TextThree", objHeaderSliderImageBO.TextThree);
+            sqlCmd.Parameters.AddWithValue("@Color1", objHeaderSliderImageBO.Color1);
+            sqlCmd.Parameters.AddWithValue("@Color2", objHeaderSliderImageBO.Color2);
+            sqlCmd.Parameters.AddWithValue("@Color3", objHeaderSliderImageBO.Color3);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<HeaderSliderImageBO> lst = new List<HeaderSliderImageBO>();
@@ -98,6 +101,9 @@ namespace GeneralSettingBL
             sqlCmd.Parameters.AddWithValue("@TextOne", objHeaderSliderImageBO.TextOne);
             sqlCmd.Parameters.AddWithValue("@TextTwo", objHeaderSliderImageBO.TextTwo);
             sqlCmd.Parameters.AddWithValue("@TextThree", objHeaderSliderImageBO.TextThree);
+            sqlCmd.Parameters.AddWithValue("@Color1", objHeaderSliderImageBO.Color1);
+            sqlCmd.Parameters.AddWithValue("@Color2", objHeaderSliderImageBO.Color2);
+            sqlCmd.Parameters.AddWithValue("@Color3", objHeaderSliderImageBO.Color3);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<HeaderSliderImageBO> lst = new List<HeaderSliderImageBO>();
@@ -176,7 +182,10 @@ namespace GeneralSettingBL
                         Status = Convert.ToInt32(dr["Status"].ToString()),
                         TextOne = dr["TextOne"].ToString(),
                         TextTwo = dr["TextTwo"].ToString(),
-                        TextThree = dr["TextThree"].ToString()
+                        TextThree = dr["TextThree"].ToString(),
+                        Color1 = dr["Color1"].ToString(),
+                        Color2 = dr["Color2"].ToString(),
+                        Color3 = dr["Color3"].ToString()
                     });
                 }
 
