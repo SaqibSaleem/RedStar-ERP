@@ -8,7 +8,7 @@ namespace DBConnect.Models.DL.DataAccess
 {
     public static class Common
     {
-        //     public static XMLParser objXMLParser = new XMLParser();
+        //     public static XMLParser objXMLParser = new XMLParser(); 
         public static string strTemplateDirectory = "ftempl\\";
         public static string strTemplateExtension = ".fpt";
         public static char cSplitCharacter = '_';
@@ -33,14 +33,14 @@ namespace DBConnect.Models.DL.DataAccess
         // public static string strLocalDBHost = "WIN-P4RIPTJ9PS5\\MSSQLSERVER17";//"51.254.70.229";// "localhost";
         public static string strLocalDBHost = "95.216.241.20";//"51.254.70.229";// "localhost"; Local : DESKTOP-6ULA524 / 95.216.241.20
 
-        public static string strLocalDBName = "erp";//"askari";
+        public static string strLocalDBName = "redstar";//"askari";
         public static string strLocalDBUser = "sa";//"sa";a
         public static string strLocalDBPassword = "Sql_Passw0rd";//"admin";
 
         //        public static string strMrLocalDBHost = "WIN-P4RIPTJ9PS5\\MSSQLSERVER17";// "localhost";
         public static string strMrLocalDBHost = "95.216.241.20";// "localhost"; Server Ip 95.216.241.20
 
-        public static string strMrLocalDBName = "erp";//"askari";
+        public static string strMrLocalDBName = "redstar";//"askari";
         public static string strMrLocalDBUser = "sa";//"sa";
         public static string strMrLocalDBPassword = "Sql_Passw0rd";//"admin";
 

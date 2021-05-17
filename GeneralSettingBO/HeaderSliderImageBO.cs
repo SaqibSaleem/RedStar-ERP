@@ -17,5 +17,8 @@ namespace GeneralSettingBO
         public DateTime ModifiedDate { get; set; }
         public int ModifiedBy { get; set; }
         public string sStatus { get; set; }
+        public string TextOne { get; set; }
+        public string TextTwo { get; set; }
+        public string TextThree { get; set; }
     }
 }
