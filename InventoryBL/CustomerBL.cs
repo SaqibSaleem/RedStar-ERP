@@ -301,6 +301,35 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public List<CustomerBO> DeleteCustomerDiscountCategory(CustomerBO objCustomerBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_customer_category_discount";
+            sqlCmd.Parameters.AddWithValue("@Id", objCustomerBO.Id);
+  
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<CustomerBO> lst = new List<CustomerBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new CustomerBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                        // Status = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
 
     }
 }

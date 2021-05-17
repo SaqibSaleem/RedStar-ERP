@@ -285,7 +285,8 @@
                                             {
                                                 foreach (System.Data.DataRow dr in dtCustomerDiscount.Rows)
                                                 {
-                                                    <tr>
+                                                    var TrRowId = "tr" + @dr["Id"].ToString();
+                                                    <tr id="@TrRowId"> 
 
                                                         <td>
                                                             <input type="hidden" name="txtCategoryId[]" value="@dr["CategoryId"].ToString()">
@@ -296,13 +297,11 @@
                                                            
                                                             <input type="number" name="txtDiscount[]" id="Discount" value="@dr["DiscountValue"].ToString()">
                                                         </td>
-                                                        <td>
+                                                        
 
+                                                        <td>
                                                             <input type="hidden" class="form-control" id="hdDetailId" name="hdDetailId[]" value="@dr["Id"].ToString()">
-                                                        </td>
-
-                                                        <td>
-                                                            <button type="button" onclick="RemoveItem(@dr["CategoryId"].ToString())" name="btnRemove" id="btnRemove" class="btn btn-danger">Remove</button>
+                                                            <button type="button" onclick="RemoveItem(@dr["Id"].ToString())" name="btnRemove" id="btnRemove" class="btn btn-danger">Remove</button>
                                                         </td>
                                                     </tr>
                                                 }
@@ -444,7 +443,24 @@
        
     });
     function RemoveItem(ItemDetailId) {
-        alert(ItemDetailId);
+      //  alert(ItemDetailId);
+        var sRowId = "#tr" + ItemDetailId;
+      //  alert(sRowId);
+        $(sRowId).remove();
+        $.ajax({
+            type: "GET",
+            url: '/Customer/DeleteCustomerDiscountCategory/' + ItemDetailId,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+
+                  
+
+                });
+                ;
+            }
+        });
 
     }
 

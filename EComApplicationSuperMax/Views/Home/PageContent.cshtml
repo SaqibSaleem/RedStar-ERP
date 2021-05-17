@@ -1,27 +1,36 @@
 ﻿@if (ViewData["AboutUsContent"] != null)
 {
-    System.Data.DataSet dsAboutUsContent = ViewData["AboutUsContent"] as System.Data.DataSet;
-    System.Data.DataTable dtAbout = dsAboutUsContent.Tables[0];
-    <div role="main" class="main">
-        <section class="page-header mb-0">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <ul class="breadcrumb">
-                            <li><a href="index.html">Home</a></li>
-                            <li class="active">@Session["ECommWebTitle"]</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-12">
-                        <h1 class="font-weight-bold">About Us</h1>
-                    </div>
+    System.Data.DataTable dtAbout = ViewData["AboutUsContent"] as System.Data.DataTable;
+
+<div role="main" class="main">
+
+    <section class="page-header mb-0">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="breadcrumb">
+                        <li><a href="~/">Home</a></li>
+                        <li class="active">@dtAbout.Rows[0]["Name"].ToString()</li>
+                    </ul>
                 </div>
             </div>
-        </section>
-
-        @*<section class="section bg-primary py-0">
+            <div class="row">
+                <div class="col-md-12">
+                    <h1 class="font-weight-bold">@dtAbout.Rows[0]["Name"].ToString()</h1>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                  @Html.Raw(dtAbout.Rows[0]["Description"].ToString());
+                </div>
+                </div>
+            </div>
+    </section>
+                @*<section class="section bg-primary py-0">
                 <div class="container">
                     <div class="row">
                         <div class="col-md-6 p-0 appear-animation" data-appear-animation="fadeInLeftShorter">
@@ -218,6 +227,6 @@
                     </div>
                 </div>
             </div>*@
-    </div>
-}
-@{ Html.RenderPartial("Footer"); }
+            </div>
+            }
+            @{ Html.RenderPartial("Footer"); }

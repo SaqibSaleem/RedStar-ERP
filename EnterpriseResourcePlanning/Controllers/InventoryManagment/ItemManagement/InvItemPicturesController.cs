@@ -121,12 +121,12 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                     ItemPictureBO.PictureSmallPath = baseUrl + "InvItemPicture/SML" + file.FileName;
                     
                     WebImage img = new WebImage(file.InputStream);
-                    if (img.Width > 1170)
-                    {
-                        img.Resize(1170, 1170);
-                    }
+                    //if (img.Width > 1280)
+                    //{
+                    //    img.Resize(1280, 720);
+                    //}
                     img.Save("~/InvItemPicture/LRG" + file.FileName);
-                    img.Resize(278, 278);
+                  //  img.Resize(278, 278);
                     img.Save("~/InvItemPicture/SML" + file.FileName);
                 }
                 else
@@ -148,12 +148,12 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                     ItemPictureBO.PictureSmallPathTwo = baseUrl + "InvItemPicture/SML" + fileTwo.FileName;
 
                     WebImage img = new WebImage(fileTwo.InputStream);
-                    if (img.Width > 750)
-                    {
-                        img.Resize(750, 750);
-                    }
+                    //if (img.Width > 1280)
+                    //{
+                    //    img.Resize(1280, 720);
+                    //}
                     img.Save("~/InvItemPicture/LRG" + fileTwo.FileName);
-                    img.Resize(150, 150);
+                   // img.Resize(150, 150);
                     img.Save("~/InvItemPicture/SML" + fileTwo.FileName);
                 }
                 else
@@ -176,12 +176,12 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                     ItemPictureBO.PictureSmallPathThree = baseUrl + "InvItemPicture/SML" + fileThree.FileName;
 
                     WebImage img = new WebImage(fileThree.InputStream);
-                    if (img.Width > 750)
-                    {
-                        img.Resize(750, 750);
-                    }
+                    //if (img.Width > 1280)
+                    //{
+                    //    img.Resize(1280, 720);
+                    //}
                     img.Save("~/InvItemPicture/LRG" + fileThree.FileName);
-                    img.Resize(150, 150);
+                   // img.Resize(150, 150);
                     img.Save("~/InvItemPicture/SML" + fileThree.FileName);
                 }
                 else
@@ -203,12 +203,12 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                     ItemPictureBO.PictureSmallPathFour = baseUrl + "InvItemPicture/SML" + fileFour.FileName;
 
                     WebImage img = new WebImage(fileFour.InputStream);
-                    if (img.Width > 750)
-                    {
-                        img.Resize(750, 750);
-                    }
+                    //if (img.Width > 1280)
+                    //{
+                    //    img.Resize(1280, 720);
+                    //}
                     img.Save("~/InvItemPicture/LRG" + fileFour.FileName);
-                    img.Resize(150, 150);
+                 //   img.Resize(150, 150);
                     img.Save("~/InvItemPicture/SML" + fileFour.FileName);
                 }
                 else
@@ -230,12 +230,12 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                     ItemPictureBO.PictureSmallPathFive = baseUrl + "InvItemPicture/SML" + fileFive.FileName;
 
                     WebImage img = new WebImage(fileFour.InputStream);
-                    if (img.Width > 750)
+                    if (img.Width > 1280)
                     {
-                        img.Resize(750, 750);
+                        img.Resize(1280, 720);
                     }
                     img.Save("~/InvItemPicture/LRG" + fileFive.FileName);
-                    img.Resize(150, 150);
+                  //  img.Resize(150, 150);
                     img.Save("~/InvItemPicture/SML" + fileFive.FileName);
                 }
                 else

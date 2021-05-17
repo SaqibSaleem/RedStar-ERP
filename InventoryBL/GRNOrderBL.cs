@@ -63,7 +63,7 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
-        public List<GRNOrderBO> SaveGRNOrderDetail(GRNOrderBO objGRNOrderBO, DataTable dtGRNOrderDetail)
+        public List<GRNOrderBO> SaveGRNOrderDetail(GRNOrderBO objGRNOrderBO, DataTable dtGRNOrderDetail, DataTable dtGRNOtherExpense)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -94,6 +94,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@WareHouseId", objGRNOrderBO.WareHoueId);
             sqlCmd.Parameters.AddWithValue("@WareHouseName", objGRNOrderBO.WareHouseName);
             sqlCmd.Parameters.AddWithValue("@IsReturn", objGRNOrderBO.IsReturn);
+            sqlCmd.Parameters.AddWithValue("@typeGRNOtherExpense", dtGRNOtherExpense);
+            
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<GRNOrderBO> lst = new List<GRNOrderBO>();
             objMSSQLDBHandler.Close();

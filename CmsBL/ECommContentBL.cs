@@ -210,5 +210,18 @@ namespace CmsBL
             objMSSQLDBHandler.Close();
             return ds;
         }
-    }
+        public DataTable LoadWebECommContentById(ECommContentBO objECommContentBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_ecomm_content_load_By_Id";
+            sqlCmd.Parameters.AddWithValue("@Id", objECommContentBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return dt;
+        }
+        }
 }

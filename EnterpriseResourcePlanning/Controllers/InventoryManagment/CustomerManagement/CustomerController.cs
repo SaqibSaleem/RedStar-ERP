@@ -383,5 +383,13 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
 
             return View(objCustomerPaymentBL.LoadCustomerPaymentLookup().ToList());
         }
+        public ActionResult DeleteCustomerDiscountCategory(string id)
+        {
+            CustomerBO CustomerBO = new CustomerBO();
+            CustomerBO.Id = Convert.ToInt32(id);
+
+            CustomerBL CustomerBL = new CustomerBL();
+            return Json(CustomerBL.DeleteCustomerDiscountCategory(CustomerBO), JsonRequestBehavior.AllowGet);
+        }
     }
 }

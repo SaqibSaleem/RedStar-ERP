@@ -119,7 +119,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             saleOrderBO.YearNo = Convert.ToDateTime(collection["OrderDate"]).Year;
             saleOrderBO.MonthNo = Convert.ToDateTime(collection["OrderDate"]).Month;
             saleOrderBO.Note = collection["Note"];
-            saleOrderBO.WarehouseId =Convert.ToInt32(collection["WarehouseId"]);
+            if (collection["WarehouseId"] == "")
+            {
+                saleOrderBO.WarehouseId = 0;
+            }
+            else
+            {
+                saleOrderBO.WarehouseId = Convert.ToInt32(collection["WarehouseId"]);
+            }
             saleOrderBO.WarehouseName = collection["WarehouseName"];
             saleOrderBO.LocalExport = collection["LocalExport"];
             saleOrderBO.FinancialYearId = 1;

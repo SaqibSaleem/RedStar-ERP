@@ -236,8 +236,25 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
                         );
                 }
             }
+
+            DataTable dtGrnExpenseDetail = new DataTable();
+            dtGrnExpenseDetail.Columns.Add("ExpenseId", typeof(int));
+            dtGrnExpenseDetail.Columns.Add("ExpenseName", typeof(string));
+            dtGrnExpenseDetail.Columns.Add("Amount", typeof(double));
+            if (collection["trtxtdExpenseId[]"] != null)
+            {
+                string[] arrExpenseId = collection["trtxtdExpenseId[]"].Split(',');
+                string[] arrExpenseName = collection["trtxtExpenseName[]"].Split(',');
+                string[] arrExpenseAmount = collection["trtxtExpenseAmount[]"].Split(',');
+                for (int i = 0; i < arrExpenseId.Length; i++)
+                {
+                    dtGrnExpenseDetail.Rows.Add(Convert.ToInt32(arrExpenseId[i].ToString()),
+                        arrExpenseName[i].ToString(),
+                        Convert.ToDouble(arrExpenseAmount[i].ToString()));
+                }
+            }
             GRNOrderBL objGRNOrderBL = new GRNOrderBL();
-            objGRNOrderBL.SaveGRNOrderDetail(GRNOrderBO, dtGRNOrderDetail);
+            objGRNOrderBL.SaveGRNOrderDetail(GRNOrderBO, dtGRNOrderDetail, dtGrnExpenseDetail);
             return RedirectToAction("Index", "GRNOrder");
         }
         public ActionResult UpdateGRNOrderDetail(FormCollection collection)

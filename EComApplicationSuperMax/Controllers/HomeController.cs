@@ -154,8 +154,10 @@ namespace EComApplicationSuperMax.Controllers
         public ActionResult PageContent(string id = null)
         {
             ECommContentBL objECommContentBL = new ECommContentBL();
-            DataSet ds = objECommContentBL.LoadECommContentLookupAboutUs();
-            ViewData["AboutUsContent"] = ds;
+            ECommContentBO objECommContentBO = new ECommContentBO();
+            objECommContentBO.Id = Convert.ToInt32(id);
+            DataTable dt = objECommContentBL.LoadWebECommContentById(objECommContentBO);
+            ViewData["AboutUsContent"] = dt;
             return View();
         }
         public ActionResult Contact()

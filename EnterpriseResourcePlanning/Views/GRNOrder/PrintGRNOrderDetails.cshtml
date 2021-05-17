@@ -6,12 +6,16 @@
     System.Data.DataSet dsGRNOrder = ViewData["dsGRNOrder"] as System.Data.DataSet;
     System.Data.DataTable dtOrder = dsGRNOrder.Tables[0];
     System.Data.DataTable dtOrderDetails = dsGRNOrder.Tables[1];
+    System.Data.DataTable dtOtheExpense = dsGRNOrder.Tables[2];
+
     int Counter = 1;
+    int CounterExpense = 1;
     double dGroudTotal = 0;
     double dDiscount = 0;
     double dDiscountpercent = 0;
     double dNetTotal = 0;
     double dQty = 0;
+    double dEpenseTotal = 0;
     <div class="wrapper">
         <!-- Content Header (Page header) -->
         <sction class="invoice">
@@ -150,7 +154,26 @@
 
                                             }
 
-
+                                            <tr>
+                                                <td colspan="9" class="text-left">
+                                                    <strong>Other Expense</strong>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td></td>
+                                                <td colspan="7" class="text-left"><strong>Expense Name</strong></td>
+                                                <td class="text-right"><strong>Expense Amount</strong></td>
+                                            </tr>
+                                            @foreach (System.Data.DataRow drExpense in dtOtheExpense.Rows)
+                                            {
+                                                <tr>
+                                                    <td>@CounterExpense</td>
+                                                    <td colspan="7" class="text-left">@drExpense["ExpenseName"].ToString()</td>
+                                                    <td class="text-right">@string.Format("{0:N2}", drExpense["Amount"].ToString())</td>
+                                                </tr>
+                                                dEpenseTotal = dEpenseTotal + Convert.ToDouble(drExpense["Amount"].ToString());
+                                                CounterExpense++;
+                                            }
                                             <tr>
                                                 <td class="text-left" colspan="4">
 
@@ -158,22 +181,32 @@
                                                 </td>
 
                                                 <td class="text-right">
-                                                    <strong>@string.Format("{0:N2}", dGroudTotal)</strong>
+                                                    <strong>
+                                                    @string.Format("{0:N2}", dGroudTotal);
+                                                    </strong>
 
 
                                                 </td>
                                                 <td class="text-right">
                                                     <strong>@string.Format("{0:N2}", dQty)</strong>
                                                 </td>
-                                                <td class="text-right"><strong>
-    @string.Format("{0:N2}", dDiscountpercent)
-</strong></td>
+                                                <td class="text-right">
+                                                    <strong>
+                                                        @string.Format("{0:N2}", dDiscountpercent)
+                                                    </strong>
+                                                </td>
                                                 <td class="text-right">
                                                     <strong>@string.Format("{0:N2}", dDiscount)</strong>
 
                                                 </td>
                                                 <td class="text-right">
-                                                    <strong>@string.Format("{0:N2}", dNetTotal)</strong>
+                                                    <strong>
+                                                        @{
+                                                            dNetTotal = dNetTotal + dEpenseTotal;
+
+                                                        }
+                                                        @string.Format("{0:N2}", dNetTotal)
+                                                    </strong>
 
                                                 </td>
 

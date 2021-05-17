@@ -125,7 +125,7 @@
                                        
 
                                         <div class="image-frame-info image-frame-info-show flex-column align-items-center mt-5">
-                                            <span class="text-color-dark font-primary font-weight-semibold text-2 line-height-1">Amazing</span>
+                                            <span class="text-color-dark font-primary font-weight-semibold text-2 line-height-1"></span>
                                             <h2 class="text-color-dark font-weight-bold text-3 mb-2"></h2>
                                         </div>
                                         <a href="#" class="btn btn-primary btn-outline btn-rounded font-weight-bold btn-h-2 btn-v-3 d-block absolute-x-center align-self-end shop-now-bottom">SHOP NOW!</a>
@@ -197,11 +197,15 @@
                         </div>
                         <span class="price font-primary text-4"><strong class="text-color-dark">RS @dtProductDetail.Rows[0]["SalePrice"].ToString()</strong></span>
                         <span class="old-price font-primary text-line-trough text-2"><strong class="text-color-default"></strong></span>
-                        <p class="mt-4">@dtItemDes.Rows[0]["Description"].ToString()</p>
+                        <p class="mt-4">
+                        @Html.Raw(dtItemDes.Rows[0]["Description"].ToString())
+                        </p>
                         <hr class="my-4">
                         <ul class="list list-unstyled">
                             <li>AVAILABILITY: <strong>AVAILABLE</strong></li>
                             <li>Product Code: <strong>@dtProductDetail.Rows[0]["Code"].ToString()</strong></li>
+                            @if (dtAttributes.Rows.Count > 0)
+                            {
                             <li>
                                 <div class="row">
                                     <div class="col-2">
@@ -216,8 +220,8 @@
                                                     <option>
                                                      @dr["AttributeValue"].ToString()
                                                                             </option>
-                                            
-                                                                                            }
+
+                                                }
                                                                                         
                                         </select>
                                     </div>
@@ -225,11 +229,9 @@
                                 
                                
 
-                                @if (dtAttributes.Rows.Count > 0)
-                                {
-
-                                }
+                             
                             </li>
+                            }
                         </ul>
                         <hr class="my-4">
                         <form class="shop-cart d-flex align-items-center" id="typeform" method="post" action="~/Product/AddCart">
@@ -261,20 +263,23 @@
                     <div class="col">
                         <ul class="nav nav-tabs nav-tabs-default" id="productDetailTab" role="tablist">
                             <li class="nav-item">
-                                <a class="nav-link font-weight-bold active" id="productDetailDescTab" data-toggle="tab" href="#productDetailDesc" role="tab" aria-controls="productDetailDesc" aria-expanded="true">DESCRIPTION</a>
+                                <a class="nav-link font-weight-bold" id="productDetailDescTab" data-toggle="tab" href="#productDetailDesc" role="tab" aria-controls="productDetailDesc">DESCRIPTION</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link font-weight-bold" id="productDetailMoreInfoTab" data-toggle="tab" href="#productDetailMoreInfo" role="tab" aria-controls="productDetailMoreInfo">SPECIFICATIONS</a>
+                                <a class="nav-link font-weight-bold active" id="productDetailMoreInfoTab" data-toggle="tab" href="#productDetailMoreInfo" role="tab" aria-controls="productDetailMoreInfo"  aria-expanded="true">SPECIFICATIONS</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link font-weight-bold" id="productDetailReviewsTab" data-toggle="tab" href="#productDetailReviews" role="tab" aria-controls="productDetailReviews">REVIEWS</a>
                             </li>
                         </ul>
                         <div class="tab-content" id="contentTabProductDetail">
-                            <div class="tab-pane fade pt-4 pb-4 show active" id="productDetailDesc" role="tabpanel" aria-labelledby="productDetailDescTab">
-                                <p class="text-color-light-3">@dtProductDetail.Rows[0]["Description"].ToString().</p>
+                            <div class="tab-pane fade pt-4 pb-4" id="productDetailDesc" role="tabpanel" aria-labelledby="productDetailDescTab">
+                                <p class="text-color-light-3">
+                                    @Html.Raw(dtProductDetail.Rows[0]["Description"].ToString())
+                                   
+                                </p>
                             </div>
-                            <div class="tab-pane fade pt-4 pb-4" id="productDetailMoreInfo" role="tabpanel" aria-labelledby="productDetailMoreInfoTab">
+                            <div class="tab-pane fade pt-4 pb-4 show active" id="productDetailMoreInfo" role="tabpanel" aria-labelledby="productDetailMoreInfoTab">
                                 <table class="table">
                                     <tbody>
                                         @if (dtSpecification.Rows.Count > 0)

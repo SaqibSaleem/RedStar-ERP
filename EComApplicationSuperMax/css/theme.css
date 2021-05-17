@@ -154,7 +154,7 @@ li {
     flex-grow: 1;
     font-size: 10.56px;
     font-size: .66rem;
-    min-height: 50px;
+   
     z-index: 4;
     transition: ease height 300ms, ease max-height 300ms, ease min-height 300ms
 }
