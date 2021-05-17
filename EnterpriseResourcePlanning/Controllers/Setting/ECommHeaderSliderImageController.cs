@@ -70,6 +70,9 @@ namespace EnterpriseResourcePlanning.Controllers.Setting
         {
             HeaderSliderImageBO HeaderSliderImageBO = new HeaderSliderImageBO();
             HeaderSliderImageBO.Name = collection["Name"];
+            HeaderSliderImageBO.TextOne = collection["TextOne"];
+            HeaderSliderImageBO.TextTwo = collection["TextTwo"];
+            HeaderSliderImageBO.TextThree = collection["TextThree"];
             HttpFileCollectionBase files = Request.Files;
             if (files.Count > 0)
             {
@@ -108,11 +111,14 @@ namespace EnterpriseResourcePlanning.Controllers.Setting
             return Json(ECommHeaderSliderImageBL.SaveECommHeaderSliderImage(HeaderSliderImageBO), JsonRequestBehavior.AllowGet);
         }
         [HttpPost]
-        public ActionResult UpdateECommrSliderImage(FormCollection collection)
+        public ActionResult UpdateECommSliderImage(FormCollection collection)
         {
             HeaderSliderImageBO HeaderSliderImageBO = new HeaderSliderImageBO();
             HeaderSliderImageBO.Id = Convert.ToInt32(collection["hdId"]);
             HeaderSliderImageBO.Name = collection["Name"];
+            HeaderSliderImageBO.TextOne = collection["TextOne"];
+            HeaderSliderImageBO.TextTwo = collection["TextTwo"];
+            HeaderSliderImageBO.TextThree = collection["TextThree"];
             HttpFileCollectionBase files = Request.Files;
             if (files.Count > 0)
             {

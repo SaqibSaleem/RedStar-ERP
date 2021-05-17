@@ -8,7 +8,7 @@ namespace DBConnect.Models.DL.DataAccess
 {
     public static class Common
     {
-        //     public static XMLParser objXMLParser = new XMLParser();
+        //     public static XMLParser objXMLParser = new XMLParser(); 
         public static string strTemplateDirectory = "ftempl\\";
         public static string strTemplateExtension = ".fpt";
         public static char cSplitCharacter = '_';

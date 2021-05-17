@@ -56,6 +56,9 @@ namespace GeneralSettingBL
             sqlCmd.Parameters.AddWithValue("@Status", objHeaderSliderImageBO.Status);
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objHeaderSliderImageBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@CreatedBy", objHeaderSliderImageBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@TextOne", objHeaderSliderImageBO.TextOne);
+            sqlCmd.Parameters.AddWithValue("@TextTwo", objHeaderSliderImageBO.TextTwo);
+            sqlCmd.Parameters.AddWithValue("@TextThree", objHeaderSliderImageBO.TextThree);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<HeaderSliderImageBO> lst = new List<HeaderSliderImageBO>();
@@ -92,6 +95,9 @@ namespace GeneralSettingBL
             sqlCmd.Parameters.AddWithValue("@Status", objHeaderSliderImageBO.Status);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objHeaderSliderImageBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objHeaderSliderImageBO.ModifiedBy);
+            sqlCmd.Parameters.AddWithValue("@TextOne", objHeaderSliderImageBO.TextOne);
+            sqlCmd.Parameters.AddWithValue("@TextTwo", objHeaderSliderImageBO.TextTwo);
+            sqlCmd.Parameters.AddWithValue("@TextThree", objHeaderSliderImageBO.TextThree);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<HeaderSliderImageBO> lst = new List<HeaderSliderImageBO>();
@@ -167,7 +173,10 @@ namespace GeneralSettingBL
                         Name = dr["Name"].ToString(),
                         Title = dr["Title"].ToString(),
                         ImagePath = dr["ImagePath"].ToString(),
-                        Status = Convert.ToInt32(dr["Status"].ToString())
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                        TextOne = dr["TextOne"].ToString(),
+                        TextTwo = dr["TextTwo"].ToString(),
+                        TextThree = dr["TextThree"].ToString()
                     });
                 }
 
