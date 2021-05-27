@@ -76,6 +76,7 @@
     <Compile Include="DailyExpenseBO.cs" />
     <Compile Include="ExpenseBO.cs" />
     <Compile Include="JournalVoucherBO.cs" />
+    <Compile Include="LedgerEntriesBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

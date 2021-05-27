@@ -84,6 +84,7 @@
     <Compile Include="DailyExpenseBL.cs" />
     <Compile Include="ExpenseBL.cs" />
     <Compile Include="JournalVoucherBL.cs" />
+    <Compile Include="LedgerEntriesBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
