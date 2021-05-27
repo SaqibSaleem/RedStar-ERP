@@ -404,9 +404,8 @@
 @{ Html.RenderPartial("Footer"); }
 <script>
 
-        function LoadQuickView(ProductId) {
+    function LoadQuickView(ProductId) {
             var Id = ProductId;// $("#quickid").val();
-            console.log(Id);
             $.ajax({
                 type: "GET",
                 url: '/Product/LoadItemQuickView/' + Id,
@@ -421,8 +420,9 @@
                         $("#qprice").html(item.SalePrice);
                         $("#PCode").html(item.Code);
                         $("#Description").html(item.Description);
+                        
                     });
-                    ;
+                    return false;
                 }
             });
             $("#qcart").click(function () {

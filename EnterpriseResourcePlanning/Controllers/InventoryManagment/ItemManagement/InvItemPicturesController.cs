@@ -229,7 +229,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
                     ItemPictureBO.PictureLargePathFive = baseUrl + "InvItemPicture/LRG" + fileFive.FileName;
                     ItemPictureBO.PictureSmallPathFive = baseUrl + "InvItemPicture/SML" + fileFive.FileName;
 
-                    WebImage img = new WebImage(fileFour.InputStream);
+                    WebImage img = new WebImage(fileFive.InputStream);
                     if (img.Width > 1280)
                     {
                         img.Resize(1280, 720);
