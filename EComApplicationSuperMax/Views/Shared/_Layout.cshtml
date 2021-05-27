@@ -37,8 +37,9 @@
           integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
     <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA-OtyUh67kej2Z5Fhp7PJWEB3gJgBjcFc&callback=initMap">
     </script>
+
 </head>
-<body   onload="initMap();">
+<body onload="initMap();">
     <div class="body" >
         <header id="header" class="header-shop-1" data-plugin-options="{'stickyEnabled': true, 'stickyEnableOnBoxed': true, 'stickyEnableOnMobile': true, 'stickyStartAt': 168, 'stickySetTop': '-168px', 'stickyChangeLogo': false}">
             <div class="header-body">
@@ -61,11 +62,11 @@
                         <ul class="header-top-social-icons social-icons social-icons-transparent social-icons-icon-light social-icons-2 d-none d-lg-block ml-2"> <li class="social-icons-instagram"> <a href="@Session["Instagram"]" class="text-color-light" target="_blank" title="Instragram"><i class="fab fa-instagram"></i></a> </li> <li class="social-icons-twitter"> <a href="@Session["Twitter"]" class="text-color-light" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a> </li> <li class="social-icons-facebook"> <a href="@Session["FaceBook"]" class="text-color-light" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a> </li> </ul> <ul class="list-infos ml-3"> <li class="list-info-item-increase-size"> <i class="lnr lnr-phone-handset font-weight-semibold mr-1"></i> <a href="#"><strong>@Session["Phone"]</strong></a> </li> </ul> </div> </div> </div> </div>
                 <div >
 
-                    <div class="header-row justify-content-between" style="height:150px;">
+                    <div class="header-row justify-content-between" style="height:100px;">
                         <div class="header-column">
                             <div class="header-logo pl-3">
                                 <a href="~/">
-                                    <img height="150" width="250" alt="@Session["ECommWebTitle"]" src="https://farazmart.com/img/logo.jpeg">
+                                    <img height="100" width="250" alt="@Session["ECommWebTitle"]" src="https://redstar.pk/img/Redstarlogo.png">
                                 </a>
                             </div>
                         </div>
@@ -159,7 +160,7 @@
 
                         </div>
                     </div>
-                    @{ Html.RenderPartial("headerbarsupermax"); }
+                    @{ Html.RenderPartial("headerbar"); }
 
                 </div>
             </div>

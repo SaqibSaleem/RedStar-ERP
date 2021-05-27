@@ -8,8 +8,39 @@
     System.Data.DataTable dtECommFeature0 = dsIndexLookup.Tables[4];
     System.Data.DataTable dtECommbestSelling = dsIndexLookup.Tables[5];
     System.Data.DataTable dtSlider = dsIndexLookup.Tables[6];
-
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <div role="main" class="main">
+        <div id="myCarousel" class="carousel slide" data-ride="carousel">
+            <!-- Indicators -->
+            <ol class="carousel-indicators">
+                <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                <li data-target="#myCarousel" data-slide-to="1"></li>
+                <li data-target="#myCarousel" data-slide-to="2"></li>
+            </ol>
+
+            <!-- Wrapper for slides -->
+            <div class="carousel-inner">
+                @foreach (System.Data.DataRow dr in dtSlider.Rows)
+                {
+                    <div class="item active">
+                        <img src="@dr["ImagePath"]" alt="Los Angeles" style="width:100%;">
+                    </div>
+                }
+
+            </div>
+
+            <!-- Left and right controls -->
+            <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+                <span class="glyphicon glyphicon-chevron-left"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="right carousel-control" href="#myCarousel" data-slide="next">
+                <span class="glyphicon glyphicon-chevron-right"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
         <div class="slider-container slider-container-height-600 rev_slider_wrapper">
             <div id="revolutionSlider" class="slider rev_slider" data-version="5.4.8" data-plugin-revolution-slider data-plugin-options="{'delay': 9000, 'sliderLayout': 'standard', 'gridwidth': [1200,960,720,540], 'gridheight': [600,600,600,600], 'disableProgressBar': 'on', 'responsiveLevels': [4096,1200,992,576], 'navigation' : {'arrows': { 'enable': true, 'hide_under': 767, 'style': 'slider-arrows-style-1 slider-arrows-light' }, 'bullets': {'enable': true, 'style': 'bullets-style-1', 'h_align': 'center', 'v_align': 'bottom', 'space': 7, 'v_offset': 35, 'h_offset': 0}}}">
                 <ul>
@@ -22,7 +53,7 @@
                                 <div class="tp-caption text-color-light font-alternative font-weight-light" data-x="left" data-hoffset="['52','52','15','15']" data-y="center" data-voffset="['-83','-83','-83','-83']" data-start="1000" data-fontsize="['28','28','28','28']" data-lineheight="['32','32','32','32']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;"></div>
                                 <div class="tp-caption text-color-light font-alternative font-weight-extra-bold" data-x="left" data-hoffset="['50','50','17','17']" data-y="center" data-voffset="['-30','-30','-30','-30']" data-start="1300" data-fontsize="['72','72','72','72']" data-lineheight="['78','78','78','78']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;"></div>
                                 <div class="tp-caption text-color-light font-primary font-weight-light" data-x="left" data-hoffset="['52','52','15','15']" data-y="center" data-voffset="['20','20','20','15']" data-start="1600" data-fontsize="['18','18','18','18']" data-lineheight="['25','25','25','25']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;"></div>
-                              
+
                             </li>
                         }
                     }
@@ -62,121 +93,121 @@
                 </div>
             </div>
             @*<div class="container container-lg-custom filters">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h2 class="filters">Find <span>Your Filter</span></h2>
-                        <div>
-                            <form id="findafilter" name="findafilter">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h2 class="filters">Find <span>Your Filter</span></h2>
+                            <div>
+                                <form id="findafilter" name="findafilter">
 
-                                <select id="vehicles" name="vehicles" onchange="showModels('vehicles')">
-                                    <option value="">Make</option>
-                                </select>
-                                <input type="hidden" id="selected_make" name="selected_make" value="" />
+                                    <select id="vehicles" name="vehicles" onchange="showModels('vehicles')">
+                                        <option value="">Make</option>
+                                    </select>
+                                    <input type="hidden" id="selected_make" name="selected_make" value="" />
 
-                                <select id="model" name="model" onchange="showFilterType('model')">
-                                    <option value="">Model</option>
-                                </select>
-                                <input type="hidden" id="selected_model" name="selected_model" value="" />
+                                    <select id="model" name="model" onchange="showFilterType('model')">
+                                        <option value="">Model</option>
+                                    </select>
+                                    <input type="hidden" id="selected_model" name="selected_model" value="" />
 
-                                <select id="filtertype" name="filtertype" onchange="putFilterType(this.value)">
-                                    <option value="">Filter Type</option>
-                                </select>
-                                <input type="hidden" id="selected_filtertype" name="selected_filtertype" value="" />
+                                    <select id="filtertype" name="filtertype" onchange="putFilterType(this.value)">
+                                        <option value="">Filter Type</option>
+                                    </select>
+                                    <input type="hidden" id="selected_filtertype" name="selected_filtertype" value="" />
 
-                                <div class="row">
-                                    <div class="col-xs-3">
-                                    </div>
-                                </div>
-
-                            </form>
-
-                            <div id="product_detail">
-                                <div id="prod_image">
-                                    <img class="img-responsive" src="~/img/category.png" height="300px" alt="GuardFilter">
-                                </div>
-                                <div>
-                                    <div id="prod_make">
-                                        HONDA
-                                    </div>
-
-                                    <div id="prod_code">
-                                        <h4>Product Code</h4>
-                                        GDO-156
-                                    </div>
-
-                                    <div id="prod_description">
-                                        <h4>Other Applications</h4>
-                                        GDO-156
-                                    </div>
-                                </div>
-                            </div>
-
-
-
-                        </div>
-                        <div class="content">
-
-                        </div>
-                        <div id="filter_image" class="filter-imggggg">
-
-                        </div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="events-home">
-                            <h2>Our <span>Events</span></h2>
-                            <div class="recent-events">
-                                <H4>Recent Events</H4>
-                                <a href="#" class="thumbnail">
                                     <div class="row">
-                                        <div class="col-md-4 col-sm-3">
-
-                                            <img src="~/img/category.png" alt="event image">
-
-
+                                        <div class="col-xs-3">
                                         </div>
-                                        <div class="col-sm-9 col-md-8">
-                                            <div class="caption">
-                                                <h5>The Red New Award 2019</h5>
-                                                <span>read more</span>
+                                    </div>
+
+                                </form>
+
+                                <div id="product_detail">
+                                    <div id="prod_image">
+                                        <img class="img-responsive" src="~/img/category.png" height="300px" alt="GuardFilter">
+                                    </div>
+                                    <div>
+                                        <div id="prod_make">
+                                            HONDA
+                                        </div>
+
+                                        <div id="prod_code">
+                                            <h4>Product Code</h4>
+                                            GDO-156
+                                        </div>
+
+                                        <div id="prod_description">
+                                            <h4>Other Applications</h4>
+                                            GDO-156
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                            <div class="content">
+
+                            </div>
+                            <div id="filter_image" class="filter-imggggg">
+
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="events-home">
+                                <h2>Our <span>Events</span></h2>
+                                <div class="recent-events">
+                                    <H4>Recent Events</H4>
+                                    <a href="#" class="thumbnail">
+                                        <div class="row">
+                                            <div class="col-md-4 col-sm-3">
+
+                                                <img src="~/img/category.png" alt="event image">
+
+
+                                            </div>
+                                            <div class="col-sm-9 col-md-8">
+                                                <div class="caption">
+                                                    <h5>The Red New Award 2019</h5>
+                                                    <span>read more</span>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </a>
-                                <a href="#" class="thumbnail">
-                                    <div class="row">
-                                        <div class="col-md-4 col-sm-3">
+                                    </a>
+                                    <a href="#" class="thumbnail">
+                                        <div class="row">
+                                            <div class="col-md-4 col-sm-3">
 
-                                            <img src="~/img/category.png" alt="event image">
+                                                <img src="~/img/category.png" alt="event image">
 
 
-                                        </div>
-                                        <div class="col-sm-9 col-md-8">
-                                            <div class="caption">
-                                                <h5>United Abc Group Seminar</h5>
-                                                <span>read more</span>
+                                            </div>
+                                            <div class="col-sm-9 col-md-8">
+                                                <div class="caption">
+                                                    <h5>United Abc Group Seminar</h5>
+                                                    <span>read more</span>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </a>
+                                    </a>
 
 
+                                </div>
+                                <div class="upcoming-events">
+                                    <H4>Upcoming Events</H4>
+
+
+
+                                </div>
+                                <a class="more_events pull-right" href="#">More Events</a>
                             </div>
-                            <div class="upcoming-events">
-                                <H4>Upcoming Events</H4>
 
-
-
-                            </div>
-                            <a class="more_events pull-right" href="#">More Events</a>
                         </div>
 
                     </div>
 
-                </div>
 
-
-            </div>*@
+                </div>*@
             <div class="spacer30"></div>
             <div class="container container-lg-custom mt-3">
                 <div class="row text-center mb-4">
@@ -233,23 +264,8 @@
             </div>
 
 
-            <div class="container container-lg-custom mt-3 av-section">
-                <div class="spacer50"></div>
-                <div class="row">
-                    <div class="col-sm-8">
-                        <h2>Facilities<span> Video</span></h2>
-                        <iframe src="https://www.youtube.com/embed/g4plO1kunHk" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="col-sm-4">
-                        <h2>Our <span>Awards</span></h2>
-                        <a href="#"><img class="img-responsive" src="img/awards.jpg" alt="" /></a>
-                        <h4>Installation Ceremony of ASHRAE Central PAKISTAN Chapter</h4>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip <a href="http://www.guardfilters.com.pk/our-awards">Read More</a></p>
-                    </div>
-                </div>
-                <div class="spacer70"></div>
-            </div>
-                @*<div class="container container-lg-custom">
+            <!---->
+            @*<div class="container container-lg-custom">
 
                     <div class="row pb-2 mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
                         <div class="col">
@@ -279,7 +295,7 @@
 
 
 
-                @*<div class="container container-lg-custom">
+            @*<div class="container container-lg-custom">
 
                     <div class="container container-lg-custom">
                         <div class="row mb-5">
@@ -564,59 +580,59 @@
 @{ Html.RenderPartial("Footer"); }
 <script>
 
-        function LoadQuickView(ProductId) {
-            var Id = ProductId;// $("#quickid").val();
-            console.log(Id);
-            $.ajax({
-                type: "GET",
-                url: '/Product/LoadItemQuickView/' + Id,
-                contentType: "application/json;charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    $.each(response, function (key, item) {
-                        $("#quickimg").attr("src", item.Picture);
-                        $("#qcat").html(item.CategoryName);
-                        $("#qname").html(item.Name);
-                        $("#qtitle").html(item.Name);
-                        $("#qprice").html(item.SalePrice);
-                        $("#PCode").html(item.Code);
-                        $("#Description").html(item.Description);
-                    });
-                    ;
-                }
-            });
-            $("#qcart").click(function () {
-                $.ajax({
-                    type: "POST",
-                    url: '/Product/AddqCart/' + Id,
-                    contentType: "application/json;charset=utf-8",
-                    dataType: "json",
-                    success: function (response) {
-                        $('#exampleModal').modal('toggle');
-                        $.each(response, function (key, item) {
-                        });
-                        ;
-                    }
+    function LoadQuickView(ProductId) {
+        var Id = ProductId;// $("#quickid").val();
+        console.log(Id);
+        $.ajax({
+            type: "GET",
+            url: '/Product/LoadItemQuickView/' + Id,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    $("#quickimg").attr("src", item.Picture);
+                    $("#qcat").html(item.CategoryName);
+                    $("#qname").html(item.Name);
+                    $("#qtitle").html(item.Name);
+                    $("#qprice").html(item.SalePrice);
+                    $("#PCode").html(item.Code);
+                    $("#Description").html(item.Description);
                 });
-            });
-        }
-
-        function SaveWishList(ItemId) {
-            var Id = ItemId;
-
-          //  console.log(Id);
+                ;
+            }
+        });
+        $("#qcart").click(function () {
             $.ajax({
                 type: "POST",
-                url: '/Product/AddItemInWishList/' + Id,
+                url: '/Product/AddqCart/' + Id,
                 contentType: "application/json;charset=utf-8",
                 dataType: "json",
                 success: function (response) {
+                    $('#exampleModal').modal('toggle');
                     $.each(response, function (key, item) {
-                        alert("Product is successfully added in WishList!");
                     });
                     ;
                 }
             });
+        });
+    }
 
-        }
+    function SaveWishList(ItemId) {
+        var Id = ItemId;
+
+        //  console.log(Id);
+        $.ajax({
+            type: "POST",
+            url: '/Product/AddItemInWishList/' + Id,
+            contentType: "application/json;charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    alert("Product is successfully added in WishList!");
+                });
+                ;
+            }
+        });
+
+    }
 </script>
