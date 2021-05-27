@@ -556,7 +556,7 @@
               //  sVehicleTypeTotal = sVehicleTypeTotal.replace(/,\s*$/, "");
               //  alert(sVehicleType);
             //    alert(sVehicleTypeTotal);
-                console.log(sVehicleTypeTotal);
+           
                  var donutData = {
                      labels: //[
                       //   sVehicleType
@@ -608,11 +608,12 @@
                         //alert(label); //Or any other function you want to execute. I sent the data to the server, and used the response i got from the server to create a new chart in a Bootstrap modal.
                     }
                 }
+               // alert('test');
                 $.each(obj.VResidentVehicleEntryBO, function (key, item) {
                     //alert(item.length);
                 //    for (var i = 0; i < item.length; i++) {
 
-
+                   
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
                         html += '<td>' + item.VehicleNo + '</td>';
@@ -665,7 +666,8 @@
                         html += '<td>' + item.VehicleTypeName + '</td>';
                        
                     var completedEndDate = new Date(parseInt(item.ExitTime.replace("/Date(", "").replace(")/")));
-               
+                   
+                   
                             var iMonthNo = parseInt(completedEndDate.getMonth()) + 1;
 
                             var comStartMin = "";
@@ -693,14 +695,18 @@
                             var sStartTime = comStartHour + ":" + comStartMin + ":" + comStartSec;
 
                             //   alert(completedStartDate);
-                            if (completedEndDate.getDate() == 1 && iMonthNo == 1 && completedEndDate.getFullYear()) {
-                                html += '<td></td>';
-                            }
-                            else {
-                                html += '<td>' + completedEndDate.getDate() + '/' + iMonthNo + '/' + completedEndDate.getFullYear() + ' ' + sStartTime + '</td>';
-                            }
-
-
+                    if (completedEndDate.getFullYear() != 1899) {
+                        if (completedEndDate.getDate() == 1 && iMonthNo == 1 && completedEndDate.getFullYear()) {
+                            html += '<td></td>';
+                        }
+                        else {
+                            html += '<td>' + completedEndDate.getDate() + '/' + iMonthNo + '/' + completedEndDate.getFullYear() + ' ' + sStartTime + '</td>';
+                        }
+                    }
+                    else {
+                        html += '<td></td>';
+                    }
+                   // console.log(completedEndDate.getFullYear());
                             //   html += '<td>' + item.ExitTime + '</td>';
                             html += '<td>';
                         //}

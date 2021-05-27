@@ -31,11 +31,11 @@
         </div>
         <section class="section pt-4 pb-5 mt-3">
 
-            <div class="container container-lg-custom">
+            <div class="container-fluid">
                 <div class="row text-center mb-4">
                     <div class="col">
                         <div class="overflow-hidden mb-0">
-                            <h2 class="font-weight-extra-bold text-5 mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Featured Products</h2>
+                            <h2 class="separator mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Featured Products</h2>
                         </div>
                     </div>
                 </div>
@@ -91,10 +91,33 @@
                 <div class="row">
                     <div class="col-md-9 pic">
                         <div class="zoom">
-                            <img src="~/img/women-shoe-cabinet.jpg" width="100%">
+                            <img src="~/img/women-shoe-cabinet.jpg" style="width:100%">
                         </div>
 
                     </div>
+                    <div class="col-md-3 list">
+                        <h2 style="margin-top:-10px;">Shop By Category</h2>
+                        <div class="separator"></div>
+                        <ul>
+                            @if (dtCategory.Rows.Count > 0)
+                            {
+                                foreach (System.Data.DataRow dr in dtCategory.Rows)
+                                {
+                                    <li> <a href="~/Product/ProductsByCategory/@dr["Id"]">@dr["Name"]</a> </li>
+                                }
+                            }
+                        </ul>
+                        <div class="zoom">
+                            <img src="~/img/left1_350x.png">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="separator">
+                <h2>His Shoe Cabninet</h2>
+            </div>
+            <div class="container-fluid">
+                <div class="row">
                     <div class="col-md-3 list">
                         <h2>Shop By Category</h2>
                         <div class="separator"></div>
@@ -108,160 +131,56 @@
                             }
                         </ul>
                         <div class="zoom">
-                            <img src="~/img/left1_350x.png" >
+                            <img src="~/img/mentwo.png">
                         </div>
                     </div>
+                    <div class="col-md-9 pic">
+                        <div class="zoom">
+                            <img src="~/img/men.jpg" style="width:100%">
+                        </div>
+
+                    </div>
+
                 </div>
             </div>
-
-            <div class="container container-lg-custom">
-                <div class="row text-center mb-4">
-                    <div class="col">
-                        <div class="overflow-hidden mb-0" style="margin-top:30px">
-                            <h2 class="font-weight-extra-bold text-5 mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Brands</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="row mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                    <div class="col">
-                        <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
-                            <div class="product">
-                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                        <a href="#">
-                                            <img src="~/img/Summer.jpg" width="277" height="156">
-                                        </a>
-
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="product">
-                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                        <a href="#">
-                                            <img src="~/img/Pret.jpg" width="277" height="156">
-                                        </a>
-
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="product">
-                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                        <a href="#">
-                                            <img src="~/img/Bridal.jpg" width="277" height="156">
-                                        </a>
-
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="product">
-                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                        <a href="#">
-                                            <img src="~/img/kids.jpg" width="277" height="156">
-                                        </a>
-
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="product">
-                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                        <a href="#">
-                                            <img src="~/img/Athleisure.jpg" width="277" height="156">
-                                        </a>
-
-
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
+            <div class="separator" style="margin-top:10px;">
 
             </div>
-            <div class="container container-lg-custom">
-                <div class="row text-center mb-4">
-                    <div class="col">
-                        <div class="overflow-hidden mb-0">
-                            <h2 class="font-weight-extra-bold text-5 mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Best Seller</h2>
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-8 pic">
+                        <div class="zoom">
+                            <img src="~/img/accessories.png" style="width:100%">
                         </div>
                     </div>
-                </div>
-                <div class="row mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                    <div class="col">
-                        <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
-                            <div class="product">
-                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                        <a href="#">
-                                            <img src="~/img/Athleisure.jpg" width="277" height="156">
-                                        </a>
-
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="product">
-                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                        <a href="#">
-                                            <img src="~/img/kids.jpg" width="277" height="156">
-                                        </a>
-
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="product">
-                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                        <a href="#">
-                                            <img src="~/img/Bridal.jpg" width="277" height="156">
-                                        </a>
-
-
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="product">
-                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                        <a href="#">
-                                            <img src="~/img/Pret.jpg" width="277" height="156">
-                                        </a>
-
-
-                                    </div>
-                                </div>
-                            </div>
-
-
-                            <div class="product">
-                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                        <a href="#">
-
-                                            <img src="~/img/Summer.jpg" width="277" height="156">
-                                        </a>
-
-
-                                    </div>
-                                </div>
-                            </div>
-
+                    <div class="col-md-4 pic">
+                        <div class="zoom">
+                            <img src="~/img/kidsnew.jpg" style="width:100%">
                         </div>
+
                     </div>
+
                 </div>
+            </div>
+            <div class="separator" style="margin-top:10px;">
 
             </div>
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-4 pic">
+                        <div class="zoom">
+                            <img src="~/img/power.jpg" style="width:100%">
+                        </div>
+                    </div>
+                    <div class="col-md-8 pic">
+                        <div class="zoom">
+                            <img src="~/img/Win_1.jpg" style="width:100%">
+                        </div>
 
+                    </div>
+
+                </div>
+            </div>
             <div class="row pb-2 mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
                 <div class="col">
                     <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'responsive': {'0': {'items': 1}, '575': {'items': 2}, '767': {'items': 3}, '991': {'items': 4}, '1199': {'items': 4}}, 'loop': true, 'autoplay': false, 'nav': true, 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
@@ -288,7 +207,51 @@
 
 
 
-            <div class="container container-lg-custom">
+
+
+            <div class="container-fluid">
+
+
+                <div class="container-fluid">
+                    <div class="row text-center mb-4">
+                        <div class="col">
+                            <div class="overflow-hidden mb-0">
+                                <h2 class=" mb-0 appear-animation separator" data-appear-animation="maskUp" data-appear-animation-delay="200" >Brands</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
+                        <div class="col">
+                            <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
+                                @if (dtBrands.Rows.Count > 0)
+                                {
+                                    foreach (System.Data.DataRow dr in dtBrands.Rows)
+                                    {
+                                        <div class="product">
+                                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                                <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                                    <a href="~/Product/ProductsByBrands/@dr["Id"]">
+                                                        <img src="@dr["Picture"]" width="277" height="156">
+                                                    </a>
+
+
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+                                    }
+                                }
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="container-fluid">
                 <div class="row align-items-baseline px-xl-4 pb-3 mt-2 mb-4">
                     <div class="col-lg-4">
                         <div class="icon-box icon-box-style-1 appear-animation" data-appear-animation="fadeInLeftShorter" data-appear-animation-delay="300">
@@ -326,179 +289,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="container container-lg-custom">
-
-                <div class="container container-lg-custom">
-                    <div class="row mb-5">
-                        <div class="col-md-4 mb-4 mb-md-0 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="200">
-                            <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Featured Products</h2>
-                            @if (dtECommFeature.Rows.Count > 0)
-                            {
-                                foreach (System.Data.DataRow dr in dtECommFeature.Rows)
-                                {
-                                    <div class="product row row-gutter-sm align-items-center mb-4">
-                                        <div class="col-4 col-md-12 col-lg-4">
-                                            <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                <div class="image-frame">
-                                                    <div class="image-frame-wrapper">
-                                                        @if (dr["Picture"].ToString() == "")
-                                                        {
-                                                            <img src="~/img/category.png" />
-                                                        }
-                                                        else
-                                                        {
-                                                            <img src="@dr["Picture"]" height="106" width="106" alt="@dr["Name"]">
-                                                        }
-                                                    </div>
-                                                </div>
-                                            </a>
-                                        </div>
-                                        <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
-                                            <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
-                                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
-                                            <div class="star-rating text-0 line-height-1 my-2">
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                            </div>
-
-                                            <span class="price font-alternative text-4 ml-1">
-                                                <strong class="text-color-dark font-weight-semibold">Rs. @dr["SalePrice"]</strong>
-                                            </span>
-                                        </div>
-                                    </div>
-                                }
-                            }
-
-                        </div>
-                        <div class="col-md-4 mb-4 mb-md-0 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                            <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Best Selling Products</h2>
-                            @if (dtECommbestSelling.Rows.Count > 0)
-                            {
-                                foreach (System.Data.DataRow dr in dtECommbestSelling.Rows)
-                                {
-                                    <div class="product row row-gutter-sm align-items-center mb-4">
-                                        <div class="col-4 col-md-12 col-lg-4">
-                                            <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                <div class="image-frame">
-                                                    <div class="image-frame-wrapper">
-                                                        <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
-                                                    </div>
-                                                </div>
-                                            </a>
-                                        </div>
-                                        <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
-                                            <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
-                                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
-                                            <div class="star-rating text-0 line-height-1 my-2">
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                            </div>
-
-                                            <span class="price font-alternative text-4 ml-1">
-                                                <strong class="text-color-dark font-weight-semibold">Rs. @dr["SalePrice"]</strong>
-                                            </span>
-                                        </div>
-                                    </div>
-                                }
-                            }
-
-
-
-                        </div>
-                        <div class="col-md-4 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="600">
-                            <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Latest Products</h2>
-                            @if (dtECommFeature0.Rows.Count > 0)
-                            {
-                                foreach (System.Data.DataRow dr in dtECommFeature0.Rows)
-                                {
-                                    <div class="product row row-gutter-sm align-items-center mb-4">
-                                        <div class="col-4 col-md-12 col-lg-4">
-                                            <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                <div class="image-frame">
-                                                    <div class="image-frame-wrapper">
-                                                        @if (dr["Picture"].ToString() == "NoUpdate" || dr["Picture"].ToString() == null || dr["Picture"].ToString() == "")
-                                                        {
-
-                                                            <img src="~/img/NoImage.jpg" height="106" width="106" class="img-fluid">
-                                                        }
-                                                        else
-                                                        {
-                                                            <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
-                                                        }
-
-                                                    </div>
-                                                </div>
-                                            </a>
-                                        </div>
-                                        <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
-                                            <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
-                                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
-                                            <div class="star-rating text-0 line-height-1 my-2">
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                            </div>
-
-                                            <span class="price font-alternative text-4 ml-1">
-                                                <strong class="text-color-dark font-weight-semibold">Rs. @dr["SalePrice"]</strong>
-                                            </span>
-                                        </div>
-                                    </div>
-                                }
-                            }
-
-                        </div>
-                    </div>
-                </div>
-
-                <div class="container container-lg-custom">
-                    <div class="row text-center mb-4">
-                        <div class="col">
-                            <div class="overflow-hidden mb-0">
-                                <h2 class="font-weight-extra-bold text-5 mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Brands</h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                        <div class="col">
-                            <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
-                                @if (dtBrands.Rows.Count > 0)
-                                {
-                                    foreach (System.Data.DataRow dr in dtBrands.Rows)
-                                    {
-                                        <div class="product">
-                                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                                <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                                    <a href="~/Product/ProductsByBrands/@dr["Id"]">
-                                                        <img src="@dr["Picture"]" width="277" height="156">
-                                                    </a>
-
-
-                                                </div>
-                                            </div>
-
-
-
-                                        </div>
-                                    }
-                                }
-
-
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>

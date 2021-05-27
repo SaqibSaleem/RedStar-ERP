@@ -551,7 +551,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             return View();
 
         }
-        [HttpPost]
+        [HttpPost, ValidateInput(false)]
         public ActionResult UpdateInventoryItem(FormCollection collection)
         {
             ItemBO itemBO = new ItemBO();

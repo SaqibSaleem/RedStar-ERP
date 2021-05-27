@@ -46,6 +46,9 @@
     <Reference Include="AccountBO">
       <HintPath>..\AccountBO\bin\AccountBO.dll</HintPath>
     </Reference>
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Dapper.2.0.90\lib\net461\Dapper.dll</HintPath>
+    </Reference>
     <Reference Include="DBConnect">
       <HintPath>..\DBConnect\bin\DBConnect.dll</HintPath>
     </Reference>
@@ -76,8 +79,11 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccountGroupBL.cs" />
+    <Compile Include="ChartOfAccountBL.cs" />
     <Compile Include="DailyExpenseBL.cs" />
     <Compile Include="ExpenseBL.cs" />
+    <Compile Include="JournalVoucherBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
