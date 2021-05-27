@@ -789,32 +789,6 @@
         //});
         
     });
-    /*
-    $("#cmbItem").change(function () {
-        
-        $("#load").addClass("loading");
-        var ItemId = $("#cmbItem").val();
-        var CustomerId = $("#CustomerId").val();
-        if (CustomerId != "") {
-        $.ajax({
-            type: "GET",
-            url: '/SaleOrder/GetDiscountValue',
-            contentType: "application/json;charset=utf-8",
-            data: { ItemId: ItemId, CustomerId: CustomerId },
-            success: function (response) {
-               
-                $("#load").removeClass("loading");
-                $.each(response, function (key, item) {
-                   
-                    $("#txtDiscount").val(item.DiscountValue);
-                    
-                });
-
-            }
-        });
-        }
-        //$("#FinanicialYearNo").val($("#FinancialYearId option:selected").text());
-    }).change();*/
     function Clearfields() {
         $('#JobTitle').val(null);
         $('#JobDescription').val(null);
