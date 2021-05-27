@@ -22,5 +22,6 @@ namespace AccountBO
         public DateTime CreatedDate { set; get; }
         public int ModifiedBy { set; get; }
         public DateTime ModifiedDate { set; get; }
+        public string sStatus { get; set; }
     }
 }

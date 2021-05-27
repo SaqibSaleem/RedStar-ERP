@@ -112,7 +112,7 @@ namespace AccountBL
                 throw;
             }
         }
-        public List<ChartOfAccountBO> DeleteDailyExpense(ChartOfAccountBO pObjChartOfAccountBO)
+        public List<ChartOfAccountBO> DeleteAccountChallanNotes(ChartOfAccountBO pObjChartOfAccountBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
             DBHandler objDBHandler = new DBHandler();
@@ -161,6 +161,31 @@ namespace AccountBL
             }
             catch (Exception)
             {
+                throw;
+            }
+        }
+        public IEnumerable<ChartOfAccountDetailBO> GetChartsOfAccountLookup()
+        {
+            try
+            {
+                connection();
+                con.Open();
+               
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_acct_chart_of_account_lookup_load", commandType: CommandType.StoredProcedure);
+                ChartOfAccountDetailBO ObjMaster = new ChartOfAccountDetailBO();
+                ObjMaster.cAccountGroupBO = objDetails.Read<AccountGroupBO>().ToList();
+                ObjMaster.cParentAccount = objDetails.Read<ParentAccount>().ToList();
+
+
+                List<ChartOfAccountDetailBO> List = new List<ChartOfAccountDetailBO>();
+                //Add list of records into MasterDetails list  
+                List.Add(ObjMaster);
+                con.Close();
+                return List;
+            }
+            catch (Exception)
+            {
+                con.Close();
                 throw;
             }
         }
