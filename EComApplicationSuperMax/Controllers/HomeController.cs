@@ -144,6 +144,92 @@ namespace EComApplicationSuperMax.Controllers
             return View();
 
         }
+        public ActionResult FarazMart()
+        {
+            UserBL objUserBL = new UserBL();
+            DataSet ds = objUserBL.LoadECommActiveAppSetting();
+            ViewData["FooterCat"] = ds;
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                if (ds.Tables[0].Rows[0]["Status"].ToString() == "1")
+                {
+                    Session["ECommWebLogo"] = ds.Tables[0].Rows[0]["AppLogo"].ToString();
+                    Session["ECommWebTitle"] = ds.Tables[0].Rows[0]["AppTitle"].ToString();
+                    Session["ECommCopyRight"] = ds.Tables[0].Rows[0]["CopyRights"].ToString();
+                    Session["ECommSlider"] = ds.Tables[1].Rows[0]["ImagePath"].ToString();
+                    Session["FaceBook"] = ds.Tables[0].Rows[0]["FaceBook"].ToString();
+                    Session["Instagram"] = ds.Tables[0].Rows[0]["Instagram"].ToString();
+                    Session["Twitter"] = ds.Tables[0].Rows[0]["Twitter"].ToString();
+                    Session["Address"] = ds.Tables[0].Rows[0]["Address"].ToString();
+                    Session["Phone"] = ds.Tables[0].Rows[0]["Phone"].ToString();
+                    Session["EmailAddress"] = ds.Tables[0].Rows[0]["EmailAddress"].ToString();
+                    Session["Timing"] = ds.Tables[0].Rows[0]["Timing"].ToString();
+                    Session["OrderNo"] = ds.Tables[3].Rows[0]["OrderNo"].ToString();
+
+                }
+
+            }
+            else
+            {
+                Session["ECommWebLogo"] = "";
+                Session["ECommWebTitle"] = "";
+                Session["ECommCopyRight"] = "";
+                Session["ECommSlider"] = "";
+            }
+            if (Session["User"] == null)
+            {
+                //  HttpSessionState sessionValue = HttpContext.Current.Session;
+                Session["User"] = HttpContext.Session.SessionID; /*DateTime.Now.ToString("yyMMddHHmmssffff");*/
+            }
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet dsa = objECommInventoryBL.LoadIndexLookup();
+            ViewData["Index"] = dsa;
+            return View();
+
+        }
+        public ActionResult FashionOnHai()
+        {
+            UserBL objUserBL = new UserBL();
+            DataSet ds = objUserBL.LoadECommActiveAppSetting();
+            ViewData["FooterCat"] = ds;
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                if (ds.Tables[0].Rows[0]["Status"].ToString() == "1")
+                {
+                    Session["ECommWebLogo"] = ds.Tables[0].Rows[0]["AppLogo"].ToString();
+                    Session["ECommWebTitle"] = ds.Tables[0].Rows[0]["AppTitle"].ToString();
+                    Session["ECommCopyRight"] = ds.Tables[0].Rows[0]["CopyRights"].ToString();
+                    Session["ECommSlider"] = ds.Tables[1].Rows[0]["ImagePath"].ToString();
+                    Session["FaceBook"] = ds.Tables[0].Rows[0]["FaceBook"].ToString();
+                    Session["Instagram"] = ds.Tables[0].Rows[0]["Instagram"].ToString();
+                    Session["Twitter"] = ds.Tables[0].Rows[0]["Twitter"].ToString();
+                    Session["Address"] = ds.Tables[0].Rows[0]["Address"].ToString();
+                    Session["Phone"] = ds.Tables[0].Rows[0]["Phone"].ToString();
+                    Session["EmailAddress"] = ds.Tables[0].Rows[0]["EmailAddress"].ToString();
+                    Session["Timing"] = ds.Tables[0].Rows[0]["Timing"].ToString();
+                    Session["OrderNo"] = ds.Tables[3].Rows[0]["OrderNo"].ToString();
+
+                }
+
+            }
+            else
+            {
+                Session["ECommWebLogo"] = "";
+                Session["ECommWebTitle"] = "";
+                Session["ECommCopyRight"] = "";
+                Session["ECommSlider"] = "";
+            }
+            if (Session["User"] == null)
+            {
+                //  HttpSessionState sessionValue = HttpContext.Current.Session;
+                Session["User"] = HttpContext.Session.SessionID; /*DateTime.Now.ToString("yyMMddHHmmssffff");*/
+            }
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            DataSet dsa = objECommInventoryBL.LoadIndexLookup();
+            ViewData["Index"] = dsa;
+            return View();
+
+        }
         public ActionResult About()
         {
             ECommContentBL objECommContentBL = new ECommContentBL();
