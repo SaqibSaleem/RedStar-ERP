@@ -1,0 +1,327 @@
+﻿@model IEnumerable<AccountBO.ChartOfAccountBO>
+<div class="content-wrapper">
+   
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Ledger Entries Management</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Ledger Entries</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <form class="form-horizontal" method="post" id="typeform" action="SaveLedgerEntries">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+
+                            @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                            {
+                                <div class="card card-info">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <div class="card-header">
+                                            <h3 class="card-title" id="hdHeading">Add New Ledger Entries</h3>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="card-header">
+                                            <h3 class="card-title" id="hdHeading">Edit Ledger Entries</h3>
+                                        </div>
+                                    }
+                                    <!-- /.card-header -->
+                                    <!-- form start -->
+
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Document No<span style="color:red">*</span></label>
+                                                <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                                <input type="text" class="form-control" id="DocNo" name="DocNo" placeholder="Document No">
+                                            </div>
+
+                                        </div>
+                                        <!-- /.col -->
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Booking Date<span style="color:red">*</span></label>
+                                                <input type="date" class="form-control" id="BookingDate" name="BookingDate">
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- /.col -->
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="card card-info">
+
+                                                <div class="card-header">
+                                                    <h3 class="card-title" id="hdHeading">Ledger Entry</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="card">
+
+                                                <!-- /.card-header -->
+                                                <div class="card-body">
+
+                                                    <table id="purchaseorder" class="table table-bordered table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Account</th>
+                                                                <th>Debit Amount</th>
+                                                                <th>Credit Amount</th>
+                                                                <th></th>
+                                                            </tr>
+
+                                                        </thead>
+                                                        <tbody id="tbpurchaseorder">
+                                                            <tr>
+                                                                <td>
+                                                                    <select name="AccountId" id="AccountId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                                        <option value="">Select Account</option>
+                                                                        @foreach (var item in Model)
+                                                                        {
+                                                                            <option value="@item.Id">@item.Name</option>
+                                                                        }
+                                                                    </select>
+                                                                    <input type="hidden" name="AccountName" id="AccountName" />
+                                                                </td>
+                                                               
+                                                                <td>
+                                                                    <input type="number" class="form-control" id="DebitAmount" name="DebitAmount">
+                                                                </td>
+                                                                <td>
+                                                                    <input type="number" class="form-control" id="CreditAmount" name="CreditAmount">
+                                                                </td>
+                                                               
+                                                                <td>
+                                                                    <button type="button" name="btnAdd" id="btnAdd" class="btn btn-primary">Add</button>
+                                                                </td>
+                                                            </tr>
+
+                                                        </tbody>
+                                                    </table>
+
+                                                </div>
+                                                <!-- /.card-body -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="card">
+
+                                                <!-- /.card-header -->
+                                                <div class="card-body">
+
+                                                    <table id="purchaseorderdetail" class="table table-bordered table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                            <tr>
+                                                                <th>Account Name</th>
+                                                                <th>Debit Amount</th>
+                                                                <th>Credit Amount</th>
+                                                                
+
+                                                            </tr>
+
+                                                        </thead>
+                                                        <tbody id="tbpurchaseorderdetail"></tbody>
+                                                    </table>
+                                                   
+
+                                                </div>
+                                                <!-- /.card-body -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Note</label>
+                                                <textarea rows="3" class="form-control" id="Notes" name="Notes" placeholder="Some Notes"></textarea>
+                                            </div>
+
+                                        </div>
+                                        <!-- /.col -->
+                                        <!-- /.col -->
+                                    </div>
+                                </div>
+                                    <!-- /.card-body -->
+                                    <!-- /.card-footer -->
+
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    
+                    
+
+                    
+                    <div class="card-footer">
+                        @if (Session["AddRight"] as String == "True")
+                        {
+                            <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                        }
+
+                        <button type="button" class="btn btn-default float-right">Cancel</button>
+                    </div>
+
+                    <!-- /.row -->
+                   
+                </div>
+                <!-- /.container-fluid -->
+            </form>
+        </section>
+        <!-- /.content -->
+    
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+
+    .error {
+        color: red;
+    }
+</style>
+<script>
+   
+    function RemoveRow(RemoveRowId) {
+        var sRowId = "#tr" + RemoveRowId;
+        $(sRowId).remove();
+    }
+    $(document).ready(function () {
+
+
+        //$("#BillNo").autocomplete({
+        //    source: availableTags
+        //});
+        $(":input").inputmask();
+        //Initialize Select2 Elements
+        //$('#cmbItem').select2()
+        $('#cmbItem').select2({
+            selectOnClose: true
+        });
+      
+        //Initialize Select2 Elements
+        $("#AccountId").change(function () {
+            $("#AccountName").val($("#AccountId option:selected").text());
+        }).change();
+
+        var RowId = 1;
+
+        $("#btnAdd").click(function () {
+            var AccountId = $("#AccountId").val();
+            var AccountName = $("#AccountName").val();
+          
+            var DebitAmount = $("#DebitAmount").val();
+            var CreditAmount = $("#CreditAmount").val();
+           
+            var Html = '<tr id="tr' + RowId + '">';
+            Html += '<td hidden><input type="hidden" name="AccountId[]" value=' + AccountId + '></td>';
+            Html += '<td>' + AccountName + '<input type="hidden" name="AccountName[]" id="AccountName" value=' + AccountName + '></td>';
+            Html += '<td>' + DebitAmount + '<input type="hidden" name="DebitAmount[]" value=' + DebitAmount + '></td>';
+            Html += '<td>' + CreditAmount + '<input type="hidden" value=' + CreditAmount + ' name="CreditAmount[]" id="CreditAmount"> </td>';
+            Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button></td>';
+            Html += '<td hidden><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
+
+            Html += "</tr>";
+
+            $("#tbpurchaseorderdetail").append(Html);
+           
+            RowId = RowId + 1;
+
+        });
+        $("#typeform").validate({
+            rules: {
+                BillNo: {
+                    required: true
+                },
+                OrderDate: {
+                    required: true
+                },
+                CustomerId: {
+                    required: true
+                },
+                cmbItem: {
+                    required: true
+                },
+                txtQty: {
+                    required: true
+                },
+
+            },
+            messages: {
+                BillNo: {
+                    required: "Please fill this field",
+                },
+                OrderDate: {
+                    required: "Please Select Date",
+                },
+                CustomerId: {
+                    required: "Please Select Option",
+                },
+                cmbItem: {
+                    required: "Please Select Item",
+                },
+                txtQty: {
+                    required: "Please fill this field",
+                },
+
+            },
+
+        });
+    });
+    function Clearfields() {
+        $('#JobTitle').val(null);
+        $('#JobDescription').val(null);
+        $('#LastName').val(null);
+        $("#chkStatus").prop("checked", false);
+        $('#btnSaveUpdate').text('Save');
+        $('#DegreeLevelId').val('-1');
+        $('#NationalityId').val('-1');
+        $('#JobCategoryId').val('-1');
+        $('#IndustryId').val('-1');
+        $('#Gender').val('-1');
+        $('#DegreeTile').val(null);
+        $('#ExpMonth').val(null);
+        $('#ExpYear').val(null);
+        $('#SalaryRangeFrom').val(null);
+        $('#SalaryRangeTo').val(null);
+        $('#SalaryType').val(null);
+        $('#SalaryCurrency').val(null);
+        $('#ApplyTill').val(null);
+        $('#JobCategoryId').val('-1');
+        $('#TravelRequired').val('-1');
+    }
+
+
+
+
+</script>
