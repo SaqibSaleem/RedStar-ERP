@@ -10,71 +10,226 @@
     System.Data.DataTable dtSlider = dsIndexLookup.Tables[6];
     System.Data.DataTable dtNewArrival = dsIndexLookup.Tables[7];
 
-    <div role="main" class="main">
-        <div class="slider-container slider-container-height-600 rev_slider_wrapper">
-            <div id="revolutionSlider" class="slider rev_slider" data-version="5.4.8" data-plugin-revolution-slider data-plugin-options="{'delay': 9000, 'sliderLayout': 'standard', 'gridwidth': [1200,960,720,540], 'gridheight': [600,600,600,600], 'disableProgressBar': 'on', 'responsiveLevels': [4096,1200,992,576], 'navigation' : {'arrows': { 'enable': true, 'hide_under': 767, 'style': 'slider-arrows-style-1 slider-arrows-light' }, 'bullets': {'enable': true, 'style': 'bullets-style-1', 'h_align': 'center', 'v_align': 'bottom', 'space': 7, 'v_offset': 35, 'h_offset': 0}}}">
-                <ul>
-                    @if (dtSlider.Rows.Count > 0)
+<div role="main" class="main">
+    <div class="slider-container slider-container-height-600 rev_slider_wrapper">
+        <div id="revolutionSlider" class="slider rev_slider" data-version="5.4.8" data-plugin-revolution-slider data-plugin-options="{'delay': 9000, 'sliderLayout': 'standard', 'gridwidth': [1200,960,720,540], 'gridheight': [600,600,600,600], 'disableProgressBar': 'on', 'responsiveLevels': [4096,1200,992,576], 'navigation' : {'arrows': { 'enable': true, 'hide_under': 767, 'style': 'slider-arrows-style-1 slider-arrows-light' }, 'bullets': {'enable': true, 'style': 'bullets-style-1', 'h_align': 'center', 'v_align': 'bottom', 'space': 7, 'v_offset': 35, 'h_offset': 0}}}">
+            <ul>
+                @if (dtSlider.Rows.Count > 0)
+                {
+                    foreach (System.Data.DataRow dr in dtSlider.Rows)
                     {
-                        foreach (System.Data.DataRow dr in dtSlider.Rows)
-                        {
-                            <li data-transition="fade">
-                                <img src="@dr["ImagePath"]" alt="" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" data-kenburns="on" data-duration="2500" data-ease="Power2.easeInOut" data-scalestart="125" data-scaleend="100" data-rotatestart="0" data-rotateend="0" data-blurstart="20" data-blurend="0" data-offsetstart="0 0" data-offsetend="0 0" class="rev-slidebg">
-                                <div class="tp-caption text-color-light font-alternative font-weight-light" data-x="left" data-hoffset="['52','52','15','15']" data-y="center" data-voffset="['-83','-83','-83','-83']" data-start="1000" data-fontsize="['28','28','28','28']" data-lineheight="['32','32','32','32']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">@dr["TextOne"]@*Shop the Best Prices*@</div>
-                                <div class="tp-caption text-color-light font-alternative font-weight-extra-bold" data-x="left" data-hoffset="['50','50','17','17']" data-y="center" data-voffset="['-30','-30','-30','-30']" data-start="1300" data-fontsize="['72','72','72','72']" data-lineheight="['78','78','78','78']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">@dr["TextTwo"]@*CLEARANCE*@</div>
-                                <div class="tp-caption text-color-light font-primary font-weight-light" data-x="left" data-hoffset="['52','52','15','15']" data-y="center" data-voffset="['20','20','20','15']" data-start="1600" data-fontsize="['18','18','18','18']" data-lineheight="['25','25','25','25']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">@dr["TextThree"]@*Up to 75% OFF Everything*@</div>
-                                <a class="tp-caption btn btn-rounded btn-primary font-alternative font-weight-semibold letter-spacing-0" href="~/Product/Shop" data-x="left" data-hoffset="['50','50','15','15']" data-y="center" data-voffset="['95','95','95','95']" data-start="2000" data-whitespace="nowrap" data-fontsize="['16','16','16','16']" data-paddingtop="['17','17','17','17']" data-paddingbottom="['17','17','17','17']" data-paddingleft="['70','70','70','70']" data-paddingright="['70','70','70','70']" data-transform_in="y:[-50%];opacity:0;s:500;" data-transform_out="y:[50%];opacity:0;s:500;">Shop Now</a>
-                            </li>
-                        }
+                        <li data-transition="fade">
+                            <img src="@dr["ImagePath"]" alt="" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" data-kenburns="on" data-duration="2500" data-ease="Power2.easeInOut" data-scalestart="125" data-scaleend="100" data-rotatestart="0" data-rotateend="0" data-blurstart="20" data-blurend="0" data-offsetstart="0 0" data-offsetend="0 0" class="rev-slidebg">
+                            <div class="tp-caption text-color-light font-alternative font-weight-light" data-x="left" data-hoffset="['52','52','15','15']" data-y="center" data-voffset="['-83','-83','-83','-83']" data-start="1000" data-fontsize="['28','28','28','28']" data-lineheight="['32','32','32','32']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">@dr["TextOne"]@*Shop the Best Prices*@</div>
+                            <div class="tp-caption text-color-light font-alternative font-weight-extra-bold" data-x="left" data-hoffset="['50','50','17','17']" data-y="center" data-voffset="['-30','-30','-30','-30']" data-start="1300" data-fontsize="['72','72','72','72']" data-lineheight="['78','78','78','78']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">@dr["TextTwo"]@*CLEARANCE*@</div>
+                            <div class="tp-caption text-color-light font-primary font-weight-light" data-x="left" data-hoffset="['52','52','15','15']" data-y="center" data-voffset="['20','20','20','15']" data-start="1600" data-fontsize="['18','18','18','18']" data-lineheight="['25','25','25','25']" data-transform_in="y:[100%];opacity:0;s:500;" data-transform_out="y:[100%];opacity:0;s:500;" data-mask_in="x:0px;y:0px;">@dr["TextThree"]@*Up to 75% OFF Everything*@</div>
+                            <a class="tp-caption btn btn-rounded btn-primary font-alternative font-weight-semibold letter-spacing-0" href="~/Product/Shop" data-x="left" data-hoffset="['50','50','15','15']" data-y="center" data-voffset="['95','95','95','95']" data-start="2000" data-whitespace="nowrap" data-fontsize="['16','16','16','16']" data-paddingtop="['17','17','17','17']" data-paddingbottom="['17','17','17','17']" data-paddingleft="['70','70','70','70']" data-paddingright="['70','70','70','70']" data-transform_in="y:[-50%];opacity:0;s:500;" data-transform_out="y:[50%];opacity:0;s:500;">Shop Now</a>
+                        </li>
                     }
-                </ul>
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="container container-lg-custom">
+        <div class="row align-items-baseline px-xl-4 pb-3 mt-4 mb-4">
+            <div class="col-lg-4">
+                <div class="icon-box icon-box-style-1 appear-animation" data-appear-animation="fadeInLeftShorter" data-appear-animation-delay="300">
+                    <div class="icon-box-icon pr-3">
+                        <i class="lnr lnr-cart text-color-primary text-10 position-relative top-3"></i>
+                    </div>
+                    <div class="icon-box-info">
+                        <span class="top-sub-title">SUPER FAST, NEXT DAY DELIVERY</span>
+                        <h2 class="font-weight-extra-bold line-height-1 text-5 text-lg-4 text-xl-5 mb-3">Free Shipping Rs. 250</h2>
+                        <p class="text-alternative-style pr-lg-5"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 my-4 my-lg-0">
+                <div class="icon-box icon-box-style-1 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="300">
+                    <div class="icon-box-icon pr-3">
+                        <i class="lnr lnr-gift text-color-primary text-10 position-relative top-3"></i>
+                    </div>
+                    <div class="icon-box-info">
+                        <span class="top-sub-title">A BUNCH OF OPTIONS</span>
+                        <h2 class="font-weight-extra-bold line-height-1 text-5 text-lg-4 text-xl-5 mb-3">Send a Gift to a Friend</h2>
+                        <p class="text-alternative-style pr-lg-5"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="icon-box icon-box-style-1 appear-animation" data-appear-animation="fadeInRightShorter" data-appear-animation-delay="300">
+                    <div class="icon-box-icon pr-3">
+                        <i class="lnr lnr-heart text-color-primary text-10 position-relative top-3"></i>
+                    </div>
+                    <div class="icon-box-info">
+                        <span class="top-sub-title">5 STAR RATING</span>
+                        <h2 class="font-weight-extra-bold line-height-1 text-5 text-lg-4 text-xl-5 mb-3">Loved By Buyers</h2>
+                        <p class="text-alternative-style pr-lg-5"></p>
+                    </div>
+                </div>
             </div>
         </div>
-        <section class="section pt-4 pb-5 mt-3">
+    </div>
+    <section class="section pt-4 pb-5 mt-3">
+
+        <div class="container-fluid">
+            <div class="row text-center mb-4">
+                <div class="col">
+                    <div class="overflow-hidden mb-0">
+                        <h2 class="separator mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Featured Products</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400"  style="margin-top:20px;">
+                <div class="col">
+                    <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
+                        @if (dtItem.Rows.Count > 0)
+                        {
+                            foreach (System.Data.DataRow dr in dtItem.Rows)
+                            {
+                                <div class="product">
+                                    <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                        <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                            <a href="~/Product/Product_Detail/@dr["Id"]">
+                                                <img src="@dr["Picture"]" class="img-thumbnail" style="width:370px;height:250px;">
+                                                <input type="hidden" id="quickid" name="quickid" value="@dr["Id"]" />
+                                            </a>
+                                            @*Model*@
+                                            <button onclick="LoadQuickView(@dr["Id"])" id="quickview" data-toggle="modal" data-target="#exampleModal" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100 btn btn-primary">
+                                                QUICK VIEW ITEM
+                                            </button>
+
+
+
+                                            @*End Model*@
+
+                                            <a href="#" onclick="SaveWishList(@dr["Id"])" id="WList" name="WList" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
+                                                <i class="lnr lnr-heart font-weight-bold"></i>
+
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary  line-height-1">@dr["CategoryName"]</a>
+                                    <h3 class="font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
+
+                                    <span class="price font-alternative  ml-1">
+                                        <strong class="text-color-dark font-weight-semibold">@dr["SalePrice"]</strong>
+                                    </span>
+                                </div>
+                            }
+                        }
+
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="row text-center mb-2" style="margin-top:20px;margin-bottom:20px;">
+            <div class="col">
+                <div class="overflow-hidden mb-0">
+                    <h2 class="separator mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Categories</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row pb-2 mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
+
+            <div class="col">
+                <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'responsive': {'0': {'items': 1}, '575': {'items': 2}, '767': {'items': 3}, '991': {'items': 4}, '1199': {'items': 4}}, 'loop': true, 'autoplay': false, 'nav': true, 'dots': false, 'margin': 10, 'autoplayHoverPause': true, 'autoHeight': true}">
+                    @if (dtCategory.Rows.Count > 0)
+                    {
+                        foreach (System.Data.DataRow dr in dtCategory.Rows)
+                        {
+                            <div>
+                                <a href="~/Product/ProductsByCategory/@dr["Id"]">
+                                    <div class="d-flex flex-column align-items-center justify-content-center py-1">
+                                        <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                        <h4 class="font-alternative text-color-light font-weight-bold mb-0">@dr["Name"]</h4>
+                                        <!--<span class="text-color-dark">10 PRODUCTS</span>-->
+                                    </div>
+                                </a>
+                            </div>
+                        }
+                    }
+
+
+                </div>
+            </div>
+        </div>
+        @*New Arrival*@
+        <section class="section">
+            <div class="container-fluid">
+                <div class="row text-center mb-4">
+                    <div class="col">
+                        <div class="overflow-hidden mb-0">
+                            <h2 class="separator mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">New Arrivals</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    @if (dtNewArrival.Rows.Count > 0)
+                    {
+                        foreach (System.Data.DataRow dr in dtNewArrival.Rows)
+                        {
+                            <div class="col-sm-6 col-lg-3 mb-lg-0 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="200">
+                                <div class="text-center mb-4">
+                                    <div class="image-frame image-frame-style-1 image-frame-effect-2 mb-3">
+                                        <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
+                                            <a href="shop-product-detail-right-sidebar.html">
+                                                <img src="@dr["Picture"]" class="img-fluid img-thumbnail" alt="" style="width:380px;height:250px;">
+                                            </a>
+                                            <span class="image-frame-action">
+                                                <a href="#" class="btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-fs-2">ADD TO CART</a>
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <h3 class="text-color-default text-2 mb-0"><a href="~/Product/Product_Detail/@dr["Id"]">@dr["Name"]</a></h3>
+                                    <span class="price font-primary text-4"><strong class="text-color-dark">@dr["SalePrice"]</strong></span>
+
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </section>
+
+
+
+        <div class="container-fluid">
+
 
             <div class="container-fluid">
                 <div class="row text-center mb-4">
                     <div class="col">
                         <div class="overflow-hidden mb-0">
-                            <h2 class="separator mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Featured Products</h2>
+                            <h2 class=" mb-0 appear-animation separator" data-appear-animation="maskUp" data-appear-animation-delay="200">Brands</h2>
                         </div>
                     </div>
                 </div>
                 <div class="row mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
                     <div class="col">
                         <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
-                            @if (dtItem.Rows.Count > 0)
+                            @if (dtBrands.Rows.Count > 0)
                             {
-                                foreach (System.Data.DataRow dr in dtItem.Rows)
+                                foreach (System.Data.DataRow dr in dtBrands.Rows)
                                 {
-                                    <div class="product">
+                                    <div class="product" style="width:200px;">
                                         <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                            <div class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-bottom-small image-frame-wrapper-overlay-primary image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                                <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                    <img src="@dr["Picture"]" class="img-thumbnail">
-                                                    <input type="hidden" id="quickid" name="quickid" value="@dr["Id"]" />
+                                            <div class="image-frame-wrapper image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                                <a href="~/Product/ProductsByBrands/@dr["Id"]">
+                                                    <img src="@dr["Picture"]" width="250" height="156">
                                                 </a>
-                                                @*Model*@
-                                                <button onclick="LoadQuickView(@dr["Id"])" id="quickview" data-toggle="modal" data-target="#exampleModal" class="image-frame-action image-frame-action-style-2 image-frame-action-sm justify-content-center text-color-light font-weight-semibold pb-1 w-100 btn btn-primary">
-                                                    QUICK VIEW ITEM
-                                                </button>
 
 
-
-                                                @*End Model*@
-
-                                                <a href="#" onclick="SaveWishList(@dr["Id"])" id="WList" name="WList" class="image-frame-action text-color-default text-color-hover-light bg-hover-danger border-hover-danger" data-toggle="tooltip" title="" data-original-title="Add to Wishlist" data-placement="top">
-                                                    <i class="lnr lnr-heart font-weight-bold"></i>
-
-                                                </a>
                                             </div>
                                         </div>
-                                        <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary  line-height-1">@dr["CategoryName"]</a>
-                                        <h3 class="font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
 
-                                        <span class="price font-alternative  ml-1">
-                                            <strong class="text-color-dark font-weight-semibold">@dr["SalePrice"]</strong>
-                                        </span>
+
+
                                     </div>
                                 }
                             }
@@ -85,162 +240,12 @@
                 </div>
 
             </div>
+        </div>
 
+    </section>
+    @{ Html.RenderPartial("NewsLetter"); }
 
-
-
-            <div class="row pb-2 mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                <div class="col">
-                    <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'responsive': {'0': {'items': 1}, '575': {'items': 2}, '767': {'items': 3}, '991': {'items': 4}, '1199': {'items': 4}}, 'loop': true, 'autoplay': false, 'nav': true, 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
-                        @if (dtCategory.Rows.Count > 0)
-                        {
-                            foreach (System.Data.DataRow dr in dtCategory.Rows)
-                            {
-                                <div>
-                                    <a href="~/Product/ProductsByCategory/@dr["Id"]">
-                                        <div class="d-flex flex-column align-items-center justify-content-center py-5">
-                                            <img src="@dr["Picture"]" class="img-fluid" alt="">
-                                            <h4 class="font-alternative text-color-light font-weight-bold mb-0">@dr["Name"]</h4>
-                                            <span class="text-color-dark">10 PRODUCTS</span>
-                                        </div>
-                                    </a>
-                                </div>
-                            }
-                        }
-
-
-                    </div>
-                </div>
-            </div>
-            @*New Arrival*@
-            <section class="section">
-                <div class="container-fluid">
-                    <div class="row text-center mb-4">
-                        <div class="col">
-                            <div class="overflow-hidden">
-                                <span class="d-block top-sub-title text-color-primary appear-animation" data-appear-animation="maskUp">WHAT'S NEW?</span>
-                            </div>
-                            <div class="overflow-hidden mb-2">
-                                <h2 class="font-weight-bold mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">New Arrivals</h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        @if (dtNewArrival.Rows.Count > 0)
-                        {
-                            foreach (System.Data.DataRow dr in dtNewArrival.Rows)
-                            {
-                                <div class="col-sm-6 col-lg-3 mb-lg-0 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="200">
-                                    <div class="text-center mb-4">
-                                        <div class="image-frame image-frame-style-1 image-frame-effect-2 mb-3">
-                                            <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
-                                                <a href="shop-product-detail-right-sidebar.html">
-                                                    <img src="@dr["Picture"]" class="img-fluid" alt="">
-                                                </a>
-                                                <span class="image-frame-action">
-                                                    <a href="#" class="btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-fs-2">ADD TO CART</a>
-                                                </span>
-                                            </span>
-                                        </div>
-                                        <h3 class="text-color-default text-2 mb-0"><a href="shop-product-detail-right-sidebar.html">@dr["Name"]</a></h3>
-                                        <span class="price font-primary text-4"><strong class="text-color-dark">@dr["SalePrice"]</strong></span>
-                                        
-                                    </div>
-                                </div>
-                            }
-                        }
-                            </div>
-                </div>
-            </section>
-
-
-
-            <div class="container-fluid">
-
-
-                <div class="container-fluid">
-                    <div class="row text-center mb-4">
-                        <div class="col">
-                            <div class="overflow-hidden mb-0">
-                                <h2 class=" mb-0 appear-animation separator" data-appear-animation="maskUp" data-appear-animation-delay="200">Brands</h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                        <div class="col">
-                            <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
-                                @if (dtBrands.Rows.Count > 0)
-                                {
-                                    foreach (System.Data.DataRow dr in dtBrands.Rows)
-                                    {
-                                        <div class="product" style="width:200px;">
-                                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                                <div class="image-frame-wrapper image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                                    <a href="~/Product/ProductsByBrands/@dr["Id"]">
-                                                        <img src="@dr["Picture"]" width="250" height="156">
-                                                    </a>
-
-
-                                                </div>
-                                            </div>
-
-
-
-                                        </div>
-                                    }
-                                }
-
-
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-            <div class="container-fluid">
-                <div class="row align-items-baseline px-xl-4 pb-3 mt-2 mb-4" style="background-color:#252a2c">
-                    <div class="col-lg-4">
-                        <div class="icon-box icon-box-style-1 appear-animation" data-appear-animation="fadeInLeftShorter" data-appear-animation-delay="300">
-                            <div class="icon-box-icon pr-3">
-                                <i class="lnr lnr-cart text-color-primary text-10 position-relative top-3"></i>
-                            </div>
-                            <div class="icon-box-info">
-                                <span class="top-sub-title">SUPER FAST, NEXT DAY DELIVERY</span>
-                                <h2 class="font-weight-extra-bold line-height-1 text-5 text-lg-4 text-xl-5 mb-3">Free Shipping Rs. 250</h2>
-                                <p class="text-alternative-style pr-lg-5"></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 my-4 my-lg-0">
-                        <div class="icon-box icon-box-style-1 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="300">
-                            <div class="icon-box-icon pr-3">
-                                <i class="lnr lnr-gift text-color-primary text-10 position-relative top-3"></i>
-                            </div>
-                            <div class="icon-box-info">
-                                <span class="top-sub-title">A BUNCH OF OPTIONS</span>
-                                <h2 class="font-weight-extra-bold line-height-1 text-5 text-lg-4 text-xl-5 mb-3">Send a Gift to a Friend</h2>
-                                <p class="text-alternative-style pr-lg-5"></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="icon-box icon-box-style-1 appear-animation" data-appear-animation="fadeInRightShorter" data-appear-animation-delay="300">
-                            <div class="icon-box-icon pr-3">
-                                <i class="lnr lnr-heart text-color-primary text-10 position-relative top-3"></i>
-                            </div>
-                            <div class="icon-box-info">
-                                <span class="top-sub-title">5 STAR RATING</span>
-                                <h2 class="font-weight-extra-bold line-height-1 text-5 text-lg-4 text-xl-5 mb-3">Loved By Buyers</h2>
-                                <p class="text-alternative-style pr-lg-5"></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        @{ Html.RenderPartial("NewsLetter"); }
-
-    </div>
+</div>
     <!-- Modal -->
     <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">

@@ -71,6 +71,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccountGroupBO.cs" />
+    <Compile Include="AccountNatureBO.cs" />
     <Compile Include="ChartOfAccountBO.cs" />
     <Compile Include="ChartOfAccountDetailBO.cs" />
     <Compile Include="DailyExpenseBO.cs" />

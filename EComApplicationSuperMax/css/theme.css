@@ -9,7 +9,7 @@ body {
     background-color: #fff;
     color: #707070;
     font-family: open sans, sans-serif;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 22px;
     margin: 0;
     padding: 0;
@@ -154,7 +154,7 @@ li {
     flex-grow: 1;
     font-size: 10.56px;
     font-size: .66rem;
-   
+height: 40px;
     z-index: 4;
     transition: ease height 300ms, ease max-height 300ms, ease min-height 300ms
 }
@@ -4093,7 +4093,6 @@ html.alternative-style-1 .text-alternative-style {
 
 html.alternative-style-1 .top-sub-title {
     font-size: 11.2px!important;
-    font-size: .7rem!important;
     font-weight: 500;
     color: #999
 }
@@ -4391,8 +4390,7 @@ html.alternative-style-1 #header.header-effect-shrink .header-container {
 }
 
 .text-2 {
-    font-size: 14.4px!important;
-    font-size: .9rem!important
+  
 }
 
 .text-3 {

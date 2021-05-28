@@ -71,13 +71,13 @@
                                         </div>
                                     </div>
                                     <div class="form-group row">
-                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Account Group</label>
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Account Nature</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" name="AccountGroupId" id="AccountGroupId">
-                                                <option value="">Select Account Group</option>
+                                                <option value="">Select Nature of Account</option>
                                                 @foreach (var item in Model)
                                                 {
-                                                    foreach (var itemList in item.cAccountGroupBO)
+                                                    foreach (var itemList in item.cAccountNatureBO)
                                                     {
                                                         <option value="@itemList.Id">@itemList.Name</option>
                                                     }
@@ -144,7 +144,7 @@
                                             <th>Sr #</th>
                                             <th>Code</th>
                                             <th>Name</th>
-                                            <th>Account Group Name</th>
+                                            <th>Nature of Account</th>
                                             <th>Parent Account Name</th>
                                             <th>Status</th>
                                             <th>Manage</th>
@@ -187,7 +187,7 @@
                         html += '<td>' + Counter + '</td>';
                         html += '<td>' + item.Code + '</td>';
                         html += '<td>' + item.Name + '</td>';
-                        html += '<td>' + item.AccountGroupName + '</td>';
+                        html += '<td>' + item.AccountNatureName + '</td>';
                         html += '<td>' + item.ParentAccountName + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';
@@ -290,7 +290,7 @@
                             html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.Code + '</td>';
                             html += '<td>' + item.Name + '</td>';
-                            html += '<td>' + item.AccountGroupName + '</td>';
+                            html += '<td>' + item.AccountNatureName + '</td>';
                             html += '<td>' + item.ParentAccountName + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>';
@@ -348,7 +348,7 @@
                             html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.Code + '</td>';
                             html += '<td>' + item.Name + '</td>';
-                            html += '<td>' + item.AccountGroupName + '</td>';
+                            html += '<td>' + item.AccountNatureName + '</td>';
                             html += '<td>' + item.ParentAccountName + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>';

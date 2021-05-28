@@ -31,8 +31,8 @@ namespace AccountBL
 
                 parameter.Add("@Description", pObjChartOfAccountBO.Description);
 
-                parameter.Add("@AccountGroupId", pObjChartOfAccountBO.AccountGroupId);
-                parameter.Add("@AccountGroupName", pObjChartOfAccountBO.AccountGroupName);
+                parameter.Add("@AccountNatureId", pObjChartOfAccountBO.AccountNatureId);
+                parameter.Add("@AccountGroupName", pObjChartOfAccountBO.AccountNatureName);
 
                 parameter.Add("@ParentAccountId", pObjChartOfAccountBO.ParentAccountId);
                 parameter.Add("@ParentAccountName", pObjChartOfAccountBO.ParentAccountName);
@@ -70,8 +70,8 @@ namespace AccountBL
 
                 parameter.Add("@Description", pObjChartOfAccountBO.Description);
 
-                parameter.Add("@AccountGroupId", pObjChartOfAccountBO.AccountGroupId);
-                parameter.Add("@AccountGroupName", pObjChartOfAccountBO.AccountGroupName);
+                parameter.Add("@AccountGroupId", pObjChartOfAccountBO.AccountNatureId);
+                parameter.Add("@AccountGroupName", pObjChartOfAccountBO.AccountNatureName);
 
                 parameter.Add("@ParentAccountId", pObjChartOfAccountBO.ParentAccountId);
                 parameter.Add("@ParentAccountName", pObjChartOfAccountBO.ParentAccountName);
@@ -175,7 +175,7 @@ namespace AccountBL
                 ChartOfAccountDetailBO ObjMaster = new ChartOfAccountDetailBO();
                 ObjMaster.cAccountGroupBO = objDetails.Read<AccountGroupBO>().ToList();
                 ObjMaster.cParentAccount = objDetails.Read<ParentAccount>().ToList();
-
+                ObjMaster.cAccountNatureBO = objDetails.Read<AccountNatureBO>().ToList();
 
                 List<ChartOfAccountDetailBO> List = new List<ChartOfAccountDetailBO>();
                 //Add list of records into MasterDetails list  

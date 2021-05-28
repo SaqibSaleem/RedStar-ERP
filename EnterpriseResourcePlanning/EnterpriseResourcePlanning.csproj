@@ -175,6 +175,7 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AccountManagement\AccountGroupController.cs" />
+    <Compile Include="Controllers\AccountManagement\AccountNatureController.cs" />
     <Compile Include="Controllers\AccountManagement\ChartOfAccountController.cs" />
     <Compile Include="Controllers\AccountManagement\DailyExpenseController.cs" />
     <Compile Include="Controllers\AccountManagement\ExpenseController.cs" />
@@ -616,6 +617,7 @@
     <Content Include="Views\ChartOfAccount\Index.cshtml" />
     <Content Include="Views\LedgerEntries\Index.cshtml" />
     <Content Include="Views\LedgerEntries\LedgerEntry.cshtml" />
+    <Content Include="Views\AccountNature\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

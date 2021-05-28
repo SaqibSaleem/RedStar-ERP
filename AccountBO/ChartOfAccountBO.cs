@@ -13,8 +13,8 @@ namespace AccountBO
         public string Code { set; get; }
         public string Name { set; get; }
         public string Description { set; get; }
-        public int AccountGroupId { set; get; }
-        public string AccountGroupName { set; get; }
+        public int AccountNatureId { set; get; }
+        public string AccountNatureName { set; get; }
         public int ParentAccountId { set; get; }
         public string ParentAccountName { set; get; }
         public int Status { set; get; }

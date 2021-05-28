@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace AccountBO
+{
+    public class AccountNatureBO
+    {
+        public  int Id { set; get; }
+        public string Code { set; get; }
+        public string Name { set; get; }
+        public string Description { set; get; }
+        public int AccountGroupId { set; get; }
+        public string AccountGroupName { set; get; }
+        public  int Status { set; get; }
+        public int CreatedBy { set; get; }
+        public DateTime CreatedDate { set; get; }
+        public int ModifedBy { set; get; }
+        public DateTime ModifiedDate { set; get; }
+        public string sStatus { set; get; }
+    }
+}

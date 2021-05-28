@@ -80,6 +80,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccountGroupBL.cs" />
+    <Compile Include="AccountNatureBL.cs" />
     <Compile Include="ChartOfAccountBL.cs" />
     <Compile Include="DailyExpenseBL.cs" />
     <Compile Include="ExpenseBL.cs" />
