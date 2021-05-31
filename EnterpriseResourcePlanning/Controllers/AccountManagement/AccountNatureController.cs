@@ -78,6 +78,39 @@ namespace EnterpriseResourcePlanning.Controllers.AccountManagement
             AccountNatureBL objAccountNatureBL = new AccountNatureBL();
             return Json(objAccountNatureBL.GetNatureOfAccountById(objAccountNatureBO), JsonRequestBehavior.AllowGet);
         }
+        [HttpGet]
+        public ActionResult DeleteNatureOfAccount(string id)
+        {
+            AccountNatureBO objAccountNatureBO = new AccountNatureBO();
+            objAccountNatureBO.Id = Convert.ToInt32(id);
+
+            AccountNatureBL objAccountNatureBL = new AccountNatureBL();
+            return Json(objAccountNatureBL.DeleteNatureOfAccount(objAccountNatureBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult UpdateNatureOfAccount(FormCollection collection)
+        {
+            AccountNatureBO objAccountNatureBO = new AccountNatureBO();
+            objAccountNatureBO.Id =Convert.ToInt32(collection["hdId"]);
+            objAccountNatureBO.Code = collection["Code"];
+            objAccountNatureBO.Name = collection["Name"];
+            objAccountNatureBO.Description = collection["Description"];
+            objAccountNatureBO.AccountGroupId = Convert.ToInt32(collection["AccountGroupId"]);
+            objAccountNatureBO.AccountGroupName = collection["AccountGroupName"];
+            if (collection["Status"] == null)
+            {
+                objAccountNatureBO.Status = 0;
+            }
+            else if (collection["Status"].ToString() == "on")
+            {
+                objAccountNatureBO.Status = 1;
+            }
+            objAccountNatureBO.ModifedBy = Convert.ToInt32(Session["UserId"]);
+            objAccountNatureBO.ModifiedDate = System.DateTime.Now;
+            AccountNatureBL objAccountNatureBL = new AccountNatureBL();
+
+            return Json(objAccountNatureBL.UpdateNatureOfAccount(objAccountNatureBO), JsonRequestBehavior.AllowGet);
+        }
 
     }
 }

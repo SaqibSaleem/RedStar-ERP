@@ -96,5 +96,66 @@ namespace AccountBL
                 throw;
             }
         }
+        public List<AccountNatureBO> DeleteNatureOfAccount(AccountNatureBO pObjAccountNatureBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", pObjAccountNatureBO.Id);
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<AccountNatureBO> List = con.Query<AccountNatureBO>("usp_acct_nature_of_account_Delete", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public List<AccountNatureBO> UpdateNatureOfAccount(AccountNatureBO pObjAccountNatureBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Code", pObjAccountNatureBO.Code);
+                parameter.Add("@Id", pObjAccountNatureBO.Id);
+                parameter.Add("@Name", pObjAccountNatureBO.Name);
+
+                parameter.Add("@Description", pObjAccountNatureBO.Description);
+
+                parameter.Add("@AccountGroupId", pObjAccountNatureBO.AccountGroupId);
+                parameter.Add("@AccountGroupName", pObjAccountNatureBO.AccountGroupName);
+
+
+
+                parameter.Add("@Status", pObjAccountNatureBO.Status);
+                parameter.Add("@ModifedBy", pObjAccountNatureBO.ModifedBy);
+                parameter.Add("@ModifiedDate", pObjAccountNatureBO.ModifiedDate);
+
+
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<AccountNatureBO> List = con.Query<AccountNatureBO>("usp_acct_nature_of_account_Update", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
     }
 }

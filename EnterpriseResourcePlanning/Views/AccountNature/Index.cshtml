@@ -319,7 +319,7 @@
                 $('#example2').dataTable().fnDestroy();
                 $.ajax({
                     type: "POST",
-                    url: '/AccountNature/UpdateChartOfAccount',
+                    url: '/AccountNature/UpdateNatureOfAccount',
                     data: $("#typeform").serialize(),
                     success: function (response) {
                         var html = '';
@@ -381,7 +381,7 @@
 
     function EditRecord(Id) {
             $("#btnSaveUpdate").text("Update");
-        $("#hdHeading").text("Edit Chart Of Account");
+        $("#hdHeading").text("Edit Nature Of Account");
 
             $.ajax({
                 type: "GET",
@@ -422,7 +422,7 @@
                 $('#example2').dataTable().fnDestroy();
                 $.ajax({
                     type: "GET",
-                    url: '/ChartOfAccount/DeleteChartOfAccount/' + Id,
+                    url: '/AccountNature/DeleteNatureOfAccount/' + Id,
                     contentType: "application/json;charset=utf-8",
                     dataType: "json",
                     success: function (response) {
@@ -441,7 +441,7 @@
         $('#AccountGroupId').val('');
         $('#ParentAccountId').val('');
         $('#Description').val(null);
-        $("#hdHeading").text("Save Chart Of Account");
+        $("#hdHeading").text("Save Account Nature");
     }
 
 
