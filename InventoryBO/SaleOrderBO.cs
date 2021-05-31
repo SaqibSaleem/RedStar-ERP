@@ -38,6 +38,8 @@ namespace InventoryBO
         public string WarehouseName { get; set; }
         public string LocalExport { get; set; }
         public int IsReturn { set; get; }
+        public int IsTaxable { set; get; }
+        public int SaleOrderStatus { set; get; }
     }
     public class CustomerDiscuountBO
     {

@@ -59,6 +59,17 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public DataSet LoadSaleOrderLookupVendor()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_sale_order_lookup_load_vendor";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
         public List<SaleOrderBO> SaveSaleOrderDetail(SaleOrderBO objSaleOrderBO, DataTable dtSaleOrderDetail)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -92,7 +103,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@SaleTax", objSaleOrderBO.SalesTax);
             sqlCmd.Parameters.AddWithValue("@FurtherTax", objSaleOrderBO.FurtherTax);
             sqlCmd.Parameters.AddWithValue("@IsReturn", objSaleOrderBO.IsReturn);
-            
+            sqlCmd.Parameters.AddWithValue("@IsTaxable", objSaleOrderBO.IsTaxable);
+            sqlCmd.Parameters.AddWithValue("@SaleOrderStatus", objSaleOrderBO.SaleOrderStatus);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<SaleOrderBO> lst = new List<SaleOrderBO>();
             objMSSQLDBHandler.Close();

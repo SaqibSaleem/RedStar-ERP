@@ -78,5 +78,6 @@ namespace EnterpriseResourcePlanning.Controllers.AccountManagement
             AccountNatureBL objAccountNatureBL = new AccountNatureBL();
             return Json(objAccountNatureBL.GetNatureOfAccountById(objAccountNatureBO), JsonRequestBehavior.AllowGet);
         }
+
     }
 }

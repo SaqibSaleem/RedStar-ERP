@@ -135,17 +135,17 @@ namespace AccountBL
             }
             return lst;
         }
-        public List<ChartOfAccountBO> GetAccountChallanNotesById(ChartOfAccountBO pObjChartOfAccountBO)
+        public List<AccountGroupBO> GetAccountGroupById(AccountGroupBO pObjAccountGroupBO)
         {
             try
             {
                 connection();
                 con.Open();
                 DynamicParameters parameter = new DynamicParameters();
-                parameter.Add("@Id", pObjChartOfAccountBO.Id);
+                parameter.Add("@Id", pObjAccountGroupBO.Id);
                 //DataTable dt=       co( "usp_hr_load_Zone");
 
-                IList<ChartOfAccountBO> List = con.Query<ChartOfAccountBO>("usp_acct_chart_of_account_load_by_id", parameter, commandType: CommandType.StoredProcedure).ToList();
+                IList<AccountGroupBO> List = con.Query<AccountGroupBO>("usp_acct_account_group_load_by_id", parameter, commandType: CommandType.StoredProcedure).ToList();
 
 
                 //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
@@ -157,6 +157,35 @@ namespace AccountBL
             {
                 throw;
             }
+        }
+        public List<AccountGroupBO> DeleteAccountGroup(AccountGroupBO pObjAccountGroupBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_acct_account_group_delete";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjAccountGroupBO.Id);
+
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<AccountGroupBO> lst = new List<AccountGroupBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new AccountGroupBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                        // Status = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
         }
     }
 }

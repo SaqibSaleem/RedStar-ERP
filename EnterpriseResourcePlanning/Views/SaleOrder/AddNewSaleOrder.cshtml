@@ -64,6 +64,7 @@
                                             <div class="form-group">
                                                 <label>Order Date<span style="color:red">*</span></label>
                                                 <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                                <input type="hidden" class="form-control" id="SaleOrderStatus" name="SaleOrderStatus" value="0">
                                                 <input type="date" class="form-control" id="OrderDate" name="OrderDate">
                                             </div>
 
@@ -109,9 +110,9 @@
                                     <div class="row">
                                         <!-- /.col -->
 
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <label>Warehouse</label>
-                                            <div class="col-sm-10">
+                                            <div class="col-sm-12">
                                                 <select name="WarehouseId" id="WarehouseId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
                                                     <option value="">Select Warehouse</option>
 
@@ -128,7 +129,7 @@
                                                 <input type="hidden" name="WarehouseName" id="WarehouseName" />
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Local/Export<span style="color:red">*</span></label>
                                             <select name="LocalExport" id="LocalExport" class="form-control" searchable="Search here..">
@@ -140,10 +141,18 @@
                                             </select>
                                         </div>
 
-                                    </div>
+                                         </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="inputEmail3" class="col-sm-6 col-form-label">Taxable Invoice</label>
+                                                <div class="col-sm-8" style="margin-left:30px">
+                                                    <input type="checkbox"  class="form-check-input" id="chkTaxableInvoice" name="chkTaxableInvoice">
+                                                </div>
+                                            </div>
+                                         </div>
 
-                                        <!-- /.col -->
-                                    </div>
+                                            <!-- /.col -->
+                                        </div>
                                     <div class="row">
 
                                         <div class="col-md-8">
@@ -555,7 +564,15 @@
                             $("#NetPrice").val(item.NetPrice);
                             $("#TaxRate").val(item.TaxRate);
                             $("#MinStockValue").val(item.MinStockValue);
-                            $("#txtprice").val(item.SalePrice);
+                            if (document.getElementById('chkTaxableInvoice').checked) {
+                                $("#SalePrice").val(item.SalePrice);
+                                $("#txtprice").val(item.SalePrice);
+
+                            }
+                            else {
+                                $("#SalePrice").val(item.PurchasePrice);
+                                $("#txtprice").val(item.PurchasePrice);
+                            }
 
                             $("#ICode").val(item.Code);
 
@@ -572,7 +589,7 @@
             $("#load").addClass("loading");
             var ItemId = $("#cmbItem").val();
             var CustomerId = $("#CustomerId").val();
-           
+            
             if (CustomerId != "") {
                 //alert(CustomerId);
                 $.ajax({
@@ -603,7 +620,15 @@
                             $("#Code").val(item.Code);
                             $("#Name").val(item.Name);
                             $("#BarCode").val(item.BarCode);
-                            $("#SalePrice").val(item.SalePrice);
+                            if (document.getElementById('chkTaxableInvoice').checked) {
+                                $("#SalePrice").val(item.SalePrice);
+                                $("#txtprice").val(item.SalePrice);
+                               
+                            }
+                            else {
+                                $("#SalePrice").val(item.PurchasePrice);
+                                $("#txtprice").val(item.PurchasePrice);
+                            }
                             $("#TaxValue").val(item.TaxValue);
                             $("#PurchasePrice").val(item.PurchasePrice);
                             $("#NetPrice").val(item.NetPrice);
@@ -613,7 +638,7 @@
                             $("#BarCodeName").val(item.BarCode);
                             //   $("#ItemName").val(item.Id);
                             $("#IName").val(item.Name);
-                            $("#txtprice").val(item.SalePrice);
+                          
                         });
 
                     }
@@ -662,7 +687,15 @@
                             $("#ICode").val(item.Code);
                             $("#ItemName").val(item.Id);
                             $("#IName").val(item.Name);
-                            $("#txtprice").val(item.SalePrice);
+                            if (document.getElementById('chkTaxableInvoice').checked) {
+                                $("#SalePrice").val(item.SalePrice);
+                                $("#txtprice").val(item.SalePrice);
+
+                            }
+                            else {
+                                $("#SalePrice").val(item.PurchasePrice);
+                                $("#txtprice").val(item.PurchasePrice);
+                            }
                         });
                         ;
                     }

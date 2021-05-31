@@ -80,6 +80,35 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             ViewData["SaleOrderInfo"] = dsSaleOrder;
             return View();
         }
+        public ActionResult AddNewVendorSaleOrder()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10094;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            // GRN Order LookUp
+            SaleOrderBL objSaleOrderBL = new SaleOrderBL();
+            DataSet dsSaleOrder = objSaleOrderBL.LoadSaleOrderLookupVendor();
+            ViewData["SaleOrderInfo"] = dsSaleOrder;
+            return View();
+        }
         public ActionResult ReturnSaleOrder()
         {
             if (Session["UserId"] == null)
@@ -147,9 +176,18 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             {
                 saleOrderBO.Status = 1;
             }
+            if (collection["chkTaxableInvoice"] == null)
+            {
+                saleOrderBO.IsTaxable = 0;
+            }
+            else if (collection["chkTaxableInvoice"] == "on")
+            {
+                saleOrderBO.IsTaxable = 1;
+            }
             saleOrderBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             saleOrderBO.CreatedDate = System.DateTime.Now;
             saleOrderBO.IsReturn = Convert.ToInt32(collection["IsReturn"]);
+            saleOrderBO.SaleOrderStatus = Convert.ToInt32(collection["SaleOrderStatus"]);
             SaleOrderBL SaleOrderBL = new SaleOrderBL();
 
             DataTable dtSaleOrderDetail = new DataTable();

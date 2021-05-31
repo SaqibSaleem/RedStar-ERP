@@ -39,5 +39,64 @@ namespace EnterpriseResourcePlanning.Controllers.AccountManagement
             }
             return View();
         }
+        [HttpGet]
+        public ActionResult LoadAccountGroup()
+        {
+            AccountGroupBL objAccountGroupBL = new AccountGroupBL();
+
+            return Json(objAccountGroupBL.GetAllAccountGroup(), JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult SaveAccountGroup(FormCollection collection)
+        {
+            AccountGroupBO objAccountGroupBO = new AccountGroupBO();
+            objAccountGroupBO.Code = collection["Code"];
+            objAccountGroupBO.Name = collection["Name"];
+            objAccountGroupBO.Description = collection["Description"];
+            if (collection["Status"] == null)
+            {
+                objAccountGroupBO.Status = 0;
+            }
+            else if (collection["Status"].ToString() == "on")
+            {
+                objAccountGroupBO.Status = 1;
+            }
+            objAccountGroupBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            objAccountGroupBO.CreatedDate = System.DateTime.Now;
+            AccountGroupBL objAccountGroupBL = new AccountGroupBL();
+
+            return Json(objAccountGroupBL.SaveAccountGroup(objAccountGroupBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpGet]
+        public ActionResult LoadAccountGroupById(string id)
+        {
+            AccountGroupBO objAccountGroupBO = new AccountGroupBO();
+            objAccountGroupBO.Id = Convert.ToInt32(id);
+
+            AccountGroupBL objAccountGroupBL = new AccountGroupBL();
+            return Json(objAccountGroupBL.GetAccountGroupById(objAccountGroupBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpPost]
+        public ActionResult UpdateAccountGroup(FormCollection collection)
+        {
+            AccountGroupBO objAccountGroupBO = new AccountGroupBO();
+            objAccountGroupBO.Id = Convert.ToInt32(collection["hdId"]);
+            objAccountGroupBO.Code = collection["Code"];
+            objAccountGroupBO.Name = collection["Name"];
+            objAccountGroupBO.Description = collection["Description"];
+            if (collection["Status"] == null)
+            {
+                objAccountGroupBO.Status = 0;
+            }
+            else if (collection["Status"].ToString() == "on")
+            {
+                objAccountGroupBO.Status = 1;
+            }
+            objAccountGroupBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            objAccountGroupBO.CreatedDate = System.DateTime.Now;
+            AccountGroupBL objAccountGroupBL = new AccountGroupBL();
+
+            return Json(objAccountGroupBL.UpdateAccountGroup(objAccountGroupBO), JsonRequestBehavior.AllowGet);
+        }
     }
 }

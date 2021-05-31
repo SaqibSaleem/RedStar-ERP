@@ -618,11 +618,12 @@
     <Content Include="Views\LedgerEntries\Index.cshtml" />
     <Content Include="Views\LedgerEntries\LedgerEntry.cshtml" />
     <Content Include="Views\AccountNature\Index.cshtml" />
+    <Content Include="Views\SaleOrder\AddNewVendorSaleOrder.cshtml" />
+    <Content Include="Views\AccountGroup\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
-    <Folder Include="Views\AccountGroup\" />
     <Folder Include="Views\EditType\" />
     <Folder Include="Views\ZkTecho\" />
   </ItemGroup>
