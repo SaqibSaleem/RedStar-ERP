@@ -92,11 +92,20 @@ namespace EnterpriseResourcePlanning.Controllers.AccountManagement
             {
                 objAccountGroupBO.Status = 1;
             }
-            objAccountGroupBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
-            objAccountGroupBO.CreatedDate = System.DateTime.Now;
+            objAccountGroupBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
+            objAccountGroupBO.ModifedDate = System.DateTime.Now;
             AccountGroupBL objAccountGroupBL = new AccountGroupBL();
 
             return Json(objAccountGroupBL.UpdateAccountGroup(objAccountGroupBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpGet]
+        public ActionResult DeleteAccountGroup(string id)
+        {
+            AccountGroupBO objAccountGroupBO = new AccountGroupBO();
+            objAccountGroupBO.Id = Convert.ToInt32(id);
+
+            AccountGroupBL objAccountGroupBL = new AccountGroupBL();
+            return Json(objAccountGroupBL.DeleteAccountGroup(objAccountGroupBO), JsonRequestBehavior.AllowGet);
         }
     }
 }

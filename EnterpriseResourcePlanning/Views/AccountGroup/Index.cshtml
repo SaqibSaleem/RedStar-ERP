@@ -291,7 +291,7 @@
                 $('#example2').dataTable().fnDestroy();
                 $.ajax({
                     type: "POST",
-                    url: '/AccpuntGroup/UpdateAccountGroup',
+                    url: '/AccountGroup/UpdateAccountGroup',
                     data: $("#typeform").serialize(),
                     success: function (response) {
                         var html = '';
@@ -392,7 +392,7 @@
                 $('#example2').dataTable().fnDestroy();
                 $.ajax({
                     type: "GET",
-                    url: '/ChartOfAccount/DeleteChartOfAccount/' + Id,
+                    url: '/AccountGroup/DeleteAccountGroup/' + Id,
                     contentType: "application/json;charset=utf-8",
                     dataType: "json",
                     success: function (response) {

@@ -106,35 +106,35 @@ namespace AccountBL
                 throw;
             }
         }
-        public List<ChartOfAccountBO> DeleteDailyExpense(ChartOfAccountBO pObjChartOfAccountBO)
-        {
-            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
-            DBHandler objDBHandler = new DBHandler();
-            DataTable dt = new DataTable();
-            SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_acct_chart_of_account_delete";
-            sqlCmd.Parameters.AddWithValue("@Id", pObjChartOfAccountBO.Id);
+        //public List<ChartOfAccountBO> DeleteDailyExpense(ChartOfAccountBO pObjChartOfAccountBO)
+        //{
+        //    SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+        //    DBHandler objDBHandler = new DBHandler();
+        //    DataTable dt = new DataTable();
+        //    SqlCommand sqlCmd = new SqlCommand();
+        //    sqlCmd.CommandText = "usp_acct_chart_of_account_delete";
+        //    sqlCmd.Parameters.AddWithValue("@Id", pObjChartOfAccountBO.Id);
 
-            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
-            objMSSQLDBHandler.Close();
-            List<ChartOfAccountBO> lst = new List<ChartOfAccountBO>();
+        //    dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+        //    objMSSQLDBHandler.Close();
+        //    List<ChartOfAccountBO> lst = new List<ChartOfAccountBO>();
 
-            if (dt.Rows.Count > 0)
-            {
+        //    if (dt.Rows.Count > 0)
+        //    {
 
-                foreach (DataRow dr in dt.Rows)
-                {
-                    lst.Add(new ChartOfAccountBO
-                    {
-                        Id = Convert.ToInt32(dr["Id"].ToString()),
+        //        foreach (DataRow dr in dt.Rows)
+        //        {
+        //            lst.Add(new ChartOfAccountBO
+        //            {
+        //                Id = Convert.ToInt32(dr["Id"].ToString()),
 
-                        // Status = dr["Status"].ToString(),
-                    });
-                }
+        //                // Status = dr["Status"].ToString(),
+        //            });
+        //        }
 
-            }
-            return lst;
-        }
+        //    }
+        //    return lst;
+        //}
         public List<AccountGroupBO> GetAccountGroupById(AccountGroupBO pObjAccountGroupBO)
         {
             try
