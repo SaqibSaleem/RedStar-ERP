@@ -9,6 +9,7 @@ namespace AccountBO
     {
         public List<AccountGroupBO> cAccountGroupBO { get; set; }
         public List<ParentAccount> cParentAccount { get; set; }
+
         public List<AccountNatureBO> cAccountNatureBO { set; get; }
     }
     public class ParentAccount
