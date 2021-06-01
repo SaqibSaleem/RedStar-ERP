@@ -818,6 +818,7 @@
     <Content Include="Views\Product\ProductsByCategoryAndBrand.cshtml" />
     <Content Include="Views\Home\Test.cshtml" />
     <Content Include="Views\Home\FarazMart.cshtml" />
+    <Content Include="Views\Product\OurProduct.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

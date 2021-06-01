@@ -8,7 +8,6 @@
     System.Data.DataTable dtECommFeature0 = dsIndexLookup.Tables[4];
     System.Data.DataTable dtECommbestSelling = dsIndexLookup.Tables[5];
     System.Data.DataTable dtSlider = dsIndexLookup.Tables[6];
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <div role="main" class="main">
@@ -21,15 +20,7 @@
             </ol>
 
             <!-- Wrapper for slides -->
-            <div class="carousel-inner">
-                @foreach (System.Data.DataRow dr in dtSlider.Rows)
-                {
-                    <div class="item active">
-                        <img src="@dr["ImagePath"]" alt="Los Angeles" style="width:100%;">
-                    </div>
-                }
-
-            </div>
+            
 
             <!-- Left and right controls -->
             <a class="left carousel-control" href="#myCarousel" data-slide="prev">
@@ -92,122 +83,7 @@
                     </div>
                 </div>
             </div>
-            @*<div class="container container-lg-custom filters">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <h2 class="filters">Find <span>Your Filter</span></h2>
-                            <div>
-                                <form id="findafilter" name="findafilter">
-
-                                    <select id="vehicles" name="vehicles" onchange="showModels('vehicles')">
-                                        <option value="">Make</option>
-                                    </select>
-                                    <input type="hidden" id="selected_make" name="selected_make" value="" />
-
-                                    <select id="model" name="model" onchange="showFilterType('model')">
-                                        <option value="">Model</option>
-                                    </select>
-                                    <input type="hidden" id="selected_model" name="selected_model" value="" />
-
-                                    <select id="filtertype" name="filtertype" onchange="putFilterType(this.value)">
-                                        <option value="">Filter Type</option>
-                                    </select>
-                                    <input type="hidden" id="selected_filtertype" name="selected_filtertype" value="" />
-
-                                    <div class="row">
-                                        <div class="col-xs-3">
-                                        </div>
-                                    </div>
-
-                                </form>
-
-                                <div id="product_detail">
-                                    <div id="prod_image">
-                                        <img class="img-responsive" src="~/img/category.png" height="300px" alt="GuardFilter">
-                                    </div>
-                                    <div>
-                                        <div id="prod_make">
-                                            HONDA
-                                        </div>
-
-                                        <div id="prod_code">
-                                            <h4>Product Code</h4>
-                                            GDO-156
-                                        </div>
-
-                                        <div id="prod_description">
-                                            <h4>Other Applications</h4>
-                                            GDO-156
-                                        </div>
-                                    </div>
-                                </div>
-
-
-
-                            </div>
-                            <div class="content">
-
-                            </div>
-                            <div id="filter_image" class="filter-imggggg">
-
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="events-home">
-                                <h2>Our <span>Events</span></h2>
-                                <div class="recent-events">
-                                    <H4>Recent Events</H4>
-                                    <a href="#" class="thumbnail">
-                                        <div class="row">
-                                            <div class="col-md-4 col-sm-3">
-
-                                                <img src="~/img/category.png" alt="event image">
-
-
-                                            </div>
-                                            <div class="col-sm-9 col-md-8">
-                                                <div class="caption">
-                                                    <h5>The Red New Award 2019</h5>
-                                                    <span>read more</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a href="#" class="thumbnail">
-                                        <div class="row">
-                                            <div class="col-md-4 col-sm-3">
-
-                                                <img src="~/img/category.png" alt="event image">
-
-
-                                            </div>
-                                            <div class="col-sm-9 col-md-8">
-                                                <div class="caption">
-                                                    <h5>United Abc Group Seminar</h5>
-                                                    <span>read more</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
-
-
-                                </div>
-                                <div class="upcoming-events">
-                                    <H4>Upcoming Events</H4>
-
-
-
-                                </div>
-                                <a class="more_events pull-right" href="#">More Events</a>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                </div>*@
+         
             <div class="spacer30"></div>
             <div class="container container-lg-custom mt-3">
                 <div class="row text-center mb-4">
