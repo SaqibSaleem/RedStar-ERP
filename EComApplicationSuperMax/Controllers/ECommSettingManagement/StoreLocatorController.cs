@@ -14,6 +14,9 @@ namespace EComApplicationSuperMax.Controllers.ECommSettingManagement
         // GET: StoreLocator
         public ActionResult Index()
         {
+            StoreLocatorBL objStoreLocatorBL = new StoreLocatorBL();
+            DataSet dsa = objStoreLocatorBL.LoadStoreLocatorDS();
+            ViewData["StoreLocator"] = dsa;
             return View();
         }
         public ActionResult LoadStoreLocator()

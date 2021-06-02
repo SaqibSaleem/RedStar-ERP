@@ -53,9 +53,24 @@ namespace EnterpriseResourcePlanning.Controllers.AccountManagement
             ChartOfAccountBO.Code = collection["Code"];
             ChartOfAccountBO.Name = collection["Name"];
             ChartOfAccountBO.Description = collection["Description"];
-            ChartOfAccountBO.AccountNatureId = Convert.ToInt32(collection["AccountGroupId"]);
+            if(collection["AccountGroupId"]=="")
+            {
+                ChartOfAccountBO.AccountNatureId = 0;
+            }
+            else
+            {
+                ChartOfAccountBO.AccountNatureId = Convert.ToInt32(collection["AccountGroupId"]);
+            }
+            
             ChartOfAccountBO.AccountNatureName = collection["AccountGroupName"];
-            ChartOfAccountBO.ParentAccountId = Convert.ToInt32(collection["ParentAccountId"]);
+            if (collection["ParentAccountId"] == "")
+            {
+                ChartOfAccountBO.ParentAccountId = -1;
+            }
+            else
+            {
+                ChartOfAccountBO.ParentAccountId = Convert.ToInt32(collection["ParentAccountId"]);
+            }
             ChartOfAccountBO.ParentAccountName = collection["ParentAccountName"];
             if (collection["Status"] == null)
             {

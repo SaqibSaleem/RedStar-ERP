@@ -1,4 +1,9 @@
-﻿<div role="main" class="main">
+﻿@{ 
+
+    System.Data.DataSet dsIndexLookup = ViewData["Index"] as System.Data.DataSet;
+    System.Data.DataTable dtStore = dsIndexLookup.Tables[0];
+}
+<div role="main" class="main">
     <section class="page-header mb-0">
         <div class="container">
             <div class="row">
@@ -48,7 +53,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody id="tbCmsType">
-                                               
+                                                
                                             </tbody>
                                         </table>
                                     </div>
