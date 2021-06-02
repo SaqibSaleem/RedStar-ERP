@@ -1,6 +1,6 @@
 ﻿@{ 
 
-    System.Data.DataSet dsIndexLookup = ViewData["Index"] as System.Data.DataSet;
+    System.Data.DataSet dsIndexLookup = ViewData["StoreLocator"] as System.Data.DataSet;
     System.Data.DataTable dtStore = dsIndexLookup.Tables[0];
 }
 <div role="main" class="main">
@@ -22,50 +22,45 @@
         </div>
     </section>
     <div class="container container-lg-custom">
+        @if (dtStore.Rows.Count > 0)
+        {
+            foreach (System.Data.DataRow dr in dtStore.Rows)
+            {
+                <div class="row" style="margin-top:10px">
 
-        <div class="row">
 
-            <div class="col-md-12">
 
-                <div class="row mb-5">
-                    <div class="col">
-                        <ul class="nav nav-tabs nav-tabs-default" id="productDetailTab" role="tablist">
-                            
-                            <li class="nav-item">
-                                <a class="nav-link font-weight-bold" id="productDetailMoreInfoTab" data-toggle="tab" href="#productDetailMoreInfo" role="tab" aria-controls="productDetailMoreInfo">Our Stores</a>
-                            </li>
-                           
-                        </ul>
-                        <div class="tab-content" id="contentTabProductDetail">
-                           
-                            <div class="tab-pane fade pt-4 pb-4" id="productDetailMoreInfo" role="tabpanel" aria-labelledby="productDetailMoreInfoTab">
-                                <div class="row mb-5">
-                                    <div class="col">
-                                        <table id="example2" class="table table-bordered">
-                                            <thead>
-                                                <tr>
-                                                    <th>Sr#</th>
-                                                    <th>Store Name</th>
-                                                    <th>Store Address</th>
-                                                    <th>Contact No.</th>
-                                                    <th>Status</th>
-                                                    <th>Action</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="tbCmsType">
-                                                
-                                            </tbody>
-                                        </table>
+                    <div class="row mb-12">
+                        <div class="container">
+
+                            <div class="row justify-content-center">
+                                <div class="col-md-6">
+
+                                    <div class="card rounded bg-light-5 border-0">
+
+                                        <div class="card-body">
+                                            <span class="top-sub-title">@dr["ContactNo"]</span>
+                                            <h4 class="font-weight-bold mb-3">@dr["StoreName"]</h4>
+                                            <p class="mb-0">@dr["StoreAddress"]</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+
+                                    <div class="card rounded bg-light-5 border-0">
+                                        <img src="~/img/Map-1.jpg" height="200" class="card-img-top" alt="" />
                                     </div>
                                 </div>
                             </div>
-                            
+
                         </div>
+
+
                     </div>
                 </div>
-
-            </div>
-        </div>
+            }
+        }
+       
     </div>
 
 </div>

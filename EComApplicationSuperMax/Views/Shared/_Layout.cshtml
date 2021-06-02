@@ -86,19 +86,27 @@
                             </form>
                         </div>
                        
-                            <div class="header-column pl-3">
+                            @*<div class="header-column pl-3">
                                 <div class="header-logo">
                                     <a href="~/">
                                         <img height="100" width="290" alt="@Session["ECommWebTitle"]" src="https://maxautomotives.com/img/logos/newmaxplus.png">
                                     </a>
                                 </div>
-                            </div>
-                            <div class="header-column pr-5">
+                            </div>*@
+                            <div class="header-column pr-5 displayblock">
                                 <div class="row">
-                                    <div class="col-12">
-                                        <div class="mini-cart order-4 mr-3 mr-sm-0">
-                                            <span class="font-weight-bold font-primary d-none d-sm-block">Cart / <span id="CartTotal" class="cart-total">Rs. @Session["GTotal"]</span></span>
-                                            <div class="mini-cart-icon">
+
+                                    <div class="col-12" style="text-align:right">
+                                        
+                                            <div class="header-logo logo-new logo-inline">
+                                                <a href="~/">
+                                                    <img width="104" alt="@Session["ECommWebTitle"]" src="https://maxautomotives.com/img/logos/newmaxplus.png" />
+                                                </a>
+                                            </div>
+                                       
+                                        <div class="mini-cart displayinline">
+                                            <span class="font-weight-bold font-primary d-none d-sm-block displayinline">Cart / <span id="CartTotal" class="cart-total">Rs. @Session["GTotal"]</span></span>
+                                            <div class="mini-cart-icon displayinline">
                                                 <img src="~/img/icons/cart-bag.svg" class="img-fluid" alt="" />
                                                 <span id="CartQty" class="badge badge-primary rounded-circle">@Session["Counter"]</span>
                                             </div>
