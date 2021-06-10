@@ -9,6 +9,7 @@ using System.Data;
 using InventoryBL;
 using InventoryBO;
 using GeneralSettingBL;
+using AccountBL;
 
 namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManagement
 {
@@ -39,6 +40,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
                 ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
+            VendorBL objVendorBL = new VendorBL();
+            DataSet ds = objVendorBL.LoadVendorLookUpData();
+            ViewData["VendorLookUp"] = ds;
+            /*
             // Get Countries
             CountryBL objcountryBL = new CountryBL();
             DataTable dtCountry = objcountryBL.LoadActiveCountries();
@@ -51,7 +56,11 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             CityBL cityBL = new CityBL();
             DataTable dtCity = cityBL.LoadActiveCities();
             ViewData["CityInfo"] = dtCity;
+            */
+          //  ChartOfAccountBL objChartOfAccountBL = new ChartOfAccountBL();
+         //   DataTable dtChartOfAccount=
 
+    
              return View();
         }
         [HttpGet]
@@ -108,7 +117,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             VendorBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             VendorBO.CreatedDate = System.DateTime.Now;
             VendorBO.ModifiedDate = System.DateTime.Now;
-
+            if(collection["cmbChartOfAccount"]=="")
+            {
+                VendorBO.ChartOfAccountId = 0;
+            }
+            else
+            {
+                VendorBO.ChartOfAccountId = Convert.ToInt32(collection["cmbChartOfAccount"]);
+            }
+            
             VendorBL vendorBL = new VendorBL();
             return Json(vendorBL.SaveVendor(VendorBO), JsonRequestBehavior.AllowGet);
         }
@@ -143,7 +160,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             VendorBO.OpeningBalance = Convert.ToDouble(collection["OpeningBalance"]);
             VendorBO.CreatedDate = System.DateTime.Now;
             VendorBO.ModifiedDate = System.DateTime.Now;
-
+            if (collection["cmbChartOfAccount"] == "")
+            {
+                VendorBO.ChartOfAccountId = 0;
+            }
+            else
+            {
+                VendorBO.ChartOfAccountId = Convert.ToInt32(collection["cmbChartOfAccount"]);
+            }
             VendorBL vendorBL = new VendorBL();
             return Json(vendorBL.UpdateVendor(VendorBO), JsonRequestBehavior.AllowGet);
         }

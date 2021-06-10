@@ -22,5 +22,7 @@ namespace InventoryBO
         public DateTime ModifiedDate { get; set; }
         public int ModifiedBy { get; set; }
         public string sStatus { get; set; }
+        public int ChartOfAccountId { set; get; }
+        public string ChartOfAccountName { set; get; }
     }
 }

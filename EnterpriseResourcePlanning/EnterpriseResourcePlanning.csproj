@@ -620,6 +620,7 @@
     <Content Include="Views\AccountNature\Index.cshtml" />
     <Content Include="Views\SaleOrder\AddNewVendorSaleOrder.cshtml" />
     <Content Include="Views\AccountGroup\Index.cshtml" />
+    <Content Include="Views\Item\ItemOpeningBalance.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

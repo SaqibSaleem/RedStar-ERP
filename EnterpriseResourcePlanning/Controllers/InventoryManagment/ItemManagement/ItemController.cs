@@ -1031,5 +1031,83 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             objItemBO.StartDate = Convert.ToDateTime(sDate);
             return View(objItemBL.GetItemLedger(objItemBO).ToList());
         }
+        public ActionResult ItemOpeningBalance()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "Item/InventoryItemLedger";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10135;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            ItemBL objItemBL = new ItemBL();
+            return View(objItemBL.LoadItemDapper().ToList());
+           
+        }
+        public ActionResult ItemOpeningBalanceProcess(FormCollection formCollection)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "Item/InventoryItemLedger";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10135;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            ItemBO itemBO = new ItemBO();
+            ItemBL objItemBL = new ItemBL();
+            itemBO.Id = Convert.ToInt32(formCollection["ItemId"]);
+            itemBO.OpeningBalance = Convert.ToDouble(formCollection["txtOpeningBalance"]);
+            itemBO.Status = 1;
+            itemBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
+            itemBO.CreatedDate = System.DateTime.Now;
+            itemBO.ModifiedDate = System.DateTime.Now;
+            itemBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
+            List<ItemBO> objItemBO  = objItemBL.UpdateItemOpeningBalance(itemBO);
+            return RedirectToAction("ItemOpeningBalance", "Item");
+        }
+        [HttpGet]
+        public ActionResult LoadItemOpeingBalance(string id)
+        {
+            ItemBO itemBO = new ItemBO();
+            itemBO.Id = Convert.ToInt32(id);
+            ItemBL itemBL = new ItemBL();
+            return Json(itemBL.LoadItemOpeingBalance(itemBO), JsonRequestBehavior.AllowGet);
+        }
     }
 }

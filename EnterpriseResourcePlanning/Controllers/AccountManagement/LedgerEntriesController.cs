@@ -89,12 +89,32 @@ namespace EnterpriseResourcePlanning.Controllers.AccountManagement
            
             for (int i = 0; i < arrAccountId.Length; i++)
             {
+                double dDebitAmount = 0;
+                double dCreditAmount = 0;
+                if (arrDebitAmount[i].ToString() == "")
+                {
+                    dDebitAmount = 0;
+                }
+                else
+                {
+                    dDebitAmount = Convert.ToDouble(arrDebitAmount[i].ToString());
+                }
+                if (CreditAmount[i].ToString() == "")
+                {
+                    dCreditAmount = 0;
+                }
+                else
+                {
+                    dCreditAmount = Convert.ToDouble(CreditAmount[i].ToString());
+                }
+
                 dtLedgerEntries.Rows.Add(
 
                     Convert.ToInt32(arrAccountId[i].ToString()),
                     arrAccountName[i].ToString(),
-                    Convert.ToDouble(arrDebitAmount[i].ToString()),
-                    Convert.ToDouble(CreditAmount[i].ToString())
+                    dDebitAmount
+                    ,
+                   dCreditAmount
                    
 
                     );

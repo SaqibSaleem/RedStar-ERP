@@ -28,8 +28,10 @@ namespace InventoryBO
         public string BillNo { set; get; }
         public DateTime OrderDate { set; get; }
         public string GatePassNo { set; get; }
-        public double GrnQty { set; get; }
         public double Price { set; get; }
+        public double GrnQty { set; get; }
+        public double AdjQty { set; get; }
+        public double ISSUEQty { set; get; }
         public double SaleQty { set; get; }
     }
 }

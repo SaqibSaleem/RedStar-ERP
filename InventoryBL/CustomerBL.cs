@@ -81,6 +81,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@CreditLimit", objCustomerBO.CreditLimit);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@TaxStatus", objCustomerBO.TaxStaus);
+            sqlCmd.Parameters.AddWithValue("@ChartOfAccountId", objCustomerBO.ChartOfAccountId);
             sqlCmd.Parameters.AddWithValue("@typeCategoryDiscount", dtCategoryDiscount);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<CustomerBO> lst = new List<CustomerBO>();
@@ -143,6 +144,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@CreditLimit", objCustomerBO.CreditLimit);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@TaxStatus", objCustomerBO.TaxStaus);
+
+            sqlCmd.Parameters.AddWithValue("@ChartOfAccountId", objCustomerBO.ChartOfAccountId);
             sqlCmd.Parameters.AddWithValue("@typeCategoryDiscountEdit", dtCategoryDiscount);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<CustomerBO> lst = new List<CustomerBO>();

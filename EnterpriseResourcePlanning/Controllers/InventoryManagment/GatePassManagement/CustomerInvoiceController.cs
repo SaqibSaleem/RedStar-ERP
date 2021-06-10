@@ -82,7 +82,10 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
             CustomerInvoiceMaster.CustomerId= Convert.ToInt32(collection["CustomerId"]);
             CustomerInvoiceMaster.Status = Convert.ToInt32(collection["Status"]);
             CustomerInvoiceMaster.BookingDate = Convert.ToDateTime(collection["dteBookingDate"]);
-            CustomerInvoiceMaster.NetAmount = Convert.ToDouble(collection["txtNetAmount"]);
+            
+            CustomerInvoiceMaster.DiscountValue = Convert.ToDouble(collection["txtDCalDiscount"]);
+            CustomerInvoiceMaster.GrossAmount = Convert.ToDouble(collection["gTotal"]);
+            //CustomerInvoiceMaster.NetAmount = CustomerInvoiceMaster.GrossAmount - CustomerInvoiceMaster.DiscountValue;// Convert.ToDouble(collection["txtNetAmount"]);
             CustomerInvoiceBL CustomerInvoiceBL = new CustomerInvoiceBL();
             CustomerInvoiceBL.SaveCustomerInvoiceStatus(CustomerInvoiceMaster);
             return RedirectToAction("Index", "CustomerInvoice");

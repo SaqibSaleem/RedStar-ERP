@@ -232,6 +232,8 @@
         //Initialize Select2 Elements
         $("#AccountId").change(function () {
             $("#AccountName").val($("#AccountId option:selected").text());
+            $("#DebitAmount").val(0);
+            $("#CreditAmount").val(0);
         }).change();
 
         var RowId = 1;
@@ -239,9 +241,22 @@
         $("#btnAdd").click(function () {
             var AccountId = $("#AccountId").val();
             var AccountName = $("#AccountName").val();
-          
-            var DebitAmount = $("#DebitAmount").val();
-            var CreditAmount = $("#CreditAmount").val();
+            var DebitAmount = 0;
+            var CreditAmount = 0;
+            if ($("#DebitAmount").val() == "") {
+                DebitAmount = 0;
+            }
+            else {
+                DebitAmount = $("#DebitAmount").val();
+            }
+
+            if ($("#CreditAmount").val() == "") {
+                CreditAmount = 0;
+            }
+            else {
+                CreditAmount = $("#CreditAmount").val();
+            }
+          //  var CreditAmount = $("#CreditAmount").val();
            
             var Html = '<tr id="tr' + RowId + '">';
             Html += '<td hidden><input type="hidden" name="AccountId[]" value=' + AccountId + '></td>';
@@ -256,7 +271,8 @@
             $("#tbpurchaseorderdetail").append(Html);
            
             RowId = RowId + 1;
-
+            $("#DebitAmount").val(0);
+            $("#CreditAmount").val(0);
         });
         $("#typeform").validate({
             rules: {

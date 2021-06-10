@@ -43,6 +43,7 @@ namespace InventoryBL
                 parameter.Add("@AccountManagerId", pObjInvBankBO.AccountManagerId);
                 parameter.Add("@AccountManagerName", pObjInvBankBO.AccountManagerName);
                 parameter.Add("@RptStatus", 1);
+                parameter.Add("@ChartOfAccountId", pObjInvBankBO.ChartOfAccountId);
                 //DataTable dt=       co( "usp_hr_load_Zone");
 
                 IList<InvBankBO> lst = con.Query<InvBankBO>("usp_inv_bank_insert", parameter, commandType: CommandType.StoredProcedure).ToList();
@@ -78,6 +79,7 @@ namespace InventoryBL
                 parameter.Add("@AccountManagerId", pObjInvBankBO.AccountManagerId);
                 parameter.Add("@AccountManagerName", pObjInvBankBO.AccountManagerName);
                 parameter.Add("@RptStatus", 1);
+                parameter.Add("@ChartOfAccountId", pObjInvBankBO.ChartOfAccountId);
                 //DataTable dt=       co( "usp_hr_load_Zone");
 
                 IList<InvBankBO> List = con.Query<InvBankBO>("usp_inv_bank_Update", parameter, commandType: CommandType.StoredProcedure).ToList();
@@ -157,18 +159,29 @@ namespace InventoryBL
                 throw;
             }
         }
-        public List<AccountManagerBO> GetInvBankLookUp()
+        public List<AccountBankBO> GetInvBankLookUp()
         {
             try
             {
                 connection();
                 con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_inv_bank_lookup_load", parameter, commandType: CommandType.StoredProcedure);
+                AccountBankBO ObjMaster = new AccountBankBO();
+                ObjMaster.cAccountManagerBO = objDetails.Read<AccountManagerBO>().ToList();
+                ObjMaster.cBankChartOfAccount = objDetails.Read<BankChartOfAccount>().ToList();
                
-                //DataTable dt=       co( "usp_hr_load_Zone");
-                IList<AccountManagerBO> lst = SqlMapper.Query<AccountManagerBO>(
-                                  con, "usp_inv_bank_lookup_load").ToList();
+                List<AccountBankBO> ObjItemLedgerBO = new List<AccountBankBO>();
+                //Add list of records into MasterDetails list  
+                ObjItemLedgerBO.Add(ObjMaster);
                 con.Close();
-                return lst.ToList();
+                return ObjItemLedgerBO;
+
+
+               
+               
+               
             }
             catch (Exception)
             {

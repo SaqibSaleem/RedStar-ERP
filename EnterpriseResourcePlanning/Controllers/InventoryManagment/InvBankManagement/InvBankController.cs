@@ -67,8 +67,11 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.InvBankManag
             InvBankBO.BranchCode = Convert.ToInt32(collection["BranchCode"]);
             InvBankBO.AccountManagerId = Convert.ToInt32(collection["AccountManagerId"]);
             InvBankBO.AccountManagerName = collection["AccountManagerName"];
+
+            
             InvBankBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             InvBankBO.CreatedDate = System.DateTime.Now;
+            InvBankBO.ChartOfAccountId = Convert.ToInt32(collection["cmbChartOfAccount"]);
             InvBankBL InvBankBL = new InvBankBL();
             return Json(InvBankBL.SaveInvBank(InvBankBO), JsonRequestBehavior.AllowGet);
         }
@@ -113,7 +116,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.InvBankManag
             InvBankBO.AccountManagerName = collection["AccountManagerName"];
             InvBankBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             InvBankBO.ModifiedDate = System.DateTime.Now;
-
+            InvBankBO.ChartOfAccountId = Convert.ToInt32(collection["cmbChartOfAccount"]);
             InvBankBL InvBankBL = new InvBankBL();
             return Json(InvBankBL.UpdateInvBank(InvBankBO), JsonRequestBehavior.AllowGet);
         }

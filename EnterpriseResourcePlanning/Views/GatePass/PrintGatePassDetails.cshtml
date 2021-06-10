@@ -81,6 +81,21 @@
                 </div>
             </div>
 
+            <div class="row invoice-info">
+                <div class="col-lg-2 col-md-2  invoice-col">
+                    <strong>Customer Name:</strong>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    @dtGatePass.Rows[0]["CustomerName"].ToString()
+
+                </div>
+                <div class="col-lg-4 col-md-4">
+                 
+                </div>
+                <div class="col-lg-2 col-md-2">
+                   
+                </div>
+            </div>
 
             <!-- Main content -->
             <section class="content">
@@ -119,19 +134,19 @@
                                                 dCartoonPcs = dCartoonPcs + Convert.ToDouble(drDetails["PcsPerCartoon"].ToString());
                                                 double dTotalPcs = 0;
                                                 dTotalPcs = Convert.ToDouble(drDetails["Cartoon"].ToString()) * Convert.ToDouble(drDetails["PcsPerCartoon"].ToString());
-                                                dNetTotalPcs = dNetTotalPcs+ dTotalPcs;
+                                                dNetTotalPcs = dNetTotalPcs + dTotalPcs;
 
-                                            <tr>
-                                                <td class="text-left">@Counter</td>
-                                                <td class="text-left">@drDetails["BarCode"].ToString()</td>
-                                                <td class="text-left">@drDetails["Code"].ToString()</td>
-                                                <td class="text-left">@drDetails["Name"].ToString()</td>
-                                                <td class="text-right">@drDetails["Cartoon"].ToString()</td>
-                                                <td class="text-right">@drDetails["PcsPerCartoon"].ToString()</td>
-                                                <td class="text-right">@dTotalPcs</td>
+                                                <tr>
+                                                    <td class="text-left">@Counter</td>
+                                                    <td class="text-left">@drDetails["BarCode"].ToString()</td>
+                                                    <td class="text-left">@drDetails["Code"].ToString()</td>
+                                                    <td class="text-left">@drDetails["Name"].ToString()</td>
+                                                    <td class="text-right">@drDetails["Cartoon"].ToString()</td>
+                                                    <td class="text-right">@drDetails["PcsPerCartoon"].ToString()</td>
+                                                    <td class="text-right">@dTotalPcs</td>
 
-                                            </tr>
-                                               
+                                                </tr>
+
                                                 Counter++;
                                             }
                                             <tr>
@@ -159,7 +174,7 @@
 
 
                                         </tbody>
-                                       
+
                                     </table>
 
                                 </div>

@@ -593,5 +593,67 @@ namespace InventoryBL
                 throw;
             }
         }
+        public List<ItemBO> UpdateItemOpeningBalance(ItemBO objItemBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_item_opening_balance";
+            sqlCmd.Parameters.AddWithValue("@Id", objItemBO.Id);
+            sqlCmd.Parameters.AddWithValue("@OpeningBalance", objItemBO.OpeningBalance);
+            sqlCmd.Parameters.AddWithValue("@Status", objItemBO.Status);
+            sqlCmd.Parameters.AddWithValue("@CreatedBy", objItemBO.CreatedBy);
+            sqlCmd.Parameters.AddWithValue("@CreatedDate", objItemBO.CreatedDate);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<ItemBO> lst = new List<ItemBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ItemBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+
+                        // Status = dr["Status"].ToString(),
+                    });
+                }
+
+            }
+            return lst;
+        }
+        public List<ItemBO> LoadItemOpeingBalance(ItemBO pObjItemBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataTable dt = new DataTable();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_load_item_opening_balance_by_item_id";
+            sqlCmd.Parameters.AddWithValue("@Id", pObjItemBO.Id);
+            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
+            objMSSQLDBHandler.Close();
+            List<ItemBO> lst = new List<ItemBO>();
+
+            if (dt.Rows.Count > 0)
+            {
+
+                foreach (DataRow dr in dt.Rows)
+                {
+                    lst.Add(new ItemBO
+                    {
+                        Id = Convert.ToInt32(dr["Id"].ToString()),
+                     
+                        OpeningBalance = Convert.ToDouble(dr["OpeningBalance"]),
+
+                    });
+                }
+
+            }
+            return lst;
+        }
+        
     }
 }

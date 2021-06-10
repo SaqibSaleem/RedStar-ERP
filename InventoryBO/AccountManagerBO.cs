@@ -5,6 +5,13 @@ using System.Web;
 
 namespace InventoryBO
 {
+    public class AccountBankBO
+    {
+        public List<AccountManagerBO> cAccountManagerBO { set; get; }
+        public List<BankChartOfAccount> cBankChartOfAccount { set; get; }
+      
+
+    }
     public class AccountManagerBO
     {
         public int Id { set; get; }
@@ -16,5 +23,10 @@ namespace InventoryBO
         public int ModifiedBy { set; get; }
         public DateTime ModifiedDate { set; get; }
         public string sStatus { set; get; }
+    }
+    public  class BankChartOfAccount
+    {
+        public int Id { set; get; }
+        public string Code { set; get; }
     }
 }

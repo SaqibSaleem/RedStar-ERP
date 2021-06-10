@@ -314,11 +314,13 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objStoreRequisitionBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@TotalQty", objStoreRequisitionBO.TotalQty);
+            sqlCmd.Parameters.AddWithValue("@typeStoreRequisitiondetail", dtPurchaseOrderDetail);
+            sqlCmd.Parameters.AddWithValue("@DepartmentId", objStoreRequisitionBO.DepartmentId);
+            sqlCmd.Parameters.AddWithValue("@DepartmentName", objStoreRequisitionBO.DepartmentName);
             sqlCmd.Parameters.AddWithValue("@JobNo", objStoreRequisitionBO.JobNo);
             sqlCmd.Parameters.AddWithValue("@Note", objStoreRequisitionBO.Note);
-            //sqlCmd.Parameters.AddWithValue("@DepartmentId", objStoreRequisitionBO.DepartmentId);
-            //sqlCmd.Parameters.AddWithValue("@DepartmentName", objStoreRequisitionBO.DepartmentName);
-            sqlCmd.Parameters.AddWithValue("@typeStoreRequisitiondetail", dtPurchaseOrderDetail);
+        
+         
             
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<StoreRequisitionBO> lst = new List<StoreRequisitionBO>();

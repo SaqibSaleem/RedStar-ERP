@@ -15,7 +15,10 @@
     double ItemSaleTax = 0;
     var Counter = 1;
     double GrnTotalQty = 0;
+    double ADJTotalQty = 0;
+    double ISSUETotalQty = 0;
     double SaleTotalQty = 0;
+    double dRunningBalance = 0;
     foreach (var item in Model)
     {
         foreach (var itemList in item.cItem)
@@ -31,6 +34,7 @@
             ItemSaleTax = itemList.TaxValue;
         }
     }
+    dRunningBalance = OpeningBalance;
 }
 <div class="wrapper">
     <!-- Content Header (Page header) -->
@@ -227,24 +231,54 @@
                                             <th class="text-left">Order Date</th>
                                             <th class="text-left">Gate Pass No</th>
                                             <th class="text-right">GRN Qty</th>
+                                            <th class="text-right">ADJ Qty</th>
+                                            <th class="text-right">ISSUE Qty</th>
                                             <th class="text-right">Sale Qty</th>
+                                            <th class="text-right">Balance</th>
                                         </tr>
                                     </thead>
                                     <tbody class="text-center" id="tbCmsType">
+                                        <tr>
+                                            <td class="text-left"></td>
+                                            <td class="text-left" colspan="7">
+                                                <strong>
+                                                    Opening Balance
+                                                </strong>
+                                            </td>
+
+
+                                            <td class="text-right">
+                                                <strong>
+                                                    @string.Format("{0:N2}", Convert.ToDouble(OpeningBalance.ToString()))
+                                                </strong>
+                                            </td>
+                                        </tr>
                                         @foreach (var item in Model)
                                         {
                                             foreach (var itemList in item.cItemGrnLedger)
                                             {
+                                                double dBalance = (Convert.ToDouble(@itemList.GrnQty) + Convert.ToDouble(@itemList.AdjQty)) - (Convert.ToDouble(itemList.ISSUEQty) + Convert.ToDouble(itemList.SaleQty));
+                                                dRunningBalance = dRunningBalance + dBalance;
                                                 <tr>
                                                     <td class="text-left">@Counter</td>
                                                     <td class="text-left">@itemList.BillNo</td>
                                                     <td class="text-left">@itemList.OrderDate</td>
                                                     <td class="text-left">@itemList.GatePassNo</td>
                                                     <td class="text-right">@itemList.GrnQty</td>
+                                                    <td class="text-right">@itemList.AdjQty</td>
+                                                    <td class="text-right">@itemList.ISSUEQty</td>
                                                     <td class="text-right">@itemList.SaleQty</td>
+                                                    <td class="text-right">
+                                                        <strong>
+                                                            @string.Format("{0:N2}", Convert.ToDouble(dRunningBalance.ToString()))
+                                                        </strong>
+
+                                                    </td>
                                                 </tr>
                                                 GrnTotalQty = GrnTotalQty + Convert.ToDouble(itemList.GrnQty);
                                                 SaleTotalQty = SaleTotalQty + Convert.ToDouble(itemList.SaleQty);
+                                                ADJTotalQty = ADJTotalQty + Convert.ToDouble(itemList.AdjQty);
+                                                ISSUETotalQty = ISSUETotalQty + Convert.ToDouble(itemList.ISSUEQty);
                                                 Counter++;
                                             }
                                         }
@@ -256,7 +290,47 @@
                                                 <strong>@string.Format("{0:N2}", GrnTotalQty)</strong>
                                             </td>
                                             <td class="text-right">
+                                                <strong>@string.Format("{0:N2}", ADJTotalQty)</strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <strong>@string.Format("{0:N2}", ISSUETotalQty)</strong>
+                                            </td>
+                                            <td class="text-right">
                                                 <strong>@string.Format("{0:N2}", SaleTotalQty)</strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                        <tr>
+                                            <td class="text-left"></td>
+                                            <td class="text-left" colspan="7"><strong>Closing Balance</strong></td>
+
+
+                                            <td class="text-right">
+                                                <strong>
+                                                    @string.Format("{0:N2}", Convert.ToDouble(dRunningBalance.ToString()))
+                                                </strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left"></td>
+                                            <td class="text-left" colspan="7"><strong>Purchase Price</strong></td>
+
+
+                                            <td class="text-right">
+                                                <strong>
+                                                    @string.Format("{0:N2}", ItemPurchasePrice.ToString())
+                                                </strong>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left"></td>
+                                            <td class="text-left" colspan="7"><strong>Stock Value</strong></td>
+
+
+                                            <td class="text-right">
+                                                <strong>
+                                                    @string.Format("{0:N2}", Convert.ToDouble(dRunningBalance.ToString()) * ItemPurchasePrice)
+                                                </strong>
                                             </td>
                                         </tr>
                                     </tbody>

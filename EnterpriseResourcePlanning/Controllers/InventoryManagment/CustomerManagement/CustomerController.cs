@@ -137,6 +137,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             {
                 CustomerBO.TaxStaus = 1;
             }
+            CustomerBO.ChartOfAccountId = Convert.ToInt32(collection["ChartOfAccountId"]);
             DataTable dtCustomerDiscount = new DataTable();
             dtCustomerDiscount.Columns.Add("CategoryId", typeof(int));
             dtCustomerDiscount.Columns.Add("Discount", typeof(int));
@@ -223,6 +224,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             {
                 CustomerBO.TaxStaus = 1;
             }
+            CustomerBO.ChartOfAccountId = Convert.ToInt32(collection["cmbChartOfAccount"]);
+            
             DataTable dtCustomerDiscount = new DataTable();
             dtCustomerDiscount.Columns.Add("Id", typeof(int));
             dtCustomerDiscount.Columns.Add("CategoryId", typeof(int));

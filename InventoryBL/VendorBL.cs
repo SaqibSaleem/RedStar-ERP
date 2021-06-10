@@ -46,6 +46,7 @@ namespace InventoryBL
                         CityName = dr["CityName"].ToString(),
                         CityId = Convert.ToInt32(dr["CityId"].ToString()),
                         OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                        ChartOfAccountName = dr["ChartOfAccountName"].ToString(),
                     });
                 }
 
@@ -81,6 +82,8 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@OpeningBalance", objVendorBO.OpeningBalance);
 
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@ChartOfAccountId", objVendorBO.ChartOfAccountId);
+            
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<VendorBO> lst = new List<VendorBO>();
             objMSSQLDBHandler.Close();
@@ -107,6 +110,7 @@ namespace InventoryBL
                         CityName = dr["CityName"].ToString(),
                         CityId = Convert.ToInt32(dr["CityId"].ToString()),
                         OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                        ChartOfAccountName = dr["ChartOfAccountName"].ToString(),
                     });
                 }
 
@@ -142,6 +146,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@OpeningBalance", objVendorBO.OpeningBalance);
 
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@ChartOfAccountId", objVendorBO.ChartOfAccountId);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<VendorBO> lst = new List<VendorBO>();
             objMSSQLDBHandler.Close();
@@ -168,6 +173,7 @@ namespace InventoryBL
                         CityName = dr["CityName"].ToString(),
                         CityId = Convert.ToInt32(dr["CityId"].ToString()),
                         OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                        ChartOfAccountName = dr["ChartOfAccountName"].ToString(),
                     });
                 }
 
@@ -238,11 +244,25 @@ namespace InventoryBL
                         CityName = dr["CityName"].ToString(),
                         CityId = Convert.ToInt32(dr["CityId"].ToString()),
                         OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
+                        ChartOfAccountId = Convert.ToInt32(dr["CityId"].ToString()),
+                        ChartOfAccountName = dr["ChartOfAccountName"].ToString(),
                     });
                 }
 
             }
             return lst;
+        }
+        public DataSet LoadVendorLookUpData()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_inv_vendor_load_look_up_data";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
         }
     }
 }

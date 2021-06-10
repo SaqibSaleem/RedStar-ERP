@@ -1,4 +1,4 @@
-﻿@model IEnumerable<InventoryBO.AccountManagerBO>
+﻿@model IEnumerable<InventoryBO.AccountBankBO>
 
 
 <div class="content-wrapper">
@@ -95,14 +95,34 @@
                                                 <option value="">Select Account Manager</option>
                                                 @foreach (var item in Model)
                                                 {
-                                                    <option value="@Html.DisplayFor(modelItem => item.Id)">@Html.DisplayFor(modelItem => item.Name)</option>
+                                                    foreach (var itemList in item.cAccountManagerBO)
+                                                    {
+                                                            <option value="@itemList.Id">@itemList.Name</option>
+
+                                                    }
                                                 }
-                                            </select>
+                                                    </select>
                                             <input type="hidden" id="AccountManagerName" name="AccountManagerName" />
 
                                         </div>
                                     </div>
-                                    
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Chart of Account</label>
+                                        <div class="col-sm-10">
+                                            <select id="cmbChartOfAccount" name="cmbChartOfAccount" class="form-control" data-toggle="validator">
+                                                <option value="">Select Chart of Account</option>
+                                                @foreach (var item in Model)
+                                                {
+                                                    foreach (var itemList in item.cBankChartOfAccount)
+                                                    {
+                                                        <option value="@itemList.Id">@itemList.Code</option>
+                                                    }
+                                               }
+                                                </select>
+                                          
+
+                                        </div>
+                                    </div>
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Active/InActive</label>
                                         <div class="col-sm-9">
@@ -144,6 +164,7 @@
                                             <th>Sr #</th>
                                             <th>Bank Name</th>
                                             <th>Manager Name</th>
+                                            <th>Chart of Account</th>
                                             <th>Status</th>
                                             <th>Manage</th>
                                         </tr>
@@ -189,6 +210,7 @@
                             html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.Name + '</td>';
                             html += '<td>' + item.AccountManagerName + '</td>';
+                            html += '<td>' + item.ChartOfAccountName + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
@@ -245,6 +267,7 @@
                              html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.Name + '</td>';
                             html += '<td>' + item.AccountManagerName + '</td>';
+                            html += '<td>' + item.ChartOfAccountName + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
@@ -343,6 +366,7 @@
                         html += '<td>' + Counter + '</td>';
                         html += '<td>' + item.Name + '</td>';
                         html += '<td>' + item.AccountManagerName + '</td>';
+                        html += '<td>' + item.ChartOfAccountName + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';
                        @if (Session["EditRight"] as String == "True")
@@ -437,6 +461,7 @@
                         $("#BranchCode").val(item.BranchCode);
                         $("#AccountManagerId").val(item.AccountManagerId);
                         $("#AccountManagerName").val(item.AccountManagerName);
+                        $("#ChartOfAccountId").val(item.ChartOfAccountId);
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
                         }

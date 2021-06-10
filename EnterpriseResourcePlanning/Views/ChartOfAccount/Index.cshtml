@@ -242,11 +242,7 @@
         }).change();
 
 
-        $body = $("body");
-        $(document).on({
-            ajaxStart: function () { $body.addClass("loading"); },
-            ajaxStop: function () { $body.removeClass("loading"); }
-        });
+      
         LoadData();
 
 
@@ -417,7 +413,8 @@
 
                         $("#Description").val(item.Description);
 
-
+                        $("#ParentAccountName").val(item.ParentAccountName);
+                        $("#AccountGroupName").val(item.AccountNatureName);
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
                         }

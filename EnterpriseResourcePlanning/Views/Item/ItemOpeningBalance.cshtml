@@ -1,0 +1,175 @@
+﻿@model IEnumerable<InventoryBO.ItemBO>
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Item Ledger</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                        <li class="breadcrumb-item active">Item Opening Balance</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["AddRight"] as String == "True")
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Item Opening Balance</h3>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Item Opening Balance</h3>
+                                </div>
+                            }
+                            <!-- /.card-header -->
+                            <!-- form start -->
+                            <form class="form-horizontal" method="post" id="typeform" action="~/Item/ItemOpeningBalanceProcess">
+                                <div class="card-body">
+                                    <div class="form-group row">
+
+                                        <div class="col-sm-10">
+                                            <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+
+                                            <div class="form-group">
+                                                <label>Item</label>
+                                                <select id="ItemId" name="ItemId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="" selected="selected">Select Item</option>
+
+                                                    @foreach (var item in Model)
+                                                    {
+
+                                                        <option value="@item.Id">@item.Code</option>
+
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="ItemName" id="ItemName" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Opening Balance</label>
+                                                <input type="number" name="txtOpeningBalance" id="txtOpeningBalance" class="form-control" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!-- /.card-body -->
+                                <div class="card-footer">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <button type="submit" onclick="LoadTest();" class="btn btn-info" id="btnSaveUpdate">Update Opening Balance</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    }
+                                    <button type="submit" class="btn btn-default float-right">Cancel</button>
+                                </div>
+                                <!-- /.card-footer -->
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+
+@{
+    Html.RenderPartial("footer");
+}
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+
+    .error {
+        color: red;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+
+
+        //$("#BillNo").autocomplete({
+        //    source: availableTags
+        //});
+        $(":input").inputmask();
+        //Initialize Select2 Elements
+        $('#ItemId').select2()
+        //Initialize Select2 Elements
+
+        $("#ItemId").change(function () {
+            var id = $("#ItemId").val();
+
+            $.ajax({
+                type: "GET",
+                url: '/Item/LoadItemOpeingBalance/' + id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    if ((response + '').length == 0) {
+                        $("#txtOpeningBalance").val(0);
+                    }
+                    else {
+                        $.each(response, function (key, item) {
+
+                            $("#txtOpeningBalance").val(item.OpeningBalance);
+
+                        });
+                    }
+                }
+            });
+        });
+    });
+    //function LoadTest() {
+    //    var sMobileNo = "03458430372";
+    //    $.ajax({
+    //        type: "GET",
+    //        url: 'https://api.mybataclub.com/BLCShopify/CustomerVerifyForShopify',
+
+    //        contentType: "application/json;charset=utf-8",
+    //        data: { EncMobileNo: sMobileNo},
+    //        success: function (response) {
+    //            alert(response);
+    //            $.each(response, function (key, item) {
+
+
+
+    //            });
+
+    //        }
+    //    });
+    //}
+</script>
