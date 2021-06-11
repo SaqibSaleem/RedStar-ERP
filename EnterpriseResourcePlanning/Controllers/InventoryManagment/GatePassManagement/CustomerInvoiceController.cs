@@ -86,8 +86,33 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
             CustomerInvoiceMaster.DiscountValue = Convert.ToDouble(collection["txtDCalDiscount"]);
             CustomerInvoiceMaster.GrossAmount = Convert.ToDouble(collection["gTotal"]);
             //CustomerInvoiceMaster.NetAmount = CustomerInvoiceMaster.GrossAmount - CustomerInvoiceMaster.DiscountValue;// Convert.ToDouble(collection["txtNetAmount"]);
+            DataTable dtCustomerInvDetail = new DataTable();
+            dtCustomerInvDetail.Columns.Add("Id",typeof(Int64));
+            dtCustomerInvDetail.Columns.Add("Price", typeof(double));
+            dtCustomerInvDetail.Columns.Add("Quantity", typeof(double));
+            dtCustomerInvDetail.Columns.Add("TotalAmount", typeof(double));
+            dtCustomerInvDetail.Columns.Add("Discount", typeof(double));
+            dtCustomerInvDetail.Columns.Add("NetAmount", typeof(double));
+
+            string[] arrRecordId = collection["hdRecordId[]"].Split(',');
+            string[] arrItemSalePrice = collection["hdItemSalePrice[]"].Split(',');
+            string[] arrItemQuantity = collection["hdItemQty[]"].Split(',');
+            string[] arrItemGrossAmount= collection["ItemGrossAmount[]"].Split(',');
+            string[] arrItemDiscountAmount = collection["ItemDiscountAmount[]"].Split(',');
+            string[] arrItemNetAmount = collection["hdNetAmount[]"].Split(',');
+
+            for (int i = 0; i < arrRecordId.Length; i++)
+            {
+                dtCustomerInvDetail.Rows.Add(
+                    Convert.ToInt64(arrRecordId[i]),
+                    Convert.ToDouble(arrItemSalePrice),
+                    Convert.ToDouble(arrItemQuantity),
+                    Convert.ToDouble(arrItemGrossAmount),
+                    Convert.ToDouble(arrItemDiscountAmount),
+                    Convert.ToDouble(arrItemNetAmount));
+            }
             CustomerInvoiceBL CustomerInvoiceBL = new CustomerInvoiceBL();
-            CustomerInvoiceBL.SaveCustomerInvoiceStatus(CustomerInvoiceMaster);
+            CustomerInvoiceBL.SaveCustomerInvoiceStatus(CustomerInvoiceMaster, dtCustomerInvDetail);
             return RedirectToAction("Index", "CustomerInvoice");
 
         }

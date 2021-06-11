@@ -24,6 +24,7 @@
     double dCalDiscountTotal = 0;
     double dCalNetTotal = 0;
     double dDiscountWithoutItemDiscount = 0;
+    double dSaleTaxValue = 0;
     foreach (var item in Model)
     {
         foreach (var itemList in item.cCustomerInvoiceMaster)
@@ -45,10 +46,11 @@
             invStatus = itemList.Status;
             dBookingDate = Convert.ToString(itemList.BookingDate);
             dDiscount = Convert.ToDouble(itemList.DiscountValue);
-            dDiscountWithoutItemDiscount = Convert.ToDouble(itemList.DiscountValue) - Convert.ToDouble(itemList.ItemDiscountValue);
+            dDiscountWithoutItemDiscount = Convert.ToDouble(itemList.DiscountValue);// - Convert.ToDouble(itemList.ItemDiscountValue);
             Id = itemList.Id;
             dCalDiscountTotal = dDiscountWithoutItemDiscount;
-            dCalNetTotal = dCalNetTotal - dDiscountWithoutItemDiscount;
+            dCalNetTotal = dCalNetTotal;// - dDiscountWithoutItemDiscount;
+            dSaleTaxValue = itemList.SaleTax;
         }
 
     }
@@ -273,14 +275,30 @@
                                                             foreach (var itemList in item.cCustomerInvoiceMasterDetail)
                                                             {
                                                                 dNetTotal = Convert.ToDouble(itemList.Quantity) * Convert.ToDouble(itemList.SalePrice);
+                                                                var sDiscId = "txtRDiscount" + Counter;
+                                                                var sItemGrossAmtId = "txtRItemGross" + Counter;
+                                                                var sItemNetAmtId = "txtRItemNet" + Counter;
                                                                 <tr>
-                                                                    <td>@Counter</td>
+                                                                    <td>
+                                                                    <input type="text" name="hdRecordId[]" id="hdRecordId" value="@itemList.Id" />
+                                                                    @Counter</td>
                                                                     <td>@itemList.ItemName</td>
-                                                                    <td class="text-right">@string.Format("{0:N2}", itemList.SalePrice)</td>
-                                                                    <td class="text-right">@string.Format("{0:N2}", itemList.Quantity)</td>
-                                                                    <td class="text-right">@string.Format("{0:N2}", dNetTotal)</td>
-                                                                    <td class="text-right">@string.Format("{0:N2}", itemList.DiscountValue)</td>
-                                                                    <td class="text-right">@string.Format("{0:N2}", itemList.NetAmount)</td>
+                                                                    <td class="text-right">
+                                                                    <input type="hidden" name="hdItemSalePrice[]" value="@itemList.SalePrice" />
+                                                                    @string.Format("{0:N2}", itemList.SalePrice)</td>
+                                                                    <td class="text-right">
+                                                                        <input type="hidden" name="hdItemQty[]" value="@itemList.Quantity" />
+                                                                    @string.Format("{0:N2}", itemList.Quantity)</td>
+                                                                    <td class="text-right">
+                                                                        <input type="number" readonly class="form-control" value="@dNetTotal" id=@sItemGrossAmtId name="ItemGrossAmount[]" />
+                                                                        @*@string.Format("{0:N2}", dNetTotal)*@
+                                                                    </td>
+                                                                    <td class="text-right">
+                                                                    <input onchange="UpdateNetAmount(@Counter)" type="number" class="form-control" name="ItemDiscountAmount[]" value="@itemList.DiscountValue" id=@sDiscId />
+                                                                   </td>
+                                                                    <td class="text-right">
+                                                                    <input type="text"class="form-control" readonly name="hdNetAmount[]" id=@sItemNetAmtId value="@itemList.NetAmount" />
+                                                                    @*@string.Format("{0:N2}", itemList.NetAmount)*@</td>
                                                                 </tr>
 
                                                                 Counter = Counter + 1;
@@ -288,7 +306,7 @@
                                                                 dQty = dQty + Convert.ToDouble(itemList.Quantity);
                                                                 dGroudTotal = dGroudTotal + Convert.ToDouble(itemList.SalePrice);
                                                                 Total = Total + Convert.ToDouble(dNetTotal);
-                                                                dCalDiscountTotal = dCalDiscountTotal + Convert.ToDouble(itemList.DiscountValue);
+                                                                //dCalDiscountTotal = dCalDiscountTotal + Convert.ToDouble(itemList.DiscountValue);
                                                                 dCalNetTotal = dCalNetTotal + Convert.ToDouble(itemList.NetAmount);
 
 
@@ -296,17 +314,17 @@
                                                             }
 
                                                         }
-                                                        <tr>
+                                                        @*<tr>
                                                             <td>@Counter</td>
                                                             <td>Discount</td>
                                                             <td class="text-right"></td>
                                                             <td class="text-right"></td>
                                                             <td class="text-right"></td>
-                                                            <td class="text-right">@string.Format("{0:N2}", dDiscountWithoutItemDiscount)</td>
+                                                            <td class="text-right">@string.Format("{0:N2}", 0)</td>
                                                             <td class="text-right"></td>
 
-                                                        </tr>
-                                                        <tr>
+                                                        </tr>*@
+                                                        @*<tr>
                                                             <td class="text-left" colspan="2">
 
                                                                 <strong>Discount</strong>
@@ -330,7 +348,7 @@
 
                                                             </td>
 
-                                                        </tr>
+                                                        </tr>*@
                                                         <tr>
                                                             <td class="text-left" colspan="2">
 
@@ -400,6 +418,35 @@
     Html.RenderPartial("footer");
 }
 <script>
+    function UpdateNetAmount(Counter) {
+        var Disccount = "#txtRDiscount" + Counter;
+        var ItemGrossAmount = "#txtRItemGross" + Counter;
+        var ItemNetAmont = "#txtRItemNet" + Counter;
+        var DiscountValue = $(Disccount).val();
+        var ItemGrossAmountValue = $(ItemGrossAmount).val();
+
+        var ItemCalNetAmount = parseFloat(ItemGrossAmountValue) - parseFloat(DiscountValue);
+    //    alert(ItemCalNetAmount);
+        $(ItemNetAmont).val(ItemCalNetAmount);
+        var jCounter =@Counter;
+        var dRunningDisc = 0;
+        var dRunningNetTotal = 0;
+        for (i = 1; i <jCounter; i++) {
+            var RunningDisccount = "#txtRDiscount" + i;
+            var RunningNetTotal = "#txtRItemNet" + i;
+            //console.log($(RunningDisccount).val());
+            dRunningDisc = dRunningDisc + parseFloat($(RunningDisccount).val());
+            dRunningNetTotal = dRunningNetTotal + parseFloat($(RunningNetTotal).val());
+        }
+        //alert(dRunningDisc);
+        $("#spDiscount").html(Math.round(dRunningDisc));
+        $("#txtDCalDiscount").val(Math.round(dRunningDisc));
+
+        $("#netAmountafterdiscount").html(Math.round(dRunningNetTotal));
+        $("#gTotal").val(Math.round(dRunningNetTotal));
+
+        //alert(DiscountValue);
+    }
     $("#FinalDiscountvalue").change(function () {
         var FinalDiscount = $("#FinalDiscount").val();
         if (FinalDiscount == 1)

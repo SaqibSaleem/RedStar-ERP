@@ -65,7 +65,7 @@ namespace InventoryBL
                 throw;
             }
         }
-        public List<CustomerInvoiceMaster> SaveCustomerInvoiceStatus(CustomerInvoiceMaster pObjCustomerInvoiceMaster)
+        public List<CustomerInvoiceMaster> SaveCustomerInvoiceStatus(CustomerInvoiceMaster pObjCustomerInvoiceMaster,DataTable dtCustomerInvDetal)
         {
             try
             {

@@ -328,10 +328,10 @@
                                         </tr>
                                         <tr>
                                             <td>Tax Value</td>
-                                            <td><input class="form-control" step="0.01" readonly type="number" name="txtTaxValue" id="txtTaxValue" /></td>
+                                            <td><input class="form-control" step="0.01" readonly type="number" name="txtGrandTaxValue" id="txtGrandTaxValue" /></td>
                                         </tr>
                                         <tr>
-                                            <td>Further Tax</td>
+                                            <td>G.S.T. %</td>
                                             <td><input class="form-control" step="0.01" readonly type="number" name="txtFurtherTax" id="txtFurtherTax" /></td>
                                         </tr>
                                         <tr>
@@ -562,7 +562,13 @@
                             $("#TaxValue").val(item.TaxValue);
                             $("#PurchasePrice").val(item.PurchasePrice);
                             $("#NetPrice").val(item.NetPrice);
-                            $("#TaxRate").val(item.TaxRate);
+                           // $("#TaxRate").val(item.TaxRate);
+                            if (document.getElementById('chkTaxableInvoice').checked) {
+                                $("#TaxRate").val(17);
+                            }
+                            else {
+                                $("#TaxRate").val(0);
+                            }
                             $("#MinStockValue").val(item.MinStockValue);
                             if (document.getElementById('chkTaxableInvoice').checked) {
                                 $("#SalePrice").val(item.SalePrice);
@@ -632,7 +638,13 @@
                             $("#TaxValue").val(item.TaxValue);
                             $("#PurchasePrice").val(item.PurchasePrice);
                             $("#NetPrice").val(item.NetPrice);
-                            $("#TaxRate").val(item.TaxRate);
+                            if (document.getElementById('chkTaxableInvoice').checked) {
+                                $("#TaxRate").val(17);
+                            }
+                            else {
+                                $("#TaxRate").val(0);
+                            }
+                           // $("#TaxRate").val(item.TaxRate);
                             $("#MinStockValue").val(item.MinStockValue);
                             //    $("#BarCodeId").val(item.Id);
                             $("#BarCodeName").val(item.BarCode);
@@ -681,7 +693,13 @@
                             $("#TaxValue").val(item.TaxValue);
                             $("#PurchasePrice").val(item.PurchasePrice);
                             $("#NetPrice").val(item.NetPrice);
-                            $("#TaxRate").val(item.TaxRate);
+                           // $("#TaxRate").val(item.TaxRate);
+                            if (document.getElementById('chkTaxableInvoice').checked) {
+                                $("#TaxRate").val(17);
+                            }
+                            else {
+                                $("#TaxRate").val(0);
+                            }
                             $("#MinStockValue").val(item.MinStockValue);
                             $("#cmbItem").val(item.Id);
                             $("#ICode").val(item.Code);
@@ -732,18 +750,23 @@
 
         $("#btnAdd").click(function () {
             var ItemId = $("#cmbItem").val();
-            var Qty = $("#txtQty").val();
+            var Qty =parseFloat($("#txtQty").val());
             var Discount = $("#txtDiscount").val();
-            var ItemPrice = $("#SalePrice").val();
+            var ItemPrice =parseFloat($("#SalePrice").val());
             var Total = ItemPrice * Qty;
             var TaxRate = $("#TaxRate").val();
-            var TaxValue = $("#TaxValue").val();
-
+            
+            var GrandTotal = $("#txtGrandTotal").val();
             var GetDiscount = Total * Discount / 100;
             var NetAmount = Total - GetDiscount;
             var cCode = $("#Code").val();
             var nName = $("#Name").val();
-            GrandTotal = GrandTotal + Total;
+            //alert(Total);
+            if (GrandTotal == "") {
+                GrandTotal = 0;
+            }
+            GrandTotal = parseFloat(GrandTotal) + parseFloat(Total);
+         //   alert(GrandTotal);
             DiscountTotal = DiscountTotal + GetDiscount;
             dGNetTotalAmount = dGNetTotalAmount + NetAmount;
             var Html = '<tr id="tr' + RowId + '">';
@@ -761,14 +784,27 @@
             Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
 
             Html += "</tr>";
-
-            $("#tbpurchaseorderdetail").append(Html);
+            
             $("#txtGrandTotal").val(GrandTotal);
+            $("#txtFurtherTax").val(TaxRate);
+            var dTaxValue = 0;
+            var TaxValue = 0;
+            if (document.getElementById('chkTaxableInvoice').checked) {
+                 dTaxValue = (parseFloat($("#txtGrandTotal").val()) * parseFloat(TaxRate)) / 100;
+                TaxValue = dTaxValue;
+                $("#txtFurtherTax").val(17);
+            }
+            dGNetTotalAmount = GrandTotal + TaxValue;
+            $("#txtGrandTaxValue").val(Math.round(dTaxValue));
+            $("#tbpurchaseorderdetail").append(Html);
+           // $("#txtGrandTotal").val(GrandTotal);
 
             $("#txtDiscountTotal").val(DiscountTotal);
-            $("#txtTaxValue").val(TaxValue);
-            $("#txtFurtherTax").val(TaxRate);
-            $("#txtNetAmount").val(dGNetTotalAmount);
+          
+           // $("#txtGrandTaxValue").val(TaxValue);
+            dGNetTotalAmount = dGNetTotalAmount - DiscountTotal;
+          
+            $("#txtNetAmount").val(Math.round(dGNetTotalAmount));
             RowId = RowId + 1;
 
         });

@@ -166,7 +166,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             saleOrderBO.OrderTotal = Convert.ToDecimal(collection["txtGrandTotal"]);
             saleOrderBO.DiscountTotal = Convert.ToDecimal(collection["txtDiscountTotal"]);
             saleOrderBO.SalesTax = Convert.ToDecimal(collection["txtTaxValue"]); 
-            saleOrderBO.FurtherTax = Convert.ToDecimal(collection["txtFurtherTax"]);
+            saleOrderBO.FurtherTax = Convert.ToDecimal(collection["txtGrandTaxValue"]);
             saleOrderBO.NetAmount = Convert.ToDecimal(collection["txtNetAmount"]);
             if (collection["Status"] == null)
             {
