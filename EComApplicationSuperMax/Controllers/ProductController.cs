@@ -427,5 +427,27 @@ namespace EComApplicationSuperMax.Controllers
             ViewData["FooterCat"] = dsa;
             return View();
         }
+        public ActionResult OurProductSearch(FormCollection collection)
+        {
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.CategoryId = Convert.ToInt32(collection["cmbCategory"]);
+            if (collection["cmbBrand"] == "")
+            {
+                objItemBO.BrandId = 0;
+            }
+            else
+            {
+                objItemBO.BrandId = Convert.ToInt32(collection["cmbBrand"]);
+            }
+            ViewData["CategoryId"] = objItemBO.CategoryId;
+            ViewData["BrandId"] = objItemBO.BrandId;
+            DataSet ds = objECommInventoryBL.LoadOurProductsSearch(objItemBO);
+            ViewData["OurProducts"] = ds;
+            UserBL objUserBL = new UserBL();
+            DataSet dsa = objUserBL.LoadECommActiveAppSetting();
+            ViewData["FooterCat"] = dsa;
+            return View();
+        }
     }
 }

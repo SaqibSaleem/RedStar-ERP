@@ -196,22 +196,32 @@
                                                         <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
                                                     </div>
                                                 </div>
+                                             
                                             </div>
+                                            
                                             <!-- /.col -->
                                         </div>
 
                                         <div class="row">
-                                            <div class="col-md-12">
+                                            <div class="col-md-8">
                                                 <div class="form-group">
                                                     <label>Note</label>
                                                     <textarea rows="3" type="text" class="form-control" id="Note" name="Note" placeholder="Notes"></textarea>
                                                 </div>
 
                                             </div>
-                                            <!-- /.col -->
-                                            <!-- /.col -->
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label for="inputEmail3" class="col-sm-4 col-form-label">Taxable Invoice</label>
+                                                    <div class="col-sm-8" style="margin-left:30px">
+                                                        <input type="checkbox"  class="form-check-input" id="chkTaxableInvoice" name="chkTaxableInvoice">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                                <!-- /.col -->
+                                                <!-- /.col -->
+                                            </div>
                                         </div>
-                                    </div>
                                     <!-- /.card-body -->
                                     <!-- /.card-footer -->
 
@@ -311,11 +321,11 @@
                                                 <th>Name</th>
                                                 <th>Quantity</th>
                                                 <th>Price</th>
-                                                <th hidden>Total Amount</th>
+                                                <th >Total Amount</th>
                                                 <th hidden>Tax Rate</th>
-                                                <th hidden>Tax Value</th>
-                                                <th hidden>Discount</th>
-                                                <th hidden>Net Amount</th>
+                                                <th >Tax Value</th>
+                                                <th>Discount</th>
+                                                <th>Net Amount</th>
                                                 <th></th>
 
                                             </tr>
@@ -555,7 +565,8 @@
 <script>
     var GrandTotal = 0;
     var DiscountTotal = 0;
-
+    var GrandTaxTotal = 0;
+    var GNetTotal = 0;
     function RemoveRow(RemoveRowId) {
         var sRowId = "#tr" + RemoveRowId;
         var sGrandTotalId = "#trTxtGrandTotal" + RemoveRowId;
@@ -664,13 +675,20 @@
             var ItemPrice = $("#PurchasePrice").val();
             var Total = ItemPrice * Qty;
             var TaxRate = $("#TaxRate").val();
-            var TaxValue = $("#TaxValue").val();
+            TaxRate = 17;
 
+            var TaxValue = 0;// $("#TaxValue").val();
+           // alert(document.getElementById('chkTaxableInvoice').checked);
+            if (document.getElementById('chkTaxableInvoice').checked) {
+
+                TaxValue = Math.round((Total * TaxRate) / 100);
+                GrandTaxTotal = GrandTaxTotal + TaxValue;
+            }
             var GetDiscount = Total * Discount / 100;
             var NetAmount = Total - GetDiscount;
             var cCode = $("#Code").val();
             var nName = $("#Name").val();
-
+          
             GrandTotal = GrandTotal + Total;
             DiscountTotal = DiscountTotal + GetDiscount;
             var Html = '<tr id="tr' + RowId + '">';
@@ -678,23 +696,24 @@
             Html += '<td>' + nName + '<input type="hidden" name="txtName[]" id="txtName" value=' + nName + '></td>';
             Html += '<td>' + Qty + '<input type="hidden" name="txtdQty[]" value=' + Qty + '></td>';
             Html += '<td>' + ItemPrice + '<input type="hidden" value=' + ItemPrice + ' name="txtItemPrice[]" id="ItemPrice"> </td>';
-            Html += '<td hidden>' + Total + '<input type="hidden" id="trTxtGrandTotal' + RowId + '" name="txtTotal[]" value=' + Total + '> </td>';
+            Html += '<td >' + Total + '<input type="hidden" id="trTxtGrandTotal' + RowId + '" name="txtTotal[]" value=' + Total + '> </td>';
             Html += '<td hidden>' + TaxRate + '<input type="hidden" name="txtTaxRate[]" value=' + TaxRate + '> </td>';
-            Html += '<td hidden>' + TaxValue + '<input type="hidden" name="txtTaxValue[]" value=' + TaxValue + '> </td>';
-            Html += '<td hidden>' + Discount + '<input type="hidden" id="trTxtdDiscount' + RowId + '" name="TxtDiscount[]" value=' + Discount + '></td>';
-            Html += '<td hidden>' + NetAmount + '<input type="hidden" name="txtNetAmount[]" value=' + NetAmount + '> </td>';
+            Html += '<td>' + TaxValue + '<input type="hidden" name="txtTaxValue[]" value=' + TaxValue + '> </td>';
+            Html += '<td >' + GetDiscount + '<input type="hidden" id="trTxtdDiscount' + RowId + '" name="TxtDiscount[]" value=' + GetDiscount + '></td>';
+            Html += '<td >' + NetAmount + '<input type="hidden" name="txtNetAmount[]" value=' + NetAmount + '> </td>';
             Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button></td>';
             Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
 
             Html += "</tr>";
-
+            GNetTotal = GNetTotal + NetAmount;
             $("#tbpurchaseorderdetail").append(Html);
             $("#txtGrandTotal").val(GrandTotal);
 
             $("#txtDiscountTotal").val(DiscountTotal);
-            $("#txtTaxValue").val(TaxValue);
-            $("#txtFurtherTax").val(TaxRate);
-            $("#txtNetAmount").val(NetAmount);
+          //  OldTaxValue = parseFloat(OldTaxValue) + parseFloat(TaxValue);
+            $("#txtTaxValue").val(GrandTaxTotal);
+            $("#txtFurtherTax").val(0);
+            $("#txtNetAmount").val(GNetTotal);
             RowId = RowId + 1;
 
         });

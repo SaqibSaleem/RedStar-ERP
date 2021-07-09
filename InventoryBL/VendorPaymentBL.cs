@@ -46,6 +46,7 @@ namespace InventoryBL
                         PurchaseOrderNo = dr["PurchaseOrderNo"].ToString(),
                         VendorName = dr["VendorName"].ToString(),
                         BankName = dr["BankName"].ToString(),
+                        sPaymentDate= dr["sPaymentDate"].ToString()
 
                     });
                 }
@@ -97,6 +98,7 @@ namespace InventoryBL
                         PurchaseOrderNo = dr["PurchaseOrderNo"].ToString(),
                         VendorName = dr["VendorName"].ToString(),
                         BankName = dr["BankName"].ToString(),
+                        sPaymentDate = dr["sPaymentDate"].ToString()
                     });
                 }
 
@@ -146,6 +148,7 @@ namespace InventoryBL
                         PurchaseOrderNo = dr["PurchaseOrderNo"].ToString(),
                         VendorName = dr["VendorName"].ToString(),
                         BankName = dr["BankName"].ToString(),
+                        sPaymentDate = dr["sPaymentDate"].ToString()
                     });
                 }
 

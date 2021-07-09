@@ -244,7 +244,7 @@ namespace InventoryBL
                         CityName = dr["CityName"].ToString(),
                         CityId = Convert.ToInt32(dr["CityId"].ToString()),
                         OpeningBalance = Convert.ToDouble(dr["OpeningBalance"].ToString()),
-                        ChartOfAccountId = Convert.ToInt32(dr["CityId"].ToString()),
+                        ChartOfAccountId = Convert.ToInt32(dr["ChartOfAccountId"].ToString()),
                         ChartOfAccountName = dr["ChartOfAccountName"].ToString(),
                     });
                 }

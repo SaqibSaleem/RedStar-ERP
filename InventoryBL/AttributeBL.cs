@@ -35,6 +35,7 @@ namespace InventoryBL
                         Description = dr["Description"].ToString(),
                         Picture = dr["Picture"].ToString(),
                         sStatus = dr["Status"].ToString(),
+                        sAvailableEcomm = dr["sAvailableEcomm"].ToString()
                         // Status = dr["Status"].ToString(),
                     });
                 }
@@ -59,6 +60,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objAttributeBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@Picture", objAttributeBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@AvailableEcomm", objAttributeBO.AvailableEcomm);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<AttributeBO> lst = new List<AttributeBO>();
             objMSSQLDBHandler.Close();
@@ -74,6 +76,7 @@ namespace InventoryBL
                         Description = dr["Description"].ToString(),
                         Picture = dr["Picture"].ToString(),
                         sStatus = dr["Status"].ToString(),
+                        sAvailableEcomm = dr["sAvailableEcomm"].ToString()
                         // Status = dr["Status"].ToString(),
                     });
                 }
@@ -99,6 +102,7 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objAttributeBO.ModifiedDate);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             sqlCmd.Parameters.AddWithValue("@Picture", objAttributeBO.Picture);
+            sqlCmd.Parameters.AddWithValue("@AvailableEcomm", objAttributeBO.AvailableEcomm);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<AttributeBO> lst = new List<AttributeBO>();
             objMSSQLDBHandler.Close();
@@ -115,6 +119,7 @@ namespace InventoryBL
                         Description = dr["Description"].ToString(),
                         Picture = dr["Picture"].ToString(),
                         sStatus = dr["Status"].ToString(),
+                        sAvailableEcomm = dr["sAvailableEcomm"].ToString()
                         // Status = dr["Status"].ToString(),
                     });
                 }
@@ -175,7 +180,9 @@ namespace InventoryBL
                         Name = dr["Name"].ToString(),
                         Picture = dr["Picture"].ToString(),
                         Description = dr["Description"].ToString(),
-                        Status = Convert.ToInt32(dr["Status"].ToString())
+                        Status = Convert.ToInt32(dr["Status"].ToString()),
+                           sAvailableEcomm = dr["sAvailableEcomm"].ToString(),
+                              AvailableEcomm =Convert.ToInt32(dr["AvailableEcomm"].ToString())
                         // Status = dr["Status"].ToString(),
                     });
                 }

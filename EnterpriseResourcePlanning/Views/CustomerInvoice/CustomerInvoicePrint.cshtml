@@ -159,32 +159,32 @@
                                         {
                                             foreach (var itemList in item.cCustomerInvoiceMasterDetail)
                                             {
-                                        <tr>
-                                            <td class="text-left">@Counter</td>
-                                            <td class="text-left">@itemList.ItemName</td>
-                                            <td class="text-right">@string.Format("{0:N2}", Convert.ToDouble(itemList.SalePrice))</td>
+                                                <tr>
+                                                    <td class="text-left">@Counter</td>
+                                                    <td class="text-left">@itemList.ItemName</td>
+                                                    <td class="text-right">@string.Format("{0:N2}", Convert.ToDouble(itemList.SalePrice))</td>
 
-                                            <td class="text-right">
-                                                @string.Format("{0:N2}", Convert.ToDouble(itemList.Quantity))
+                                                    <td class="text-right">
+                                                        @string.Format("{0:N2}", Convert.ToDouble(itemList.Quantity))
 
-                                            </td>
-                                            <td class="text-right">
-                                                @string.Format("{0:N2}", Convert.ToDouble(itemList.TotalAmount))
+                                                    </td>
+                                                    <td class="text-right">
+                                                        @string.Format("{0:N2}", Convert.ToDouble(itemList.TotalAmount))
 
-                                            </td>
-                                            <td class="text-right">
-                                                @string.Format("{0:N2}", Convert.ToDouble(itemList.DiscountValue))
+                                                    </td>
+                                                    <td class="text-right">
+                                                        @string.Format("{0:N2}", Convert.ToDouble(itemList.DiscountValue))
 
-                                            </td>
-                                            <td class="text-right">
-                                                @string.Format("{0:N2}", Convert.ToDouble(itemList.NetAmount))
+                                                    </td>
+                                                    <td class="text-right">
+                                                        @string.Format("{0:N2}", Convert.ToDouble(itemList.NetAmount))
 
-                                            </td>
-
-
+                                                    </td>
 
 
-                                        </tr>
+
+
+                                                </tr>
                                                 dGroudTotal = dGroudTotal + Convert.ToDouble(itemList.SalePrice);
                                                 dQty = dQty + Convert.ToDouble(itemList.Quantity);
                                                 dNetTotal = dNetTotal + Convert.ToDouble(itemList.NetAmount);
@@ -223,8 +223,61 @@
                                             </td>
 
                                         </tr>
-                                        
-                                        </tbody>
+                                        @if (SaleTax > 0)
+                                            {
+                                                double dNewNetTotal = SaleTax + dNetTotal;
+                                                <tr>
+                                                    <td class="text-left" colspan="2">
+
+                                                    <strong>G.S.T (17 %)</strong>
+                                                </td>
+
+                                                <td class="text-right">
+                                                    <strong></strong>
+
+
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong></strong>
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong></strong>
+
+                                                </td>
+                                                <td class="text-right"></td>
+                                                <td class="text-right">
+                                                    <strong>@string.Format("{0:N2}", SaleTax)</strong>
+
+                                                </td>
+
+                                            </tr>
+                                            <tr>
+                                                <td class="text-left" colspan="2">
+
+                                                    <strong>Net Total</strong>
+                                                </td>
+
+                                                <td class="text-right">
+                                                    <strong></strong>
+
+
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong></strong>
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong></strong>
+
+                                                </td>
+                                                <td class="text-right"></td>
+                                                <td class="text-right">
+                                                    <strong>@string.Format("{0:N2}", dNewNetTotal)</strong>
+
+                                                </td>
+
+                                            </tr>
+                                        }
+                                    </tbody>
                                 </table>
 
                             </div>

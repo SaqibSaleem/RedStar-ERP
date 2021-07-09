@@ -101,7 +101,16 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.AttributeMan
             attributeBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             attributeBO.CreatedDate = System.DateTime.Now;
             attributeBO.ModifiedDate = System.DateTime.Now;
+            if (collection["AvailbleEcom"] == null)
+            {
+                attributeBO.AvailableEcomm = 0;
+            }
+            else if (collection["AvailbleEcom"].ToString() == "on")
+            {
+                attributeBO.AvailableEcomm = 1;
+            }
 
+           
             AttributeBL attributeBL = new AttributeBL();
             return Json(attributeBL.SaveAttribute(attributeBO), JsonRequestBehavior.AllowGet);
 
@@ -126,6 +135,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.AttributeMan
             {
                 attributeBO.Picture = "NoUpdate";
             }
+
             attributeBO.Id = Convert.ToInt32(collection["hdId"]);
             attributeBO.Code = collection["Code"];
             attributeBO.Name = collection["Name"];
@@ -137,6 +147,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.AttributeMan
             else if (collection["Status"].ToString() == "on")
             {
                 attributeBO.Status = 1;
+            }
+            if (collection["AvailbleEcom"] == null)
+            {
+                attributeBO.AvailableEcomm = 0;
+            }
+            else if (collection["AvailbleEcom"].ToString() == "on")
+            {
+                attributeBO.AvailableEcomm = 1;
             }
             attributeBO.CreatedBy = Convert.ToInt32(Session["UserId"]); ;
             attributeBO.CreatedDate = System.DateTime.Now;

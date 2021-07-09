@@ -29,5 +29,6 @@ namespace InventoryBO
         public int ModifiedBy { set; get; }
         public DateTime ModifiedDate { set; get; }
         public string sStatus { set; get; }
+        public string sPaymentDate { set; get; }
     }
 }

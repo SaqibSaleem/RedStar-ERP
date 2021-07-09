@@ -280,7 +280,7 @@
                                                                 var sItemNetAmtId = "txtRItemNet" + Counter;
                                                                 <tr>
                                                                     <td>
-                                                                    <input type="text" name="hdRecordId[]" id="hdRecordId" value="@itemList.Id" />
+                                                                    <input type="hidden" name="hdRecordId[]" id="hdRecordId" value="@itemList.Id" />
                                                                     @Counter</td>
                                                                     <td>@itemList.ItemName</td>
                                                                     <td class="text-right">
@@ -294,7 +294,7 @@
                                                                         @*@string.Format("{0:N2}", dNetTotal)*@
                                                                     </td>
                                                                     <td class="text-right">
-                                                                    <input onchange="UpdateNetAmount(@Counter)" type="number" class="form-control" name="ItemDiscountAmount[]" value="@itemList.DiscountValue" id=@sDiscId />
+                                                                    <input onchange="UpdateNetAmount(@Counter)" type="number" class="form-control" step=any name="ItemDiscountAmount[]" value="@itemList.DiscountValue" id=@sDiscId />
                                                                    </td>
                                                                     <td class="text-right">
                                                                     <input type="text"class="form-control" readonly name="hdNetAmount[]" id=@sItemNetAmtId value="@itemList.NetAmount" />

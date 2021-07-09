@@ -75,7 +75,12 @@
 
                                         </div>
                                     </div>
-
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Avialable for E-Comm</label>
+                                        <div class="col-sm-9">
+                                            <input type="checkbox" class="form-check-input" id="AvailbleEcom" name="AvailbleEcom">
+                                        </div>
+                                    </div>
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
                                         <div class="col-sm-9">
@@ -119,6 +124,7 @@
                                             <th>Attribute Name</th>
                                             <th>Picture</th>
                                             <th>Description</th>
+                                            <th>Available E-Comm</th>
                                             <th>Status</th>
                                             <th>Manage</th>
                                         </tr>
@@ -205,7 +211,8 @@
                     formData.append("Name", $('#Name').val());
                     formData.append("Description", $('#Description').val());
                     formData.append("Status", $("input[name='Status']:checked").val());
-
+                    formData.append("AvailbleEcom", $("input[name='AvailbleEcom']:checked").val());
+                
                     $.ajax({
                         type: "POST",
                         url: '/Attribute/SaveAttribute',
@@ -224,7 +231,7 @@
                                 html += '<td>' + item.Name + '</td>';
                                 html += '<td><img src=' + item.Picture + ' width="75" height="75"></td>';
                                 html += '<td>' + item.Description + '</td>';
-
+                                html += '<td>' + item.sAvailableEcomm + '</td>';
                                 html += '<td>' + item.sStatus + '</td>';
                                   html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
@@ -277,7 +284,8 @@
                     formData.append("Code", $('#Code').val());
                     formData.append("Name", $('#Name').val());
                     formData.append("Description", $('#Description').val());
-                    formData.append("Status", $("input[name='Status']:checked").val());
+                formData.append("Status", $("input[name='Status']:checked").val());
+                formData.append("AvailbleEcom", $("input[name='AvailbleEcom']:checked").val());
                     $.ajax({
                         type: "POST",
                         url: '/Attribute/UpdateAttribute',
@@ -296,7 +304,7 @@
                                 html += '<td>' + item.Name + '</td>';
                                 html += '<td><img src=' + item.Picture + ' width="75" height="75"></td>';
                                 html += '<td>' + item.Description + '</td>';
-
+                                html += '<td>' + item.sAvailableEcomm + '</td>';
                                 html += '<td>' + item.sStatus + '</td>';
                                   html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
@@ -356,7 +364,7 @@
                         html += '<td>' + item.Name + '</td>';
                         html += '<td><img src=' + item.Picture + ' width="75" height="75"></td>';
                         html += '<td>' + item.Description + '</td>';
-
+                        html += '<td>' + item.sAvailableEcomm + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';
                        @if (Session["EditRight"] as String == "True")
@@ -418,6 +426,12 @@
                         }
                         else {
                             $("#chkStatus").prop("checked", false);
+                        }
+                        if (item.AvailableEcomm == 1) {
+                            $("#AvailbleEcom").prop("checked", true);
+                        }
+                        else {
+                            $("#AvailbleEcom").prop("checked", false);
                         }
 
 

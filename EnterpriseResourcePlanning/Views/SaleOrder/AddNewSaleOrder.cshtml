@@ -570,15 +570,15 @@
                                 $("#TaxRate").val(0);
                             }
                             $("#MinStockValue").val(item.MinStockValue);
-                            if (document.getElementById('chkTaxableInvoice').checked) {
-                                $("#SalePrice").val(item.SalePrice);
-                                $("#txtprice").val(item.SalePrice);
+                            //if (document.getElementById('chkTaxableInvoice').checked) {
+                            //    $("#SalePrice").val(item.SalePrice);
+                            //    $("#txtprice").val(item.SalePrice);
 
-                            }
-                            else {
+                            //}
+                            //else {
                                 $("#SalePrice").val(item.PurchasePrice);
                                 $("#txtprice").val(item.PurchasePrice);
-                            }
+                          //  }
 
                             $("#ICode").val(item.Code);
 
@@ -626,15 +626,15 @@
                             $("#Code").val(item.Code);
                             $("#Name").val(item.Name);
                             $("#BarCode").val(item.BarCode);
-                            if (document.getElementById('chkTaxableInvoice').checked) {
-                                $("#SalePrice").val(item.SalePrice);
-                                $("#txtprice").val(item.SalePrice);
+                            //if (document.getElementById('chkTaxableInvoice').checked) {
+                            //    $("#SalePrice").val(item.SalePrice);
+                            //    $("#txtprice").val(item.SalePrice);
                                
-                            }
-                            else {
+                            //}
+                            //else {
                                 $("#SalePrice").val(item.PurchasePrice);
                                 $("#txtprice").val(item.PurchasePrice);
-                            }
+                          //  }
                             $("#TaxValue").val(item.TaxValue);
                             $("#PurchasePrice").val(item.PurchasePrice);
                             $("#NetPrice").val(item.NetPrice);
@@ -705,15 +705,15 @@
                             $("#ICode").val(item.Code);
                             $("#ItemName").val(item.Id);
                             $("#IName").val(item.Name);
-                            if (document.getElementById('chkTaxableInvoice').checked) {
-                                $("#SalePrice").val(item.SalePrice);
-                                $("#txtprice").val(item.SalePrice);
+                            //if (document.getElementById('chkTaxableInvoice').checked) {
+                            //    $("#SalePrice").val(item.SalePrice);
+                            //    $("#txtprice").val(item.SalePrice);
 
-                            }
-                            else {
+                            //}
+                            //else {
                                 $("#SalePrice").val(item.PurchasePrice);
                                 $("#txtprice").val(item.PurchasePrice);
-                            }
+                          //  }
                         });
                         ;
                     }
@@ -754,6 +754,10 @@
             var Discount = $("#txtDiscount").val();
             var ItemPrice =parseFloat($("#SalePrice").val());
             var Total = ItemPrice * Qty;
+            var NewTaxValue = 0;
+            if (document.getElementById('chkTaxableInvoice').checked) {
+                NewTaxValue = Math.round((Total * 17) / 100);
+            }
             var TaxRate = $("#TaxRate").val();
             
             var GrandTotal = $("#txtGrandTotal").val();
@@ -766,7 +770,8 @@
                 GrandTotal = 0;
             }
             GrandTotal = parseFloat(GrandTotal) + parseFloat(Total);
-         //   alert(GrandTotal);
+
+          // alert(GrandTotal);
             DiscountTotal = DiscountTotal + GetDiscount;
             dGNetTotalAmount = dGNetTotalAmount + NetAmount;
             var Html = '<tr id="tr' + RowId + '">';
@@ -776,7 +781,7 @@
             Html += '<td>' + ItemPrice + '<input type="hidden" value=' + ItemPrice + ' name="txtItemPrice[]" id="ItemPrice"> </td>';
             Html += '<td hidden>' + Total + '<input type="hidden" id="trTxtGrandTotal' + RowId + '" name="txtTotal[]" value=' + Total + '> </td>';
             Html += '<td hidden>' + TaxRate + '<input type="hidden" name="txtTaxRate[]" value=' + TaxRate + '> </td>';
-            Html += '<td hidden>' + TaxValue + '<input type="hidden" name="txtTaxValue[]" value=' + TaxValue + '> </td>';
+            Html += '<td hidden>' + NewTaxValue + '<input type="hidden" name="txtTaxValue[]" value=' + NewTaxValue + '> </td>';
             Html += '<td>' + Discount + '<input type="hidden" id="trTxtdDiscount' + RowId + '" name="TxtDiscount[]" value=' + Discount + '></td>';
             Html += '<td>' + GetDiscount + '<input type="hidden" id="TxtDiscountValue' + RowId + '" name="TxtDiscountValue[]" value=' + GetDiscount + '></td>';
             Html += '<td>' + NetAmount + '<input type="hidden" name="txtNetAmount[]" value=' + NetAmount + '> </td>';

@@ -2,20 +2,21 @@
     Layout = "~/Views/Shared/_LayoutPrint.cshtml";
 }
 @if (ViewData["dsGRNOrder"] != null)
-{
-    System.Data.DataSet dsGRNOrder = ViewData["dsGRNOrder"] as System.Data.DataSet;
-    System.Data.DataTable dtOrder = dsGRNOrder.Tables[0];
-    System.Data.DataTable dtOrderDetails = dsGRNOrder.Tables[1];
-    System.Data.DataTable dtOtheExpense = dsGRNOrder.Tables[2];
+    {
+        System.Data.DataSet dsGRNOrder = ViewData["dsGRNOrder"] as System.Data.DataSet;
+        System.Data.DataTable dtOrder = dsGRNOrder.Tables[0];
+        System.Data.DataTable dtOrderDetails = dsGRNOrder.Tables[1];
+        System.Data.DataTable dtOtheExpense = dsGRNOrder.Tables[2];
 
-    int Counter = 1;
-    int CounterExpense = 1;
-    double dGroudTotal = 0;
-    double dDiscount = 0;
-    double dDiscountpercent = 0;
-    double dNetTotal = 0;
-    double dQty = 0;
-    double dEpenseTotal = 0;
+        int Counter = 1;
+        int CounterExpense = 1;
+        double dGroudTotal = 0;
+        double dDiscount = 0;
+        double dDiscountpercent = 0;
+        double dNetTotal = 0;
+        double dQty = 0;
+        double dEpenseTotal = 0;
+        double dTaxValue = Convert.ToDouble(dtOrder.Rows[0]["SalesTax"].ToString());
     <div class="wrapper">
         <!-- Content Header (Page header) -->
         <sction class="invoice">
@@ -137,7 +138,7 @@
 
                                                     </td>
                                                     <td class="text-right">
-                                                        @string.Format("{0:N2}", dNetPrice)
+                                                        @string.Format("{0:N2}", Convert.ToDouble(drDetails["NetAmount"].ToString()))
 
                                                     </td>
 
@@ -182,7 +183,7 @@
 
                                                 <td class="text-right">
                                                     <strong>
-                                                    @string.Format("{0:N2}", dGroudTotal);
+
                                                     </strong>
 
 
@@ -212,6 +213,74 @@
 
                                             </tr>
 
+                                            @if (dTaxValue > 0)
+                                            {
+                                                <tr>
+                                                    <td class="text-left" colspan="4">
+
+                                                        <strong>G.S.T (17%)</strong>
+                                                    </td>
+
+                                                    <td class="text-right">
+                                                        <strong>
+
+                                                        </strong>
+
+
+                                                    </td>
+                                                    <td class="text-right"></td>
+                                                    <td class="text-right">
+                                                        <strong>
+
+                                                        </strong>
+                                                    </td>
+                                                    <td class="text-right"></td>
+                                                    <td class="text-right">
+
+                                                        @string.Format("{0:N2}", dTaxValue)
+
+
+                                                    </td>
+
+                                                </tr>
+                                            }
+                                            <tr>
+                                                <td class="text-left" colspan="4">
+
+                                                    <strong>Net Total</strong>
+                                                </td>
+
+                                                <td class="text-right">
+                                                    <strong>
+
+                                                    </strong>
+
+
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong>@string.Format("{0:N2}", dQty)</strong>
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong>
+                                                        @string.Format("{0:N2}", dDiscountpercent)
+                                                    </strong>
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong>@string.Format("{0:N2}", dDiscount)</strong>
+
+                                                </td>
+                                                <td class="text-right">
+                                                    <strong>
+                                                        @{
+                                                            dNetTotal = dNetTotal + dEpenseTotal+dTaxValue;
+
+                                                        }
+                                                        @string.Format("{0:N2}", dNetTotal)
+                                                    </strong>
+
+                                                </td>
+
+                                            </tr>
                                         </tbody>
                                     </table>
 

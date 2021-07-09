@@ -14,5 +14,6 @@ namespace InventoryBO
         public string BankName { get; set; }
         public DateTime PaymentDate { get; set; }
         public double Amount { get; set; }
+        
     }
 }

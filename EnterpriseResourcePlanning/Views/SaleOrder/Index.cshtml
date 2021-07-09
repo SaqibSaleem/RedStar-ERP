@@ -81,6 +81,8 @@
                                             <tr>
                                                 <th>Sr #</th>
                                                 <th>Comp No</th>
+
+                                                <th>Order Date</th>
                                                 <th>Bill No</th>
                                                 <th>Customer Name</th>
                                                 <th>Status</th>
@@ -133,9 +135,11 @@
                     var Counter = 1;
                     $.each(response, function (key, item) {
 
+                     
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
                         html += '<td>' + item.Id + '</td>';
+                        html += '<td>' + item.sSaleOrderDate + '</td>';
                         html += '<td>' + item.BillNo + '</td>';
                         html += '<td>' + item.CustomerName + '</td>';
                         html += '<td>' + item.sStatus + '</td>';

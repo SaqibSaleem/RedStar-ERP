@@ -105,11 +105,11 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
             {
                 dtCustomerInvDetail.Rows.Add(
                     Convert.ToInt64(arrRecordId[i]),
-                    Convert.ToDouble(arrItemSalePrice),
-                    Convert.ToDouble(arrItemQuantity),
-                    Convert.ToDouble(arrItemGrossAmount),
-                    Convert.ToDouble(arrItemDiscountAmount),
-                    Convert.ToDouble(arrItemNetAmount));
+                    Convert.ToDouble(arrItemSalePrice[i]),
+                    Convert.ToDouble(arrItemQuantity[i]),
+                    Convert.ToDouble(arrItemGrossAmount[i]),
+                    Convert.ToDouble(arrItemDiscountAmount[i]),
+                    Convert.ToDouble(arrItemNetAmount[i]));
             }
             CustomerInvoiceBL CustomerInvoiceBL = new CustomerInvoiceBL();
             CustomerInvoiceBL.SaveCustomerInvoiceStatus(CustomerInvoiceMaster, dtCustomerInvDetail);

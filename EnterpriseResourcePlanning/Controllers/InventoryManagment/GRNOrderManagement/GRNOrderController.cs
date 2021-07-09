@@ -189,6 +189,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             dtGRNOrderDetail.Columns.Add("Discount", typeof(double));
             dtGRNOrderDetail.Columns.Add("TotalAmount", typeof(int));
             dtGRNOrderDetail.Columns.Add("NetAmount", typeof(int));
+            dtGRNOrderDetail.Columns.Add("TaxRate", typeof(double));
+            dtGRNOrderDetail.Columns.Add("TaxValue", typeof(double));
             if (collection["txtdItemId[]"] != null)
             {
                 string[] arrItemId = collection["txtdItemId[]"].Split(',');
@@ -198,6 +200,9 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
                 string[] arrDiscount = collection["TxtDiscount[]"].Split(',');
                 string[] arrTotal = collection["txtTotal[]"].Split(',');
                 string[] arrNetAmount = collection["txtNetAmount[]"].Split(',');
+                string[] arrTaxRate =collection["txtTaxRate[]"].Split(',');
+                string[] arrTaxValue = collection["txtTaxValue[]"].Split(',');
+                
                 for (int i = 0; i < arrItemId.Length; i++)
                 {
                     double dDiscount = 0;
@@ -229,9 +234,11 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
                         Convert.ToInt32(arrItemId[i].ToString()),
                       dQty,
                         Convert.ToDouble(arrPrice[i].ToString()),
-                       dDetailDiscount, 1,
-                        Convert.ToDouble(arrTotal[i].ToString()),
-                        Convert.ToDouble(arrNetAmount[i].ToString())
+                          Convert.ToDouble(arrTotal[i].ToString()),
+                       dDetailDiscount, Convert.ToDouble(arrTotal[i].ToString()),
+                         Convert.ToDouble(arrNetAmount[i].ToString()),
+                         Convert.ToDouble(arrTaxRate[i].ToString()),
+                         Convert.ToDouble(arrTaxValue[i].ToString())
 
                         );
                 }

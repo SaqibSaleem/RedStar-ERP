@@ -49,9 +49,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\AccountBL\bin\AccountBL.dll</HintPath>
     </Reference>
-    <Reference Include="AccountBO, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\AccountBO\bin\AccountBO.dll</HintPath>
+    <Reference Include="AccountBO">
+      <HintPath>..\AccountBL\bin\AccountBO.dll</HintPath>
     </Reference>
     <Reference Include="CommercialZoneBL">
       <HintPath>..\CommercialZoneBL\bin\CommercialZoneBL.dll</HintPath>
@@ -73,6 +72,9 @@
       <HintPath>C:\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\CrystalDecisions.Shared.dll</HintPath>
     </Reference>
     <Reference Include="CrystalDecisions.Web, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="InventoryBO">
+      <HintPath>..\InventoryBL\bin\InventoryBO.dll</HintPath>
+    </Reference>
     <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\log4net.dll</HintPath>
@@ -685,10 +687,6 @@
     <ProjectReference Include="..\InventoryBL\InventoryBL.csproj">
       <Project>{a0e68501-f923-42c0-ae98-9ecff9a98431}</Project>
       <Name>InventoryBL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\InventoryBO\InventoryBO.csproj">
-      <Project>{89c86b26-26ec-45f9-a3f9-f269ced34874}</Project>
-      <Name>InventoryBO</Name>
     </ProjectReference>
     <ProjectReference Include="..\JobBL\JobBL.csproj">
       <Project>{e5e21d76-2805-47ad-9c13-c7975fab72e0}</Project>

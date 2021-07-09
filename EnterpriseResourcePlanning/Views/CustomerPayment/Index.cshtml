@@ -229,7 +229,8 @@
                                     <thead>
                                         <tr>
                                             <th>Sr #</th>
-                                            <th>Customer Order No</th>
+                                            <th>C. Order #</th>
+                                            <th>Date</th>
                                             <th>Customer Name</th>
                                             <th>Bank Name</th>
                                             <th>Amount</th>
@@ -285,6 +286,7 @@
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
                         html += '<td>' + item.CustomerInvoiceNo + '</td>';
+                        html += '<td>' + item.sPaymentDate + '</td>';
                         html += '<td>' + item.CustomerName + '</td>';
                         html += '<td>' + item.BankName + '</td>';
                         html += '<td>' + item.Amount + '</td>';
@@ -414,6 +416,7 @@
                             html += '<tr>';
                             html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.CustomerInvoiceNo + '</td>';
+                            html += '<td>' + item.sPaymentDate + '</td>';
                             html += '<td>' + item.CustomerName + '</td>';
                             html += '<td>' + item.BankName + '</td>';
                             html += '<td>' + item.Amount + '</td>';
@@ -467,6 +470,7 @@
                             html += '<tr>';
                             html += '<td>' + Counter + '</td>';
                             html += '<td>' + item.PurchaseOrderNo + '</td>';
+                            html += '<td>' + item.sPaymentDate + '</td>';
                             html += '<td>' + item.CustomerInvoiceNo + '</td>';
                             html += '<td>' + item.BankName + '</td>';
                             html += '<td>' + item.Amount + '</td>';

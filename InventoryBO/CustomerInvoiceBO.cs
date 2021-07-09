@@ -42,6 +42,7 @@ namespace InventoryBO
         public DateTime BookingDate { set; get; }
         public double ItemDiscountValue { set; get; }
         public double ItemNetAmount { set; get; }
+       public string sInvoiceDate { set; get; }
     }
     public class CustomerInvoiceMasterDetail
     {

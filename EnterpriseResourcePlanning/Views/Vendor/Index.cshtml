@@ -514,6 +514,9 @@
                         $("#EmailAddress").val(item.EmailAddress);
                         $("#Description").val(item.Description);
                         $("#OpeningBalance").val(item.OpeningBalance);
+                      
+                        $("#cmbChartOfAccount").val(item.ChartOfAccountId);
+                     
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
                         }
@@ -563,6 +566,7 @@
         $("#EmailAddress").val(null);
         $("#Description").val(null);
          $("#OpeningBalance").val(null);
+         $("#cmbChartOfAccount").val(null);
     }
 
     </script>

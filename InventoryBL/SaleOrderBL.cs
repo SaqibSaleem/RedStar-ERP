@@ -42,6 +42,7 @@ namespace InventoryBL
                         CustomerName = dr["CustomerName"].ToString(),
                         BillNo = dr["BillNo"].ToString(),
                         sStatus = dr["Status"].ToString(),
+                        sSaleOrderDate = dr["sSaleOrderDate"].ToString(),
                     });
                 }
 

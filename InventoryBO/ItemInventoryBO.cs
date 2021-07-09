@@ -18,5 +18,10 @@ namespace InventoryBO
         public string ItemTypeName { get; set; }
         public double SaleQty { get; set; }
         public double GrnQty { get; set; }
+
+        public double OpeningBalance { get; set; }
+        public double AdjQty { get; set; }
+        public double IssueQty { get; set; }
+
     }
 }

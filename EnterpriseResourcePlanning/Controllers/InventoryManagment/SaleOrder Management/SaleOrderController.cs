@@ -199,7 +199,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             dtSaleOrderDetail.Columns.Add("DiscountValue", typeof(double));
             dtSaleOrderDetail.Columns.Add("TotalAmount", typeof(int));
             dtSaleOrderDetail.Columns.Add("NetAmount", typeof(int));
-
+            dtSaleOrderDetail.Columns.Add("TaxValue", typeof(int));
             string[] arrItemId = collection["txtdItemId[]"].Split(',');
             string[] arrQty = collection["txtdQty[]"].Split(',');
             string[] arrPrice = collection["txtItemPrice[]"].Split(',');
@@ -207,6 +207,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
             string[] arrDiscountVal = collection["TxtDiscountValue[]"].Split(',');
             string[] arrTotal = collection["txtTotal[]"].Split(',');
             string[] arrNetAmount = collection["txtNetAmount[]"].Split(',');
+            string[] arrTaxValue = collection["txtTaxValue[]"].Split(',');
             for (int i = 0; i < arrItemId.Length; i++)
             {
                 double dDiscount = 0;
@@ -240,7 +241,8 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.SaleOrder_Ma
                      Convert.ToDouble(arrPrice[i].ToString()),
                     dDiscount, dDiscountValue,
                     Convert.ToDouble(arrTotal[i].ToString()),
-                    Convert.ToDouble(arrNetAmount[i].ToString())
+                    Convert.ToDouble(arrNetAmount[i].ToString()),
+                    Convert.ToDouble(arrTaxValue[i].ToString())
 
                     );
             }

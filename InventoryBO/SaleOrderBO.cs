@@ -40,6 +40,7 @@ namespace InventoryBO
         public int IsReturn { set; get; }
         public int IsTaxable { set; get; }
         public int SaleOrderStatus { set; get; }
+        public string sSaleOrderDate { get; set; }
     }
     public class CustomerDiscuountBO
     {

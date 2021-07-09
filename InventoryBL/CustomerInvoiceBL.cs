@@ -80,6 +80,7 @@ namespace InventoryBL
                 parameter.Add("@DiscountAmount", pObjCustomerInvoiceMaster.DiscountValue);
                 parameter.Add("@NetAmount", pObjCustomerInvoiceMaster.NetAmount);
                 parameter.Add("@CustomerId", pObjCustomerInvoiceMaster.CustomerId);
+                parameter.Add("@type_customer_invoice_detail_update_status", dtCustomerInvDetal.AsTableValuedParameter("dbo.customer_invoice_detail_update_status"));
                 //DataTable dt=       co( "usp_hr_load_Zone");
 
                 IList<CustomerInvoiceMaster> TrainingCourseList = con.Query<CustomerInvoiceMaster>("usp_inv_customer_invoice_load_Details_status_update", parameter, commandType: CommandType.StoredProcedure).ToList();
