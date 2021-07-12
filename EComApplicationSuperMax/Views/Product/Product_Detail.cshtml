@@ -139,7 +139,58 @@
             <div class="col-md-8 col-lg-9 order-1 mb-5 mb-md-0">
                 <div class="row mb-5">
                     <div class="col-lg-5 mb-5 mb-lg-0">
-                        <div class="thumb-gallery-wrapper">
+                        <div class="xzoom-container">
+                            @if (dtProductSamllPicture.Rows.Count > 0)
+                            {
+                                foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                {
+                                    <div>
+                                        @if (drSmallPic["PictureLargePath"].ToString() == "" || drSmallPic["PictureLargePath"].ToString() == null)
+                                        {
+                                            <img src="~/img/Blank/images.png" class="img-fluid" alt="">
+                                        }
+                                        else
+                                        {
+                                            @*<img class="xzoom" id="xzoom-default" src="~/images/gallery/preview/01_b_car.jpg" xoriginal="~/images/gallery/original/01_b_car.jpg" />*@
+                                            <img class="xzoom" id="xzoom-default"  src="@drSmallPic["PictureLargePath"].ToString()"  xoriginal="@drSmallPic["PictureLargePath"].ToString()" alt="">
+                                        }
+
+                                    </div>
+                                }
+
+                                    <div class="xzoom-thumbs">
+                                        @foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                        {
+                                        <a href="@drSmallPic["PictureLargePath"].ToString()"><img class="xzoom-gallery" width="80" src="@drSmallPic["PictureLargePath"].ToString()" xpreview="@drSmallPic["PictureLargePath"].ToString()"></a>
+                                        }
+                                        @*<a href="~/images/gallery/original/01_b_car.jpg"><img class="xzoom-gallery" width="80" src="~/images/gallery/thumbs/01_b_car.jpg" xpreview="~/images/gallery/preview/01_b_car.jpg" title="The description goes here"></a>
+
+                                        <a href="~/images/gallery/original/02_o_car.jpg"><img class="xzoom-gallery" width="80" src="~/images/gallery/preview/02_o_car.jpg" title="The description goes here"></a>
+                                        <a href="~/images/gallery/original/03_r_car.jpg"><img class="xzoom-gallery" width="80" src="~/images/gallery/preview/03_r_car.jpg" title="The description goes here"></a>
+                                        <a href="~/images/gallery/original/04_g_car.jpg"><img class="xzoom-gallery" width="80" src="~/images/gallery/preview/04_g_car.jpg" title="The description goes here"></a>*@
+                                    </div>
+                            }
+
+
+                        </div>
+                        @*<img class="xzoom" src="~/images/gallery/preview/01_b_car.jpg" xoriginal="~/images/gallery/original/01_b_car.jpg" />
+
+        <div class="xzoom-thumbs">
+            <a href="~/images/gallery/original/01_b_car.jpg">
+                <img class="xzoom-gallery" width="80" src="~/images/gallery/thumbs/01_b_car.jpg" xpreview="~/images/gallery/preview/01_b_car.jpg">
+            </a>
+            <a href="~/images/gallery/original/02_o_car.jpg">
+                <img class="xzoom-gallery" width="80" src="~/images/gallery/preview/02_o_car.jpg">
+            </a>
+            <a href="~/images/gallery/original/03_r_car.jpg">
+                <img class="xzoom-gallery" width="80" src="~/images/gallery/preview/03_r_car.jpg">
+            </a>
+            <a href="~/images/gallery/original/04_g_car.jpg">
+                <img class="xzoom-gallery" width="80" src="~/images/gallery/preview/04_g_car.jpg">
+            </a>
+        </div>*@
+
+                        @*<div class="thumb-gallery-wrapper">
                             <div class="thumb-gallery-detail owl-carousel owl-theme manual dots-style-2 nav-style-2 nav-color-dark mb-3">
                                 @if (dtProductSamllPicture.Rows.Count > 0)
                                 {
@@ -183,7 +234,7 @@
 
 
                             </div>
-                        </div>
+                        </div>*@
                     </div>
                     <div class="col-lg-7">
                         <h2 class="line-height-1 font-weight-bold mb-2">@dtProductDetail.Rows[0]["Name"].ToString()</h2>
@@ -413,6 +464,8 @@
     });
    
     $(document).ready(function () {
+
+     
         $('.thumb-gallery-detail').owlCarousel({
             loop: true,
             items: 1,
@@ -425,7 +478,8 @@
         });
         $('.thumb-gallery-thumbs').owlCarousel({
             loop: true,
-            items: 4,
+            items: 1,
+            thumbs: false,
             slideSpeed: 2000,
         });
 

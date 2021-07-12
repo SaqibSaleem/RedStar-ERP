@@ -299,6 +299,19 @@ namespace InventoryBL
             objMSSQLDBHandler.Close();
             return ds;
         }
+        public DataSet SearchProductByKeyword(ItemBO objItemBO)
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_Ecomm_Our_products_lookup_search_by_keyword";
+            sqlCmd.Parameters.AddWithValue("@Keyord", objItemBO.Name);
+          
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+            objMSSQLDBHandler.Close();
+            return ds;
+        }
 
     }
 }

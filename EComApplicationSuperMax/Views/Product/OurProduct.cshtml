@@ -9,7 +9,7 @@
     System.Data.DataTable dtCategory = dsIndexLookup.Tables[1];
     System.Data.DataTable dtItem = dsIndexLookup.Tables[2];
 
-
+    System.Data.DataTable dtItemAttribute = dsIndexLookup.Tables[3];
     <div role="main" class="main">
         <section class="page-header">
             <div class="container">
@@ -112,13 +112,13 @@
 
                                         <div class="col-md-2">
 
-                                            <select id="cmbBrand" name="cmbBrand">
+                                            <select id="cmbAttribute" name="cmbAttribute">
                                                 <option value="">Select Vehicle</option>
                                                 @if (dtBrands.Rows.Count > 0)
                                                 {
-                                                    foreach (System.Data.DataRow dr in dtBrands.Rows)
+                                                    foreach (System.Data.DataRow dr in dtItemAttribute.Rows)
                                                     {
-                                                        <option value="@dr["Id"]">@dr["Name"]</option>
+                                                        <option value="@dr["AttributeId"]">@dr["AttributeValue"]</option>
 
                                                     }
                                                 }

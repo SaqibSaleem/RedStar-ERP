@@ -1,0 +1,119 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@if (ViewData["OurProducts"] != null)
+{
+    System.Data.DataSet dsIndexLookup = ViewData["OurProducts"] as System.Data.DataSet;
+ 
+    System.Data.DataTable dtItem = dsIndexLookup.Tables[0];
+
+
+    <div role="main" class="main">
+        <section class="page-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="breadcrumb">
+                            <li><a href="~/">Home</a></li>
+                            <li class="active">Shop</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h1 class="font-weight-bold">Our Products</h1>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="container container-lg-custom">
+            <div class="row">
+                <div class="container container-lg-custom filters">
+              
+                    <div class="row">
+
+
+
+                        @if (dtItem.Rows.Count > 0)
+                        {
+                            foreach (System.Data.DataRow dr in dtItem.Rows)
+                            {
+                                <div class="col-sm-4 col-md-4 col-lg-4 col-4 mb-4">
+                                    <div class="product portfolio-item portfolio-item-style-2">
+                                        <div class="image-frame image-frame-style-1 image-frame-effect-2 mb-3">
+                                            <form class="shop-cart d-flex align-items-center" id="typeform" method="post" action="~/Product/AddCart">
+                                                <span class="image-frame-wrapper image-frame-wrapper-overlay-bottom image-frame-wrapper-overlay-light image-frame-wrapper-align-end">
+                                                    <a href="~/Product/Product_Detail/@dr["Id"]">
+                                                        @if (dr["Picture"].ToString() == "" || dr["Picture"] == null || dr["Picture"].ToString() == "NoUpdate")
+                                                        {
+                                                            <img src="~/img/Blank/images.png" class="img-thumbnail" alt="" width="278" height="278">
+                                                        }
+                                                        else
+                                                        {
+                                                            <img src="@dr["Picture"]" class="img-thumbnail" alt="" width="278" height="278">
+                                                        }
+
+                                                    </a>
+                                                    <span class="image-frame-action">
+                                                        <button type="submit" class="btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-fs-2">ADD TO CART</button>
+                                                    </span>
+                                                </span>
+                                                <div class="quantity">
+                                                    <input type="hidden" value="-" class="minus">
+                                                    <input type="hidden" step="1" min="1" name="quantity" id="quantity" value="1" title="Qty" class="qty" size="1">
+                                                    <input type="hidden" value="+" class="plus">
+                                                    <input type="hidden" id="hdId" name="hdId" value="@Session["User"]" />
+                                                    <input type="hidden" id="txtItemId" name="txtItemId" value="@dr["Id"]" />
+                                                    <input type="hidden" id="Name" name="Name" value="@dr["Name"]" />
+                                                    <input type="hidden" id="SalePrice" name="SalePrice" value="@dr["SalePrice"]" />
+                                                    <input type="hidden" id="txtPicture" name="txtPicture" value="@dr["Picture"]" />
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="product-info d-flex flex-column flex-lg-row justify-content-between">
+                                            <div class="product-info-title">
+                                                <h3 class="text-color-default text-2 line-height-1 mb-1"><a href="~/Product/Product_Detail/@dr["Id"]">@dr["Name"]</a></h3>
+                                                <span class="price font-primary text-4"><strong class="text-color-dark">@dr["SalePrice"]</strong></span>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            }
+                        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+        @{ Html.RenderPartial("NewsLetter"); }
+    </div>
+
+
+
+
+}
+
+
+
+
+@{ Html.RenderPartial("Footer"); }

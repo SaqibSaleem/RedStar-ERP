@@ -4645,6 +4645,7 @@ html.alternative-style-1 #header.header-effect-shrink .header-container {
 }
 
 .text-2 {
+    font-size:13px;
 }
 
 .text-3 {
@@ -6008,3 +6009,26 @@ html.alternative-style-1 #header.header-effect-shrink .header-container {
         max-width: 80%
     }
 }
+#waterimage {
+    /* the image you want to 'watermark' */
+    /* as above */
+    /* background-image: url(https://maxautomotives.com/img/logos/supermaxlogo.png);*/
+    background: linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,.5)), url("https://maxautomotives.com/img/logos/supermaxlogo.png"),no-repeat;
+    z-index: -1;
+    background-repeat: no-repeat;
+    background-position:center;
+    position: relative;
+}
+
+    #waterimage img {
+        /* the actual 'watermark' */
+        position: absolute;
+        top: 0;
+        /* or whatever */
+        left: 0;
+     
+        /* or whatever, position according to taste */
+        /* Firefox, Chrome, Safari, Opera, IE >= 9 (preview) */
+        filter: alpha(opacity=50);
+        /* for <= IE 8 */
+    }

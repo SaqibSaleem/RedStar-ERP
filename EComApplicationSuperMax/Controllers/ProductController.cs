@@ -440,9 +440,30 @@ namespace EComApplicationSuperMax.Controllers
             {
                 objItemBO.BrandId = Convert.ToInt32(collection["cmbBrand"]);
             }
+
+            if(collection["cmbAttribute"]=="")
+            {
+                objItemBO.AttributeId = 0;
+            }
+            else
+            {
+                objItemBO.AttributeId =Convert.ToInt32(collection["cmbAttribute"]);
+            }
             ViewData["CategoryId"] = objItemBO.CategoryId;
             ViewData["BrandId"] = objItemBO.BrandId;
             DataSet ds = objECommInventoryBL.LoadOurProductsSearch(objItemBO);
+            ViewData["OurProducts"] = ds;
+            UserBL objUserBL = new UserBL();
+            DataSet dsa = objUserBL.LoadECommActiveAppSetting();
+            ViewData["FooterCat"] = dsa;
+            return View();
+        }
+        public ActionResult SearchProduct(FormCollection collection)
+        {
+            ECommInventoryBL objECommInventoryBL = new ECommInventoryBL();
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.Name = collection["txtSearch"];
+            DataSet ds = objECommInventoryBL.SearchProductByKeyword(objItemBO);
             ViewData["OurProducts"] = ds;
             UserBL objUserBL = new UserBL();
             DataSet dsa = objUserBL.LoadECommActiveAppSetting();
