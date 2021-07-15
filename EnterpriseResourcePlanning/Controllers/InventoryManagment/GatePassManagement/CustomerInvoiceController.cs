@@ -84,7 +84,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
             CustomerInvoiceMaster.BookingDate = Convert.ToDateTime(collection["dteBookingDate"]);
             
             CustomerInvoiceMaster.DiscountValue = Convert.ToDouble(collection["txtDCalDiscount"]);
-            CustomerInvoiceMaster.GrossAmount = Convert.ToDouble(collection["gTotal"]);
+            CustomerInvoiceMaster.GrossAmount = Convert.ToDouble(collection["txtCalGrossTotal"]);
             //CustomerInvoiceMaster.NetAmount = CustomerInvoiceMaster.GrossAmount - CustomerInvoiceMaster.DiscountValue;// Convert.ToDouble(collection["txtNetAmount"]);
             DataTable dtCustomerInvDetail = new DataTable();
             dtCustomerInvDetail.Columns.Add("Id",typeof(Int64));

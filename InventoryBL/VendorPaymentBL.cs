@@ -313,6 +313,30 @@ namespace InventoryBL
             }
 
         }
+        public List<VendorAllLeadgerBO> LoadAllVendorLedgerPrint(VendorrLedgerEntries pObjVendorrLedgerEntries)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@MonthNo", pObjVendorrLedgerEntries.MonthNo);
+                parameter.Add("@YearNo", pObjVendorrLedgerEntries.YearNo);
+                //DataTable dt=       co( "usp_hr_load_Zone");
 
+                IList<VendorAllLeadgerBO> VendorPaymenttList = con.Query<VendorAllLeadgerBO>("usp_rpt_inv_load_all_Vendor_ledger", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return VendorPaymenttList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+
+        }
     }
 }

@@ -1,0 +1,79 @@
+﻿
+@{
+    /**/
+
+    Layout = "~/Views/Shared/_LayoutLoginRegister.cshtml";
+
+}
+
+<div class="login-box">
+    <div class="login-logo">
+        @if (ViewData["AppSettingLogin"] != null)
+        {
+            System.Data.DataTable dtAppSetting = ViewData["AppSettingLogin"] as System.Data.DataTable;
+            if (dtAppSetting.Rows.Count > 0)
+            {
+                foreach (System.Data.DataRow dr in dtAppSetting.Rows)
+                {
+                    <a href="~"><b></b>@dr["AppTitle"]</a>
+                }
+            }
+        }
+    </div>
+    <!-- /.login-logo -->
+    <div class="card">
+        <div class="card-body login-card-body">
+            <p class="login-box-msg">Sign in to start your session</p>
+
+            if (@ViewBag.NotValidUser != null)
+            {
+
+            <label> @ViewBag.NotValidUser</label>
+            }
+            <form action="User/ValidateUser" method="post">
+                <img class="mb-4" src="https://getbootstrap.com/docs/4.0/assets/brand/bootstrap-solid.svg" alt="" width="72" height="72">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Username" id="txtUserName" name="txtUserName">
+                    <div class="input-group-append">
+                        <div class="input-group-text">
+                            <span class="fas fa-envelope"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-group mb-3">
+                    <input type="password" autocomplete="off" id="txtPassword" name="txtPassword" class="form-control" placeholder="Password">
+                    <div class="input-group-append">
+                        <div class="input-group-text">
+                            <span class="fas fa-lock"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-8">
+                        <div class="icheck-primary">
+                            @*<input type="checkbox" id="remember">
+                                <label for="remember">
+                                    Remember Me
+                                </label>*@
+                        </div>
+                    </div>
+                    <!-- /.col -->
+                    <div class="col-4">
+                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    </div>
+                    <!-- /.col -->
+                </div>
+            </form>
+
+
+            <!-- /.social-auth-links -->
+
+            <p class="mb-1">
+                <a href="forgot-password.html">I forgot my password</a>
+            </p>
+
+        </div>
+        <!-- /.login-card-body -->
+    </div>
+</div>
+<!-- /.login-box -->

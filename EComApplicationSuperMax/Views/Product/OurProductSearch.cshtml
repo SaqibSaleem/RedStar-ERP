@@ -9,7 +9,7 @@
     System.Data.DataTable dtCategory = dsIndexLookup.Tables[1];
     System.Data.DataTable dtItem = dsIndexLookup.Tables[2];
 
-
+    System.Data.DataTable dtItemAttribute = dsIndexLookup.Tables[3];
     <div role="main" class="main">
         <section class="page-header">
             <div class="container">
@@ -35,59 +35,89 @@
                         <div class="col-md-12">
                             <h2 class="filters">Find <span>Your Product</span></h2>
                             <div>
-                                <form id="findafilter" name="findafilter" method="post" action="~/Product/OurProductSearch">
-
-                                    <select id="cmbCategory" name="cmbCategory">
-                                        <option value="">Select Category</option>
-                                        @if (dtCategory.Rows.Count > 0)
-                                        {
-                                            foreach (System.Data.DataRow dr in dtCategory.Rows)
-                                            {
-                                                if (ViewData["CategoryId"].ToString() == dr["Id"].ToString())
-                                                {
-                                                    <option selected value="@dr["Id"]">@dr["Name"]</option>
-                                                }
-                                                else
-                                                {
-                                                    <option value="@dr["Id"]">@dr["Name"]</option>
-                                                }
-
-
-                                            }
-                                        }
-
-                                    </select>
-                                    <input type="hidden" id="selected_make" name="selected_make" value="" />
-
-                                    <select id="cmbBrand" name="cmbBrand">
-                                        <option value="">Select Brand</option>
-                                        @if (dtBrands.Rows.Count > 0)
-                                        {
-                                            foreach (System.Data.DataRow dr in dtBrands.Rows)
-                                            {
-                                                if (dr["Id"].ToString() == ViewData["BrandId"].ToString())
-                                                {
-                                                    <option selected value="@dr["Id"]">@dr["Name"]</option>
-                                                }
-                                                else
-                                                {
-                                                    <option value="@dr["Id"]">@dr["Name"]</option>
-                                                }
-
-                                            }
-                                        }
-
-                                    </select>
-                                    <input type="hidden" id="selected_model" name="selected_model" value="" />
-
-                                    <button type="submit" class="btn btn-dark btn-rounded btn-v-3 btn-h-3 font-weight-bold">SEARCH</button>
-
+                                <form id="findafilterd" name="findafilterd" class="form" method="post" action="~/Product/OurProductSearch">
                                     <div class="row">
-                                        <div class="col-xs-3">
+                                        <div class="col-md-2 col-lg-2">
+                                            <select id="cmbCategory" name="cmbCategory">
+                                                <option value="">Select Category</option>
+                                                @if (dtCategory.Rows.Count > 0)
+                                                {
+                                                    foreach (System.Data.DataRow dr in dtCategory.Rows)
+                                                    {
+                                                        if (ViewData["CategoryId"].ToString() == dr["Id"].ToString())
+                                                        {
+                                                            <option selected value="@dr["Id"]">@dr["Name"]</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@dr["Id"]">@dr["Name"]</option>
+                                                        }
+
+
+                                                    }
+                                                }
+
+                                            </select>
+                                            <input type="hidden" id="selected_make" name="selected_make" value="" />
                                         </div>
+                                        <div class="col-md-2 col-lg-2">
+                                            <select id="cmbBrand" name="cmbBrand">
+                                                <option value="">Select Brand</option>
+                                                @if (dtBrands.Rows.Count > 0)
+                                                {
+                                                    foreach (System.Data.DataRow dr in dtBrands.Rows)
+                                                    {
+                                                        if (dr["Id"].ToString() == ViewData["BrandId"].ToString())
+                                                        {
+                                                            <option selected value="@dr["Id"]">@dr["Name"]</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@dr["Id"]">@dr["Name"]</option>
+                                                        }
+
+                                                    }
+                                                }
+
+                                            </select>
+                                            <input type="hidden" id="selected_model" name="selected_model" value="" />
+                                        </div>
+
+                                        <div class="col-md-2">
+
+                                            <select id="cmbAttribute" name="cmbAttribute">
+                                                <option value="">Select Vehicle</option>
+                                                @if (dtBrands.Rows.Count > 0)
+                                                {
+                                                    foreach (System.Data.DataRow dr in dtItemAttribute.Rows)
+                                                    {
+                                                        if (dr["AttributeId"].ToString() == ViewData["AttributeId"].ToString())
+                                                        {
+
+                                                            <option selected value="@dr["AttributeId"]">@dr["AttributeValue"]</option> 
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@dr["AttributeId"]">@dr["AttributeValue"]</option>
+                                                        }
+
+
+                                                    }
+                                                }
+
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2" style="margin-right:20px;">
+                                            <input type="text" name="txtPartNo" id="txtPartNo" value="@ViewData["Keyword"]" placeholder="Enter Part Number" style="height:40px;" />
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="submit" class="btn btn-dark btn-rounded btn-v-3 btn-h-3 font-weight-bold">SEARCH</button>
+                                        </div>
+                                        
+
                                     </div>
 
-                                </form>
+</form>
 
 
 
@@ -98,7 +128,7 @@
 
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row" style="margin-top:10px;">
 
 
 

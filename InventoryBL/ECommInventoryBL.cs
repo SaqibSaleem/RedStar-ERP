@@ -295,6 +295,8 @@ namespace InventoryBL
             sqlCmd.CommandText = "usp_Ecomm_Our_products_lookup_search";
             sqlCmd.Parameters.AddWithValue("@CategoryId", objItemBO.CategoryId);
             sqlCmd.Parameters.AddWithValue("@BrandId", objItemBO.BrandId);
+            sqlCmd.Parameters.AddWithValue("@AttributeId", objItemBO.AttributeId);
+            sqlCmd.Parameters.AddWithValue("@Keyword", objItemBO.Name);
             ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
             objMSSQLDBHandler.Close();
             return ds;

@@ -280,6 +280,7 @@
     <Compile Include="Controllers\PayrollManagement\EmployeeAllowanceManagement\PayrollEmployeeAllowanceDetailController.cs" />
     <Compile Include="Controllers\PayrollManagement\EmployeeDeductionManagement\EmployeeDeductionController.cs" />
     <Compile Include="Controllers\PayrollManagement\EmployeePayroll\EmployeePayrollController.cs" />
+    <Compile Include="Controllers\PointOfSale\SalePointController.cs" />
     <Compile Include="Controllers\ProfressionManagement\ProfessionController.cs" />
     <Compile Include="Controllers\RelationManagement\RelationController.cs" />
     <Compile Include="Controllers\ReligionManagement\ReligionController.cs" />
@@ -623,6 +624,9 @@
     <Content Include="Views\SaleOrder\AddNewVendorSaleOrder.cshtml" />
     <Content Include="Views\AccountGroup\Index.cshtml" />
     <Content Include="Views\Item\ItemOpeningBalance.cshtml" />
+    <Content Include="Views\Vendor\AllVendorLedgarReport.cshtml" />
+    <Content Include="Views\Customer\AllCustomerLedgarReport.cshtml" />
+    <Content Include="Views\SalePoint\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

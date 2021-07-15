@@ -78,6 +78,7 @@
     <Compile Include="CartDataBO.cs" />
     <Compile Include="CategoryBO.cs" />
     <Compile Include="ContactMessageBO.cs" />
+    <Compile Include="CustomerAllLeadgerBO.cs" />
     <Compile Include="CustomerBO.cs" />
     <Compile Include="CustomerInvoiceBO.cs" />
     <Compile Include="CustomerledgerBO.cs" />
@@ -124,6 +125,7 @@
     <Compile Include="UnitBO.cs" />
     <Compile Include="UserBO.cs" />
     <Compile Include="VehicleBO.cs" />
+    <Compile Include="VendorAllLeadgerBO.cs" />
     <Compile Include="VendorBO.cs" />
     <Compile Include="VendorledgerBO.cs" />
     <Compile Include="VendorPaymentBO.cs" />

@@ -278,16 +278,18 @@
                                                                 var sDiscId = "txtRDiscount" + Counter;
                                                                 var sItemGrossAmtId = "txtRItemGross" + Counter;
                                                                 var sItemNetAmtId = "txtRItemNet" + Counter;
+                                                                var sItemSalePrice = "hdItemSalePrice" + Counter;
+                                                                var sItemQty = "hdItemQty" + Counter;
                                                                 <tr>
                                                                     <td>
                                                                     <input type="hidden" name="hdRecordId[]" id="hdRecordId" value="@itemList.Id" />
                                                                     @Counter</td>
                                                                     <td>@itemList.ItemName</td>
                                                                     <td class="text-right">
-                                                                    <input type="hidden" name="hdItemSalePrice[]" value="@itemList.SalePrice" />
-                                                                    @string.Format("{0:N2}", itemList.SalePrice)</td>
+                                                                    <input type="number"  onchange="UpdateGrossAmount(@Counter)"  class="form-control" id=@sItemSalePrice name="hdItemSalePrice[]" value="@itemList.SalePrice" />
+                                                                    @*@string.Format("{0:N2}", itemList.SalePrice)*@</td>
                                                                     <td class="text-right">
-                                                                        <input type="hidden" name="hdItemQty[]" value="@itemList.Quantity" />
+                                                                        <input type="hidden" id=@sItemQty name="hdItemQty[]" value="@itemList.Quantity" />
                                                                     @string.Format("{0:N2}", itemList.Quantity)</td>
                                                                     <td class="text-right">
                                                                         <input type="number" readonly class="form-control" value="@dNetTotal" id=@sItemGrossAmtId name="ItemGrossAmount[]" />
@@ -365,7 +367,11 @@
                                                             </td>
 
                                                             <td class="text-right">
-                                                                <strong>@string.Format("{0:N2}", Total)</strong>
+                                                                <strong>
+                                                                    <span id="spGrossAmount">
+                                                                        @string.Format("{0:N2}", Total)
+                                                                    </span></strong>
+                                                                <input type="hidden" id="txtCalGrossTotal" name="txtCalGrossTotal" value="@Total" />
 
                                                             </td>
                                                             <td class="text-right">
@@ -445,6 +451,46 @@
         $("#netAmountafterdiscount").html(Math.round(dRunningNetTotal));
         $("#gTotal").val(Math.round(dRunningNetTotal));
 
+        //alert(DiscountValue);
+    }
+    function UpdateGrossAmount(Counter) {
+        var Disccount = "#txtRDiscount" + Counter;
+        var ItemSalePriceControl = "#hdItemSalePrice" + Counter
+        var ItemGrossAmountControl = "#txtRItemGross" + Counter;
+        var ItemNetAmontControl = "#txtRItemNet" + Counter;
+        var ItemQtyControl = "#hdItemQty" + Counter;
+       
+        var dblItemGrossAmount = parseFloat($(ItemSalePriceControl).val()) * parseFloat($(ItemQtyControl).val());
+     
+        $(ItemGrossAmountControl).val(dblItemGrossAmount);
+        var DiscountValue = $(Disccount).val();
+
+        var ItemNetAmount = parseFloat($(ItemGrossAmountControl).val()) - parseFloat($(Disccount).val());
+        $(ItemNetAmontControl).val(ItemNetAmount);
+
+        var jCounter =@Counter;
+        var dRunningGrossAmount = 0;
+        var dRunningDisc = 0;
+        var dRunningNetTotal = 0;
+        for (i = 1; i < jCounter; i++) {
+            var RunningGrossAmount = "#txtRItemGross" + i;
+            var RunningDisccount = "#txtRDiscount" + i;
+            var RunningNetTotal = "#txtRItemNet" + i;
+            //console.log($(RunningDisccount).val());
+            dRunningGrossAmount = dRunningGrossAmount + parseFloat($(RunningGrossAmount).val());
+            dRunningDisc = dRunningDisc + parseFloat($(RunningDisccount).val());
+            dRunningNetTotal = dRunningNetTotal + parseFloat($(RunningNetTotal).val());
+            
+        }
+        //alert(dRunningDisc);
+        $("#spDiscount").html(Math.round(dRunningDisc));
+        $("#txtDCalDiscount").val(Math.round(dRunningDisc));
+    
+        $("#spGrossAmount").html(Math.round(dRunningGrossAmount));
+        $("#txtCalGrossTotal").val(Math.round(dRunningGrossAmount));
+        $("#netAmountafterdiscount").html(Math.round(dRunningNetTotal));
+        $("#gTotal").val(Math.round(dRunningNetTotal));
+        
         //alert(DiscountValue);
     }
     $("#FinalDiscountvalue").change(function () {

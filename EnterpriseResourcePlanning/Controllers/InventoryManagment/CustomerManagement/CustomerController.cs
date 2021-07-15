@@ -293,6 +293,18 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
         }
         public ActionResult CustomerLedgarReport(FormCollection collection)
         {
+            CustomerLedgerEntries objCustomerLedgerEntries = new CustomerLedgerEntries();
+            objCustomerLedgerEntries.MonthNo = Convert.ToInt32(collection["MonthNo"]);
+            objCustomerLedgerEntries.YearNo = Convert.ToInt32(collection["YearNo"]);
+            if (collection["chkAllCustomer"] != null)
+            {
+                if (collection["chkAllCustomer"].ToString() == "on")
+                {
+                    Session["YearNo"] = objCustomerLedgerEntries.YearNo;
+                    Session["MonthNo"] = objCustomerLedgerEntries.MonthNo;
+                    return RedirectToAction("AllCustomerLedgarReport", new { MonthNo = objCustomerLedgerEntries.MonthNo, YearNo = objCustomerLedgerEntries.YearNo });
+                }
+            }
             if (Session["UserId"] == null)
             {
                 return RedirectToAction("../User");
@@ -316,10 +328,9 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
                 ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
             }
 
-            CustomerLedgerEntries objCustomerLedgerEntries = new CustomerLedgerEntries();
+          
             objCustomerLedgerEntries.CustomerId = Convert.ToInt32(collection["CustomerId"]);
-            objCustomerLedgerEntries.MonthNo = Convert.ToInt32(collection["MonthNo"]);
-            objCustomerLedgerEntries.YearNo = Convert.ToInt32(collection["YearNo"]);
+            
             CustomerPaymentBL objCustomerPaymentBL = new CustomerPaymentBL();
             return View(objCustomerPaymentBL.GetCustomerLedger(objCustomerLedgerEntries));
             // CustomerInvoices
@@ -393,6 +404,38 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
 
             CustomerBL CustomerBL = new CustomerBL();
             return Json(CustomerBL.DeleteCustomerDiscountCategory(CustomerBO), JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult AllCustomerLedgarReport(int MonthNo,int YearNo)
+        {
+            CustomerLedgerEntries objCustomerLedgerEntries = new CustomerLedgerEntries();
+         
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10119;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+
+            
+            objCustomerLedgerEntries.MonthNo = Convert.ToInt32(Session["MonthNo"]);
+            objCustomerLedgerEntries.YearNo = Convert.ToInt32(Session["YearNo"]);
+            CustomerPaymentBL objCustomerPaymentBL = new CustomerPaymentBL();
+            return View(objCustomerPaymentBL.LoadAllCustomerLedgerPrint(objCustomerLedgerEntries));
+            // CustomerInvoices
+
+
         }
     }
 }

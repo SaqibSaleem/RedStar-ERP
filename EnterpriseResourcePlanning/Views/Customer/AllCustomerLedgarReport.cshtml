@@ -1,0 +1,205 @@
+﻿@model IEnumerable<InventoryBO.CustomerAllLeadgerBO>
+@{
+    ViewBag.Title = "CustomerInvoicePrint";
+    Layout = "~/Views/Shared/_LayoutPrint.cshtml";
+}
+
+@{
+
+    int YearNo = 0;
+    int MonthNo = 0;
+
+    var Counter = 1;
+
+
+}
+<div class="wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="invoice">
+
+
+        <div class="row  invoice-info">
+            <div class="col-lg-12 col-md-12  invoice-col">
+                &nbsp;
+            </div>
+        </div>
+        <div class="row  invoice-info">
+            <div class="col-md-2 col-lg-2 text-left">
+                <img width="150" height="35" src="https://supermaxfilters.com/wp-content/uploads/2019/03/Super-Max-Logo.png" />
+            </div>
+            <div class="col-lg-8 col-md-8 text-center  invoice-col">
+                <h1>CUSTOMER LEDGER</h1>
+            </div>
+            <div class="col-lg-12 col-md-12 text-center  invoice-col">
+                <strong>Year No: </strong>&nbsp;@Session["YearNo"]&nbsp;&nbsp;&nbsp;&nbsp;
+                <strong>Month No: </strong>&nbsp;@Session["MonthNo"]&nbsp;&nbsp;&nbsp;&nbsp;
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12  invoice-col">
+                &nbsp;
+            </div>
+        </div>
+
+
+        @*<div class="row invoice-info">
+                <div class="col-lg-2 col-md-2  invoice-col">
+                    <strong>Gate Pass No</strong>
+                </div>
+                <div class="col-lg-4 col-md-4">
+
+
+                </div>
+            </div>*@
+        @*<div class="row">
+                <div class="col-lg-2 col-md-2">
+                    <strong>SECTION:</strong>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    @dtRequsition.Rows[0]["DepartmentName"].ToString()
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <strong>Employee:</strong>
+                </div>
+                <div class="col-lg-2 col-md-2">
+                    @dtRequsition.Rows[0]["FullName"].ToString()
+                </div>
+            </div>*@
+
+
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="card">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+
+                                <table id="example2" class="table table-bordered table-hover">
+                                    <thead class="text-center">
+                                        <tr>
+                                            <th class="text-left">Sr #</th>
+                                            <th class="text-left">Customer Code</th>
+                                            <th class="text-left">Name</th>
+                                            <th class="text-left">Phone #</th>
+                                            <th class="text-right">Opening Balance</th>
+                                            <th class="text-right">Debit</th>
+                                            <th class="text-right">Credit</th>
+                                            <th class="text-right">Closing Balance</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center" id="tbCmsType">
+
+                                        @foreach (var item in Model)
+                                        {
+
+
+                                            <tr>
+                                                <td class="text-left">@Counter</td>
+                                                <td class="text-left">@item.CustomerCode</td>
+                                                <td class="text-left">@item.CustomerName</td>
+
+                                                <td class="text-left">
+
+                                                    @item.PhoneNumber
+                                                </td>
+                                                <td class="text-right">
+                                                    @String.Format("{0:#,##0.00;(#,##0.00);0}", item.OpeningBalance)
+
+
+                                                </td>
+                                                <td class="text-right">
+                                                    @string.Format("{0:N2}", item.Debit)
+
+
+                                                </td>
+                                                <td class="text-right">
+                                                    @string.Format("{0:N2}", item.Credit)
+
+
+                                                </td>
+                                                <td class="text-right">
+                                                    @String.Format("{0:#,##0.00;(#,##0.00);0}", item.ClosingBalance)
+
+                                                </td>
+
+
+
+                                            </tr>
+                                            //dGroudTotal = dGroudTotal + Convert.ToDouble(itemList.SalePrice);
+                                            //dQty = dQty + Convert.ToDouble(itemList.Quantity);
+                                            //dNetTotal = dNetTotal + Convert.ToDouble(itemList.NetAmount);
+                                            //dTotal = dTotal + Convert.ToDouble(itemList.TotalAmount);
+                                            Counter++;
+
+
+
+                                        }
+
+
+                                    </tbody>
+                                </table>
+
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                        <!-- /.card -->
+                        <!-- /.card -->
+
+                    </div>
+                    <!-- /.col -->
+                </div>
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+
+
+        <div class="row invoice-info" style="margin-top:120px">
+            <div class="col-lg-4 invoice-col">
+                <hr />
+            </div>
+            <div class="col-lg-4 invoice-col">
+                <hr />
+            </div>
+            <div class="col-lg-4 invoice-col">
+                <hr />
+            </div>
+        </div>
+
+
+        <!-- /.content -->
+        <!--<div class="row  invoice-info">
+            <div class="col-lg-4 invoice-col">
+                Section Incharge
+            </div>
+            <div class="col-lg-4 invoice-col">
+                Approved By
+            </div>
+            <div class="col-lg-4 invoice-col">
+                Received By
+            </div>
+        </div>
+
+
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row">
+                    <button id="btnPrint" class="btn btn-primary">Print</button>
+                </div>
+
+            </div>-->
+        <!-- /.container-fluid -->
+        <!--</section>-->
+    </section>
+</div>
+
+
+@*<script>window.addEventListener("load", window.print());</script>*@
+

@@ -226,11 +226,59 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.VendorManage
             }
 
             VendorrLedgerEntries objVendorrLedgerEntries = new VendorrLedgerEntries();
+            if(collection["VendorId"]=="")
+            {
+                objVendorrLedgerEntries.VendorId = 0;
+            }
+            else
+            { 
             objVendorrLedgerEntries.VendorId = Convert.ToInt32(collection["VendorId"]);
+            }
             objVendorrLedgerEntries.MonthNo = Convert.ToInt32(collection["cmbMonth"]);
             objVendorrLedgerEntries.YearNo = Convert.ToInt32(collection["cmbYear"]);
+            if (collection["chkAllVendor"] != null)
+            {
+                if (collection["chkAllVendor"].ToString() == "on")
+                {
+                    Session["YearNo"] = objVendorrLedgerEntries.YearNo;
+                    Session["MonthNo"] = objVendorrLedgerEntries.MonthNo;
+                    return RedirectToAction("AllVendorLedgarReport", new { MonthNo = objVendorrLedgerEntries.MonthNo, YearNo = objVendorrLedgerEntries.YearNo });
+                }
+            }
             VendorPaymentBL objVendorPaymentBL = new VendorPaymentBL();
             return View(objVendorPaymentBL.GetVendorLedger(objVendorrLedgerEntries));
+        }
+        public ActionResult AllVendorLedgarReport(int MonthNo,int YearNo)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10120;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+
+            VendorrLedgerEntries objVendorrLedgerEntries = new VendorrLedgerEntries();
+            
+            objVendorrLedgerEntries.MonthNo =Convert.ToInt32(Session["MonthNo"]);
+            objVendorrLedgerEntries.YearNo = Convert.ToInt32(Session["YearNo"]);
+            VendorPaymentBL objVendorPaymentBL = new VendorPaymentBL();
+            return View(objVendorPaymentBL.LoadAllVendorLedgerPrint(objVendorrLedgerEntries));
         }
     }
 }
