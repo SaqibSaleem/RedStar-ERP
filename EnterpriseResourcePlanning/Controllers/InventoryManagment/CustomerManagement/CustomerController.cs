@@ -302,6 +302,15 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
                 {
                     Session["YearNo"] = objCustomerLedgerEntries.YearNo;
                     Session["MonthNo"] = objCustomerLedgerEntries.MonthNo;
+                    if(collection["cmbAccountManager"]==null || collection["cmbAccountManager"]=="")
+                    {
+                        Session["AcocuntMgrId"] = 0;
+                    }
+                    else
+                    {
+                        Session["AcocuntMgrId"] = Convert.ToInt32(collection["cmbAccountManager"]);
+                    }
+                    
                     return RedirectToAction("AllCustomerLedgarReport", new { MonthNo = objCustomerLedgerEntries.MonthNo, YearNo = objCustomerLedgerEntries.YearNo });
                 }
             }
@@ -432,7 +441,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             objCustomerLedgerEntries.MonthNo = Convert.ToInt32(Session["MonthNo"]);
             objCustomerLedgerEntries.YearNo = Convert.ToInt32(Session["YearNo"]);
             CustomerPaymentBL objCustomerPaymentBL = new CustomerPaymentBL();
-            return View(objCustomerPaymentBL.LoadAllCustomerLedgerPrint(objCustomerLedgerEntries));
+            return View(objCustomerPaymentBL.LoadAllCustomerLedgerPrint(objCustomerLedgerEntries,Convert.ToInt32(Session["AcocuntMgrId"])));
             // CustomerInvoices
 
 

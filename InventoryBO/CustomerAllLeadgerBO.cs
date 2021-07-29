@@ -19,5 +19,6 @@ namespace InventoryBO
         public double ClosingBalance { set; get; }
         public int YearNo { set; get; }
         public int MonthNo { set; get; }
+        public string KeyAccountManager { set; get; }
     }
 }

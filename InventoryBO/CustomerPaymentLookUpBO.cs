@@ -12,6 +12,7 @@ namespace InventoryBO
         public List<PaymentType> cPaymentType { set; get; }
         public List<Bank> cBank { set; get; }
         public List<CustomerPaymentComputerNo> cCustomerPaymentComputerNo { set; get; }
+        public List<AccountManagerBO> cAccountManagerBO { set; get; }
     }
     public class CustomerInvoice
     {

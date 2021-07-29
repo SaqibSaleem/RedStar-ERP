@@ -6,7 +6,7 @@ using System.Web.Mvc;
 using SecurityBO;
 using SecurityBL;
 using System.Data;
-
+using System.Web.Http.Cors;
 namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
 {
     public class UserController : Controller
@@ -141,7 +141,7 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
             Session.Abandon();
             return RedirectToAction("../User");
         }
-      
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
         public ActionResult LoginMobileApp(Users objUsersBO)
         {
 

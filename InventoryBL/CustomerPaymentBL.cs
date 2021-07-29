@@ -183,6 +183,7 @@ namespace InventoryBL
                 ObjMaster.cPaymentType = objDetails.Read<PaymentType>().ToList();
                 ObjMaster.cBank = objDetails.Read<Bank>().ToList();
                 ObjMaster.cCustomerPaymentComputerNo = objDetails.Read<CustomerPaymentComputerNo>().ToList();
+                ObjMaster.cAccountManagerBO=objDetails.Read<AccountManagerBO>().ToList();
                 List<CustomerPaymentLookUpBO> CustomerObj = new List<CustomerPaymentLookUpBO>();
                 CustomerObj.Add(ObjMaster);
                 con.Close();
@@ -272,7 +273,7 @@ namespace InventoryBL
             }
            
         }
-        public List<CustomerAllLeadgerBO> LoadAllCustomerLedgerPrint(CustomerLedgerEntries pObjCustomerPaymentBO)
+        public List<CustomerAllLeadgerBO> LoadAllCustomerLedgerPrint(CustomerLedgerEntries pObjCustomerPaymentBO,int KeyAccountId)
         {
             try
             {
@@ -281,6 +282,7 @@ namespace InventoryBL
                 DynamicParameters parameter = new DynamicParameters();
                 parameter.Add("@MonthNo", pObjCustomerPaymentBO.MonthNo);
                 parameter.Add("@YearNo", pObjCustomerPaymentBO.YearNo);
+                parameter.Add("@KeyAccountId", KeyAccountId);
                 //DataTable dt=       co( "usp_hr_load_Zone");
 
                 IList<CustomerAllLeadgerBO> CustomerPaymentList = con.Query<CustomerAllLeadgerBO>("usp_rpt_inv_load_all_Customer_ledger", parameter, commandType: CommandType.StoredProcedure).ToList();
