@@ -240,7 +240,7 @@ namespace EnterpriseResourcePlanning.Controllers.EmployeeManagement
             }
             else if (collection["chkEmployeeStatus"].ToString() == "on")
             {
-                objEmployeeBO.Status = 0;
+                objEmployeeBO.Status = 1;
             }
             objEmployeeBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
             objEmployeeBO.CreatedDate = System.DateTime.Now;
