@@ -107,6 +107,12 @@
     <Reference Include="Microsoft.Net.Http.Headers, Version=2.2.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Net.Http.Headers.2.2.0\lib\netstandard2.0\Microsoft.Net.Http.Headers.dll</HintPath>
     </Reference>
+    <Reference Include="PointOfSaleBL">
+      <HintPath>..\PointOfSaleBL\bin\PointOfSaleBL.dll</HintPath>
+    </Reference>
+    <Reference Include="PointOfSaleBO">
+      <HintPath>..\PointOfSaleBL\bin\PointOfSaleBO.dll</HintPath>
+    </Reference>
     <Reference Include="Stimulsoft.Base, Version=2019.3.4.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Program Files (x86)\Stimulsoft Designer 2019.3.4\Stimulsoft.Base.dll</HintPath>
