@@ -1,0 +1,34 @@
+﻿<script src="~/assets/js/plugin.bundle.min.js"></script>
+<script src="~/assets/js/bootstrap.bundle.min.js"></script>
+<script src="../../cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
+<script src="../../unpkg.com/multiple-select%401.5.2/dist/multiple-select.min.js"></script>
+<script src="~/assets/js/sweetalert.js"></script>
+<script src="~/assets/js/sweetalert1.js"></script>
+<script src="~/assets/js/script.bundle.js"></script>
+<script>
+    jQuery(function () {
+        jQuery('.arabic-select').multipleSelect({
+            filter: true,
+            filterAcceptOnEnter: true
+        })
+    });
+    jQuery(function () {
+        jQuery('.js-example-basic-single').multipleSelect({
+            filter: true,
+            filterAcceptOnEnter: true
+        })
+    });
+    jQuery(document).ready(function () {
+        jQuery('#orderTable').DataTable({
+
+            "info": false,
+            "paging": false,
+            "searching": false,
+
+            "columnDefs": [{
+                "targets": 'no-sort',
+                "orderable": false,
+            }]
+        });
+    });
+</script>
