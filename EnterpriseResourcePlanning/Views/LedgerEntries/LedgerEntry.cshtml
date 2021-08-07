@@ -146,6 +146,11 @@
 
                                                         </thead>
                                                         <tbody id="tbpurchaseorderdetail"></tbody>
+                                                        <tfoot>
+                                                            <tr><th></th>
+                                                                <th><span id="spDebitAmountTotal">0</span></th>
+                                                                <th><span id="spCreditAmountTotal">0</span></th></tr>
+                                                        </tfoot>
                                                     </table>
                                                    
 
@@ -237,7 +242,8 @@
         }).change();
 
         var RowId = 1;
-
+        var DebitAmountTotal = 0;
+        var CreditAmountTotal = 0;
         $("#btnAdd").click(function () {
             var AccountId = $("#AccountId").val();
             var AccountName = $("#AccountName").val();
@@ -248,6 +254,7 @@
             }
             else {
                 DebitAmount = $("#DebitAmount").val();
+                DebitAmountTotal =parseFloat(DebitAmountTotal) +parseFloat(DebitAmount);
             }
 
             if ($("#CreditAmount").val() == "") {
@@ -255,6 +262,7 @@
             }
             else {
                 CreditAmount = $("#CreditAmount").val();
+                CreditAmountTotal = parseFloat(CreditAmountTotal) + parseFloat(CreditAmount);
             }
           //  var CreditAmount = $("#CreditAmount").val();
            
@@ -273,6 +281,8 @@
             RowId = RowId + 1;
             $("#DebitAmount").val(0);
             $("#CreditAmount").val(0);
+            $("#spDebitAmountTotal").html(DebitAmountTotal);
+            $("#spCreditAmountTotal").html(CreditAmountTotal);
         });
         $("#typeform").validate({
             rules: {
