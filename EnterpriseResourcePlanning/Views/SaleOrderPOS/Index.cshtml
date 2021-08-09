@@ -361,13 +361,10 @@
                                 <div class="col-md-12">
                                     <label>Select Product</label>
                                     <fieldset class="form-group mb-0 d-flex barcodeselection">
-                                        <select class="form-control w-25" id="exampleFormControlSelect1">
-                                            <option>Bar Code</option>
-
-                                        </select>
-                                        <input type="text" class="form-control border-dark" id="txtSearch" name="txtSearch" placeholder="Bar Code">
+                                        <input type="text" class="form-control border-dark" id="txtSearch" name="txtSearch" placeholder="BarCode">
+                                        <input type="number" value="1" class="form-control border-dark" id="txtQuantity" name="txtQuantity" placeholder="Quantity">
                                         <Button class="form-control w-25" id="btnSearch">Search</Button>
-                                       
+
                                     </fieldset>
                                 </div>
                             </div>
@@ -450,15 +447,15 @@
                             <table class="table right-table">
 
                                 <tbody>
-                                    <tr class="d-flex align-items-center justify-content-between">
+                                    @*<tr class="d-flex align-items-center justify-content-between">
                                         <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
                                             Quantity
                                         </th>
                                         <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                            <input type="number" name="txtQuantity" class="form-control" id="txtQuantity">
+                                            <input type="number" name="" class="form-control" id="">
                                         </td>
 
-                                    </tr>
+                                    </tr>*@
                                     <tr class="d-flex align-items-center justify-content-between">
                                         <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
                                             Grand Total
@@ -1327,7 +1324,7 @@
                 var Html = '';
                 
                 var Total = 0;
-                var Counter = $("#txtQuantity").val();
+                var pQty = $("#txtQuantity").val();
                 $.each(response, function (key, item) {
                     $("#tempId").val(item.Id);
                     $("#tempName").val(item.Name);
@@ -1337,12 +1334,14 @@
                     var ItemName = $("#tempName").val();
                     var ItemPrice = $("#tempPrice").val();
                     var ItemBarCode = $("#tempBarCode").val();
-                    var tempTotal = ItemPrice * 1;
+                    var tempTotal = ItemPrice * pQty;
+                    alert(pQty);
+                    alert(tempTotal);
                     Html = '<tr id="tr' + RowId + '">';
                     Html += '<td>' + ItemBarCode + '<input type="hidden" name="txtdItemId[]" value=' + ItemId + '></td>';
                     Html += '<td>' + ItemName + '<input type="hidden" name="txtName[]" id="txtName" value=' + ItemName + '></td>';
                     Html += '<td>' + ItemPrice + '<input type="hidden" value=' + ItemPrice + ' name="txtItemPrice[]" id="ItemPrice"> </td>';
-                    Html += '<td><input type="number" id="txtQty" class="form-control border-dark w-100px" name="txtQty[]" value="1"></td>';
+                    Html += '<td>' + pQty + '<input type="hidden" id="txtQty" class="form-control border-dark w-100px" name="txtQty[]" value="' + pQty+'"></td>';
                     Html += '<td>' + tempTotal + '<input type="hidden" id="trTxtGrandTotal' + RowId + '" name="txtTotal[]" value=' + tempTotal + '> </td>';
                     ////Html += '<td hidden>' + TaxRate + '<input type="hidden" name="txtTaxRate[]" value=' + TaxRate + '> </td>';
                     ////Html += '<td hidden>' + NewTaxValue + '<input type="hidden" name="txtTaxValue[]" value=' + NewTaxValue + '> </td>';
