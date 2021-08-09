@@ -179,37 +179,7 @@
                                     </fieldset>
                                 </div>
                             </div>
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <label class="text-body">Bar Code</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" name="txtBarCode" id="txtBarCode" class="form-control" placeholder="Bar Code">
-                                    </fieldset>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="text-body">Article</label>
-                                    <fieldset class="form-group mb-3">
-                                        <select class="js-example-basic-single js-states form-control bg-transparent p-0 border-0">
-                                            <option value="1">Honda</option>
-                                            <option value="2">MG</option>
-                                        </select>
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <label class="text-body">Article Name</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" placeholder="Article Name" name="txtItemName" id="txtItemName" class="form-control">
-                                    </fieldset>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="text-body">Article Price</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" placeholder="Article Price" name="txtItemPrice" id="txtItemPrice" class="form-control">
-                                    </fieldset>
-                                </div>
-                            </div>
+                           
                         </div>
                         <div class="card-header align-items-center  border-0">
                             <div class="card-title mb-0">
@@ -231,8 +201,49 @@
                                     <label class="text-body">Vehicle Type</label>
                                     <fieldset class="form-group mb-3">
                                         <select id="VehicleType" name="VehicleType" class="js-example-basic-single js-states form-control bg-transparent p-0 border-0">
-                                            <option value="1">Honda</option>
-                                            <option value="2">MG</option>
+                                            <option value="">Search</option>
+                                            @foreach (var item in Model)
+                                            {
+                                                foreach (var itemList in item.sPosVechiletype)
+                                                {
+                                                    <option value="@itemList.Id">@itemList.vechiletypeName</option>
+                                                }
+                                            }
+
+                                        </select>
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-md-6">
+                                    <label class="text-body">Maker Name</label>
+                                    <fieldset class="form-group mb-3">
+                                        <select id="MakerName" name="MakerName" class="js-example-basic-single js-states form-control bg-transparent p-0 border-0">
+                                            <option value="">Maker</option>
+                                            @foreach (var item in Model)
+                                            {
+                                                foreach (var itemList in item.sPosVehicleCompany)
+                                                {
+                                                    <option value="@itemList.Id">@itemList.Maker</option>
+                                                }
+                                            }
+
+                                        </select>
+                                    </fieldset>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="text-body">Model No</label>
+                                    <fieldset class="form-group mb-3">
+                                        <select id="ModelNo" name="ModelNo" class="js-example-basic-single js-states form-control bg-transparent p-0 border-0">
+                                            <option value="">Model</option>
+                                            @foreach (var item in Model)
+                                            {
+                                                foreach (var itemList in item.sPosVehicleModel)
+                                                {
+                                                    <option value="@itemList.Id">@itemList.ModelName</option>
+                                                }
+                                            }
+
                                         </select>
                                     </fieldset>
                                 </div>
@@ -315,9 +326,9 @@
                                     </label>
                                     <input type="text" id="txtCustomerName" name="txtCustomerName" class="form-control">
                                 </div>
-                                <div class="d-flex flex-column selectmain">
+                                <!--<div class="d-flex flex-column selectmain">
                                     <label class="text-dark d-flex">
-                                        Search Vehicle
+                                        Search Vehicle-->
                                         @*<span class="badge badge-secondary white rounded-circle" data-toggle="modal" data-target="#shippingpop">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_21" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
                                                 <g>
@@ -327,12 +338,20 @@
                                                 </svg>
                                             </span>*@
 
-                                    </label>
+                                    <!--</label>
                                     <select class="arabic-select">
-                                        <option value="1">Honda</option>
+                                        <option value="">Search</option>
+                                        @foreach (var item in Model)
+                                        {
+                                            foreach (var itemList in item.sPosVehicle)
+                                            {
+
+                                            }
+                                        }
+                                       
                                         <option value="2">MG</option>
                                     </select>
-                                </div>
+                                </div>-->
                             </div>
                         </div>
                     </div>
@@ -343,10 +362,12 @@
                                     <label>Select Product</label>
                                     <fieldset class="form-group mb-0 d-flex barcodeselection">
                                         <select class="form-control w-25" id="exampleFormControlSelect1">
-                                            <option>Name</option>
+                                            <option>Bar Code</option>
 
                                         </select>
-                                        <input type="text" class="form-control border-dark" id="basicInput1" placeholder="">
+                                        <input type="text" class="form-control border-dark" id="txtSearch" name="txtSearch" placeholder="Bar Code">
+                                        <Button class="form-control w-25" id="btnSearch">Search</Button>
+                                       
                                     </fieldset>
                                 </div>
                             </div>
@@ -356,27 +377,28 @@
                                 <table id="orderTable" class="display" style="width:100%">
                                     <thead>
                                         <tr>
+                                            <th>BarCode</th>
                                             <th>Name</th>
+                                            <th>Price</th>
                                             <th>Quantity</th>
-                                            <th>Discount</th>
-                                            <th>Subtotal</th>
+                                            <th>Total</th>
                                             <th class=" text-right no-sort"></th>
                                         </tr>
                                     </thead>
-                                    <tbody>
-                                        <tr>
+                                    <tbody id="ItemGrid">
+                                        @*<tr>
+                                            <td>1000102030</td>
                                             <td>Tiger Nixon</td>
+                                            <td>Rs. 500</td>
                                             <td>
                                                 <input type="number" value="10" class="form-control border-dark w-100px" id="basicInput2" placeholder="">
                                             </td>
-                                            <td>000</td>
-                                            <td>000</td>
                                             <td>
                                                 <div class="card-toolbar text-right">
                                                     <a href="#" class="confirm-delete" title="Delete"><i class="fas fa-trash-alt"></i></a>
                                                 </div>
                                             </td>
-                                        </tr>
+                                        </tr>*@
 
 
                                     </tbody>
@@ -442,7 +464,7 @@
                                             Grand Total
                                         </th>
                                         <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                            <input type="number" name="txtGrandTotal" class="form-control" id="txtGrandTotal">
+                                            <input type="number" value="0" name="txtGrandTotal" class="form-control" id="txtGrandTotal">
                                         </td>
 
                                     </tr>
@@ -452,7 +474,8 @@
                                             Discount Type
                                         </th>
                                         <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                            <select class="arabic-select">
+                                            <select class="arabic-select" id="selectDiscountType" name="selectDiscountType">
+                                                <option value="">Select Type</option>
                                                 <option value="Flat">Flat</option>
                                                 <option value="Percentage">Percentage</option>
                                             </select>
@@ -558,7 +581,11 @@
 
     </div>
 </div>
-
+@*Product List*@
+<input type="hidden" id="tempId"/>
+<input type="hidden" id="tempName"/>
+<input type="hidden" id="tempPrice"/>
+<input type="hidden" id="tempBarCode"/>
 <div class="modal fade text-left" id="payment-popup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel11" style="display: none;" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered modal-lg" role="document">
         <div class="modal-content">
@@ -1262,4 +1289,113 @@
 @{
     Html.RenderPartial("POSfooter");
 }
+<script>
+
+
+    var GrandTotal = 0;
+    $("#txtVehicleNo").change(function () {
+        var VehicleNo = $("#txtVehicleNo").val();
+       
+        $.ajax({
+            type: "POST",
+            url: '/SaleOrderPOS/LoadDataByVehicleNo',
+            data: { VehicleNo: VehicleNo },
+            success: function (response) {
+                $.each(response, function (key, item) {
+                    //$("#hdId").val(item.Id);
+                    $("#VehicleType").val(item.VehicleTyeId);
+                    $("#MakerName").val(item.GeneralVehicleId);
+                    $("#ModelNo").val(item.VehicleModelId); 
+                    $("#txtMobileNo").val(item.MobileNumber);                     
+                    $("#txtCustomerName").val(item.CustomerName);                     
+                   
+
+                    //  $("#chkStatus").ch
+                });
+                ;
+            }
+        });
+    });
+    $("#btnSearch").click(function () {
+        var BarCode = $("#txtSearch").val();
+        var RowId = 1;
+        $.ajax({
+            type: "POST",
+            url: '/SaleOrderPOS/LoadItemDataPOS',
+            data: { BarCode: BarCode },
+            success: function (response) {
+                var Html = '';
+                
+                var Total = 0;
+                var Counter = $("#txtQuantity").val();
+                $.each(response, function (key, item) {
+                    $("#tempId").val(item.Id);
+                    $("#tempName").val(item.Name);
+                    $("#tempPrice").val(item.SalePrice);
+                    $("#tempBarCode").val(item.BarCode);
+                    var ItemId = $("#tempId").val();
+                    var ItemName = $("#tempName").val();
+                    var ItemPrice = $("#tempPrice").val();
+                    var ItemBarCode = $("#tempBarCode").val();
+                    var tempTotal = ItemPrice * 1;
+                    Html = '<tr id="tr' + RowId + '">';
+                    Html += '<td>' + ItemBarCode + '<input type="hidden" name="txtdItemId[]" value=' + ItemId + '></td>';
+                    Html += '<td>' + ItemName + '<input type="hidden" name="txtName[]" id="txtName" value=' + ItemName + '></td>';
+                    Html += '<td>' + ItemPrice + '<input type="hidden" value=' + ItemPrice + ' name="txtItemPrice[]" id="ItemPrice"> </td>';
+                    Html += '<td><input type="number" id="txtQty" class="form-control border-dark w-100px" name="txtQty[]" value="1"></td>';
+                    Html += '<td>' + tempTotal + '<input type="hidden" id="trTxtGrandTotal' + RowId + '" name="txtTotal[]" value=' + tempTotal + '> </td>';
+                    ////Html += '<td hidden>' + TaxRate + '<input type="hidden" name="txtTaxRate[]" value=' + TaxRate + '> </td>';
+                    ////Html += '<td hidden>' + NewTaxValue + '<input type="hidden" name="txtTaxValue[]" value=' + NewTaxValue + '> </td>';
+                    ////Html += '<td>' + Discount + '<input type="hidden" id="trTxtdDiscount' + RowId + '" name="TxtDiscount[]" value=' + Discount + '></td>';
+                    ////Html += '<td>' + GetDiscount + '<input type="hidden" id="TxtDiscountValue' + RowId + '" name="TxtDiscountValue[]" value=' + GetDiscount + '></td>';
+                    ////Html += '<td>' + NetAmount + '<input type="hidden" name="txtNetAmount[]" value=' + NetAmount + '> </td>';
+                    Html += '<td><a href="#" class="confirm-delete" onclick="RemoveRow(' + RowId + ')"><i class="fas fa-trash-alt"></i></a></td>';
+                    Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
+                    Html += "</tr>";
+                    RowId = RowId + 1;
+                    $("#ItemGrid").append(Html);
+
+                    var Qty = parseFloat($("#txtQty").val());
+                    var Price = parseFloat($("#tempPrice").val());
+                    var Total = Price * Qty;
+                    var GrandTotal = $("#txtGrandTotal").val();
+                    GrandTotal = parseFloat(GrandTotal) + parseFloat(Total);
+                    $("#txtGrandTotal").val(GrandTotal);
+                    
+                    
+                });
+
+               
+                ;
+            }
+        });
+    });
+    function RemoveRow(RemoveRowId) {
+        var sRowId = "#tr" + RemoveRowId;
+        var sGrandTotalId = "#trTxtGrandTotal" + RemoveRowId;
+       
+        var dGrandTotalAmount = $(sGrandTotalId).val();
+        var gt = $("#txtGrandTotal").val();
+        GrandTotal = gt - dGrandTotalAmount;
+        
+        $("#txtGrandTotal").val(GrandTotal);
+        $(sRowId).remove();
+    }
+    $("#txtDiscount").change(function () {
+        var type = $("#selectDiscountType").val();
+        if (type == "Percentage") {
+            var GetValue = (parseFloat($("#txtGrandTotal").val()) * parseFloat($("#txtDiscount").val())) / 100;
+            var amount = 0;
+            amount = parseFloat($("#txtGrandTotal").val()) - parseFloat(GetValue);
+            $("#txtPayment").val(amount);
+        }
+        else {
+            var NetAmount = 0;
+            NetAmount = parseFloat($("#txtGrandTotal").val()) - parseFloat($("#txtDiscount").val());
+            alert(NetAmount);
+            $("#txtPayment").val(NetAmount);
+
+        }
+    });
+</script>
 

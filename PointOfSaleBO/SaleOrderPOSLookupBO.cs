@@ -11,6 +11,8 @@ namespace PointOfSaleBO
         public List<PosPaymentType> sPosPaymentType { get; set; }
         public List<PosVechiletype> sPosVechiletype { get; set; }
         public List<PosVehicle> sPosVehicle { get; set; }
+        public List<PosVehicleCompany> sPosVehicleCompany { get; set; }
+        public List<PosVehicleModel> sPosVehicleModel { get; set; }
     }
     public class PosDiscountType
     {
@@ -31,5 +33,15 @@ namespace PointOfSaleBO
     {
         public int Id { get; set; }
         public string VehicleNo { get; set; }
+    }
+    public class PosVehicleCompany
+    {
+        public int Id { get; set; }
+        public string Maker { get; set; }
+    }
+    public class PosVehicleModel
+    {
+        public int Id { get; set; }
+        public string ModelName { get; set; }
     }
 }

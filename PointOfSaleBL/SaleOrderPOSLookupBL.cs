@@ -35,7 +35,8 @@ namespace PointOfSaleBL
                 ObjMaster.sPosPaymentType = objDetails.Read<PosPaymentType>().ToList();
                 ObjMaster.sPosVechiletype = objDetails.Read<PosVechiletype>().ToList();
                 ObjMaster.sPosVehicle = objDetails.Read<PosVehicle>().ToList();
-
+                ObjMaster.sPosVehicleCompany = objDetails.Read<PosVehicleCompany>().ToList();
+                ObjMaster.sPosVehicleModel = objDetails.Read<PosVehicleModel>().ToList();
 
                 List<SaleOrderPOSLookupBO> List = new List<SaleOrderPOSLookupBO>();
                 //Add list of records into MasterDetails list  
@@ -46,6 +47,30 @@ namespace PointOfSaleBL
             catch (Exception)
             {
                 con.Close();
+                throw;
+            }
+        }
+        public List<POSVehicleBO> LoadDataByVehicleNo(POSVehicleBO objPOSVehicleBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@VehicleNo", objPOSVehicleBO.VehicleNo);
+
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<POSVehicleBO> List = con.Query<POSVehicleBO>("usp_pointofsale_vehicle_load_by_vehicleNo", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
                 throw;
             }
         }
