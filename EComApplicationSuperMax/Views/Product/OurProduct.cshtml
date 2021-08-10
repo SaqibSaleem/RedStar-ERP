@@ -193,7 +193,7 @@
                                                 {
                                                     foreach (System.Data.DataRow dr in dtItem.Rows)
                                                     {
-                                                        <li><a class="evs-link" href="~/Product/Product_Detail/@dr["Id"]">@dr["Name"]</a></li>
+                                                        <li><a class="evs-link" href="~/Product/Product_Detail/@dr["Id"]"><img src="@dr["Picture"]" /> @dr["Name"]</a></li>
 
                                                     }
                                                 }
