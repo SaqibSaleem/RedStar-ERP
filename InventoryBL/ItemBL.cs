@@ -654,6 +654,30 @@ namespace InventoryBL
             }
             return lst;
         }
-        
+        public List<ItemBO> LoadItemDataPOS(ItemBO objItemBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@BarCode", objItemBO.BarCode);
+
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<ItemBO> List = con.Query<ItemBO>("usp_pointofsale_Item_load_by_Barcode", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+
     }
 }

@@ -1,7 +1,68 @@
 ﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
+<style>
+    /* Search Start */
+    .search-section .search-group,
+    .search-section .search-field {
+        width: 100%;
+    }
 
+    .search-section .search-field {
+        height: 60px;
+        font-size: 2rem;
+    }
+
+    .input-check-group input {
+        border-radius: 48px !important;
+        width: 14px;
+        height: 14px;
+    }
+
+    .input-check-group label {
+        margin-bottom: 0;
+        font-size: 1.8rem;
+        vertical-align: middle;
+        line-height: 1;
+    }
+
+    .btn-search {
+        height: 60px;
+        width: 100%;
+        max-width: 200px;
+        font-size: 2rem;
+        background-color: #112c4f !important;
+    }
+
+    .
+    .search-section .search-group {
+        position: relative;
+    }
+
+    .commentlist {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        z-index: 9999;
+        max-height: 300px;
+        overflow-y: scroll;
+        padding: 0;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .u_full_row .wpb_row.overflow-show {
+        overflow: visible !important;
+    }
+
+    .commentlist li a {
+        display: block;
+        padding: 3px 15px;
+        border-bottom: 1px solid #ddd;
+    }
+</style>
 @if (ViewData["OurProducts"] != null)
 {
     System.Data.DataSet dsIndexLookup = ViewData["OurProducts"] as System.Data.DataSet;
@@ -125,8 +186,20 @@
 
                                             </select>
                                         </div>
-                                        <div class="col-md-2" style="margin-right:20px;">
-                                            <input type="text" name="txtPartNo" id="txtPartNo" placeholder="Enter Part Number" style="height:40px;"/>
+                                        <div class="col-md-2 search-group" style="margin-right:20px;">
+                                            <input type="text" class="card-header all-header" autocomplete="off" name="txtPartNo" id="txtPartNo" placeholder="Enter Part Number" style="height:40px;" />
+                                            <ol class="commentlist">
+                                                @if (dtItem.Rows.Count > 0)
+                                                {
+                                                    foreach (System.Data.DataRow dr in dtItem.Rows)
+                                                    {
+                                                        <li><a class="evs-link" href="~/Product/Product_Detail/@dr["Id"]"><img src="@dr["Picture"]" /> @dr["Name"]</a></li>
+
+                                                    }
+                                                }
+
+
+                                            </ol>
                                         </div>
                                         <div class="col-md-2">
                                             <button type="submit" class="btn btn-dark btn-rounded btn-v-3 btn-h-3 font-weight-bold">SEARCH</button>
@@ -243,3 +316,39 @@
 
 
     @{ Html.RenderPartial("Footer"); }
+<script>
+    jQuery(document).ready(function () {
+        jQuery("#txtPartNo").keyup(function () {
+
+            // Retrieve the input field text and reset the count to zero
+            var filter = jQuery(this).val(), count = 0;
+            if (!filter) {
+                jQuery(".commentlist li").hide();
+                return;
+            } else {
+
+            }
+            jQuery('.commentlist').css({ 'opacity': '1', 'visibility': 'visible' });
+
+            var regex = new RegExp(filter, "i");
+            // Loop through the comment list
+            jQuery(".commentlist li").each(function () {
+
+                // If the list item does not contain the text phrase fade it out
+                if (jQuery(this).text().search(regex) < 0) {
+                    jQuery(this).hide();
+
+                    // Show the list item if the phrase matches and increase the count by 1
+                } else {
+
+                    jQuery(this).show();
+                    count++;
+                }
+            });
+
+            // Update the count
+            var numberItems = count;
+            jQuery("#filter-count").text("Number of Comments = " + count);
+        });
+    });
+</script>
