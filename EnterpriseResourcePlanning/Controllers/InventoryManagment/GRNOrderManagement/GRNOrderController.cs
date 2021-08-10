@@ -53,7 +53,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             GRNOrderBL objGRNOrderBL = new GRNOrderBL();
             return Json(objGRNOrderBL.LoadGRNOrder(), JsonRequestBehavior.AllowGet);
         }
-        public ActionResult AddNewGRNOrder()
+        public ActionResult AddNewGRNOrder(string id)
         {
             if (Session["UserId"] == null)
             {
@@ -81,6 +81,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
             GRNOrderBL objGRNOrderBL = new GRNOrderBL();
             DataSet dsGRNOrder = objGRNOrderBL.LoadGRNOrderLookup();
             ViewData["GRNOrderInfo"] = dsGRNOrder;
+            ViewData["OStatus"] = id;
             return View();
         }
         public ActionResult EditGRNOrder(string id)
@@ -118,16 +119,44 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GRNOrderMana
         {
             GRNOrderBO GRNOrderBO = new GRNOrderBO();
             GRNOrderBO.OrderDate = Convert.ToDateTime(collection["OrderDate"]); //1
-            if (collection["VendorId"] == null)
+            GRNOrderBO.OrderStatus =Convert.ToInt32(collection["OStatus"]);
+
+            if (GRNOrderBO.OrderStatus == 1)
             {
-                GRNOrderBO.VendorId = 0;
-                GRNOrderBO.VendorName = "";
+                if (collection["VendorId"] == null)
+                {
+                    GRNOrderBO.VendorId = 0;
+                    GRNOrderBO.VendorName = "";
+                    GRNOrderBO.CustomerId = 0; //2
+                    GRNOrderBO.CustomerName = "N/A"; //3
+                }
+                else
+                {
+                    GRNOrderBO.VendorId = Convert.ToInt32(collection["VendorId"]); //2
+                    GRNOrderBO.VendorName = collection["VendorName"]; //3
+                    GRNOrderBO.CustomerId = 0; //2
+                    GRNOrderBO.CustomerName = "N/A"; //3
+                }
             }
-            else { 
-                GRNOrderBO.VendorId = Convert.ToInt32(collection["VendorId"]); //2
-                GRNOrderBO.VendorName = collection["VendorName"]; //3
+            else if (GRNOrderBO.OrderStatus == 2)
+            {
+                if (collection["CustomerId"] == null)
+                {
+                    GRNOrderBO.VendorId = 0;
+                    GRNOrderBO.VendorName = "";
+                    GRNOrderBO.CustomerId = 0; //2
+                    GRNOrderBO.CustomerName = "N/A"; //3
+                }
+                else
+                {
+                    GRNOrderBO.VendorId = Convert.ToInt32(collection["CustomerId"]); //2
+                    GRNOrderBO.VendorName = collection["CustomerName"]; //3
+                    GRNOrderBO.CustomerId = Convert.ToInt32(collection["CustomerId"]); //2
+                    GRNOrderBO.CustomerName = collection["CustomerName"]; //3
+
+                }
             }
-                GRNOrderBO.PurchaseOrderNo = collection["PurchaseOrderNo"]; //3
+            GRNOrderBO.PurchaseOrderNo = collection["PurchaseOrderNo"]; //3
             if (collection["PurchaseOrderId"] == null|| collection["PurchaseOrderId"]=="")
             {
                 GRNOrderBO.PurchaseOrderId = 0;

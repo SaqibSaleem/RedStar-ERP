@@ -95,7 +95,9 @@ namespace InventoryBL
             sqlCmd.Parameters.AddWithValue("@WareHouseName", objGRNOrderBO.WareHouseName);
             sqlCmd.Parameters.AddWithValue("@IsReturn", objGRNOrderBO.IsReturn);
             sqlCmd.Parameters.AddWithValue("@typeGRNOtherExpense", dtGRNOtherExpense);
-            
+            sqlCmd.Parameters.AddWithValue("@CustomerId", objGRNOrderBO.CustomerId);
+            sqlCmd.Parameters.AddWithValue("@CustomerName", objGRNOrderBO.CustomerName);
+            sqlCmd.Parameters.AddWithValue("@OrderStatus", objGRNOrderBO.OrderStatus);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<GRNOrderBO> lst = new List<GRNOrderBO>();
             objMSSQLDBHandler.Close();

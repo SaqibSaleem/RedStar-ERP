@@ -9,6 +9,7 @@
         System.Data.DataTable dtWarehouse= dsGRNOrderLookUp.Tables[4];
         System.Data.DataTable dtComputerNo = dsGRNOrderLookUp.Tables[5];
         System.Data.DataTable dtExpense= dsGRNOrderLookUp.Tables[6];
+        System.Data.DataTable dtCustomer= dsGRNOrderLookUp.Tables[7];
         <!-- Content Header (Page header) -->
         <section class="content-header">
             <div class="container-fluid">
@@ -105,54 +106,79 @@
                                             <!-- /.col -->
 
                                             <div class="col-md-4">
-                                                <label>Vendor<span style="color:red">*</span></label>
-                                                <div class="col-sm-10">
-                                                    <select name="VendorId" id="VendorId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="">Select Vendor</option>
+                                                <input type="hidden" name="OStatus" id="OStatus" value="@ViewData["OStatus"].ToString()" />
+                                                @if (ViewData["OStatus"].ToString() == "1")
+                                                {
+                                                    <label>Vendor<span style="color:red">*</span></label>
+                                                    <div class="col-sm-10">
+                                                        <select name="VendorId" id="VendorId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                            <option value="">Select Vendor</option>
 
 
-                                                        @if (dtVendor.Rows.Count > 0)
-                                                        {
-                                                            foreach (System.Data.DataRow dr in dtVendor.Rows)
+                                                            @if (dtVendor.Rows.Count > 0)
                                                             {
-                                                                <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                foreach (System.Data.DataRow dr in dtVendor.Rows)
+                                                                {
+                                                                    <option value="@dr["Id"].ToString()">@dr["Name"].ToString()</option>
+                                                                }
                                                             }
-                                                        }
 
-                                                    </select>
-                                                    <input type="hidden" name="VendorName" id="VendorName" />
-                                                </div>
-                                            </div>
+                                                        </select>
+                                                        <input type="hidden" name="VendorName" id="VendorName" />
+                                                    </div>
+                                                }
+                                                else if (ViewData["OStatus"].ToString() == "2")
+                                                {
+                                                    <label>Customer<span style="color:red">*</span></label>
+                                                    <div class="col-sm-10">
+                                                        <select name="CustomerId" id="CustomerId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                            <option value="">Select Customer</option>
 
-                                            <div class="col-md-4">
-                                                <label>Demand Note</label>
-                                                <div class="col-sm-10">
-                                                    <select name="DemandNoteId" id="DemandNoteId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
-                                                        <option value="">Select Demand Note</option>
 
-
-                                                        @if (dtDemand.Rows.Count > 0)
-                                                        {
-                                                            foreach (System.Data.DataRow dr in dtDemand.Rows)
+                                                            @if (dtCustomer.Rows.Count > 0)
                                                             {
-                                                                <option value="@dr["Id"].ToString()">@dr["BillNo"].ToString()</option>
+                                                                foreach (System.Data.DataRow dr in dtCustomer.Rows)
+                                                                {
+                                                                    <option value="@dr["Id"].ToString()">@dr["CustomerName"].ToString()</option>
+                                                                }
                                                             }
-                                                        }
 
-                                                    </select>
-                                                    <input type="hidden" name="DemandNoteNo" id="DemandNoteNo" />
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                    <label>Reference No</label>
-                                                    <input type="text" class="form-control" id="ReferenceNo" name="ReferenceNo" placeholder="Reference No">
-                                                </div>
+                                                        </select>
+                                                        <input type="hidden" name="CustomerName" id="CustomerName" />
+                                                    </div>
+                                                }
 
                                             </div>
-                                            <!-- /.col -->
-                                        </div>
+
+                                                    <div class="col-md-4">
+                                                        <label>Demand Note</label>
+                                                        <div class="col-sm-10">
+                                                            <select name="DemandNoteId" id="DemandNoteId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                                <option value="">Select Demand Note</option>
+
+
+                                                                @if (dtDemand.Rows.Count > 0)
+                                                                {
+                                                                    foreach (System.Data.DataRow dr in dtDemand.Rows)
+                                                                    {
+                                                                        <option value="@dr["Id"].ToString()">@dr["BillNo"].ToString()</option>
+                                                                    }
+                                                                }
+
+                                                            </select>
+                                                            <input type="hidden" name="DemandNoteNo" id="DemandNoteNo" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label>Reference No</label>
+                                                            <input type="text" class="form-control" id="ReferenceNo" name="ReferenceNo" placeholder="Reference No">
+                                                        </div>
+
+                                                    </div>
+                                                    <!-- /.col -->
+                                                </div>
 
                                         <div class="row">
 

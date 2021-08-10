@@ -339,14 +339,25 @@
                     <div class="card card-custom gutter-b bg-white border-0 table-contentpos">
                         <div class="card-body">
                             <div class="form-group row mb-0">
-                                <div class="col-md-12">
-                                    <label>Select Product</label>
+                                <div class="col-md-5">
+                                    <label>Search Product</label>
                                     <fieldset class="form-group mb-0 d-flex barcodeselection">
-                                        <select class="form-control w-25" id="exampleFormControlSelect1">
-                                            <option>Name</option>
 
-                                        </select>
-                                        <input type="text" class="form-control border-dark" id="basicInput1" placeholder="">
+                                        <input type="text"  class="form-control border-dark" id="txtSearchProduct" name="txtSearchProduct" placeholder="">
+                                    </fieldset>
+                                </div>
+                                <div class="col-md-5">
+                                    <label>Quantity</label>
+                                    <fieldset class="form-group mb-0 d-flex barcodeselection">
+
+                                        <input type="text" name="txtGridQty" id="txtGridQty" value="1" class="form-control border-dark" id="basicInput1" placeholder="">
+                                    </fieldset>
+                                </div>
+                                <div class="col-md-2">
+                                    <label></label>
+                                    <fieldset class="form-group mb-0 d-flex barcodeselection">
+
+                                        <button type="button" name="btnAdd" class="btn btn-primary">Add</button>
                                     </fieldset>
                                 </div>
                             </div>
@@ -1262,4 +1273,36 @@
 @{
     Html.RenderPartial("POSfooter");
 }
+<script>
+    jQuery(document).ready(function () {
 
+
+        jQuery('#txtSearchProduct').on('keypress', function (e) {
+           
+            if (e.which === 13) {
+                alert("test");
+                //Disable textbox to prevent multiple submit
+                /*$(this).attr("disabled", "disabled");
+
+                //Do Stuff, submit, etc..
+
+                //Enable the textbox again if needed.
+                $(this).removeAttr("disabled");*/
+            }
+        });
+        jQuery('#txtEmployee').on('keypress', function (e) {
+
+            if (e.which === 13) {
+                alert("test");
+                //Disable textbox to prevent multiple submit
+                /*$(this).attr("disabled", "disabled");
+
+                //Do Stuff, submit, etc..
+
+                //Enable the textbox again if needed.
+                $(this).removeAttr("disabled");*/
+            }
+        });
+        
+    });
+</script>
