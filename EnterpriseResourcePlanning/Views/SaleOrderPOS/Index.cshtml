@@ -369,25 +369,14 @@
                                         <tr>
                                             <th>Name</th>
                                             <th>Quantity</th>
+                                            <th>Price</th>
                                             <th>Discount</th>
                                             <th>Subtotal</th>
                                             <th class=" text-right no-sort"></th>
                                         </tr>
                                     </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>Tiger Nixon</td>
-                                            <td>
-                                                <input type="number" value="10" class="form-control border-dark w-100px" id="basicInput2" placeholder="">
-                                            </td>
-                                            <td>000</td>
-                                            <td>000</td>
-                                            <td>
-                                                <div class="card-toolbar text-right">
-                                                    <a href="#" class="confirm-delete" title="Delete"><i class="fas fa-trash-alt"></i></a>
-                                                </div>
-                                            </td>
-                                        </tr>
+                                    <tbody id="saleorderdetail">
+                                        
 
 
                                     </tbody>
@@ -1276,11 +1265,72 @@
 <script>
     jQuery(document).ready(function () {
 
-
+        var RowId = 1;
+        var GrandTotal = 0;
         jQuery('#txtSearchProduct').on('keypress', function (e) {
            
             if (e.which === 13) {
-                alert("test");
+                var sItemCode = jQuery("#txtSearchProduct").val();
+                jQuery.ajax({
+                    type: "GET",
+                    url: '/Item/LoadItemByCode/' + sItemCode,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        jQuery.each(response, function (key, item) {
+                            
+                            var Html = '<tr id="tr' + RowId+'">';
+                                Html += '<td>';
+                                Html += '<input type="hidden" id="txtItemId" name="txtItemId[]" value=' + item.Id + ' />';
+                            Html += '<input type="hidden" id="txtItemCode" name="txtItemCode[]" value=' + item.Code + ' />';
+                                Html += item.Name;
+                                Html += '</td> ';
+                                Html += '<td>';
+                                Html += '<input type="number" value="1" class="form-control border-dark w-100px" id="basicInput2" placeholder="">';
+                                Html += '</td>';
+                                Html += '<td>';
+                                Html += item.SalePrice;
+                                Html += '</td>';
+                                Html += '<td>0</td>';
+                                Html += '<td>';
+                                Html += '<span id="spsubtotal'+RowId+'"><span>';
+                                Html += '</td>';
+                                Html += '<td>';
+                                Html += '<div class="card-toolbar text-right">';
+                                Html += '<a href="#" class="confirm-delete" title="Delete"><i class="fas fa-trash-alt"></i></a>';
+                                Html += '</div>';
+                                Html += '</td>';
+                            Html += '</tr>';
+                            jQuery("#saleorderdetail").append(Html);
+                            var subTotal = 0;
+                            subTotal = item.SalePrice * 1;
+                            var spSubTotal = "#spsubtotal"+RowId;
+                            jQuery(spSubTotal).html(subTotal);
+                            RowId = RowId + 1;
+                            GrandTotal = GrandTotal + parseFloat(subTotal);
+                            jQuery("#txtGrandTotal").val(GrandTotal);
+                       //     alert(item.SalePrice);
+                            //$("#hdId").val(item.Id);
+                            //$("#Code").val(item.Code);
+                            //$("#Name").val(item.Name);
+                            //$("#BarCode").val(item.BarCode);
+                            //$("#SalePrice").val(item.SalePrice);
+                            //$("#TaxValue").val(item.TaxValue);
+                            //$("#PurchasePrice").val(item.PurchasePrice);
+                            //$("#NetPrice").val(item.NetPrice);
+                            //$("#TaxRate").val(item.TaxRate);
+                            //$("#MinStockValue").val(item.MinStockValue);
+                            //$('#ItemName').val(ItemId);
+                            //$('#ItemName').select2({
+
+                            //    selectOnClose: true
+                            //});
+
+                        });
+                        ;
+                    }
+                });
+            //    alert("test");
                 //Disable textbox to prevent multiple submit
                 /*$(this).attr("disabled", "disabled");
 

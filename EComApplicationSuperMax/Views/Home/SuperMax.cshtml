@@ -10,29 +10,31 @@
     System.Data.DataTable dtSlider = dsIndexLookup.Tables[6];
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="~/css/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/css/assets/owl.theme.default.min.css">
+    <script src="~/js/owl.carousel.min.js"></script>
+    <style>
+       
+        
+    </style>
     <div role="main" class="main">
-        <div id="myCarousel" class="carousel slide" data-ride="carousel">
-            <!-- Indicators -->
-            <ol class="carousel-indicators">
-                <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-                <li data-target="#myCarousel" data-slide-to="1"></li>
-                <li data-target="#myCarousel" data-slide-to="2"></li>
-            </ol>
-
-            <!-- Wrapper for slides -->
-            
-
-            <!-- Left and right controls -->
-            <a class="left carousel-control" href="#myCarousel" data-slide="prev">
-                <span class="glyphicon glyphicon-chevron-left"></span>
-                <span class="sr-only">Previous</span>
-            </a>
-            <a class="right carousel-control" href="#myCarousel" data-slide="next">
-                <span class="glyphicon glyphicon-chevron-right"></span>
-                <span class="sr-only">Next</span>
-            </a>
+        
+        <div class="owl-carousel" data-plugin-options="{'loop': true, 'autoplay': true, 'items': 1, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 0, 'autoplayHoverPause': true, 'autoHeight': false}">
+            @if (dtSlider.Rows.Count > 0)
+            {
+                foreach (System.Data.DataRow dr in dtSlider.Rows)
+                {
+                    <div> <img src="@dr["ImagePath"]" style="height:550px;" /> </div>
+                    @*<div> Your Content </div>
+                    <div> Your Content </div>
+                    <div> Your Content </div>
+                    <div> Your Content </div>
+                    <div> Your Content </div>
+                    <div> Your Content </div>*@
+                }
+            }
         </div>
-        <div class="slider-container slider-container-height-600 rev_slider_wrapper">
+        @*<div class="slider-container slider-container-height-600 rev_slider_wrapper">
             <div id="revolutionSlider" class="slider rev_slider" data-version="5.4.8" data-plugin-revolution-slider data-plugin-options="{'delay': 9000, 'sliderLayout': 'standard', 'gridwidth': [1200,960,720,540], 'gridheight': [600,600,600,600], 'disableProgressBar': 'on', 'responsiveLevels': [4096,1200,992,576], 'navigation' : {'arrows': { 'enable': true, 'hide_under': 767, 'style': 'slider-arrows-style-1 slider-arrows-light' }, 'bullets': {'enable': true, 'style': 'bullets-style-1', 'h_align': 'center', 'v_align': 'bottom', 'space': 7, 'v_offset': 35, 'h_offset': 0}}}">
                 <ul>
                     @if (dtSlider.Rows.Count > 0)
@@ -50,7 +52,7 @@
                     }
                 </ul>
             </div>
-        </div>
+        </div>*@
         <section class="section pt-4 pb-5 mt-3">
             <div class="container container-lg-custom">
                 <div class="row text-center mb-4">
@@ -83,7 +85,7 @@
                     </div>
                 </div>
             </div>
-         
+
             <div class="spacer30"></div>
             <div class="container container-lg-custom mt-3">
                 <div class="row text-center mb-4">
@@ -143,206 +145,206 @@
             <!---->
             @*<div class="container container-lg-custom">
 
-                    <div class="row pb-2 mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                        <div class="col">
-                            <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'responsive': {'0': {'items': 1}, '575': {'items': 2}, '767': {'items': 3}, '991': {'items': 4}, '1199': {'items': 4}}, 'loop': true, 'autoplay': false, 'nav': true, 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
-                                @if (dtCategory.Rows.Count > 0)
+                <div class="row pb-2 mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
+                    <div class="col">
+                        <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'responsive': {'0': {'items': 1}, '575': {'items': 2}, '767': {'items': 3}, '991': {'items': 4}, '1199': {'items': 4}}, 'loop': true, 'autoplay': false, 'nav': true, 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
+                            @if (dtCategory.Rows.Count > 0)
+                            {
+                                foreach (System.Data.DataRow dr in dtCategory.Rows)
                                 {
-                                    foreach (System.Data.DataRow dr in dtCategory.Rows)
-                                    {
-                                        <div>
-                                            <a href="~/Product/ProductsByCategory/@dr["Id"]">
-                                                <div class="d-flex flex-column align-items-center justify-content-center py-5">
-                                                    <img src="@dr["Picture"]" class="img-fluid" alt="">
-                                                    <h4 class="font-alternative text-color-light font-weight-bold text-5 mb-0">@dr["Name"]</h4>
-                                                    <span class="text-color-grey text-0">10 PRODUCTS</span>
-                                                </div>
-                                            </a>
-                                        </div>
-                                    }
+                                    <div>
+                                        <a href="~/Product/ProductsByCategory/@dr["Id"]">
+                                            <div class="d-flex flex-column align-items-center justify-content-center py-5">
+                                                <img src="@dr["Picture"]" class="img-fluid" alt="">
+                                                <h4 class="font-alternative text-color-light font-weight-bold text-5 mb-0">@dr["Name"]</h4>
+                                                <span class="text-color-grey text-0">10 PRODUCTS</span>
+                                            </div>
+                                        </a>
+                                    </div>
                                 }
+                            }
 
 
-                            </div>
                         </div>
                     </div>
-                </div>*@
+                </div>
+            </div>*@
 
 
 
 
             @*<div class="container container-lg-custom">
 
-                    <div class="container container-lg-custom">
-                        <div class="row mb-5">
-                            <div class="col-md-4 mb-4 mb-md-0 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="200">
-                                <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Featured Products</h2>
-                                @if (dtECommFeature.Rows.Count > 0)
+                <div class="container container-lg-custom">
+                    <div class="row mb-5">
+                        <div class="col-md-4 mb-4 mb-md-0 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="200">
+                            <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Featured Products</h2>
+                            @if (dtECommFeature.Rows.Count > 0)
+                            {
+                                foreach (System.Data.DataRow dr in dtECommFeature.Rows)
                                 {
-                                    foreach (System.Data.DataRow dr in dtECommFeature.Rows)
-                                    {
-                                        <div class="product row row-gutter-sm align-items-center mb-4">
-                                            <div class="col-4 col-md-12 col-lg-4">
-                                                <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                    <div class="image-frame">
-                                                        <div class="image-frame-wrapper">
-                                                            @if (dr["Picture"].ToString() == "")
-                                                            {
-                                                                <img src="~/img/category.png" />
-                                                            }
-                                                            else
-                                                            {
-                                                                <img src="@dr["Picture"]" height="106" width="106" alt="@dr["Name"]">
-                                                            }
-                                                        </div>
+                                    <div class="product row row-gutter-sm align-items-center mb-4">
+                                        <div class="col-4 col-md-12 col-lg-4">
+                                            <a href="~/Product/Product_Detail/@dr["Id"]">
+                                                <div class="image-frame">
+                                                    <div class="image-frame-wrapper">
+                                                        @if (dr["Picture"].ToString() == "")
+                                                        {
+                                                            <img src="~/img/category.png" />
+                                                        }
+                                                        else
+                                                        {
+                                                            <img src="@dr["Picture"]" height="106" width="106" alt="@dr["Name"]">
+                                                        }
                                                     </div>
-                                                </a>
-                                            </div>
-                                            <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
-                                                <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
-                                                <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
-                                                <div class="star-rating text-0 line-height-1 my-2">
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
                                                 </div>
-
-                                                <span class="price font-alternative text-4 ml-1">
-                                                    <strong class="text-color-dark font-weight-semibold">Rs. @dr["SalePrice"]</strong>
-                                                </span>
-                                            </div>
+                                            </a>
                                         </div>
-                                    }
-                                }
+                                        <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
+                                            <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
+                                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
+                                            <div class="star-rating text-0 line-height-1 my-2">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
 
-                            </div>
-                            <div class="col-md-4 mb-4 mb-md-0 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                                <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Best Selling Products</h2>
-                                @if (dtECommbestSelling.Rows.Count > 0)
+                                            <span class="price font-alternative text-4 ml-1">
+                                                <strong class="text-color-dark font-weight-semibold">Rs. @dr["SalePrice"]</strong>
+                                            </span>
+                                        </div>
+                                    </div>
+                                }
+                            }
+
+                        </div>
+                        <div class="col-md-4 mb-4 mb-md-0 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
+                            <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Best Selling Products</h2>
+                            @if (dtECommbestSelling.Rows.Count > 0)
+                            {
+                                foreach (System.Data.DataRow dr in dtECommbestSelling.Rows)
                                 {
-                                    foreach (System.Data.DataRow dr in dtECommbestSelling.Rows)
-                                    {
-                                        <div class="product row row-gutter-sm align-items-center mb-4">
-                                            <div class="col-4 col-md-12 col-lg-4">
-                                                <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                    <div class="image-frame">
-                                                        <div class="image-frame-wrapper">
+                                    <div class="product row row-gutter-sm align-items-center mb-4">
+                                        <div class="col-4 col-md-12 col-lg-4">
+                                            <a href="~/Product/Product_Detail/@dr["Id"]">
+                                                <div class="image-frame">
+                                                    <div class="image-frame-wrapper">
+                                                        <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
+                                            <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
+                                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
+                                            <div class="star-rating text-0 line-height-1 my-2">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+
+                                            <span class="price font-alternative text-4 ml-1">
+                                                <strong class="text-color-dark font-weight-semibold">Rs. @dr["SalePrice"]</strong>
+                                            </span>
+                                        </div>
+                                    </div>
+                                }
+                            }
+
+
+
+                        </div>
+                        <div class="col-md-4 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="600">
+                            <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Latest Products</h2>
+                            @if (dtECommFeature0.Rows.Count > 0)
+                            {
+                                foreach (System.Data.DataRow dr in dtECommFeature0.Rows)
+                                {
+                                    <div class="product row row-gutter-sm align-items-center mb-4">
+                                        <div class="col-4 col-md-12 col-lg-4">
+                                            <a href="~/Product/Product_Detail/@dr["Id"]">
+                                                <div class="image-frame">
+                                                    <div class="image-frame-wrapper">
+                                                        @if (dr["Picture"].ToString() == "NoUpdate" || dr["Picture"].ToString() == null || dr["Picture"].ToString() == "")
+                                                        {
+
+                                                            <img src="~/img/NoImage.jpg" height="106" width="106" class="img-fluid">
+                                                        }
+                                                        else
+                                                        {
                                                             <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
-                                                        </div>
+                                                        }
+
                                                     </div>
-                                                </a>
-                                            </div>
-                                            <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
-                                                <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
-                                                <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
-                                                <div class="star-rating text-0 line-height-1 my-2">
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
                                                 </div>
-
-                                                <span class="price font-alternative text-4 ml-1">
-                                                    <strong class="text-color-dark font-weight-semibold">Rs. @dr["SalePrice"]</strong>
-                                                </span>
-                                            </div>
+                                            </a>
                                         </div>
-                                    }
+                                        <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
+                                            <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
+                                            <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
+                                            <div class="star-rating text-0 line-height-1 my-2">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+
+                                            <span class="price font-alternative text-4 ml-1">
+                                                <strong class="text-color-dark font-weight-semibold">Rs. @dr["SalePrice"]</strong>
+                                            </span>
+                                        </div>
+                                    </div>
                                 }
+                            }
 
+                        </div>
+                    </div>
+                </div>
 
-
+                <div class="container container-lg-custom">
+                    <div class="row text-center mb-4">
+                        <div class="col">
+                            <div class="overflow-hidden mb-0">
+                                <h2 class="font-weight-extra-bold text-5 mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Brands</h2>
                             </div>
-                            <div class="col-md-4 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="600">
-                                <h2 class="font-weight-extra-bold text-4 pb-1 mb-3">Latest Products</h2>
-                                @if (dtECommFeature0.Rows.Count > 0)
+                        </div>
+                    </div>
+                    <div class="row mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
+                        <div class="col">
+                            <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
+                                @if (dtBrands.Rows.Count > 0)
                                 {
-                                    foreach (System.Data.DataRow dr in dtECommFeature0.Rows)
+                                    foreach (System.Data.DataRow dr in dtBrands.Rows)
                                     {
-                                        <div class="product row row-gutter-sm align-items-center mb-4">
-                                            <div class="col-4 col-md-12 col-lg-4">
-                                                <a href="~/Product/Product_Detail/@dr["Id"]">
-                                                    <div class="image-frame">
-                                                        <div class="image-frame-wrapper">
-                                                            @if (dr["Picture"].ToString() == "NoUpdate" || dr["Picture"].ToString() == null || dr["Picture"].ToString() == "")
-                                                            {
+                                        <div class="product">
+                                            <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
+                                                <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
+                                                    <a href="~/Product/ProductsByBrands/@dr["Id"]">
+                                                        <img src="@dr["Picture"]" width="277" height="156">
+                                                    </a>
 
-                                                                <img src="~/img/NoImage.jpg" height="106" width="106" class="img-fluid">
-                                                            }
-                                                            else
-                                                            {
-                                                                <img src="@dr["Picture"]" height="106" width="106" class="img-fluid" alt="@dr["Name"]">
-                                                            }
 
-                                                        </div>
-                                                    </div>
-                                                </a>
-                                            </div>
-                                            <div class="col-8 col-md-12 col-lg-8 ml-md-0 ml-lg-0 pl-lg-1">
-                                                <a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-grey text-color-hover-primary text-small line-height-1">@dr["CategoryName"]</a>
-                                                <h3 class="text-3 font-weight-normal font-alternative mb-1"><a href="~/Product/Product_Detail/@dr["Id"]" class="text-color-dark text-color-hover-primary">@dr["Name"]</a></h3>
-                                                <div class="star-rating text-0 line-height-1 my-2">
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
                                                 </div>
-
-                                                <span class="price font-alternative text-4 ml-1">
-                                                    <strong class="text-color-dark font-weight-semibold">Rs. @dr["SalePrice"]</strong>
-                                                </span>
                                             </div>
+
+
+
                                         </div>
                                     }
                                 }
 
+
                             </div>
                         </div>
                     </div>
 
-                    <div class="container container-lg-custom">
-                        <div class="row text-center mb-4">
-                            <div class="col">
-                                <div class="overflow-hidden mb-0">
-                                    <h2 class="font-weight-extra-bold text-5 mb-0 appear-animation" data-appear-animation="maskUp" data-appear-animation-delay="200">Brands</h2>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mb-5 appear-animation" data-appear-animation="fadeInUpShorter" data-appear-animation-delay="400">
-                            <div class="col">
-                                <div class="owl-carousel owl-theme nav-style-3 nav-arrows-thin nav-color-dark" data-plugin-options="{'loop': false, 'autoplay': false, 'items': 4, 'nav': true, 'navVerticalOffset': '37px', 'dots': false, 'margin': 20, 'autoplayHoverPause': true, 'autoHeight': true}">
-                                    @if (dtBrands.Rows.Count > 0)
-                                    {
-                                        foreach (System.Data.DataRow dr in dtBrands.Rows)
-                                        {
-                                            <div class="product">
-                                                <div class="image-frame image-frame-top-icon image-frame-top-icon-style-2 image-frame-style-1 image-frame-effect-2 image-frame-effect-1 mb-2">
-                                                    <div class="image-frame-wrapper  image-frame-wrapper-align-end image-frame-wrapper-align-end-small">
-                                                        <a href="~/Product/ProductsByBrands/@dr["Id"]">
-                                                            <img src="@dr["Picture"]" width="277" height="156">
-                                                        </a>
-
-
-                                                    </div>
-                                                </div>
-
-
-
-                                            </div>
-                                        }
-                                    }
-
-
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>*@
+                </div>
+            </div>*@
         </section>
         @{ Html.RenderPartial("NewsLetter"); }
 
@@ -455,7 +457,28 @@
 
 @{ Html.RenderPartial("Footer"); }
 <script>
-
+    $(document).ready(function () {
+        //$('.owl-carousel').owlCarousel({
+        //    loop: true,
+        //    margin: 0,
+        //    responsiveClass: true,
+        //    responsive: {
+        //        0: {
+        //            items: 1,
+        //            nav: true
+        //        },
+        //        600: {
+        //            items: 1,
+        //            nav: true
+        //        },
+        //        1000: {
+        //            items: 1,
+        //            nav: true,
+        //            loop: true
+        //        }
+        //    }
+        //});
+    });
     function LoadQuickView(ProductId) {
         var Id = ProductId;// $("#quickid").val();
         console.log(Id);

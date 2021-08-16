@@ -158,6 +158,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             return Json(itemBL.LoadItemById(itemBO), JsonRequestBehavior.AllowGet);
         }
         [HttpGet]
+        public ActionResult LoadItemByCode(string id)
+        {
+            ItemBO itemBO = new ItemBO();
+            itemBO.BarCode = id;
+            ItemBL itemBL = new ItemBL();
+            return Json(itemBL.LoadItemDataPOS(itemBO), JsonRequestBehavior.AllowGet);
+        }
+        [HttpGet]
         public ActionResult DeleteItem(string id)
         {
             ItemBO itemBO = new ItemBO();

@@ -70,7 +70,7 @@ namespace EComApplicationSuperMax.Controllers
                     Session["ECommWebLogo"] = ds.Tables[0].Rows[0]["AppLogo"].ToString();
                     Session["ECommWebTitle"] = ds.Tables[0].Rows[0]["AppTitle"].ToString();
                     Session["ECommCopyRight"] = ds.Tables[0].Rows[0]["CopyRights"].ToString();
-                    Session["ECommSlider"] = ds.Tables[1].Rows[0]["ImagePath"].ToString();
+                    Session["ECommSlider"] = "";// ds.Tables[1].Rows[0]["ImagePath"].ToString();
                     Session["FaceBook"] = ds.Tables[0].Rows[0]["FaceBook"].ToString();
                     Session["Instagram"] = ds.Tables[0].Rows[0]["Instagram"].ToString();
                     Session["Twitter"] = ds.Tables[0].Rows[0]["Twitter"].ToString();
