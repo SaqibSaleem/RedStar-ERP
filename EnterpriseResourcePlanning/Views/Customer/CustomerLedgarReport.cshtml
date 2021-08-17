@@ -179,8 +179,26 @@
                                                 dNetBalance = dNetBalance + dRunningTotal;
                                                 <tr>
                                                     <td class="text-left">@Counter</td>
-                                                    <td class="text-left">@itemList.CustomerInvoiceId</td>
-                                                    <td class="text-right">@itemList.Description</td>
+                                                    <td class="text-left">@itemList.SaleOrderId/@itemList.GatePassId/@itemList.CustomerInvoiceId</td>
+                                                    <td class="text-right">
+                                                       @* @itemList.VoucherDescription*@
+                                                        @{
+                                                            if (itemList.VoucherDescription != null)
+                                                            {
+                                                                int pos = itemList.VoucherDescription.IndexOf("Select Bank");
+                                                                if (pos >= 0)
+                                                                {
+                                                                    // String after founder
+                                                                    string afterFounder = itemList.VoucherDescription.Remove(pos);
+                                                                <span>@afterFounder</span>
+                                                                }
+                                                                else
+                                                                {
+                                                                <span>@itemList.VoucherDescription</span>
+                                                                    }
+                                                                }
+                                                            }
+                                                    </td>
 
                                                     <td class="text-right">
                                                         @Convert.ToDateTime(itemList.BookingDate).ToShortDateString()

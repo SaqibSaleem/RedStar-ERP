@@ -92,7 +92,7 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.GatePassMana
             GatePassBO.VehicleNo = collection["VehicleNo"];
             GatePassBO.DriverName = collection["DriverName"];
             GatePassBO.GatePassDate = Convert.ToDateTime(collection["GatePassDate"]);
-            GatePassBO.GatePassTo = "2021";
+            GatePassBO.GatePassTo = System.DateTime.Now.Year.ToString();
             GatePassBO.GatePassNo = collection["GatePassNo"];
             GatePassBO.SaleOrderId =Convert.ToInt32(collection["SaleOrderId"]);
             GatePassBO.SaleOrderNo = collection["SaleOrderNo"];

@@ -8,389 +8,380 @@
         <img class="img-fluid" src="~/assets/images/loadergif.gif" alt="loading">
     </div>
 </div>
-<!-- pos header -->
-<header class="pos-header bg-white">
-    <div class="container-fluid">
-        <div class="row align-items-center">
-            <div class="col-xl-4 col-lg-4 col-md-6">
-                <div class="greeting-text">
-                    <h3 class="card-label mb-0 font-weight-bold text-primary">
-                        Bill No
-                    </h3>
-                    <h3 class="card-label mb-0 ">
-                        <input disabled type="number" id="txtBillNo" name="txtBillNo" class="form-control">
-                    </h3>
-                </div>
-
-            </div>
-            <div class="col-xl-4 col-lg-4 col-md-5  clock-main">
-                <div class="clock">
-                    <div class="datetime-content">
-                        <ul>
-                            <li id="hours"></li>
-                            <li id="point1">:</li>
-                            <li id="min"></li>
-                            <li id="point">:</li>
-                            <li id="sec"></li>
-                        </ul>
-                    </div>
-                    <div class="datetime-content">
-                        <div id="Date" class=""></div>
-                        <input readonly type="hidden" id="txtOrderDate" name="txtOrderDate" value="@System.DateTime.Now" class="form-control">
+<form method="post" action="~/SaleOrderPOS/SavePOSSaleOrder">
+    <!-- pos header -->
+    <header class="pos-header bg-white">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-xl-4 col-lg-4 col-md-6">
+                    <div class="greeting-text">
+                        <h3 class="card-label mb-0 font-weight-bold text-primary">
+                            Bill No
+                        </h3>
+                        <h3 class="card-label mb-0 ">
+                            <input disabled type="number" id="txtBillNo" name="txtBillNo" class="form-control">
+                        </h3>
                     </div>
 
                 </div>
-
-            </div>
-            <div class="col-xl-4 col-lg-3 col-md-12  order-lg-last order-second">
-
-                <div class="topbar justify-content-end">
-                    <div class="dropdown mega-dropdown">
-                        <div id="id2" class="topbar-item " data-toggle="dropdown" data-display="static">
-                            <div class="btn btn-icon w-auto h-auto btn-clean d-flex align-items-center py-0 mr-3">
-
-                                <span class="symbol symbol-35 symbol-light-success">
-                                    <span class="symbol-label bg-primary  font-size-h5 ">
-
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="#fff" class="bi bi-calculator-fill" viewBox="0 0 16 16">
-                                            <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm2 .5v2a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5h-7a.5.5 0 0 0-.5.5zm0 4v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zM4.5 9a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zM4 12.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zM7.5 6a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zM7 9.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zm.5 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zM10 6.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zm.5 2.5a.5.5 0 0 0-.5.5v4a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 0-.5-.5h-1z" />
-                                        </svg>
-                                    </span>
-                                </span>
-                            </div>
+                <div class="col-xl-4 col-lg-4 col-md-5  clock-main">
+                    <div class="clock">
+                        <div class="datetime-content">
+                            <ul>
+                                <li id="hours"></li>
+                                <li id="point1">:</li>
+                                <li id="min"></li>
+                                <li id="point">:</li>
+                                <li id="sec"></li>
+                            </ul>
+                        </div>
+                        <div class="datetime-content">
+                            <div id="Date" class=""></div>
+                            <input readonly type="hidden" id="txtOrderDate" name="txtOrderDate" value="@System.DateTime.Now" class="form-control">
                         </div>
 
-                        <div class="dropdown-menu dropdown-menu-right calu" style="min-width: 248px;">
-                            <div class="calculator">
-                                <div class="input" id="input"></div>
-                                <div class="buttons">
-                                    <div class="operators">
-                                        <div>+</div>
-                                        <div>-</div>
-                                        <div>&times;</div>
-                                        <div>&divide;</div>
-                                    </div>
-                                    <div class="d-flex justify-content-between">
-                                        <div class="leftPanel">
-                                            <div class="numbers">
-                                                <div>7</div>
-                                                <div>8</div>
-                                                <div>9</div>
-                                            </div>
-                                            <div class="numbers">
-                                                <div>4</div>
-                                                <div>5</div>
-                                                <div>6</div>
-                                            </div>
-                                            <div class="numbers">
-                                                <div>1</div>
-                                                <div>2</div>
-                                                <div>3</div>
-                                            </div>
-                                            <div class="numbers">
-                                                <div>0</div>
-                                                <div>.</div>
-                                                <div id="clear">C</div>
-                                            </div>
+                    </div>
+
+                </div>
+                <div class="col-xl-4 col-lg-3 col-md-12  order-lg-last order-second">
+
+                    <div class="topbar justify-content-end">
+                        <div class="dropdown mega-dropdown">
+                            <div id="id2" class="topbar-item " data-toggle="dropdown" data-display="static">
+                                <div class="btn btn-icon w-auto h-auto btn-clean d-flex align-items-center py-0 mr-3">
+
+                                    <span class="symbol symbol-35 symbol-light-success">
+                                        <span class="symbol-label bg-primary  font-size-h5 ">
+
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="#fff" class="bi bi-calculator-fill" viewBox="0 0 16 16">
+                                                <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm2 .5v2a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5h-7a.5.5 0 0 0-.5.5zm0 4v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zM4.5 9a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zM4 12.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zM7.5 6a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zM7 9.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zm.5 2.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1zM10 6.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zm.5 2.5a.5.5 0 0 0-.5.5v4a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 0-.5-.5h-1z" />
+                                            </svg>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="dropdown-menu dropdown-menu-right calu" style="min-width: 248px;">
+                                <div class="calculator">
+                                    <div class="input" id="input"></div>
+                                    <div class="buttons">
+                                        <div class="operators">
+                                            <div>+</div>
+                                            <div>-</div>
+                                            <div>&times;</div>
+                                            <div>&divide;</div>
                                         </div>
-                                        <div class="equal" id="result">=</div>
+                                        <div class="d-flex justify-content-between">
+                                            <div class="leftPanel">
+                                                <div class="numbers">
+                                                    <div>7</div>
+                                                    <div>8</div>
+                                                    <div>9</div>
+                                                </div>
+                                                <div class="numbers">
+                                                    <div>4</div>
+                                                    <div>5</div>
+                                                    <div>6</div>
+                                                </div>
+                                                <div class="numbers">
+                                                    <div>1</div>
+                                                    <div>2</div>
+                                                    <div>3</div>
+                                                </div>
+                                                <div class="numbers">
+                                                    <div>0</div>
+                                                    <div>.</div>
+                                                    <div id="clear">C</div>
+                                                </div>
+                                            </div>
+                                            <div class="equal" id="result">=</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+
                         </div>
 
-                    </div>
-
-                    <div class="topbar-item folder-data">
-                        <div class="btn btn-icon  w-auto h-auto btn-clean d-flex align-items-center py-0 mr-3" data-toggle="modal" data-target="#folderpop">
-                            <span class="badge badge-pill badge-primary">5</span>
-                            <span class="symbol symbol-35  symbol-light-success">
-                                <span class="symbol-label bg-warning font-size-h5 ">
-                                    <svg width="20px" height="20px" xmlns="http://www.w3.org/2000/svg" fill="#ffff" viewBox="0 0 16 16">
-                                        <path d="M9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a1.99 1.99 0 0 1 .342-1.31L.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3zm-8.322.12C1.72 3.042 1.95 3 2.19 3h5.396l-.707-.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139z"></path>
-                                    </svg>
-                                </span>
-                            </span>
-                        </div>
-
-                    </div>
-
-                    <div class="dropdown">
-                        <div class="topbar-item" data-toggle="dropdown" data-display="static">
-                            <div class="btn btn-icon w-auto h-auto btn-clean d-flex align-items-center py-0">
-
-                                <span class="symbol symbol-35 symbol-light-success">
-                                    <span class="symbol-label font-size-h5 ">
-                                        <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-person-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                            <path fill-rule="evenodd" d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
+                        <div class="topbar-item folder-data">
+                            <div class="btn btn-icon  w-auto h-auto btn-clean d-flex align-items-center py-0 mr-3" data-toggle="modal" data-target="#folderpop">
+                                <span class="badge badge-pill badge-primary">5</span>
+                                <span class="symbol symbol-35  symbol-light-success">
+                                    <span class="symbol-label bg-warning font-size-h5 ">
+                                        <svg width="20px" height="20px" xmlns="http://www.w3.org/2000/svg" fill="#ffff" viewBox="0 0 16 16">
+                                            <path d="M9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a1.99 1.99 0 0 1 .342-1.31L.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3zm-8.322.12C1.72 3.042 1.95 3 2.19 3h5.396l-.707-.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139z"></path>
                                         </svg>
                                     </span>
                                 </span>
                             </div>
+
                         </div>
 
-                        <div class="dropdown-menu dropdown-menu-right" style="min-width: 150px;">
+                        <div class="dropdown">
+                            <div class="topbar-item" data-toggle="dropdown" data-display="static">
+                                <div class="btn btn-icon w-auto h-auto btn-clean d-flex align-items-center py-0">
+
+                                    <span class="symbol symbol-35 symbol-light-success">
+                                        <span class="symbol-label font-size-h5 ">
+                                            <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-person-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd" d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
+                                            </svg>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="dropdown-menu dropdown-menu-right" style="min-width: 150px;">
 
 
-                            <a href="#" class="dropdown-item">
-                                <span class="svg-icon svg-icon-xl svg-icon-primary mr-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-power">
-                                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
-                                        <line x1="12" y1="2" x2="12" y2="12"></line>
-                                    </svg>
-                                </span>
-                                Logout
-                            </a>
+                                <a href="#" class="dropdown-item">
+                                    <span class="svg-icon svg-icon-xl svg-icon-primary mr-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-power">
+                                            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                                            <line x1="12" y1="2" x2="12" y2="12"></line>
+                                        </svg>
+                                    </span>
+                                    Logout
+                                </a>
+                            </div>
+
                         </div>
-
                     </div>
-                </div>
 
+                </div>
             </div>
         </div>
-    </div>
-</header>
-<div class="contentPOS">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-xl-4 order-xl-first order-last">
-                <div class="card card-custom gutter-b bg-white border-0">
-                    <div class="product-items">
-                        <div class="card-header align-items-center  border-0">
-                            <div class="card-title mb-0">
-                                <h3 class="card-label mb-0 font-weight-bold text-primary">
-                                    Order
-                                </h3>
-                            </div>
-
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <label class="text-body">Employee</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" placeholder="Employee Name" name="txtEmployee" id="txtEmployee" class="form-control">
-                                    </fieldset>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="text-body">Saleman</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" placeholder="Sale Man Code" name="txtSaleman" id="txtSaleman" class="form-control">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <label class="text-body">Bar Code</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" name="txtBarCode" id="txtBarCode" class="form-control" placeholder="Bar Code">
-                                    </fieldset>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="text-body">Article</label>
-                                    <fieldset class="form-group mb-3">
-                                        <select class="js-example-basic-single js-states form-control bg-transparent p-0 border-0">
-                                            <option value="1">Honda</option>
-                                            <option value="2">MG</option>
-                                        </select>
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <label class="text-body">Article Name</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" placeholder="Article Name" name="txtItemName" id="txtItemName" class="form-control">
-                                    </fieldset>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="text-body">Article Price</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" placeholder="Article Price" name="txtItemPrice" id="txtItemPrice" class="form-control">
-                                    </fieldset>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-header align-items-center  border-0">
-                            <div class="card-title mb-0">
-                                <h3 class="card-label mb-0 font-weight-bold text-primary">
-                                    Vehicle
-                                </h3>
-                            </div>
-
-                        </div>
-                        <div class="card-body">
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <label class="text-body">Vehicle No</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" placeholder="Vehicle No" name="txtVehicleNo" id="txtVehicleNo" class="form-control">
-                                    </fieldset>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="text-body">Vehicle Type</label>
-                                    <fieldset class="form-group mb-3">
-                                        <select id="VehicleType" name="VehicleType" class="js-example-basic-single js-states form-control bg-transparent p-0 border-0">
-                                            <option value="1">Honda</option>
-                                            <option value="2">MG</option>
-                                        </select>
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <label class="text-body">Pending Oil Date</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="date" name="txtPendingOilDate" id="txtPendingOilDate" class="form-control">
-                                    </fieldset>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="text-body">Oil Milage</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" name="txtOilMilage" id="txtOilMilage" placeholder="Oil Milage" class="form-control">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <label class="text-body">Current Milage</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" placeholder="Current Milage" name="txtCurrentMilage" id="txtCurrentMilage" class="form-control">
-                                    </fieldset>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="text-body">Due Milage</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" placeholder="Due Milage" name="txtDueMilage" id="txtDueMilage" class="form-control">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="form-group row">
-                                <div class="col-md-6">
-                                    <label class="text-body">Average Milage</label>
-                                    <fieldset class="form-group mb-3">
-                                        <input type="text" placeholder="Average Milage" name="txtAverageMilage" id="txtAverageMilage" class="form-control">
-                                    </fieldset>
+    </header>
+    <div class="contentPOS">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-4 order-xl-first order-last">
+                    <div class="card card-custom gutter-b bg-white border-0">
+                        <div class="product-items">
+                            <div class="card-header align-items-center  border-0">
+                                <div class="card-title mb-0">
+                                    <h3 class="card-label mb-0 font-weight-bold text-primary">
+                                        Order
+                                    </h3>
                                 </div>
 
                             </div>
+                            <div class="card-body">
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="text-body">Employee</label>
+                                        <fieldset class="form-group mb-3">
+                                            <input type="text" placeholder="Employee Name" name="txtEmployee" id="txtEmployee" class="form-control">
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="text-body">Saleman</label>
+                                        <fieldset class="form-group mb-3">
+                                            @*<input type="text" placeholder="Sale Man Code" name="txtSaleman" id="txtSaleman" class="form-control">*@
+                                            <select name="cmbEmployee" id="cmbEmployee">
+                                                <option value="">Select Employee</option>
+                                                @foreach (var item in Model)
+                                                {
+                                                    foreach(var itemlist in item.sEmployeeBO)
+                                                    {
+                                                        <option value="@itemlist.Id">@itemlist.ControlNumber</option>
+                                                    }
+                                                }
+                                                </select>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="text-body">Bar Code</label>
+                                        <fieldset class="form-group mb-3">
+                                            <input type="text" name="txtBarCode" id="txtBarCode" class="form-control" placeholder="Bar Code">
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="text-body">Article</label>
+                                        <fieldset class="form-group mb-3">
+                                            <select class="js-example-basic-single js-states form-control bg-transparent p-0 border-0">
+                                                <option value="1">Honda</option>
+                                                <option value="2">MG</option>
+                                            </select>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="text-body">Article Name</label>
+                                        <fieldset class="form-group mb-3">
+                                            <input type="text" placeholder="Article Name" name="txtItemName" id="txtItemName" class="form-control">
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="text-body">Article Price</label>
+                                        <fieldset class="form-group mb-3">
+                                            <input type="text" placeholder="Article Price" name="txtItemPrice" id="txtItemPrice" class="form-control">
+                                        </fieldset>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-header align-items-center  border-0">
+                                <div class="card-title mb-0">
+                                    <h3 class="card-label mb-0 font-weight-bold text-primary">
+                                        Vehicle
+                                    </h3>
+                                </div>
+
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="text-body">Vehicle No</label>
+                                        <fieldset class="form-group mb-3">
+                                            <input type="text" placeholder="Vehicle No" name="txtVehicleNo" id="txtVehicleNo" class="form-control">
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="text-body">Vehicle Type</label>
+                                        <fieldset class="form-group mb-3">
+                                            <select id="VehicleType" name="VehicleType" class="js-example-basic-single js-states form-control bg-transparent p-0 border-0">
+                                                <option value="1">Honda</option>
+                                                <option value="2">MG</option>
+                                            </select>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="text-body">Pending Oil Date</label>
+                                        <fieldset class="form-group mb-3">
+                                            <input type="date" name="txtPendingOilDate" id="txtPendingOilDate" class="form-control">
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="text-body">Oil Milage</label>
+                                        <fieldset class="form-group mb-3">
+                                            <input type="text" name="txtOilMilage" id="txtOilMilage" placeholder="Oil Milage" class="form-control">
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="text-body">Current Milage</label>
+                                        <fieldset class="form-group mb-3">
+                                            <input type="text" placeholder="Current Milage" name="txtCurrentMilage" id="txtCurrentMilage" class="form-control">
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="text-body">Due Milage</label>
+                                        <fieldset class="form-group mb-3">
+                                            <input type="text" placeholder="Due Milage" name="txtDueMilage" id="txtDueMilage" class="form-control">
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="text-body">Average Milage</label>
+                                        <fieldset class="form-group mb-3">
+                                            <input type="text" placeholder="Average Milage" name="txtAverageMilage" id="txtAverageMilage" class="form-control">
+                                        </fieldset>
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
+
+
                     </div>
-
-
                 </div>
-            </div>
-            <div class="col-xl-5 col-lg-8 col-md-8">
-                <div class="">
-                    <div class="card card-custom gutter-b bg-white border-0 table-contentpos">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between colorfull-select">
-                                <div class="selectmain">
-                                    <label class="text-dark d-flex">
-                                        Mobile No
-                                        @*<span class="badge badge-secondary white rounded-circle" data-toggle="modal" data-target="#choosecustomer">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_122" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
-                                                <g>
-                                                <rect x="234.362" y="128" width="43.263" height="256"></rect>
-                                                <rect x="128" y="234.375" width="256" height="43.25"></rect>
-                                                    </g>
-                                                    </svg>
-                                            </span>*@
+                <div class="col-xl-5 col-lg-8 col-md-8">
+                    <div class="">
+                        <div class="card card-custom gutter-b bg-white border-0 table-contentpos">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between colorfull-select">
+                                    <div class=selectmain>
+                                        <label class="text-dark d-flex">
+                                            Customer Code
 
-                                    </label>
-                                    <input type="number" id="txtMobileNo" name="txtMobileNo" class="form-control">
-                                </div>
-                                <div class="selectmain">
-                                    <label class="text-dark d-flex">
-                                        Customer Name
-                                        @*<span class="badge badge-secondary white rounded-circle" data-toggle="modal" data-target="#choosecustomer">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_122" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
-                                                <g>
-                                                <rect x="234.362" y="128" width="43.263" height="256"></rect>
-                                                <rect x="128" y="234.375" width="256" height="43.25"></rect>
-                                                    </g>
-                                                    </svg>
-                                            </span>*@
 
-                                    </label>
-                                    <input type="text" id="txtCustomerName" name="txtCustomerName" class="form-control">
-                                </div>
-                                <div class="d-flex flex-column selectmain">
-                                    <label class="text-dark d-flex">
-                                        Search Vehicle
-                                        @*<span class="badge badge-secondary white rounded-circle" data-toggle="modal" data-target="#shippingpop">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_21" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
-                                                <g>
-                                                <rect x="234.362" y="128" width="43.263" height="256"></rect>
-                                                <rect x="128" y="234.375" width="256" height="43.25"></rect>
-                                                </g>
-                                                </svg>
-                                            </span>*@
+                                        </label>
+                                        <input type="number" id="txtCustomerCode" name="txtCustomerCode" class="form-control">
+                                    </div>
+                                    <div class="selectmain">
+                                        <label class="text-dark d-flex">
+                                            Mobile No
+                                            @*<span class="badge badge-secondary white rounded-circle" data-toggle="modal" data-target="#choosecustomer">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_122" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
+                                                    <g>
+                                                    <rect x="234.362" y="128" width="43.263" height="256"></rect>
+                                                    <rect x="128" y="234.375" width="256" height="43.25"></rect>
+                                                        </g>
+                                                        </svg>
+                                                </span>*@
 
-                                    </label>
-                                    <select class="arabic-select">
-                                        <option value="1">Honda</option>
-                                        <option value="2">MG</option>
-                                    </select>
+                                        </label>
+                                        <input type="number" id="txtMobileNo" name="txtMobileNo" class="form-control">
+                                    </div>
+                                    <div class="selectmain">
+                                        <label class="text-dark d-flex">
+                                            Customer Name
+
+
+                                        </label>
+                                        <input type="text" id="txtCustomerName" name="txtCustomerName" class="form-control">
+                                    </div>
+
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="card card-custom gutter-b bg-white border-0 table-contentpos">
-                        <div class="card-body">
-                            <div class="form-group row mb-0">
-                                <div class="col-md-5">
-                                    <label>Search Product</label>
-                                    <fieldset class="form-group mb-0 d-flex barcodeselection">
+                        <div class="card card-custom gutter-b bg-white border-0 table-contentpos">
+                            <div class="card-body">
+                                <div class="form-group row mb-0">
+                                    <div class="col-md-5">
+                                        <label>Search Product</label>
+                                        <fieldset class="form-group mb-0 d-flex barcodeselection">
 
-                                        <input type="text"  class="form-control border-dark" id="txtSearchProduct" name="txtSearchProduct" placeholder="">
-                                    </fieldset>
-                                </div>
-                                <div class="col-md-5">
-                                    <label>Quantity</label>
-                                    <fieldset class="form-group mb-0 d-flex barcodeselection">
+                                            <input type="text" class="form-control border-dark" id="txtSearchProduct" name="txtSearchProduct" placeholder="">
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <label>Quantity</label>
+                                        <fieldset class="form-group mb-0 d-flex barcodeselection">
 
-                                        <input type="text" name="txtGridQty" id="txtGridQty" value="1" class="form-control border-dark" id="basicInput1" placeholder="">
-                                    </fieldset>
-                                </div>
-                                <div class="col-md-2">
-                                    <label></label>
-                                    <fieldset class="form-group mb-0 d-flex barcodeselection">
+                                            <input type="text" name="txtGridQty" id="txtGridQty" value="1" class="form-control border-dark" id="basicInput1" placeholder="">
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label></label>
+                                        <fieldset class="form-group mb-0 d-flex barcodeselection">
 
-                                        <button type="button" name="btnAdd" class="btn btn-primary">Add</button>
-                                    </fieldset>
+                                            <button type="button" name="btnAdd" class="btn btn-primary">Add</button>
+                                        </fieldset>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="table-datapos">
-                            <div class="table-responsive" id="printableTable">
-                                <table id="orderTable" class="display" style="width:100%">
-                                    <thead>
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>Quantity</th>
-                                            <th>Price</th>
-                                            <th>Discount</th>
-                                            <th>Subtotal</th>
-                                            <th class=" text-right no-sort"></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="saleorderdetail">
-                                        
-
-
-                                    </tbody>
-                                </table>
+                            <div class="table-datapos">
+                                <div class="table-responsive" id="printableTable">
+                                    <table id="orderTable" class="display" style="width:100%">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Quantity</th>
+                                                <th>Price</th>
+                                                <th>Discount</th>
+                                                <th>Subtotal</th>
+                                                <th class=" text-right no-sort"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="saleorderdetail"></tbody>
+                                    </table>
+                                </div>
                             </div>
-                        </div>
-                        @*<div class="card-body">
+                            <div class="card-body">
                                 <div class="form-group row mb-0">
                                     <div class="col-md-12 btn-submit d-flex justify-content-end">
-                                        <button type="submit" class="btn btn-danger mr-2 confirm-delete" title="Delete">
+                                        <button  class="btn btn-danger mr-2 confirm-delete" title="Delete">
                                             <i class="fas fa-trash-alt mr-2"></i>
                                             Suspand/Cancel
                                         </button>
-                                        <button type="submit" class="btn btn-secondary white">
+                                        <button class="btn btn-secondary white">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-folder-fill svg-sm mr-2" viewBox="0 0 16 16">
                                                 <path d="M9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.826a2 2 0 0 1-1.991-1.819l-.637-7a1.99 1.99 0 0 1 .342-1.31L.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3zm-8.322.12C1.72 3.042 1.95 3 2.19 3h5.396l-.707-.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981l.006.139z" />
                                             </svg>
@@ -398,144 +389,144 @@
                                         </button>
                                     </div>
                                 </div>
-                            </div>*@
+                            </div>
 
 
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-xl-3 col-lg-4 col-md-4">
-                <div class="card card-custom gutter-b bg-white border-0">
-                    <div class="card-body">
-                        @*<div class="shop-profile">
-                                <div class="media">
-                                    <div class="bg-primary w-100px h-100px d-flex justify-content-center align-items-center">
-                                        <h2 class="mb-0 white">K</h2>
+                <div class="col-xl-3 col-lg-4 col-md-4">
+                    <div class="card card-custom gutter-b bg-white border-0">
+                        <div class="card-body">
+                            @*<div class="shop-profile">
+                                    <div class="media">
+                                        <div class="bg-primary w-100px h-100px d-flex justify-content-center align-items-center">
+                                            <h2 class="mb-0 white">K</h2>
+                                        </div>
+                                        <div class="media-body ml-3">
+                                            <h3 class="title font-weight-bold">The Kundol Shop</h3>
+                                            <p class="phoonenumber">
+                                                02199+(070)234-4569
+                                            </p>
+                                            <p class="adddress">
+                                                Russel st 50,Bostron,MA
+                                            </p>
+                                            <p class="countryname">USA</p>
+                                        </div>
                                     </div>
-                                    <div class="media-body ml-3">
-                                        <h3 class="title font-weight-bold">The Kundol Shop</h3>
-                                        <p class="phoonenumber">
-                                            02199+(070)234-4569
-                                        </p>
-                                        <p class="adddress">
-                                            Russel st 50,Bostron,MA
-                                        </p>
-                                        <p class="countryname">USA</p>
-                                    </div>
-                                </div>
-                            </div>*@
-                        <div class="resulttable-pos">
-                            <table class="table right-table">
+                                </div>*@
+                            <div class="resulttable-pos">
+                                <table class="table right-table">
 
-                                <tbody>
-                                    <tr class="d-flex align-items-center justify-content-between">
-                                        <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
-                                            Quantity
-                                        </th>
-                                        <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                            <input type="number" name="txtQuantity" class="form-control" id="txtQuantity">
-                                        </td>
+                                    <tbody>
+                                        <tr class="d-flex align-items-center justify-content-between">
+                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
+                                                Quantity
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                                                <input type="number" name="txtQuantity" class="form-control" id="txtQuantity">
+                                            </td>
 
-                                    </tr>
-                                    <tr class="d-flex align-items-center justify-content-between">
-                                        <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
-                                            Grand Total
-                                        </th>
-                                        <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                            <input type="number" name="txtGrandTotal" class="form-control" id="txtGrandTotal">
-                                        </td>
+                                        </tr>
+                                        <tr class="d-flex align-items-center justify-content-between">
+                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
+                                                Grand Total
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                                                <input type="number" name="txtGrandTotal" class="form-control" id="txtGrandTotal">
+                                            </td>
 
-                                    </tr>
-                                    <tr class="d-flex align-items-center justify-content-between"
-                                        style="flex:none">
-                                        <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
-                                            Discount Type
-                                        </th>
-                                        <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                            <select class="arabic-select">
-                                                <option value="Flat">Flat</option>
-                                                <option value="Percentage">Percentage</option>
-                                            </select>
-                                        </td>
+                                        </tr>
+                                        <tr class="d-flex align-items-center justify-content-between"
+                                            style="flex:none">
+                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
+                                                Discount Type
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                                                <select class="arabic-select">
+                                                    <option value="Flat">Flat</option>
+                                                    <option value="Percentage">Percentage</option>
+                                                </select>
+                                            </td>
 
-                                    </tr>
-                                    <tr class="d-flex align-items-center justify-content-between">
-                                        <th class="border-0 ">
-                                            <div class="d-flex align-items-center font-size-h5 mb-0 font-size-bold text-dark">
-                                                Discount
-                                                @*<span class="badge badge-secondary white rounded-circle ml-2" data-toggle="modal" data-target="#discountpop">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_31" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
-                                                        <g>
-                                                        <rect x="234.362" y="128" width="43.263" height="256"></rect>
-                                                        <rect x="128" y="234.375" width="256" height="43.25"></rect>
-                                                        </g>
-                                                        </svg>
-                                                    </span>*@
+                                        </tr>
+                                        <tr class="d-flex align-items-center justify-content-between">
+                                            <th class="border-0 ">
+                                                <div class="d-flex align-items-center font-size-h5 mb-0 font-size-bold text-dark">
+                                                    Discount
+                                                    @*<span class="badge badge-secondary white rounded-circle ml-2" data-toggle="modal" data-target="#discountpop">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_31" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
+                                                            <g>
+                                                            <rect x="234.362" y="128" width="43.263" height="256"></rect>
+                                                            <rect x="128" y="234.375" width="256" height="43.25"></rect>
+                                                            </g>
+                                                            </svg>
+                                                        </span>*@
 
-                                            </div>
-                                        </th>
-                                        <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                            <input type="number" name="txtDiscount" class="form-control" id="txtDiscount">
-                                        </td>
+                                                </div>
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                                                <input type="number" name="txtDiscount" class="form-control" id="txtDiscount">
+                                            </td>
 
-                                    </tr>
-                                    <tr class="d-flex align-items-center justify-content-between"
-                                        style="flex:none">
-                                        <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
-                                            Payment Type
-                                        </th>
-                                        <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                            <select class="arabic-select">
-                                                <option value="Cash">Cash</option>
-                                                <option value="Bank">Bank</option>
-                                            </select>
-                                        </td>
+                                        </tr>
+                                        <tr class="d-flex align-items-center justify-content-between"
+                                            style="flex:none">
+                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
+                                                Payment Type
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                                                <select class="arabic-select">
+                                                    <option value="Cash">Cash</option>
+                                                    <option value="Bank">Bank</option>
+                                                </select>
+                                            </td>
 
-                                    </tr>
-                                    <tr class="d-flex align-items-center justify-content-between">
-                                        <th class="border-0">
-                                            <div class="d-flex align-items-center font-size-h5 mb-0 font-size-bold text-dark">
-                                                Payment
-                                                @*<span class="badge badge-secondary white rounded-circle ml-2" data-toggle="modal" data-target="#shippingcost">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_11" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
-                                                        <g>
-                                                        <rect x="234.362" y="128" width="43.263" height="256"></rect>
-                                                        <rect x="128" y="234.375" width="256" height="43.25"></rect>
-                                                        </g>
-                                                        </svg>
-                                                    </span>*@
+                                        </tr>
+                                        <tr class="d-flex align-items-center justify-content-between">
+                                            <th class="border-0">
+                                                <div class="d-flex align-items-center font-size-h5 mb-0 font-size-bold text-dark">
+                                                    Payment
+                                                    @*<span class="badge badge-secondary white rounded-circle ml-2" data-toggle="modal" data-target="#shippingcost">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_11" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
+                                                            <g>
+                                                            <rect x="234.362" y="128" width="43.263" height="256"></rect>
+                                                            <rect x="128" y="234.375" width="256" height="43.25"></rect>
+                                                            </g>
+                                                            </svg>
+                                                        </span>*@
 
-                                            </div>
-                                        </th>
-                                        <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                            <input type="number" name="txtPayment" class="form-control" id="txtPayment">
-                                        </td>
+                                                </div>
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                                                <input type="number" name="txtPayment" class="form-control" id="txtPayment">
+                                            </td>
 
-                                    </tr>
-                                    <tr class="d-flex align-items-center justify-content-between">
-                                        <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
-                                            Balance
-                                        </th>
-                                        <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                            <input type="number" name="txtBalance" class="form-control" id="txtBalance">
-                                        </td>
+                                        </tr>
+                                        <tr class="d-flex align-items-center justify-content-between">
+                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
+                                                Balance
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                                                <input type="number" name="txtBalance" class="form-control" id="txtBalance">
+                                            </td>
 
-                                    </tr>
-                                    <tr class="d-flex align-items-center justify-content-between item-price">
-                                        <th class="border-0 font-size-h5 mb-0 font-size-bold text-primary">
+                                        </tr>
+                                        <tr class="d-flex align-items-center justify-content-between item-price">
+                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-primary">
 
-                                            TOTAL
-                                        </th>
-                                        <td class="border-0 justify-content-end d-flex text-primary font-size-base">
-                                            <input type="number" name="txtNetTotal" class="form-control" id="txtNetTotal">
-                                        </td>
+                                                TOTAL
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-primary font-size-base">
+                                                <input type="number" name="txtNetTotal" class="form-control" id="txtNetTotal">
+                                            </td>
 
-                                    </tr>
+                                        </tr>
 
-                                </tbody>
-                            </table>
-                        </div>
-                        @*<div class="d-flex justify-content-end align-items-center flex-column buttons-cash">
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-flex justify-content-end align-items-center flex-column buttons-cash">
                                 <div>
                                     <a href="#" class="btn btn-primary white mb-2" data-toggle="modal" data-target="#payment-popup">
                                         <i class="fas fa-money-bill-wave mr-2"></i>
@@ -550,66 +541,68 @@
                                     </a>
 
                                 </div>
-                            </div>*@
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
+
         </div>
-
     </div>
-</div>
 
-<div class="modal fade text-left" id="payment-popup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel11" style="display: none;" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title" id="myModalLabel11">Payment</h3>
-                <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
-                    <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <table class="table right-table">
-                    <tbody>
-                        <tr class="d-flex align-items-center justify-content-between">
-                            <th class="border-0 px-0 font-size-lg mb-0 font-size-bold text-primary">
+    <div class="modal fade text-left" id="payment-popup" tabindex="-1" role="dialog" aria-labelledby="myModalLabel11" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="myModalLabel11">Payment</h3>
+                    <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
+                        <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <table class="table right-table">
+                        <tbody>
+                            <tr class="d-flex align-items-center justify-content-between">
+                                <th class="border-0 px-0 font-size-lg mb-0 font-size-bold text-primary">
 
-                                Total Amount to Pay :
+                                    Total Amount to Pay :
 
-                            </th>
-                            <td class="border-0 justify-content-end d-flex text-primary font-size-lg font-size-bold px-0 font-size-lg mb-0 font-size-bold text-primary">
+                                </th>
+                                <td class="border-0 justify-content-end d-flex text-primary font-size-lg font-size-bold px-0 font-size-lg mb-0 font-size-bold text-primary">
+                                    <span id="spTotalAmountToPay"></span>
 
-                                $722
 
-                            </td>
-                        </tr>
-                        <tr class="d-flex align-items-center justify-content-between">
-                            <th class="border-0 px-0 font-size-lg mb-0 font-size-bold text-primary">
+                                </td>
+                            </tr>
+                            <tr class="d-flex align-items-center justify-content-between">
+                                <th class="border-0 px-0 font-size-lg mb-0 font-size-bold text-primary">
 
-                                Payment Mode :
+                                    Payment Mode :
 
-                            </th>
-                            <td class="border-0 justify-content-end d-flex text-primary font-size-lg font-size-bold px-0 font-size-lg mb-0 font-size-bold text-primary">
+                                </th>
+                                <td class="border-0 justify-content-end d-flex text-primary font-size-lg font-size-bold px-0 font-size-lg mb-0 font-size-bold text-primary">
 
-                                Cash
+                                    Cash
 
-                            </td>
+                                </td>
 
-                        </tr>
-                    </tbody>
-                </table>
-                <form>
+                            </tr>
+                        </tbody>
+                    </table>
+
                     <div class="form-group row">
                         <div class="col-md-12">
                             <label class="text-body">Received Amount</label>
                             <fieldset class="form-group mb-3">
-                                <input type="text" name="number" class="form-control" value="$1000" placeholder="Enter Amount ">
+                                <input type="text" name="number" id="txtReceivedAmount" dirname="txtReceivedAmount" class="form-control" placeholder="Enter Amount ">
                             </fieldset>
                             <div class="p-3 bg-light-dark d-flex justify-content-between border-bottom">
                                 <h5 class="font-size-bold mb-0">Amount to Return :</h5>
-                                <h5 class="font-size-bold mb-0">-$20</h5>
+                                <h5 class="font-size-bold mb-0">
+                                    <span id="spReturnAmount"></span>
+                                </h5>
                             </div>
                         </div>
                     </div>
@@ -624,27 +617,27 @@
                     </div>
                     <div class="form-group row justify-content-end mb-0">
                         <div class="col-md-6  text-right">
-                            <a href="#" class="btn btn-primary">Submit</a>
+                            <button class="btn btn-primary" type="submit" id="btnSubmitPayment" name="btnSubmitPayment">Submit</button>
                         </div>
                     </div>
-                </form>
+
+                </div>
             </div>
         </div>
     </div>
-</div>
-<div class="modal fade text-left" id="shippingpop" tabindex="-1" role="dialog" aria-labelledby="myModalLabel12" style="display: none;" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title" id="myModalLabel12">Add Shipping Address</h3>
-                <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
-                    <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form>
+    <div class="modal fade text-left" id="shippingpop" tabindex="-1" role="dialog" aria-labelledby="myModalLabel12" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="myModalLabel12">Add Shipping Address</h3>
+                    <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
+                        <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+
                     <div class="form-group row">
                         <div class="col-md-6">
                             <label class="text-body">Country</label>
@@ -700,24 +693,24 @@
                             <a href="#" class="btn btn-primary">Add Address</a>
                         </div>
                     </div>
-                </form>
+
+                </div>
             </div>
         </div>
     </div>
-</div>
-<div class="modal fade text-left" id="choosecustomer" tabindex="-1" role="dialog" aria-labelledby="myModalLabel13" style="display: none;" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg " role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title" id="myModalLabel13">Add Customer</h3>
-                <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
-                    <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form>
+    <div class="modal fade text-left" id="choosecustomer" tabindex="-1" role="dialog" aria-labelledby="myModalLabel13" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg " role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="myModalLabel13">Add Customer</h3>
+                    <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
+                        <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+
                     <div class="form-group row">
                         <div class="col-md-6">
                             <label class="text-body">Customer Group</label>
@@ -813,296 +806,296 @@
                             <a href="#" class="btn btn-primary">Add Customer</a>
                         </div>
                     </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="modal fade text-left" id="folderpop" tabindex="-1" role="dialog" aria-labelledby="myModalLabel14" style="display: none;" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg " role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title" id="myModalLabel14">Draft Orders</h3>
-                <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
-                    <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body pos-ordermain">
-                <div class="row">
-                    <div class="col-lg-4">
-                        <div class="pos-order">
-                            <h3 class="pos-order-title">Order 1</h3>
-                            <div class="orderdetail-pos">
-                                <p>
-                                    <strong>Customer Name</strong>
-                                    Sophia Hale
-                                </p>
-                                <p>
-                                    <strong>Address</strong>
-                                    9825 Johnsaon Dr.Columbo,MD21044
-                                </p>
-                                <p>
-                                    <strong>Payment Status</strong>
-                                    Pending
-                                </p>
-                                <p>
-                                    <strong>Total Items</strong>
-                                    10
-                                </p>
-                                <p>
-                                    <strong>Amount to Pay</strong>
-                                    $722
-                                </p>
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="pos-order">
-                            <h3 class="pos-order-title">Order 1</h3>
-                            <div class="orderdetail-pos">
-                                <p>
-                                    <strong>Customer Name</strong>
-                                    Sophia Hale
-                                </p>
-                                <p>
-                                    <strong>Address</strong>
-                                    9825 Johnsaon Dr.Columbo,MD21044
-                                </p>
-                                <p>
-                                    <strong>Payment Status</strong>
-                                    Pending
-                                </p>
-                                <p>
-                                    <strong>Total Items</strong>
-                                    10
-                                </p>
-                                <p>
-                                    <strong>Amount to Pay</strong>
-                                    $722
-                                </p>
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="pos-order">
-                            <h3 class="pos-order-title">Order 1</h3>
-                            <div class="orderdetail-pos">
-                                <p>
-                                    <strong>Customer Name</strong>
-                                    Sophia Hale
-                                </p>
-                                <p>
-                                    <strong>Address</strong>
-                                    9825 Johnsaon Dr.Columbo,MD21044
-                                </p>
-                                <p>
-                                    <strong>Payment Status</strong>
-                                    Pending
-                                </p>
-                                <p>
-                                    <strong>Total Items</strong>
-                                    10
-                                </p>
-                                <p>
-                                    <strong>Amount to Pay</strong>
-                                    $722
-                                </p>
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="pos-order">
-                            <h3 class="pos-order-title">Order 1</h3>
-                            <div class="orderdetail-pos">
-                                <p>
-                                    <strong>Customer Name</strong>
-                                    Sophia Hale
-                                </p>
-                                <p>
-                                    <strong>Address</strong>
-                                    9825 Johnsaon Dr.Columbo,MD21044
-                                </p>
-                                <p>
-                                    <strong>Payment Status</strong>
-                                    Pending
-                                </p>
-                                <p>
-                                    <strong>Total Items</strong>
-                                    10
-                                </p>
-                                <p>
-                                    <strong>Amount to Pay</strong>
-                                    $722
-                                </p>
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="pos-order">
-                            <h3 class="pos-order-title">Order 1</h3>
-                            <div class="orderdetail-pos">
-                                <p>
-                                    <strong>Customer Name</strong>
-                                    Sophia Hale
-                                </p>
-                                <p>
-                                    <strong>Address</strong>
-                                    9825 Johnsaon Dr.Columbo,MD21044
-                                </p>
-                                <p>
-                                    <strong>Payment Status</strong>
-                                    Pending
-                                </p>
-                                <p>
-                                    <strong>Total Items</strong>
-                                    10
-                                </p>
-                                <p>
-                                    <strong>Amount to Pay</strong>
-                                    $722
-                                </p>
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="pos-order">
-                            <h3 class="pos-order-title">Order 1</h3>
-                            <div class="orderdetail-pos">
-                                <p>
-                                    <strong>Customer Name</strong>
-                                    Sophia Hale
-                                </p>
-                                <p>
-                                    <strong>Address</strong>
-                                    9825 Johnsaon Dr.Columbo,MD21044
-                                </p>
-                                <p>
-                                    <strong>Payment Status</strong>
-                                    Pending
-                                </p>
-                                <p>
-                                    <strong>Total Items</strong>
-                                    10
-                                </p>
-                                <p>
-                                    <strong>Amount to Pay</strong>
-                                    $722
-                                </p>
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="pos-order">
-                            <h3 class="pos-order-title">Order 1</h3>
-                            <div class="orderdetail-pos">
-                                <p>
-                                    <strong>Customer Name</strong>
-                                    Sophia Hale
-                                </p>
-                                <p>
-                                    <strong>Address</strong>
-                                    9825 Johnsaon Dr.Columbo,MD21044
-                                </p>
-                                <p>
-                                    <strong>Payment Status</strong>
-                                    Pending
-                                </p>
-                                <p>
-                                    <strong>Total Items</strong>
-                                    10
-                                </p>
-                                <p>
-                                    <strong>Amount to Pay</strong>
-                                    $722
-                                </p>
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
-                                <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
-                            </div>
-                        </div>
-                    </div>
 
                 </div>
             </div>
-            <div class="modal-footer border-0">
-                <div class="row">
-                    <div class="col-12">
-                        <a href="#" class="btn btn-primary">Submit</a>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
-</div>
-<div class="modal fade text-left" id="discountpop" tabindex="-1" role="dialog" aria-labelledby="myModalLabel122" style="display: none;" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title" id="myModalLabel122">Add Discount</h3>
-                <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
-                    <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-12">
-                        <label class="text-body">Discount</label>
-                        <fieldset class="form-group mb-3 d-flex">
-                            <input type="text" name="text" class="form-control bg-white" placeholder="Enter Discount">
-                            <a href="javascript:void(0)" class="btn-secondary btn ml-2 white pt-1 pb-1 d-flex align-items-center justify-content-center">Apply</a>
-                        </fieldset>
-                        <div class="p-3 bg-light-dark d-flex justify-content-between border-bottom">
-                            <h5 class="font-size-bold mb-0">Discount Applied of:</h5>
-                            <h5 class="font-size-bold mb-0">$20</h5>
+    <div class="modal fade text-left" id="folderpop" tabindex="-1" role="dialog" aria-labelledby="myModalLabel14" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg " role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="myModalLabel14">Draft Orders</h3>
+                    <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
+                        <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body pos-ordermain">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="pos-order">
+                                <h3 class="pos-order-title">Order 1</h3>
+                                <div class="orderdetail-pos">
+                                    <p>
+                                        <strong>Customer Name</strong>
+                                        Sophia Hale
+                                    </p>
+                                    <p>
+                                        <strong>Address</strong>
+                                        9825 Johnsaon Dr.Columbo,MD21044
+                                    </p>
+                                    <p>
+                                        <strong>Payment Status</strong>
+                                        Pending
+                                    </p>
+                                    <p>
+                                        <strong>Total Items</strong>
+                                        10
+                                    </p>
+                                    <p>
+                                        <strong>Amount to Pay</strong>
+                                        $722
+                                    </p>
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="pos-order">
+                                <h3 class="pos-order-title">Order 1</h3>
+                                <div class="orderdetail-pos">
+                                    <p>
+                                        <strong>Customer Name</strong>
+                                        Sophia Hale
+                                    </p>
+                                    <p>
+                                        <strong>Address</strong>
+                                        9825 Johnsaon Dr.Columbo,MD21044
+                                    </p>
+                                    <p>
+                                        <strong>Payment Status</strong>
+                                        Pending
+                                    </p>
+                                    <p>
+                                        <strong>Total Items</strong>
+                                        10
+                                    </p>
+                                    <p>
+                                        <strong>Amount to Pay</strong>
+                                        $722
+                                    </p>
+                                </div>
+                                <div class="d-flex justify-content-end">
+
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="pos-order">
+                                <h3 class="pos-order-title">Order 1</h3>
+                                <div class="orderdetail-pos">
+                                    <p>
+                                        <strong>Customer Name</strong>
+                                        Sophia Hale
+                                    </p>
+                                    <p>
+                                        <strong>Address</strong>
+                                        9825 Johnsaon Dr.Columbo,MD21044
+                                    </p>
+                                    <p>
+                                        <strong>Payment Status</strong>
+                                        Pending
+                                    </p>
+                                    <p>
+                                        <strong>Total Items</strong>
+                                        10
+                                    </p>
+                                    <p>
+                                        <strong>Amount to Pay</strong>
+                                        $722
+                                    </p>
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="pos-order">
+                                <h3 class="pos-order-title">Order 1</h3>
+                                <div class="orderdetail-pos">
+                                    <p>
+                                        <strong>Customer Name</strong>
+                                        Sophia Hale
+                                    </p>
+                                    <p>
+                                        <strong>Address</strong>
+                                        9825 Johnsaon Dr.Columbo,MD21044
+                                    </p>
+                                    <p>
+                                        <strong>Payment Status</strong>
+                                        Pending
+                                    </p>
+                                    <p>
+                                        <strong>Total Items</strong>
+                                        10
+                                    </p>
+                                    <p>
+                                        <strong>Amount to Pay</strong>
+                                        $722
+                                    </p>
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="pos-order">
+                                <h3 class="pos-order-title">Order 1</h3>
+                                <div class="orderdetail-pos">
+                                    <p>
+                                        <strong>Customer Name</strong>
+                                        Sophia Hale
+                                    </p>
+                                    <p>
+                                        <strong>Address</strong>
+                                        9825 Johnsaon Dr.Columbo,MD21044
+                                    </p>
+                                    <p>
+                                        <strong>Payment Status</strong>
+                                        Pending
+                                    </p>
+                                    <p>
+                                        <strong>Total Items</strong>
+                                        10
+                                    </p>
+                                    <p>
+                                        <strong>Amount to Pay</strong>
+                                        $722
+                                    </p>
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="pos-order">
+                                <h3 class="pos-order-title">Order 1</h3>
+                                <div class="orderdetail-pos">
+                                    <p>
+                                        <strong>Customer Name</strong>
+                                        Sophia Hale
+                                    </p>
+                                    <p>
+                                        <strong>Address</strong>
+                                        9825 Johnsaon Dr.Columbo,MD21044
+                                    </p>
+                                    <p>
+                                        <strong>Payment Status</strong>
+                                        Pending
+                                    </p>
+                                    <p>
+                                        <strong>Total Items</strong>
+                                        10
+                                    </p>
+                                    <p>
+                                        <strong>Amount to Pay</strong>
+                                        $722
+                                    </p>
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="pos-order">
+                                <h3 class="pos-order-title">Order 1</h3>
+                                <div class="orderdetail-pos">
+                                    <p>
+                                        <strong>Customer Name</strong>
+                                        Sophia Hale
+                                    </p>
+                                    <p>
+                                        <strong>Address</strong>
+                                        9825 Johnsaon Dr.Columbo,MD21044
+                                    </p>
+                                    <p>
+                                        <strong>Payment Status</strong>
+                                        Pending
+                                    </p>
+                                    <p>
+                                        <strong>Total Items</strong>
+                                        10
+                                    </p>
+                                    <p>
+                                        <strong>Amount to Pay</strong>
+                                        $722
+                                    </p>
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-edit"></i></a>
+                                    <a href="#" class="confirm-delete ml-3" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <div class="row">
+                        <div class="col-12">
+                            <a href="#" class="btn btn-primary">Submit</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-<div class="modal fade text-left" id="shippingcost" tabindex="-1" role="dialog" aria-labelledby="myModalLabel1444" style="display: none;" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title" id="myModalLabel1444">Add Shipping Cost</h3>
-                <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
-                    <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
-                    </svg>
-                </button>
+    <div class="modal fade text-left" id="discountpop" tabindex="-1" role="dialog" aria-labelledby="myModalLabel122" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="myModalLabel122">Add Discount</h3>
+                    <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
+                        <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="text-body">Discount</label>
+                            <fieldset class="form-group mb-3 d-flex">
+                                <input type="text" name="text" class="form-control bg-white" placeholder="Enter Discount">
+                                <a href="javascript:void(0)" class="btn-secondary btn ml-2 white pt-1 pb-1 d-flex align-items-center justify-content-center">Apply</a>
+                            </fieldset>
+                            <div class="p-3 bg-light-dark d-flex justify-content-between border-bottom">
+                                <h5 class="font-size-bold mb-0">Discount Applied of:</h5>
+                                <h5 class="font-size-bold mb-0">$20</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="modal-body">
-                <form>
+        </div>
+    </div>
+    <div class="modal fade text-left" id="shippingcost" tabindex="-1" role="dialog" aria-labelledby="myModalLabel1444" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable  modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title" id="myModalLabel1444">Add Shipping Cost</h3>
+                    <button type="button" class="close rounded-pill btn btn-sm btn-icon btn-light btn-hover-primary m-0" data-dismiss="modal" aria-label="Close">
+                        <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+
                     <div class="form-group row">
                         <div class="col-md-6">
                             <label class="text-body">Customer</label>
@@ -1155,122 +1148,130 @@
                             <a href="#" class="btn btn-primary">Update Order</a>
                         </div>
                     </div>
-                </form>
+
+                </div>
             </div>
         </div>
     </div>
-</div>
-<ul class="sticky-toolbar nav flex-column bg-primary">
+    <ul class="sticky-toolbar nav flex-column bg-primary">
 
-    <li class="nav-item" id="kt_demo_panel_toggle" data-toggle="tooltip" title="" data-placement="right" data-original-title="Check out more demos">
-        <a class="btn btn-sm btn-icon text-white" href="#">
-            <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-gear fa-spin" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd" d="M8.837 1.626c-.246-.835-1.428-.835-1.674 0l-.094.319A1.873 1.873 0 0 1 4.377 3.06l-.292-.16c-.764-.415-1.6.42-1.184 1.185l.159.292a1.873 1.873 0 0 1-1.115 2.692l-.319.094c-.835.246-.835 1.428 0 1.674l.319.094a1.873 1.873 0 0 1 1.115 2.693l-.16.291c-.415.764.42 1.6 1.185 1.184l.292-.159a1.873 1.873 0 0 1 2.692 1.116l.094.318c.246.835 1.428.835 1.674 0l.094-.319a1.873 1.873 0 0 1 2.693-1.115l.291.16c.764.415 1.6-.42 1.184-1.185l-.159-.291a1.873 1.873 0 0 1 1.116-2.693l.318-.094c.835-.246.835-1.428 0-1.674l-.319-.094a1.873 1.873 0 0 1-1.115-2.692l.16-.292c.415-.764-.42-1.6-1.185-1.184l-.291.159A1.873 1.873 0 0 1 8.93 1.945l-.094-.319zm-2.633-.283c.527-1.79 3.065-1.79 3.592 0l.094.319a.873.873 0 0 0 1.255.52l.292-.16c1.64-.892 3.434.901 2.54 2.541l-.159.292a.873.873 0 0 0 .52 1.255l.319.094c1.79.527 1.79 3.065 0 3.592l-.319.094a.873.873 0 0 0-.52 1.255l.16.292c.893 1.64-.902 3.434-2.541 2.54l-.292-.159a.873.873 0 0 0-1.255.52l-.094.319c-.527 1.79-3.065 1.79-3.592 0l-.094-.319a.873.873 0 0 0-1.255-.52l-.292.16c-1.64.893-3.433-.902-2.54-2.541l.159-.292a.873.873 0 0 0-.52-1.255l-.319-.094c-1.79-.527-1.79-3.065 0-3.592l.319-.094a.873.873 0 0 0 .52-1.255l-.16-.292c-.892-1.64.902-3.433 2.541-2.54l.292.159a.873.873 0 0 0 1.255-.52l.094-.319z"></path>
-                <path fill-rule="evenodd" d="M8 5.754a2.246 2.246 0 1 0 0 4.492 2.246 2.246 0 0 0 0-4.492zM4.754 8a3.246 3.246 0 1 1 6.492 0 3.246 3.246 0 0 1-6.492 0z"></path>
-            </svg>
-        </a>
-    </li>
-</ul>
-<div id="kt_color_panel" class="offcanvas offcanvas-right kt-color-panel p-5">
-    <div class="offcanvas-header d-flex align-items-center justify-content-between pb-3">
-        <h4 class="font-size-h4 font-weight-bold m-0">
-            Theme Config
-        </h4>
-        <a href="#" class="btn btn-sm btn-icon btn-light btn-hover-primary" id="kt_color_panel_close">
-            <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor"
-                 xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd"
-                      d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
-            </svg>
-        </a>
-    </div>
-    <hr>
-    <div class="offcanvas-content">
-        <!-- Theme options starts -->
-        <div id="customizer-theme-layout" class="customizer-theme-layout">
-
-            <h5 class="mt-1">Theme Layout</h5>
-            <div class="theme-layout">
-                <div class="d-flex justify-content-start">
-                    <div class="my-3">
-                        <div class="btn-group btn-group-toggle">
-                            <label class="btn btn-primary p-2 active">
-                                <input type="radio" name="layoutOptions" value="false" id="radio-light" checked="">
-                                Light
-                            </label>
-                            <label class="btn btn-primary p-2">
-                                <input type="radio" name="layoutOptions" value="false" id="radio-dark"> Dark
-                            </label>
-
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-            <hr>
-            <h5 class="mt-1">RTL Layout</h5>
-            <div class="rtl-layout">
-                <div class="d-flex justify-content-start">
-                    <div class="my-3 btn-rtl">
-                        <div class="toggle">
-                            <span class="circle"></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <li class="nav-item" id="kt_demo_panel_toggle" data-toggle="tooltip" title="" data-placement="right" data-original-title="Check out more demos">
+            <a class="btn btn-sm btn-icon text-white" href="#">
+                <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-gear fa-spin" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M8.837 1.626c-.246-.835-1.428-.835-1.674 0l-.094.319A1.873 1.873 0 0 1 4.377 3.06l-.292-.16c-.764-.415-1.6.42-1.184 1.185l.159.292a1.873 1.873 0 0 1-1.115 2.692l-.319.094c-.835.246-.835 1.428 0 1.674l.319.094a1.873 1.873 0 0 1 1.115 2.693l-.16.291c-.415.764.42 1.6 1.185 1.184l.292-.159a1.873 1.873 0 0 1 2.692 1.116l.094.318c.246.835 1.428.835 1.674 0l.094-.319a1.873 1.873 0 0 1 2.693-1.115l.291.16c.764.415 1.6-.42 1.184-1.185l-.159-.291a1.873 1.873 0 0 1 1.116-2.693l.318-.094c.835-.246.835-1.428 0-1.674l-.319-.094a1.873 1.873 0 0 1-1.115-2.692l.16-.292c.415-.764-.42-1.6-1.185-1.184l-.291.159A1.873 1.873 0 0 1 8.93 1.945l-.094-.319zm-2.633-.283c.527-1.79 3.065-1.79 3.592 0l.094.319a.873.873 0 0 0 1.255.52l.292-.16c1.64-.892 3.434.901 2.54 2.541l-.159.292a.873.873 0 0 0 .52 1.255l.319.094c1.79.527 1.79 3.065 0 3.592l-.319.094a.873.873 0 0 0-.52 1.255l.16.292c.893 1.64-.902 3.434-2.541 2.54l-.292-.159a.873.873 0 0 0-1.255.52l-.094.319c-.527 1.79-3.065 1.79-3.592 0l-.094-.319a.873.873 0 0 0-1.255-.52l-.292.16c-1.64.893-3.433-.902-2.54-2.541l.159-.292a.873.873 0 0 0-.52-1.255l-.319-.094c-1.79-.527-1.79-3.065 0-3.592l.319-.094a.873.873 0 0 0 .52-1.255l-.16-.292c-.892-1.64.902-3.433 2.541-2.54l.292.159a.873.873 0 0 0 1.255-.52l.094-.319z"></path>
+                    <path fill-rule="evenodd" d="M8 5.754a2.246 2.246 0 1 0 0 4.492 2.246 2.246 0 0 0 0-4.492zM4.754 8a3.246 3.246 0 1 1 6.492 0 3.246 3.246 0 0 1-6.492 0z"></path>
+                </svg>
+            </a>
+        </li>
+    </ul>
+    <div id="kt_color_panel" class="offcanvas offcanvas-right kt-color-panel p-5">
+        <div class="offcanvas-header d-flex align-items-center justify-content-between pb-3">
+            <h4 class="font-size-h4 font-weight-bold m-0">
+                Theme Config
+            </h4>
+            <a href="#" class="btn btn-sm btn-icon btn-light btn-hover-primary" id="kt_color_panel_close">
+                <svg width="20px" height="20px" viewBox="0 0 16 16" class="bi bi-x" fill="currentColor"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd"
+                          d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
+                </svg>
+            </a>
         </div>
         <hr>
+        <div class="offcanvas-content">
+            <!-- Theme options starts -->
+            <div id="customizer-theme-layout" class="customizer-theme-layout">
 
-        <!-- Theme options starts -->
-        <div id="customizer-theme-colors" class="customizer-theme-colors">
-            <h5>Theme Colors</h5>
-            <ul class="list-inline unstyled-list d-flex">
-                <li class="color-box mr-2">
-                    <div id="color-theme-default" class="d-flex rounded w-20px h-20px" style="background-color: #ae69f5d9;">
-                    </div>
-                </li>
-                <li class="color-box mr-2">
-                    <div id="color-theme-blue" class="d-flex rounded w-20px h-20px" style="background-color: blue;">
-                    </div>
-                </li>
-                <li class="color-box mr-2">
-                    <div id="color-theme-red" class="d-flex rounded w-20px h-20px" style="background-color: red;">
-                    </div>
-                </li>
-                <li class="color-box mr-2">
-                    <div id="color-theme-green" class="d-flex rounded w-20px h-20px" style="background-color: green;">
-                    </div>
-                </li>
-                <li class="color-box mr-2">
-                    <div id="color-theme-yellow" class="d-flex rounded w-20px h-20px" style="background-color: #ffc107;">
-                    </div>
-                </li>
-                <li class="color-box mr-2">
-                    <div id="color-theme-navy-blue" class="d-flex rounded w-20px h-20px" style="background-color: #000080;">
-                    </div>
-                </li>
+                <h5 class="mt-1">Theme Layout</h5>
+                <div class="theme-layout">
+                    <div class="d-flex justify-content-start">
+                        <div class="my-3">
+                            <div class="btn-group btn-group-toggle">
+                                <label class="btn btn-primary p-2 active">
+                                    <input type="radio" name="layoutOptions" value="false" id="radio-light" checked="">
+                                    Light
+                                </label>
+                                <label class="btn btn-primary p-2">
+                                    <input type="radio" name="layoutOptions" value="false" id="radio-dark"> Dark
+                                </label>
 
-            </ul>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <hr>
+                <h5 class="mt-1">RTL Layout</h5>
+                <div class="rtl-layout">
+                    <div class="d-flex justify-content-start">
+                        <div class="my-3 btn-rtl">
+                            <div class="toggle">
+                                <span class="circle"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <hr>
+
+            <!-- Theme options starts -->
+            <div id="customizer-theme-colors" class="customizer-theme-colors">
+                <h5>Theme Colors</h5>
+                <ul class="list-inline unstyled-list d-flex">
+                    <li class="color-box mr-2">
+                        <div id="color-theme-default" class="d-flex rounded w-20px h-20px" style="background-color: #ae69f5d9;">
+                        </div>
+                    </li>
+                    <li class="color-box mr-2">
+                        <div id="color-theme-blue" class="d-flex rounded w-20px h-20px" style="background-color: blue;">
+                        </div>
+                    </li>
+                    <li class="color-box mr-2">
+                        <div id="color-theme-red" class="d-flex rounded w-20px h-20px" style="background-color: red;">
+                        </div>
+                    </li>
+                    <li class="color-box mr-2">
+                        <div id="color-theme-green" class="d-flex rounded w-20px h-20px" style="background-color: green;">
+                        </div>
+                    </li>
+                    <li class="color-box mr-2">
+                        <div id="color-theme-yellow" class="d-flex rounded w-20px h-20px" style="background-color: #ffc107;">
+                        </div>
+                    </li>
+                    <li class="color-box mr-2">
+                        <div id="color-theme-navy-blue" class="d-flex rounded w-20px h-20px" style="background-color: #000080;">
+                        </div>
+                    </li>
+
+                </ul>
+                <hr>
+            </div>
+
+
         </div>
-
-
     </div>
-</div>
-
+</form>
 @{
     Html.RenderPartial("POSfooter");
 }
 <script>
     jQuery(document).ready(function () {
 
+        //jQuery(window).keydown(function (event) {
+        //    if (event.keyCode == 13) {
+        //        event.preventDefault();
+        //        return false;
+        //    }
+        //});
         var RowId = 1;
         var GrandTotal = 0;
         jQuery('#txtSearchProduct').on('keypress', function (e) {
            
             if (e.which === 13) {
                 var sItemCode = jQuery("#txtSearchProduct").val();
+                e.preventDefault();
+        
                 jQuery.ajax({
                     type: "GET",
                     url: '/Item/LoadItemByCode/' + sItemCode,
@@ -1309,25 +1310,10 @@
                             RowId = RowId + 1;
                             GrandTotal = GrandTotal + parseFloat(subTotal);
                             jQuery("#txtGrandTotal").val(GrandTotal);
-                       //     alert(item.SalePrice);
-                            //$("#hdId").val(item.Id);
-                            //$("#Code").val(item.Code);
-                            //$("#Name").val(item.Name);
-                            //$("#BarCode").val(item.BarCode);
-                            //$("#SalePrice").val(item.SalePrice);
-                            //$("#TaxValue").val(item.TaxValue);
-                            //$("#PurchasePrice").val(item.PurchasePrice);
-                            //$("#NetPrice").val(item.NetPrice);
-                            //$("#TaxRate").val(item.TaxRate);
-                            //$("#MinStockValue").val(item.MinStockValue);
-                            //$('#ItemName').val(ItemId);
-                            //$('#ItemName').select2({
-
-                            //    selectOnClose: true
-                            //});
-
+                            jQuery("#spTotalAmountToPay").html(GrandTotal);
+                            
                         });
-                        ;
+                        
                     }
                 });
             //    alert("test");
@@ -1353,6 +1339,28 @@
                 $(this).removeAttr("disabled");*/
             }
         });
-        
+        jQuery("#txtCustomerCode").on('keypress', function (e) {
+         
+            if (e.which == 13) {
+                e.preventDefault();
+                var sCustomerCode = $("#txtCustomerCode").val();
+                jQuery.ajax({
+                    type: "GET",
+                    url: '/Customer/LoadCustomerByCode/' + sCustomerCode,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        jQuery.each(response, function (key, item) {
+
+                            jQuery("#txtCustomerName").val(item.CustomerName);
+                            jQuery("#txtMobileNo").val(item.MobileNo);
+                            
+                        });
+
+                    }
+                });
+            }
+        });
+  
     });
 </script>

@@ -87,8 +87,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
             {
                 CustomerPaymentBO.PaymentDate = Convert.ToDateTime(collection["PaymentDate"]);
             }
-            
-            CustomerPaymentBO.CustomerInvoiceId = Convert.ToInt32(collection["CustomerInvoiceId"]);
+            if (collection["CustomerInvoiceId"] == null || collection["CustomerInvoiceId"] == "")
+            {
+                CustomerPaymentBO.CustomerInvoiceId = -1;
+            }
+            else
+            {
+                CustomerPaymentBO.CustomerInvoiceId = Convert.ToInt32(collection["CustomerInvoiceId"]);
+            }
             CustomerPaymentBO.CustomerInvoiceNo = collection["CustomerInvoiceNo"];
             CustomerPaymentBO.CustomerId = Convert.ToInt32(collection["CustomerId"]);
             CustomerPaymentBO.CustomerName = collection["CustomerName"];

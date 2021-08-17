@@ -37,5 +37,13 @@ namespace EnterpriseResourcePlanning.Controllers.PointOfSale
             ItemBL objItemBL = new ItemBL();
             return Json(objItemBL.LoadItemDataPOS(objItemBO), JsonRequestBehavior.AllowGet);
         }
+        [HttpPost]
+        public ActionResult SavePOSSaleOrder(FormCollection collection)
+        {
+            SaleOrderPOSBO objSaleOrderPOSBO = new SaleOrderPOSBO();
+            //objSaleOrderPOSBO.EmployeeId=
+            string SaleManCode = collection["txtSaleman"];
+            return View();
+        }
     }
 }

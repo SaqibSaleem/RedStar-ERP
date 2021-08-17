@@ -61,7 +61,7 @@
                                                     {
                                                         foreach (System.Data.DataRow dr in dtSaleOrder.Rows)
                                                         {
-                                                            <option value="@dr["Id"].ToString()">@dr["BillNo"].ToString()</option>
+                                                            <option value="@dr["Id"].ToString()">@dr["Id"].ToString()</option>
                                                         }
                                                     }
 
@@ -427,7 +427,7 @@
                 success: function (response) {
                     $("#tbpurchaseorderdetail").html("");
                     $.each(response, function (key, item) {
-
+                        $("#SaleOrderNo").val(item.SaleOrderNo);
                         var ItemId = item.ItemId;
                         var Qty = item.Quantity;
                         var cCode = item.ItemCode;

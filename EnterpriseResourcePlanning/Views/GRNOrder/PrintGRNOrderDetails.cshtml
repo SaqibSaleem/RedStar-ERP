@@ -55,7 +55,7 @@
                 <div class="col-lg-2 col-md-2">
                     @dtOrder.Rows[0]["BillNo"].ToString()
                 </div>
-               
+
             </div>
             <div class="row invoice-info">
                 <div class="col-lg-2 col-md-2  invoice-col">
@@ -70,6 +70,21 @@
                 </div>
                 <div class="col-lg-2 col-md-2">
                     @dtOrder.Rows[0]["PurchaseOrderNo"].ToString()
+                </div>
+            </div>
+            <div class="row invoice-info">
+                <div class="col-lg-2 col-md-2  invoice-col">
+                    <strong>GRN Computer Number:</strong>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    @dtOrder.Rows[0]["Id"].ToString()
+
+                </div>
+                <div class="col-lg-4 col-md-4">
+                  
+                </div>
+                <div class="col-lg-2 col-md-2">
+                  
                 </div>
             </div>
             @*<div class="row">
@@ -272,7 +287,7 @@
                                                 <td class="text-right">
                                                     <strong>
                                                         @{
-                                                            dNetTotal = dNetTotal + dEpenseTotal+dTaxValue;
+                                                            dNetTotal = dNetTotal + dEpenseTotal + dTaxValue;
 
                                                         }
                                                         @string.Format("{0:N2}", dNetTotal)

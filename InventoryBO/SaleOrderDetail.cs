@@ -38,6 +38,7 @@ namespace InventoryBO
         public double Quantity { set; get; }
         public string ItemCode { set; get; }
         public string BarCode { set; get; }
+        public string SaleOrderNo { set; get; }
 
 
     }

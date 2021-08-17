@@ -70,6 +70,7 @@
                                                 <th>Sr #</th>
                                                 <th>Vehicle No</th>
                                                 <th>Driver Name</th>
+                                                <th>Computer No</th>
                                                 <th>GatePass No</th>
                                                 <th>Status</th>
                                                 <th>Manage</th>
@@ -124,7 +125,9 @@
                         html += '<tr>';
                         html += '<td>' + Counter + '</td>';
                         html += '<td>' + item.VehicleNo + '</td>';
+                      
                         html += '<td>' + item.DriverName + '</td>';
+                        html += '<td>' + item.Id + '</td>';
                         html += '<td>' + item.GatePassNo + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
                         html += '<td>';

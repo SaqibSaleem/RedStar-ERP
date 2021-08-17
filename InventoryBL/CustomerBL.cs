@@ -6,11 +6,21 @@ using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
 using InventoryBO;
-
+using Dapper;
 namespace InventoryBL
 {
     public class CustomerBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+        }
+        static string strConnectionString = @"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword;
+
         public List<CustomerBO> LoadCustomer()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -333,6 +343,29 @@ namespace InventoryBL
             }
             return lst;
         }
+        public List<CustomerBO> LoadCustomerByCode(CustomerBO objCustomerBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@CustomerCode", objCustomerBO.CustomerCode);
+              
+                //DataTable dt=       co( "usp_hr_load_Zone");
 
+                IList<CustomerBO> CustomerPaymentList = con.Query<CustomerBO>("usp_inv_load_customer_By_Code", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return CustomerPaymentList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
     }
 }

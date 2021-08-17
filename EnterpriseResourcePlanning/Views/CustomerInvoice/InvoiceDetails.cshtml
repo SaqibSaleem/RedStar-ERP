@@ -25,6 +25,8 @@
     double dCalNetTotal = 0;
     double dDiscountWithoutItemDiscount = 0;
     double dSaleTaxValue = 0;
+    var SaleOrderId = 0;
+    var GatePassOrderId = 0;
     foreach (var item in Model)
     {
         foreach (var itemList in item.cCustomerInvoiceMaster)
@@ -51,6 +53,8 @@
             dCalDiscountTotal = dDiscountWithoutItemDiscount;
             dCalNetTotal = dCalNetTotal;// - dDiscountWithoutItemDiscount;
             dSaleTaxValue = itemList.SaleTax;
+            SaleOrderId = itemList.SaleOrderId;
+            GatePassOrderId = itemList.GatePassId;
         }
 
     }
@@ -131,6 +135,34 @@
                                         <div class="form-group">
                                             <label>Gate Pass No</label>
                                             <input type="text" readonly class="form-control" value="@GatePassNo">
+                                        </div>
+
+                                    </div>
+
+                                    <!-- /.col -->
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                       
+
+                                    </div>
+                                    <!-- /.col -->
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Computer Sale Order No</label>
+                                            <input type="text" readonly class="form-control" value="@SaleOrderId">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+                                       
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Computer Gate Pass No</label>
+                                            <input type="text" readonly class="form-control" value="@GatePassOrderId">
                                         </div>
 
                                     </div>
@@ -251,7 +283,7 @@
 
                                     <!-- /.col -->
                                 </div>
-                                
+
                                 <div class="row">
                                     <div class="col-12">
                                         <div class="card">
@@ -282,25 +314,29 @@
                                                                 var sItemQty = "hdItemQty" + Counter;
                                                                 <tr>
                                                                     <td>
-                                                                    <input type="hidden" name="hdRecordId[]" id="hdRecordId" value="@itemList.Id" />
-                                                                    @Counter</td>
+                                                                        <input type="hidden" name="hdRecordId[]" id="hdRecordId" value="@itemList.Id" />
+                                                                        @Counter
+                                                                    </td>
                                                                     <td>@itemList.ItemName</td>
                                                                     <td class="text-right">
-                                                                    <input type="number"  onchange="UpdateGrossAmount(@Counter)"  class="form-control" id=@sItemSalePrice name="hdItemSalePrice[]" value="@itemList.SalePrice" />
-                                                                    @*@string.Format("{0:N2}", itemList.SalePrice)*@</td>
+                                                                        <input type="number" onchange="UpdateGrossAmount(@Counter)" class="form-control" id=@sItemSalePrice name="hdItemSalePrice[]" value="@itemList.SalePrice" />
+                                                                        @*@string.Format("{0:N2}", itemList.SalePrice)*@
+                                                                    </td>
                                                                     <td class="text-right">
                                                                         <input type="hidden" id=@sItemQty name="hdItemQty[]" value="@itemList.Quantity" />
-                                                                    @string.Format("{0:N2}", itemList.Quantity)</td>
+                                                                        @string.Format("{0:N2}", itemList.Quantity)
+                                                                    </td>
                                                                     <td class="text-right">
                                                                         <input type="number" readonly class="form-control" value="@dNetTotal" id=@sItemGrossAmtId name="ItemGrossAmount[]" />
                                                                         @*@string.Format("{0:N2}", dNetTotal)*@
                                                                     </td>
                                                                     <td class="text-right">
-                                                                    <input onchange="UpdateNetAmount(@Counter)" type="number" class="form-control" step=any name="ItemDiscountAmount[]" value="@itemList.DiscountValue" id=@sDiscId />
-                                                                   </td>
+                                                                        <input onchange="UpdateNetAmount(@Counter)" type="number" class="form-control" step=any name="ItemDiscountAmount[]" value="@itemList.DiscountValue" id=@sDiscId />
+                                                                    </td>
                                                                     <td class="text-right">
-                                                                    <input type="text"class="form-control" readonly name="hdNetAmount[]" id=@sItemNetAmtId value="@itemList.NetAmount" />
-                                                                    @*@string.Format("{0:N2}", itemList.NetAmount)*@</td>
+                                                                        <input type="text" class="form-control" readonly name="hdNetAmount[]" id=@sItemNetAmtId value="@itemList.NetAmount" />
+                                                                        @*@string.Format("{0:N2}", itemList.NetAmount)*@
+                                                                    </td>
                                                                 </tr>
 
                                                                 Counter = Counter + 1;
@@ -317,40 +353,40 @@
 
                                                         }
                                                         @*<tr>
-                                                            <td>@Counter</td>
-                                                            <td>Discount</td>
-                                                            <td class="text-right"></td>
-                                                            <td class="text-right"></td>
-                                                            <td class="text-right"></td>
-                                                            <td class="text-right">@string.Format("{0:N2}", 0)</td>
-                                                            <td class="text-right"></td>
+                                    <td>@Counter</td>
+                                    <td>Discount</td>
+                                    <td class="text-right"></td>
+                                    <td class="text-right"></td>
+                                    <td class="text-right"></td>
+                                    <td class="text-right">@string.Format("{0:N2}", 0)</td>
+                                    <td class="text-right"></td>
 
-                                                        </tr>*@
+                                </tr>*@
                                                         @*<tr>
-                                                            <td class="text-left" colspan="2">
+                                    <td class="text-left" colspan="2">
 
-                                                                <strong>Discount</strong>
-                                                            </td>
+                                        <strong>Discount</strong>
+                                    </td>
 
-                                                            <td class="text-right">
-                                                                <select class="form-control" name="FinalDiscount" id="FinalDiscount">
-                                                                    <option value="">Select Discount</option>
-                                                                    <option value="1">Flat Per</option>
-                                                                    <option value="2">Discount Value</option>
-                                                                </select>
+                                    <td class="text-right">
+                                        <select class="form-control" name="FinalDiscount" id="FinalDiscount">
+                                            <option value="">Select Discount</option>
+                                            <option value="1">Flat Per</option>
+                                            <option value="2">Discount Value</option>
+                                        </select>
 
 
-                                                            </td>
-                                                            <td class="text-right">
-                                                                <input type="text" class="form-control" placeholder="Final Discount" name="FinalDiscountvalue" id="FinalDiscountvalue" value="" />
-                                                            </td>
-                                                            <td class="text-right"></td>
-                                                            <td class="text-right">
-                                                                <strong><span id="sFinalDiscount"></span></strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <input type="text" class="form-control" placeholder="Final Discount" name="FinalDiscountvalue" id="FinalDiscountvalue" value="" />
+                                    </td>
+                                    <td class="text-right"></td>
+                                    <td class="text-right">
+                                        <strong><span id="sFinalDiscount"></span></strong>
 
-                                                            </td>
+                                    </td>
 
-                                                        </tr>*@
+                                </tr>*@
                                                         <tr>
                                                             <td class="text-left" colspan="2">
 
@@ -370,7 +406,8 @@
                                                                 <strong>
                                                                     <span id="spGrossAmount">
                                                                         @string.Format("{0:N2}", Total)
-                                                                    </span></strong>
+                                                                    </span>
+                                                                </strong>
                                                                 <input type="hidden" id="txtCalGrossTotal" name="txtCalGrossTotal" value="@Total" />
 
                                                             </td>

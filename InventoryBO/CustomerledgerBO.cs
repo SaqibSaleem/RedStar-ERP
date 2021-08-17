@@ -41,6 +41,9 @@ namespace InventoryBO
         public int CustomerId { get; set; }
         public int MonthNo { get; set; }
         public int YearNo { get; set; }
+        public int SaleOrderId { set; get; }
+        public int GatePassId { set; get; }
+        public string VoucherDescription { set; get; }
     }
     public class CustomerMaster
     {

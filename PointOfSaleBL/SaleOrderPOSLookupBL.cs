@@ -8,7 +8,7 @@ using System.Data;
 using DBConnect.Models.DL.DataAccess;
 using DBConnect;
 using Dapper;
-
+using HrisBO;
 namespace PointOfSaleBL
 {
     public class SaleOrderPOSLookupBL
@@ -37,7 +37,7 @@ namespace PointOfSaleBL
                 ObjMaster.sPosVehicle = objDetails.Read<PosVehicle>().ToList();
                 ObjMaster.sPosVehicleCompany = objDetails.Read<PosVehicleCompany>().ToList();
                 ObjMaster.sPosVehicleModel = objDetails.Read<PosVehicleModel>().ToList();
-
+                ObjMaster.sEmployeeBO = objDetails.Read<EmployeeBO>().ToList();
                 List<SaleOrderPOSLookupBO> List = new List<SaleOrderPOSLookupBO>();
                 //Add list of records into MasterDetails list  
                 List.Add(ObjMaster);

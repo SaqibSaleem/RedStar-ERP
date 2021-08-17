@@ -26,6 +26,8 @@
     double dTotal = 0;
     double dTotalItemDiscount = 0;
     var Counter = 1;
+    var SaleOrderId = 0;
+    var ComputerGatePassNo=0;
     foreach (var item in Model)
     {
         foreach (var itemList in item.cCustomerInvoiceMaster)
@@ -43,9 +45,9 @@
             DiscountPerFlat = Convert.ToInt32(itemList.DiscountPerFlat);
             DiscountValue = Convert.ToInt32(itemList.DiscountValue);
             GatePassNo = itemList.GatePassNo;
-
+            SaleOrderId = itemList.SaleOrderId;
             Id = itemList.Id;
-
+            ComputerGatePassNo = itemList.GatePassId;
         }
 
     }
@@ -112,21 +114,42 @@
                 @GatePassNo
 
             </div>
+            <div class="col-lg-4 col-md-4">
+                <strong>Computer Sale Order No</strong>
+            </div>
+            <div class="col-lg-2 col-md-2">
+                @SaleOrderId
+            </div>
+        </div>
+        <div class="row invoice-info">
+            <div class="col-lg-2 col-md-2  invoice-col">
+                <strong>Computer Gate Pass No</strong>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                @ComputerGatePassNo
+
+            </div>
+            <div class="col-lg-4 col-md-4">
+               
+            </div>
+            <div class="col-lg-2 col-md-2">
+              
+            </div>
         </div>
         @*<div class="row">
-                <div class="col-lg-2 col-md-2">
-                    <strong>SECTION:</strong>
-                </div>
-                <div class="col-lg-4 col-md-4">
-                    @dtRequsition.Rows[0]["DepartmentName"].ToString()
-                </div>
-                <div class="col-lg-4 col-md-4">
-                    <strong>Employee:</strong>
-                </div>
-                <div class="col-lg-2 col-md-2">
-                    @dtRequsition.Rows[0]["FullName"].ToString()
-                </div>
-            </div>*@
+            <div class="col-lg-2 col-md-2">
+                <strong>SECTION:</strong>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                @dtRequsition.Rows[0]["DepartmentName"].ToString()
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <strong>Employee:</strong>
+            </div>
+            <div class="col-lg-2 col-md-2">
+                @dtRequsition.Rows[0]["FullName"].ToString()
+            </div>
+        </div>*@
 
 
 
@@ -224,10 +247,10 @@
 
                                         </tr>
                                         @if (SaleTax > 0)
-                                            {
-                                                double dNewNetTotal = SaleTax + dNetTotal;
-                                                <tr>
-                                                    <td class="text-left" colspan="2">
+                                        {
+                                            double dNewNetTotal = SaleTax + dNetTotal;
+                                            <tr>
+                                                <td class="text-left" colspan="2">
 
                                                     <strong>G.S.T (17 %)</strong>
                                                 </td>

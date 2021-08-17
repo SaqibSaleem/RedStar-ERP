@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-
+using HrisBO;
 namespace PointOfSaleBO
 {
     public class SaleOrderPOSLookupBO
@@ -13,6 +13,7 @@ namespace PointOfSaleBO
         public List<PosVehicle> sPosVehicle { get; set; }
         public List<PosVehicleCompany> sPosVehicleCompany { get; set; }
         public List<PosVehicleModel> sPosVehicleModel { get; set; }
+       public List<EmployeeBO> sEmployeeBO { set; get; }
     }
     public class PosDiscountType
     {

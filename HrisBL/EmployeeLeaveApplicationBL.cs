@@ -6,6 +6,7 @@ using HrisBO;
 using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
+using Dapper;
 namespace HrisBL
 {
     public class EmployeeLeaveApplicationBL

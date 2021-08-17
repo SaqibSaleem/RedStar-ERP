@@ -371,7 +371,7 @@
                     required: true
                 },
                 CustomerInvoiceId: {
-                    required: true
+                    required: false
                 },
                 CustomerId: {
                     required: true
@@ -389,9 +389,7 @@
                 PaymentTypeId: {
                     required: "Please Select Option",
                 },
-                CustomerInvoiceId: {
-                    required: "Please Select Option",
-                },
+               
                 CustomerId: {
                     required: "Please Select Option",
                 },
@@ -596,7 +594,7 @@
     }
     $("#PaymentTypeId").change(function () {
         var valueof = $("#PaymentTypeId").val();
-        if (valueof == 6 || valueof == 4 || valueof == 5) {
+        if (valueof == 6 || valueof == 4 || valueof == 5 || valueof == 3 || valueof == 7) {
             $("#BankId").prop("disabled", false);
             $("#BankBranch").prop("readonly", false);
             $("#ChkNo").prop("readonly", false);

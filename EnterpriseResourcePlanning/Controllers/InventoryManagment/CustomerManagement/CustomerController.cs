@@ -446,5 +446,12 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CustomerMana
 
 
         }
+        public ActionResult LoadCustomerByCode(string id)
+        {
+            CustomerBO objCustomerBO = new CustomerBO();
+            objCustomerBO.CustomerCode = id;
+            CustomerBL CustomerBL = new CustomerBL();
+            return Json(CustomerBL.LoadCustomerByCode(objCustomerBO), JsonRequestBehavior.AllowGet);
+        }
     }
 }

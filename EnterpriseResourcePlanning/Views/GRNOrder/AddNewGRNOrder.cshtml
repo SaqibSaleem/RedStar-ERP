@@ -75,7 +75,7 @@
                                                         {
                                                             foreach (System.Data.DataRow dr in dtPurchaseOrder.Rows)
                                                             {
-                                                                <option value="@dr["Id"].ToString()">@dr["BillNo"].ToString()</option>
+                                                                <option value="@dr["Id"].ToString()">@dr["Id"].ToString()</option>
                                                             }
                                                         }
 
@@ -623,7 +623,23 @@
             $("#VendorName").val($("#VendorId option:selected").text());
         }).change();
         $("#PurchaseOrderId").change(function () {
-            $("#PurchaseOrderNo").val($("#PurchaseOrderId option:selected").text());
+           // $("#PurchaseOrderNo").val($("#PurchaseOrderId option:selected").text());
+            var PurchaseOrderId = $("#PurchaseOrderId").val();
+            $.ajax({
+                type: "GET",
+                url: '/InvPurchaseOrder/LoadPurchaseOrderById/' + PurchaseOrderId,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $("#tbpurchaseorderdetail").html("");
+                    $.each(response, function (key, item) {
+                        $("#PurchaseOrderNo").val(item.BillNo);
+                      
+
+                    });
+
+                }
+            });
         }).change();
         $("#DemandNoteId").change(function () {
             $("#DemandNoteNo").val($("#DemandNoteId option:selected").text());
