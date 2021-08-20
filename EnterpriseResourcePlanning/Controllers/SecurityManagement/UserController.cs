@@ -37,7 +37,9 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
                 Session["UserId"] = dtUser.Rows[0]["Id"].ToString();
                 Session["ZoneId"] = dtUser.Rows[0]["ZoneId"].ToString();
                 Session["UserName"] = dtUser.Rows[0]["UserName"].ToString();
-
+                Session["BranchId"] = dtUser.Rows[0]["BranchId"].ToString();
+                Session["CompanyId"] = dtUser.Rows[0]["CompanyId"].ToString();
+                
                 HttpCookie cookie;
                 cookie = Request.Cookies["StoredURLFromLastSession"];
                 if(cookie==null)

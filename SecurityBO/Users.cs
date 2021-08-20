@@ -19,6 +19,7 @@ namespace SecurityBO
         public string ZoneName { get; set; }
         public string sStatus { set; get; }
         public bool Remember { get; set; }
+        public int BranchId { set; get; }
 
     }
 }

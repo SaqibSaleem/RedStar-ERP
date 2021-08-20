@@ -36,8 +36,8 @@
                             </ul>
                         </div>
                         <div class="datetime-content">
-                            <div id="Date" class=""></div>
-                            <input readonly type="hidden" id="txtOrderDate" name="txtOrderDate" value="@System.DateTime.Now" class="form-control">
+                            @*<div id="Date" class=""></div>*@
+                            <input type="date" id="txtOrderDate" name="txtOrderDate" class="form-control">
                         </div>
 
                     </div>
@@ -154,67 +154,45 @@
     <div class="contentPOS">
         <div class="container-fluid">
             <div class="row">
-                <div class="col-xl-4 order-xl-first order-last">
+                <div class="col-xl-2 order-xl-first order-last">
                     <div class="card card-custom gutter-b bg-white border-0">
                         <div class="product-items">
-                            <div class="card-header align-items-center  border-0">
-                                <div class="card-title mb-0">
-                                    <h3 class="card-label mb-0 font-weight-bold text-primary">
-                                        Order
-                                    </h3>
-                                </div>
-
-                            </div>
+                           
                             <div class="card-body">
                                 <div class="form-group row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-12">
+                                        <label class="text-body">Saleman</label>
+                                        <fieldset class="form-group mb-3">
+                                            @*<input type="text" placeholder="Sale Man Code" name="txtSaleman" id="txtSaleman" class="form-control">*@
+                                            <select name="cmbEmployee" id="cmbEmployee" class="arabic-select">
+                                                <option value="">Select Employee</option>
+                                                @foreach (var item in Model)
+                                                {
+                                                    foreach (var itemlist in item.sEmployeeBO)
+                                                    {
+                                                        <option value="@itemlist.Id">@itemlist.ControlNumber </option>
+                                                    }
+                                                }
+                                            </select>
+                                        </fieldset>
+                                        
+                                    </div>
+                                    <div class="col-md-12">
                                         <label class="text-body">Employee</label>
                                         <fieldset class="form-group mb-3">
                                             <input type="text" placeholder="Employee Name" name="txtEmployee" id="txtEmployee" class="form-control">
                                         </fieldset>
                                     </div>
-                                    <div class="col-md-6">
-                                        <label class="text-body">Saleman</label>
-                                        <fieldset class="form-group mb-3">
-                                            @*<input type="text" placeholder="Sale Man Code" name="txtSaleman" id="txtSaleman" class="form-control">*@
-                                            <select name="cmbEmployee" id="cmbEmployee">
-                                                <option value="">Select Employee</option>
-                                                @foreach (var item in Model)
-                                                {
-                                                    foreach(var itemlist in item.sEmployeeBO)
-                                                    {
-                                                        <option value="@itemlist.Id">@itemlist.ControlNumber</option>
-                                                    }
-                                                }
-                                                </select>
-                                        </fieldset>
-                                    </div>
                                 </div>
+                              
                                 <div class="form-group row">
-                                    <div class="col-md-6">
-                                        <label class="text-body">Bar Code</label>
-                                        <fieldset class="form-group mb-3">
-                                            <input type="text" name="txtBarCode" id="txtBarCode" class="form-control" placeholder="Bar Code">
-                                        </fieldset>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="text-body">Article</label>
-                                        <fieldset class="form-group mb-3">
-                                            <select class="js-example-basic-single js-states form-control bg-transparent p-0 border-0">
-                                                <option value="1">Honda</option>
-                                                <option value="2">MG</option>
-                                            </select>
-                                        </fieldset>
-                                    </div>
-                                </div>
-                                <div class="form-group row">
-                                    <div class="col-md-6">
+                                    <div class="col-md-12">
                                         <label class="text-body">Article Name</label>
                                         <fieldset class="form-group mb-3">
                                             <input type="text" placeholder="Article Name" name="txtItemName" id="txtItemName" class="form-control">
                                         </fieldset>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-12">
                                         <label class="text-body">Article Price</label>
                                         <fieldset class="form-group mb-3">
                                             <input type="text" placeholder="Article Price" name="txtItemPrice" id="txtItemPrice" class="form-control">
@@ -222,7 +200,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-header align-items-center  border-0">
+                            @*<div class="card-header align-items-center  border-0">
                                 <div class="card-title mb-0">
                                     <h3 class="card-label mb-0 font-weight-bold text-primary">
                                         Vehicle
@@ -285,13 +263,13 @@
                                     </div>
 
                                 </div>
-                            </div>
+                            </div>*@
                         </div>
 
 
                     </div>
                 </div>
-                <div class="col-xl-5 col-lg-8 col-md-8">
+                <div class="col-xl-7 col-lg-8 col-md-8">
                     <div class="">
                         <div class="card card-custom gutter-b bg-white border-0 table-contentpos">
                             <div class="card-body">
@@ -303,6 +281,7 @@
 
                                         </label>
                                         <input type="number" id="txtCustomerCode" name="txtCustomerCode" class="form-control">
+                                        <input type="hidden" name="txtCustomerId" id="txtCustomerId" />
                                     </div>
                                     <div class="selectmain">
                                         <label class="text-dark d-flex">
@@ -334,18 +313,36 @@
                         <div class="card card-custom gutter-b bg-white border-0 table-contentpos">
                             <div class="card-body">
                                 <div class="form-group row mb-0">
-                                    <div class="col-md-5">
+                                    <div class="col-md-4">
                                         <label>Search Product</label>
                                         <fieldset class="form-group mb-0 d-flex barcodeselection">
 
                                             <input type="text" class="form-control border-dark" id="txtSearchProduct" name="txtSearchProduct" placeholder="">
                                         </fieldset>
                                     </div>
-                                    <div class="col-md-5">
+                                    <div class="col-md-2">
                                         <label>Quantity</label>
                                         <fieldset class="form-group mb-0 d-flex barcodeselection">
 
                                             <input type="text" name="txtGridQty" id="txtGridQty" value="1" class="form-control border-dark" id="basicInput1" placeholder="">
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>Discount Type</label>
+                                        <fieldset class="form-group mb-0 d-flex barcodeselection">
+
+                                            <select class="arabic-select" id="cmbItemDiscountType" name="cmbItemDiscountType">
+                                                <option value="">Select Discount</option>
+                                                <option value="Flat">Flat</option>
+                                                <option value="Percentage">Percentage</option>
+                                            </select>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>Discount</label>
+                                        <fieldset class="form-group mb-0 d-flex barcodeselection">
+
+                                            <input type="number" name="txtItemDiscount" class="form-control" id="txtItemDiscount">
                                         </fieldset>
                                     </div>
                                     <div class="col-md-2">
@@ -358,16 +355,17 @@
                                 </div>
                             </div>
                             <div class="table-datapos">
-                                <div class="table-responsive" id="printableTable">
-                                    <table id="orderTable" class="display" style="width:100%">
+                                <div class="table-responsive table-bordered" >
+                                    <table id="orderTablea" class="table table-striped">
                                         <thead>
                                             <tr>
-                                                <th>Name</th>
-                                                <th>Quantity</th>
-                                                <th>Price</th>
-                                                <th>Discount</th>
-                                                <th>Subtotal</th>
-                                                <th class=" text-right no-sort"></th>
+                                                <th style="width:40%;">Name</th>
+                                                <th style="width:10%;" class="no-sort">Quantity</th>
+                                                <th style="width:10%;" class="no-sort">Price</th>
+                                                <th style="width:10%;" class="no-sort">Sub Total</th>
+                                                <th style="width:10%;" class="no-sort">Discount</th>
+                                                <th style="width:15%;" class="no-sort">Net Total</th>
+                                                <th  style="width:10%;" class="text-right no-sort"></th>
                                             </tr>
                                         </thead>
                                         <tbody id="saleorderdetail"></tbody>
@@ -437,7 +435,7 @@
                                             </td>
 
                                         </tr>
-                                        <tr class="d-flex align-items-center justify-content-between"
+                                        @*<tr class="d-flex align-items-center justify-content-between"
                                             style="flex:none">
                                             <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
                                                 Discount Type
@@ -449,24 +447,44 @@
                                                 </select>
                                             </td>
 
-                                        </tr>
+                                        </tr>*@
                                         <tr class="d-flex align-items-center justify-content-between">
                                             <th class="border-0 ">
                                                 <div class="d-flex align-items-center font-size-h5 mb-0 font-size-bold text-dark">
                                                     Discount
                                                     @*<span class="badge badge-secondary white rounded-circle ml-2" data-toggle="modal" data-target="#discountpop">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_31" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
-                                                            <g>
-                                                            <rect x="234.362" y="128" width="43.263" height="256"></rect>
-                                                            <rect x="128" y="234.375" width="256" height="43.25"></rect>
-                                                            </g>
-                                                            </svg>
-                                                        </span>*@
+                        <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_31" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
+                        <g>
+                        <rect x="234.362" y="128" width="43.263" height="256"></rect>
+                        <rect x="128" y="234.375" width="256" height="43.25"></rect>
+                        </g>
+                        </svg>
+                    </span>*@
 
                                                 </div>
                                             </th>
                                             <td class="border-0 justify-content-end d-flex text-dark font-size-base">
                                                 <input type="number" name="txtDiscount" class="form-control" id="txtDiscount">
+                                            </td>
+
+                                        </tr>
+                                        <tr class="d-flex align-items-center justify-content-between">
+                                            <th class="border-0 ">
+                                                <div class="d-flex align-items-center font-size-h5 mb-0 font-size-bold text-dark">
+                                                    Net Amount
+                                                    @*<span class="badge badge-secondary white rounded-circle ml-2" data-toggle="modal" data-target="#discountpop">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_31" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
+                        <g>
+                        <rect x="234.362" y="128" width="43.263" height="256"></rect>
+                        <rect x="128" y="234.375" width="256" height="43.25"></rect>
+                        </g>
+                        </svg>
+                    </span>*@
+
+                                                </div>
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                                                <input type="number" name="txtNetAmount" class="form-control" id="txtNetAmount">
                                             </td>
 
                                         </tr>
@@ -476,7 +494,7 @@
                                                 Payment Type
                                             </th>
                                             <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                                <select class="arabic-select">
+                                                <select class="arabic-select" id="cmbPaymentType" name="cmbPaymentType">
                                                     <option value="Cash">Cash</option>
                                                     <option value="Bank">Bank</option>
                                                 </select>
@@ -488,13 +506,13 @@
                                                 <div class="d-flex align-items-center font-size-h5 mb-0 font-size-bold text-dark">
                                                     Payment
                                                     @*<span class="badge badge-secondary white rounded-circle ml-2" data-toggle="modal" data-target="#shippingcost">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_11" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
-                                                            <g>
-                                                            <rect x="234.362" y="128" width="43.263" height="256"></rect>
-                                                            <rect x="128" y="234.375" width="256" height="43.25"></rect>
-                                                            </g>
-                                                            </svg>
-                                                        </span>*@
+                        <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_11" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
+                        <g>
+                        <rect x="234.362" y="128" width="43.263" height="256"></rect>
+                        <rect x="128" y="234.375" width="256" height="43.25"></rect>
+                        </g>
+                        </svg>
+                    </span>*@
 
                                                 </div>
                                             </th>
@@ -1256,22 +1274,55 @@
     Html.RenderPartial("POSfooter");
 }
 <script>
-    jQuery(document).ready(function () {
+    function getDate() {
+        var today = new Date();
+        var dd = today.getDate();
+        var mm = today.getMonth() + 1; //January is 0!
+        var yyyy = today.getFullYear();
 
+        if (dd < 10) {
+            dd = '0' + dd
+        }
+
+        if (mm < 10) {
+            mm = '0' + mm
+        }
+
+        today = yyyy + '-' + mm + '-' + dd;
+        var billNo = yyyy +  mm + dd;
+        //alert(today);
+        //console.log(today);
+        
+        document.getElementById("txtBillNo").value = billNo;
+        document.getElementById("txtOrderDate").value = today;
+    }
+
+    jQuery(document).ready(function () {
+        getDate();
         //jQuery(window).keydown(function (event) {
         //    if (event.keyCode == 13) {
         //        event.preventDefault();
         //        return false;
         //    }
         //});
+       
+        //var dDate = new Date();//.toDateInputValue();
+        //alert(dDate);
+        //jQuery('#txtOrderDate').val(new Date().toDateInputValue());
+       
         var RowId = 1;
         var GrandTotal = 0;
+       
         jQuery('#txtSearchProduct').on('keypress', function (e) {
            
             if (e.which === 13) {
+                jQuery("#txtGridQty").focus();
                 var sItemCode = jQuery("#txtSearchProduct").val();
                 e.preventDefault();
-        
+                //jQuery("#orderTable").DataTable();
+                //jQuery('#orderTable').dataTable({
+                //    info: false
+                //});
                 jQuery.ajax({
                     type: "GET",
                     url: '/Item/LoadItemByCode/' + sItemCode,
@@ -1280,43 +1331,95 @@
                     success: function (response) {
                         jQuery.each(response, function (key, item) {
                             
-                            var Html = '<tr id="tr' + RowId+'">';
-                                Html += '<td>';
-                                Html += '<input type="hidden" id="txtItemId" name="txtItemId[]" value=' + item.Id + ' />';
+                            jQuery("#txtItemName").val(item.Name);
+                            jQuery("#txtItemPrice").val(item.SalePrice);
+                        });
+                       // jQuery("#orderTable").DataTable();
+                    }
+                });
+
+            //    alert("test");
+                //Disable textbox to prevent multiple submit
+                /*$(this).attr("disabled", "disabled");
+
+                //Do Stuff, submit, etc..
+
+                //Enable the textbox again if needed.
+                $(this).removeAttr("disabled");*/
+            }
+        });
+        jQuery('#txtGridQty').on('keypress', function (e) {
+
+            if (e.which === 13) {
+            
+                var sItemCode = jQuery("#txtSearchProduct").val();
+                e.preventDefault();
+                //jQuery("#orderTable").DataTable();
+                //jQuery('#orderTable').dataTable({
+                //    info: false
+                //});
+                var dGridQty = parseFloat(jQuery("#txtGridQty").val());
+                var ItemDiscountType = jQuery("#cmbItemDiscountType").val();
+                var ItemDiscountValue = jQuery("#txtItemDiscount").val();
+                jQuery.ajax({
+                    type: "GET",
+                    url: '/Item/LoadItemByCode/' + sItemCode,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        jQuery.each(response, function (key, item) {
+
+                            var Html = '<tr id="tr' + RowId + '">';
+                            Html += '<td>';
+                            Html += '<input type="hidden" id="txtItemId" name="txtItemId[]" value=' + item.Id + ' />';
                             Html += '<input type="hidden" id="txtItemCode" name="txtItemCode[]" value=' + item.Code + ' />';
-                                Html += item.Name;
-                                Html += '</td> ';
-                                Html += '<td>';
-                                Html += '<input type="number" value="1" class="form-control border-dark w-100px" id="basicInput2" placeholder="">';
-                                Html += '</td>';
-                                Html += '<td>';
-                                Html += item.SalePrice;
-                                Html += '</td>';
+                            Html += item.Name;
+                            Html += '</td> ';
+                            Html += '<td>';
+                            Html += '<input style="width:50px;" readonly type="number" value="' + dGridQty+'" class="form-control border-dark" id="basicInput2" placeholder="">';
+                            Html += '</td>';
+                            Html += '<td>';
+                            Html += item.SalePrice;
+                            Html += '</td>';
+
+                            Html += '<td>';
+                            Html += '<span id="spsubtotal' + RowId + '"><span>';
+                            Html += '</td>';
+                            if (ItemDiscountType == "Flat") {
                                 Html += '<td>0</td>';
+                            }
+                            else {
+                                Html += '<td>' + ItemDiscountValue+'</td>';
+                            }
                                 Html += '<td>';
-                                Html += '<span id="spsubtotal'+RowId+'"><span>';
-                                Html += '</td>';
-                                Html += '<td>';
-                                Html += '<div class="card-toolbar text-right">';
-                                Html += '<a href="#" class="confirm-delete" title="Delete"><i class="fas fa-trash-alt"></i></a>';
-                                Html += '</div>';
-                                Html += '</td>';
+                            Html += '<span id="spnettotal' + RowId + '"><span>';
+                            Html += '</td>';
+                            Html += '<td>';
+                            Html += '<div class="card-toolbar text-right">';
+                            Html += '<a href="#" class="confirm-delete" title="Delete"><i class="fas fa-trash-alt"></i></a>';
+                            Html += '</div>';
+                            Html += '</td>';
                             Html += '</tr>';
                             jQuery("#saleorderdetail").append(Html);
                             var subTotal = 0;
-                            subTotal = item.SalePrice * 1;
-                            var spSubTotal = "#spsubtotal"+RowId;
+                            subTotal = item.SalePrice * dGridQty;
+                            var NetTotal = 0;
+                            NetTotal = subTotal - ItemDiscountValue;
+                            var spSubTotal = "#spsubtotal" + RowId;
+                            var spNetTotal = "#spnettotal" + RowId;
                             jQuery(spSubTotal).html(subTotal);
+                            jQuery(spNetTotal).html(NetTotal);
                             RowId = RowId + 1;
                             GrandTotal = GrandTotal + parseFloat(subTotal);
                             jQuery("#txtGrandTotal").val(GrandTotal);
                             jQuery("#spTotalAmountToPay").html(GrandTotal);
-                            
+
                         });
-                        
+                        // jQuery("#orderTable").DataTable();
                     }
                 });
-            //    alert("test");
+
+                //    alert("test");
                 //Disable textbox to prevent multiple submit
                 /*$(this).attr("disabled", "disabled");
 
@@ -1351,7 +1454,7 @@
                     dataType: "json",
                     success: function (response) {
                         jQuery.each(response, function (key, item) {
-
+                            jQuery("#txtCustomerId").val(item.Id);
                             jQuery("#txtCustomerName").val(item.CustomerName);
                             jQuery("#txtMobileNo").val(item.MobileNo);
                             
