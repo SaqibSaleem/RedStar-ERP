@@ -106,9 +106,12 @@
                                     <div class="image-frame-wrapper align-items-start">
                                         @if (dsProductDetailLookup.Tables[7].Rows.Count > 0)
                                         {
-                                            foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                            if (dtProductSamllPicture.Rows.Count > 0)
                                             {
+                                                foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                                {
                                         <div>
+                                            
                                             @if (dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == "" || dtProductMainPicture.Rows[0]["PictureLargePath"].ToString() == null)
                                             {
                                                 <img src="~/img/NoImage.jpg" class="img-fluid" alt="">
@@ -120,9 +123,10 @@
                                             }
 
                                         </div>
+                                                }
                                             }
                                         }
-                                       
+
 
                                         <div class="image-frame-info image-frame-info-show flex-column align-items-center mt-5">
                                             <span class="text-color-dark font-primary font-weight-semibold text-2 line-height-1"></span>
@@ -159,9 +163,12 @@
                                 }
 
                                     <div class="xzoom-thumbs">
-                                        @foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                        @if (dtProductSamllPicture.Rows.Count > 0)
                                         {
+                                            foreach (System.Data.DataRow drSmallPic in dtProductSamllPicture.Rows)
+                                            {
                                         <a href="@drSmallPic["PictureLargePath"].ToString()"><img class="xzoom-gallery" width="80" src="@drSmallPic["PictureLargePath"].ToString()" xpreview="@drSmallPic["PictureLargePath"].ToString()"></a>
+                                            }
                                         }
                                         @*<a href="~/images/gallery/original/01_b_car.jpg"><img class="xzoom-gallery" width="80" src="~/images/gallery/thumbs/01_b_car.jpg" xpreview="~/images/gallery/preview/01_b_car.jpg" title="The description goes here"></a>
 
@@ -249,12 +256,18 @@
                         <span class="price font-primary text-4"><strong class="text-color-dark">RS @dtProductDetail.Rows[0]["SalePrice"].ToString()</strong></span>
                         <span class="old-price font-primary text-line-trough text-2"><strong class="text-color-default"></strong></span>
                         <p class="mt-4">
-                        @Html.Raw(dtItemDes.Rows[0]["Description"].ToString())
+                            @if (dtItemDes.Rows.Count > 0)
+                            {
+                                Html.Raw(dtItemDes.Rows[0]["Description"].ToString());
+                            }
                         </p>
                         <hr class="my-4">
                         <ul class="list list-unstyled">
+                            @if (dtProductDetail.Rows.Count > 0)
+                            {
                             <li>AVAILABILITY: <strong>AVAILABLE</strong></li>
                             <li>Product Code: <strong>@dtProductDetail.Rows[0]["Code"].ToString()</strong></li>
+                            }
                             @if (dtAttributes.Rows.Count > 0)
                             {
                             <li>
@@ -294,7 +307,10 @@
                                 <input type="hidden" id="txtItemId" name="txtItemId" value="@dtProductDetail.Rows[0]["Id"].ToString()" />
                                 <input type="hidden" id="Name" name="Name" value="@dtProductDetail.Rows[0]["Name"].ToString()" />
                                 <input type="hidden" id="SalePrice" name="SalePrice" value="@dtProductDetail.Rows[0]["SalePrice"].ToString()" />
+                                @if (dtProductMainPicture.Rows.Count > 0)
+                                {
                                 <input type="hidden" id="txtPicture" name="txtPicture" value="@dtProductMainPicture.Rows[0]["PictureLargePath"].ToString()" />
+                                }
                                 <input type="hidden" id="txtattName" name="txtattName"  />
                             </div>
                             <button type="submit" class="add-to-cart btn btn-primary btn-rounded font-weight-semibold btn-v-3 btn-h-2 btn-fs-2 ml-3">ADD TO CART</button>
