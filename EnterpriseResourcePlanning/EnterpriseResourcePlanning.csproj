@@ -775,6 +775,8 @@
     <Content Include="Views\Shared\_POSLayout .cshtml" />
     <Content Include="Views\Shared\POSfooter.cshtml" />
     <Content Include="Views\SaleOrderPOS\Index.cshtml" />
+    <Content Include="Views\EmployeeAttendance\EmployeeLeaveReport.cshtml" />
+    <Content Include="Views\EmployeeAttendance\EmployeeLeaveReportPrint.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

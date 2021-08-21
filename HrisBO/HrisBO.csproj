@@ -85,6 +85,7 @@
     <Compile Include="EmployeeExcludeAttendanceBO.cs" />
     <Compile Include="EmployeeJobInformationBO.cs" />
     <Compile Include="EmployeeLeaveApplicationBO.cs" />
+    <Compile Include="EmployeeLeaveReportBO.cs" />
     <Compile Include="EmployeeProgramTourBO.cs" />
     <Compile Include="EmployeeShiftBO.cs" />
     <Compile Include="EmployeeShortLeaveBO.cs" />
