@@ -711,5 +711,27 @@ namespace HrisBL
                 throw;
             }
         }
+        public List<EmployeeLeaveReportBO> EmployeeLeaveReport(EmployeeLeaveReportBO objEmployeeLeaveReportBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@YearNo", objEmployeeLeaveReportBO.YearNo);
+
+                IList<EmployeeLeaveReportBO> List = SqlMapper.Query<EmployeeLeaveReportBO>(
+                                 con, "usp_hr_employee_leave_status", parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return List.ToList();
+
+
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
     }
 }
