@@ -9,7 +9,7 @@ namespace HrisBO
     {
         public int Id { get; set; }
         public int EmployeeId { get; set; }
-        public string ControlNo { get; set; }
+        public string ControlNumber { get; set; }
         public string FullName { get; set; }
         public DateTime DateOfJoining { get; set; }
         public string DepartmentName { get; set; }
