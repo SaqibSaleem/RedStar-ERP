@@ -107,19 +107,19 @@
                                     <thead class="text-center">
                                         <tr>
                                             <th class="text-left">Sr #</th>
-                                            <th class="text-right">Control Number</th>
-                                            <th class="text-right">Full Name</th>
-                                            <th class="text-right">Joining Date</th>
-                                            <th class="text-right">Department Name</th>
-                                            <th class="text-right">Designation Name</th>
-                                            <th class="text-right">Category Name</th>
-                                            <th class="text-right">G</th>
-                                            <th class="text-right">CL</th>
-                                            <th class="text-right">OT</th>
-                                            <th class="text-right">A</th>
-                                            <th class="text-right">OF</th>
-                                            <th class="text-right">SL</th>
-                                            <th class="text-right">P</th>
+                                            <th class="text-left">Control Number</th>
+                                            <th class="text-left">Full Name</th>
+                                            <th class="text-left">Joining Date</th>
+                                            <th class="text-left">Department Name</th>
+                                            <th class="text-left">Designation Name</th>
+                                            <th class="text-left">Category Name</th>
+                                            <th class="text-left">G</th>
+                                            <th class="text-left">CL</th>
+                                            <th class="text-left">OT</th>
+                                            <th class="text-left">A</th>
+                                            <th class="text-left">OF</th>
+                                            <th class="text-left">SL</th>
+                                            <th class="text-left">P</th>
 
                                         </tr>
                                     </thead>
@@ -127,20 +127,20 @@
                                         @foreach (var item in Model)
                                         {
                                         <tr>
-                                            <td class="text-right">@Counter</td>
-                                            <td class="text-right">@item.ControlNo</td>
-                                            <td class="text-right">@item.FullName</td>
-                                            <td class="text-right">@Convert.ToDateTime(item.DateOfJoining.ToString("dd-MMM-yyyy"))</td>
-                                            <td class="text-right">@item.DepartmentName</td>
-                                            <td class="text-right">@item.DesignationName</td>
-                                            <td class="text-right">@item.EmployeeCategoryName</td>
-                                            <td class="text-right">@item.G</td>
-                                            <td class="text-right">@item.CL</td>
-                                            <td class="text-right">@item.OT</td>
-                                            <td class="text-right">@item.A</td>
-                                            <td class="text-right">@item.OF</td>
-                                            <td class="text-right">@item.SL</td>
-                                            <td class="text-right">@item.P</td>
+                                            <td class="text-left">@Counter</td>
+                                            <td class="text-left">@item.ControlNumber</td>
+                                            <td class="text-left">@item.FullName</td>
+                                            <td class="text-left">@item.DateOfJoining.ToShortDateString()@*Convert.ToDateTime(item.DateOfJoining.ToString("dd-MMMM-yyyy"))*@</td>
+                                            <td class="text-left">@item.DepartmentName</td>
+                                            <td class="text-left">@item.DesignationName</td>
+                                            <td class="text-left">@item.EmployeeCategoryName</td>
+                                            <td class="text-left">@item.G</td>
+                                            <td class="text-left">@item.CL</td>
+                                            <td class="text-left">@item.OT</td>
+                                            <td class="text-left">@item.A</td>
+                                            <td class="text-left">@item.OF</td>
+                                            <td class="text-left">@item.SL</td>
+                                            <td class="text-left">@item.P</td>
                                         </tr>
                                             Counter++;
                                         }
@@ -167,32 +167,7 @@
         </section>
 
 
-        <div class="row invoice-info" style="margin-top:120px">
-            <div class="col-lg-4 invoice-col">
-                <hr />
-            </div>
-            <div class="col-lg-4 invoice-col">
-                <hr />
-            </div>
-            <div class="col-lg-4 invoice-col">
-                <hr />
-            </div>
-        </div>
-
-
-        <!-- /.content -->
-
-        <div class="row  invoice-info">
-            <div class="col-lg-4 invoice-col">
-                Section Incharge
-            </div>
-            <div class="col-lg-4 invoice-col">
-                Approved By
-            </div>
-            <div class="col-lg-4 invoice-col">
-                Received By
-            </div>
-        </div>
+      
 
 
         <section class="content-header">
