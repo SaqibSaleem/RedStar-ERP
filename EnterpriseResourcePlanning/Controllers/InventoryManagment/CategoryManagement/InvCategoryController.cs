@@ -9,6 +9,7 @@ using System.Data;
 using InventoryBL;
 using InventoryBO;
 using System.IO;
+using System.Web.Http.Cors;
 
 namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CategoryManagement
 {
@@ -175,6 +176,12 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.CategoryMana
 
             return Json(objCategoryBL.UpdateCategory(objCategoryBO), JsonRequestBehavior.AllowGet);
 
+        }
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public ActionResult LoadCategoryForMobileApp()
+        {
+            CategoryBL objCategoryBL = new CategoryBL();
+            return Json(objCategoryBL.LoadCategoryForMobileApp(), JsonRequestBehavior.AllowGet);
         }
     }
 }

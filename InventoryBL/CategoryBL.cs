@@ -6,10 +6,22 @@ using System.Data.SqlClient;
 using System.Data;
 using InventoryBO;
 using DBConnect.Models.DL.DataAccess;
+using Dapper;
+using DBConnect;
 namespace InventoryBL
 {
     public class CategoryBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+        }
+        static string strConnectionString = @"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword;
+
         public List<CategoryBO> SaveCategory(CategoryBO objCategoryBO)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -223,6 +235,32 @@ namespace InventoryBL
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             return dt;
+        }
+
+        public List<CategoryBO> LoadCategoryForMobileApp()
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+ 
+                parameter.Add("@RptStatus", 1);
+              
+               //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<CategoryBO> TrainingCourseList = con.Query<CategoryBO>("usp_inv_load_category", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return TrainingCourseList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         }
     }
 }
