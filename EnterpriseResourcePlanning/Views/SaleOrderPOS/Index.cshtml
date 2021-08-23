@@ -364,8 +364,9 @@
                                                 <th style="width:10%;" class="no-sort">Price</th>
                                                 <th style="width:10%;" class="no-sort">Sub Total</th>
                                                 <th style="width:10%;" class="no-sort">Discount</th>
+                                                <th style="width:10%;" class="no-sort">S.Tax</th>
                                                 <th style="width:15%;" class="no-sort">Net Total</th>
-                                                <th  style="width:10%;" class="text-right no-sort"></th>
+                                                <th style="width:10%;" class="text-right no-sort"></th>
                                             </tr>
                                         </thead>
                                         <tbody id="saleorderdetail"></tbody>
@@ -495,8 +496,8 @@
                                             </th>
                                             <td class="border-0 justify-content-end d-flex text-dark font-size-base">
                                                 <select class="arabic-select" id="cmbPaymentType" name="cmbPaymentType">
-                                                    <option value="Cash">Cash</option>
-                                                    <option value="Bank">Bank</option>
+                                                    <option value="1">Cash</option>
+                                                    <option value="2">Bank</option>
                                                 </select>
                                             </td>
 
@@ -614,7 +615,7 @@
                         <div class="col-md-12">
                             <label class="text-body">Received Amount</label>
                             <fieldset class="form-group mb-3">
-                                <input type="text" name="number" id="txtReceivedAmount" dirname="txtReceivedAmount" class="form-control" placeholder="Enter Amount ">
+                                <input type="number" name="txtReceivedAmount" id="txtReceivedAmount" class="form-control" placeholder="Enter Amount ">
                             </fieldset>
                             <div class="p-3 bg-light-dark d-flex justify-content-between border-bottom">
                                 <h5 class="font-size-bold mb-0">Amount to Return :</h5>
@@ -628,7 +629,7 @@
                         <div class="col-md-12">
                             <label class="text-body">Note (If any)</label>
                             <fieldset class="form-label-group ">
-                                <textarea class="form-control fixed-size" id="horizontalTextarea" rows="5" placeholder="Enter Note"></textarea>
+                                <textarea class="form-control fixed-size" id="txtNote" name="txtNote" rows="5" placeholder="Enter Note"></textarea>
 
                             </fieldset>
                         </div>
@@ -1238,7 +1239,7 @@
                 <h5>Theme Colors</h5>
                 <ul class="list-inline unstyled-list d-flex">
                     <li class="color-box mr-2">
-                        <div id="color-theme-default" class="d-flex rounded w-20px h-20px" style="background-color: #ae69f5d9;">
+                        <div id="color-theme-default" class="d-flex rounded w-20px h-20px" style="background-color:#ae69f5d9;">
                         </div>
                     </li>
                     <li class="color-box mr-2">
@@ -1312,7 +1313,9 @@
        
         var RowId = 1;
         var GrandTotal = 0;
-       
+        var intTotalQty = 0;
+        var dTotalDiscount = 0;
+        var dNetTotal = 0;
         jQuery('#txtSearchProduct').on('keypress', function (e) {
            
             if (e.which === 13) {
@@ -1359,8 +1362,7 @@
                 //    info: false
                 //});
                 var dGridQty = parseFloat(jQuery("#txtGridQty").val());
-                var ItemDiscountType = jQuery("#cmbItemDiscountType").val();
-                var ItemDiscountValue = jQuery("#txtItemDiscount").val();
+                
                 jQuery.ajax({
                     type: "GET",
                     url: '/Item/LoadItemByCode/' + sItemCode,
@@ -1369,10 +1371,42 @@
                     success: function (response) {
                         jQuery.each(response, function (key, item) {
 
+                            var ItemDiscountType = jQuery("#cmbItemDiscountType").val();
+                            var ItemDiscountValue = 0;
+                            if (ItemDiscountType == "Flat") {
+                                ItemDiscountValue = jQuery("#txtItemDiscount").val();
+                            }
+                            else if (ItemDiscountType == "Percentage") {
+                                ItemDiscountValue = parseFloat(jQuery("#txtItemDiscount").val());
+                                var dTotalAmount = item.SalePrice * dGridQty;
+                                ItemDiscountValue = (dTotalAmount * ItemDiscountValue) / 100;
+                            }
+                            else {
+                                ItemDiscountValue = 0;
+                                ItemDiscountType = "NoDiscount";
+                            }
+
+                            intTotalQty = intTotalQty + dGridQty;
+                            dTotalDiscount = parseFloat(dTotalDiscount) + parseFloat(ItemDiscountValue);
+                            var subTotal = 0;
+                            subTotal = item.SalePrice * dGridQty;
+                            var NetTotal = 0;
+                            NetTotal = subTotal - ItemDiscountValue;
+                            dNetTotal = dNetTotal + NetTotal;
+                            var dTaxValue = item.TaxValue * dGridQty;
                             var Html = '<tr id="tr' + RowId + '">';
                             Html += '<td>';
-                            Html += '<input type="hidden" id="txtItemId" name="txtItemId[]" value=' + item.Id + ' />';
-                            Html += '<input type="hidden" id="txtItemCode" name="txtItemCode[]" value=' + item.Code + ' />';
+                            Html += '<input type="hidden" id="txtItemId" name="txtItemId[]" value="' + item.Id + '" />';
+                            Html += '<input type="hidden" id="txtItemCode" name="txtItemCode[]" value="' + item.Code + '" />';
+                            Html += '<input type="hidden" id="txtOrderQty" name="txtOrderQty[]" value="' + dGridQty + '" />';
+                            Html += '<input type="hidden" id="txtOrderPrice" name="txtOrderPrice[]" value="' + item.SalePrice + '" />';
+                            Html += '<input type="hidden" id="txtOrderSubTotal" name="txtOrderSubTotal[]" value="' + subTotal + '" />';
+                            Html += '<input type="hidden" id="txtOrderDiscountValue" name="txtOrderDiscountValue[]" value="' + ItemDiscountValue + '" />';
+                            Html += '<input type="hidden" id="txtOrderDiscountPerFlat" name="txtOrderDiscountPerFlat[]" value="' + ItemDiscountType + '" />';
+                            Html += '<input type="hidden" id="txtOrderDiscount" name="txtOrderDiscount[]" value="' + jQuery("#txtItemDiscount").val() + '" />';
+                            Html += '<input type="hidden" id="txtEmployeeId" name="txtEmployeeId[]" value="' + jQuery("#cmbEmployee").val() + '" />';
+                            Html += '<input type="hidden" id="txtTaxValue" name="txtTaxValue[]" value="' + dTaxValue + '" />';
+                            Html += '<input type="hidden" id="txtTaxRate" name="txtTaxRate[]" value="' + item.TaxRate + '" />';
                             Html += item.Name;
                             Html += '</td> ';
                             Html += '<td>';
@@ -1386,12 +1420,15 @@
                             Html += '<span id="spsubtotal' + RowId + '"><span>';
                             Html += '</td>';
                             if (ItemDiscountType == "Flat") {
-                                Html += '<td>0</td>';
+                                Html += '<td>' + ItemDiscountValue +'</td>';
                             }
                             else {
                                 Html += '<td>' + ItemDiscountValue+'</td>';
                             }
-                                Html += '<td>';
+                            Html += '<td>';
+                            Html += '<span id="sptaxtotal' + RowId + '">' + item.TaxValue+'<span>';
+                            Html += '</td>';
+                            Html += '<td>';
                             Html += '<span id="spnettotal' + RowId + '"><span>';
                             Html += '</td>';
                             Html += '<td>';
@@ -1401,10 +1438,7 @@
                             Html += '</td>';
                             Html += '</tr>';
                             jQuery("#saleorderdetail").append(Html);
-                            var subTotal = 0;
-                            subTotal = item.SalePrice * dGridQty;
-                            var NetTotal = 0;
-                            NetTotal = subTotal - ItemDiscountValue;
+                          
                             var spSubTotal = "#spsubtotal" + RowId;
                             var spNetTotal = "#spnettotal" + RowId;
                             jQuery(spSubTotal).html(subTotal);
@@ -1412,13 +1446,17 @@
                             RowId = RowId + 1;
                             GrandTotal = GrandTotal + parseFloat(subTotal);
                             jQuery("#txtGrandTotal").val(GrandTotal);
-                            jQuery("#spTotalAmountToPay").html(GrandTotal);
-
+                            jQuery("#spTotalAmountToPay").html(dNetTotal);
+                            jQuery("#txtQuantity").val(intTotalQty);
+                            jQuery("#txtDiscount").val(dTotalDiscount);
+                            jQuery("#txtNetAmount").val(dNetTotal);
+                            
                         });
+                        
                         // jQuery("#orderTable").DataTable();
                     }
                 });
-
+              
                 //    alert("test");
                 //Disable textbox to prevent multiple submit
                 /*$(this).attr("disabled", "disabled");

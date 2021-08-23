@@ -42,5 +42,6 @@ namespace PointOfSaleBO
         public double CommissionValue { set; get; }
         public int CompanyId { set; get; }
         public string RefundInvoiceNo { set; get; }
+        public string Note { set; get; }
     }
 }

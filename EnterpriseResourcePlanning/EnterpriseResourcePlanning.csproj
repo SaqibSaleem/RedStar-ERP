@@ -777,6 +777,7 @@
     <Content Include="Views\SaleOrderPOS\Index.cshtml" />
     <Content Include="Views\EmployeeAttendance\EmployeeLeaveReport.cshtml" />
     <Content Include="Views\EmployeeAttendance\EmployeeLeaveReportPrint.cshtml" />
+    <Content Include="Views\SaleOrderPOS\SaleOrderInvoice.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
