@@ -75,14 +75,14 @@ namespace PointOfSaleBL
                 throw;
             }
         }
-        public IEnumerable<SaleOrderInvoiceBO> SaleOrderInvoice(Int64 iSaleOrderId)
+        public IEnumerable<SaleOrderInvoiceBO> SaleOrderInvoice(SaleOrderPOSBO iSaleOrderId)
         {
             try
             {
                 connection();
                 con.Open();
                 DynamicParameters parameter = new DynamicParameters();
-                parameter.Add("@SaleOrderId", iSaleOrderId);
+                parameter.Add("@SaleOrderId", iSaleOrderId.Id);
               
                 var objDetails = SqlMapper.QueryMultiple(con, "usp_pos_sale_order_invoice_by_order_id", parameter, commandType: CommandType.StoredProcedure);
                 SaleOrderInvoiceBO ObjMaster = new SaleOrderInvoiceBO();
