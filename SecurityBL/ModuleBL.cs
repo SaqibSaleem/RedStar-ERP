@@ -6,11 +6,21 @@ using SecurityBO;
 using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
+using DBConnect;
+using Dapper;
 
 namespace SecurityBL
 {
     public class ModuleBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+        }
         public List<ModuleBO> LoadModule()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -165,6 +175,43 @@ namespace SecurityBL
 
             }
             return lst;
+        }
+        public List<ModuleBO> GetModuleForReport()
+        {
+            try
+            {
+                connection();
+                con.Open();
+
+                IList<ModuleBO> List = con.Query<ModuleBO>("usp_report_load_module", commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public List<FormsBO> GetFormsFromModule(ModuleBO objModuleBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", objModuleBO.Id);
+                IList<FormsBO> List = con.Query<FormsBO>("usp_load_forms_by_module", parameter ,commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         }
     }
 }
