@@ -336,6 +336,7 @@
     <Compile Include="Controllers\JobStatusManagement\JobStatusController.cs" />
     <Compile Include="Controllers\LeaveTypeManagement\LeaveTypeController.cs" />
     <Compile Include="Controllers\LoanManagement\EmployeeLoanController.cs" />
+    <Compile Include="Controllers\LoanManagement\LoanRegisterController.cs" />
     <Compile Include="Controllers\LoanManagement\LoanTypeController.cs" />
     <Compile Include="Controllers\NationalityManagement\NationalityController.cs" />
     <Compile Include="Controllers\PayrollManagement\AllowanceManagement\AllowanceController.cs" />
@@ -783,6 +784,8 @@
     <Content Include="Views\AppHeaderSliderImage\Index.cshtml" />
     <Content Include="Views\AllReports\Index.cshtml" />
     <Content Include="Views\AllReports\FormsById.cshtml" />
+    <Content Include="Views\LoanRegister\Index.cshtml" />
+    <Content Include="Views\LoanRegister\GetLoanRegisterReport.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

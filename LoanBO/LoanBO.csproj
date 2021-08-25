@@ -72,6 +72,7 @@
   <ItemGroup>
     <Compile Include="EmployeeLoanBO.cs" />
     <Compile Include="LoanCashEntryBO.cs" />
+    <Compile Include="LoanRegisterBO.cs" />
     <Compile Include="LoanTypeBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

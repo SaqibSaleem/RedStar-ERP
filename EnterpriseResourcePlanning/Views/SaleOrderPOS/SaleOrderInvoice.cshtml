@@ -13,6 +13,9 @@
     var Channel = "";
     double dQty = 0;
     double sUnitRetailPrice = 0;
+    double rRetailPrice = 0;
+    double tblTotal = 0;
+    double netTotal = 0;
     foreach (var item in Model)
     {
         foreach (var itemList in item.cSaleOrderPOSBO)
@@ -184,26 +187,31 @@
                                         {
                                             foreach (var itemList in item.cSaleOrderPOSDetailBO)
                                             {
+                                                tblTotal = @itemList.Quantity * @itemList.SalePrice;
                                                 <tr>
                                                     <td class="text-right">@Counter</td>
                                                     <td class="text-right">@itemList.Name</td>
                                                     <td class="text-right">@itemList.ProductDescription</td>
                                                     <td class="text-right">@itemList.Quantity</td>
                                                     <td class="text-right">E/A</td>
-                                                    <td class="text-right">@itemList.SalePrice</td>
-                                                    <td class="text-right">@itemList.SalePrice</td>
+                                                    <td class="text-right">@string.Format("{0:N2}", itemList.SalePrice)</td>
+                                                    <td class="text-right">@string.Format("{0:N2}", itemList.SalePrice)</td>
                                                     <td class="text-right">@itemList.SalesTax</td>
-                                                    <td class="text-right">1000</td>
-                                                    <td class="text-right">1000</td>
-                                                    <td class="text-right">1000</td>
-                                                    <td class="text-right">@itemList.Discount</td>
-                                                    <td class="text-right">@itemList.Discount</td>
-                                                    <td class="text-right">@itemList.Discount</td>
-                                                    <td class="text-right">@itemList.Discount</td>
-                                                    @Counter++;
+                                                    <td class="text-right">0</td>
+                                                    <td class="text-right">0</td>
+                                                    <td class="text-right">0</td>
+                                                    <td class="text-right">0</td>
+                                                    <td class="text-right">0</td>
+                                                    <td class="text-right">0</td>
+
+                                                    <td class="text-right">@string.Format("{0:N2}", tblTotal)</td>
+
                                                 </tr>
+                                                Counter++;
                                                 dQty = dQty + itemList.Quantity;
                                                 sUnitRetailPrice = sUnitRetailPrice + itemList.SalePrice;
+                                                rRetailPrice = rRetailPrice + itemList.SalePrice;
+                                                netTotal = netTotal + tblTotal;
 
                                             }
                                         }
@@ -213,7 +221,16 @@
                                         <td class="text-right"></td>
                                         <td class="text-right">@dQty</td>
                                         <td class="text-left"></td>
-                                        <td class="text-right">@sUnitRetailPrice</td>
+                                        <td class="text-right">@string.Format("{0:N2}", sUnitRetailPrice)</td>
+                                        <td class="text-right">@string.Format("{0:N2}", rRetailPrice)</td>
+                                        <td class="text-left"></td>
+                                        <td class="text-left"></td>
+                                        <td class="text-left"></td>
+                                        <td class="text-left"></td>
+                                        <td class="text-left"></td>
+                                        <td class="text-left"></td>
+                                        <td class="text-left"></td>
+                                        <td class="text-right">@string.Format("{0:N2}", netTotal)</td>
 
                                     </tr>
 
