@@ -211,7 +211,10 @@ namespace EnterpriseResourcePlanning.Controllers.PointOfSale
         }
         public ActionResult SaleOrderInvoice(Int64 id)
         {
-            return View();
+            SaleOrderPOSBO objSaleOrderPOSBO = new SaleOrderPOSBO();
+            objSaleOrderPOSBO.Id = id;
+            SaleOrderPOSBL objSaleOrderPOSBL = new SaleOrderPOSBL();
+            return View(objSaleOrderPOSBL.SaleOrderInvoice(objSaleOrderPOSBO));
         }
     }
 }
