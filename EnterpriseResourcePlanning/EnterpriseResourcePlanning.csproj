@@ -349,6 +349,7 @@
     <Compile Include="Controllers\ProfressionManagement\ProfessionController.cs" />
     <Compile Include="Controllers\RelationManagement\RelationController.cs" />
     <Compile Include="Controllers\ReligionManagement\ReligionController.cs" />
+    <Compile Include="Controllers\ReportMAnagement\AllReportsController.cs" />
     <Compile Include="Controllers\ResidentManagement\BloodDonationController.cs" />
     <Compile Include="Controllers\ResidentManagement\EmployementTypeController.cs" />
     <Compile Include="Controllers\ResidentManagement\ResidentComplainController.cs" />
@@ -367,6 +368,7 @@
     <Compile Include="Controllers\SecurityManagement\ModuleController.cs" />
     <Compile Include="Controllers\SecurityManagement\UserController.cs" />
     <Compile Include="Controllers\SecurityManagement\ZoneController.cs" />
+    <Compile Include="Controllers\Setting\AppHeaderSliderImageController.cs" />
     <Compile Include="Controllers\Setting\AttendanceMachineController.cs" />
     <Compile Include="Controllers\Setting\CmsContentController.cs" />
     <Compile Include="Controllers\Setting\ContactMessageController.cs" />
@@ -778,6 +780,9 @@
     <Content Include="Views\EmployeeAttendance\EmployeeLeaveReport.cshtml" />
     <Content Include="Views\EmployeeAttendance\EmployeeLeaveReportPrint.cshtml" />
     <Content Include="Views\SaleOrderPOS\SaleOrderInvoice.cshtml" />
+    <Content Include="Views\AppHeaderSliderImage\Index.cshtml" />
+    <Content Include="Views\AllReports\Index.cshtml" />
+    <Content Include="Views\AllReports\FormsById.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

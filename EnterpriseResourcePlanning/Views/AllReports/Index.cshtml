@@ -1,0 +1,37 @@
+﻿@model IEnumerable<SecurityBO.ModuleBO>
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6 col-md-6 col-lg-6">
+                    <h1 class="m-0 text-dark text-center">Reports</h1>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    @if (Session["ZoneId"].ToString() == "1")
+    {
+        <div class="container-fluid">
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-6 col-sm-6 col-md-3">
+                        <a href="/AllReports/FormsById/@item.Id">
+                            <div class="info-box mb-3">
+                                <span class="info-box-icon bg-warning elevation-1"><i class="far fa-copy"></i></span>
+                                <div class="info-box-content">
+                                    <span class="info-box-text" style="color:black">@item.ModuleName</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+@{ Html.RenderPartial("footer"); }

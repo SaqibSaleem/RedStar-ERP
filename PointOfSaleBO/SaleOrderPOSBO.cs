@@ -19,6 +19,7 @@ namespace PointOfSaleBO
         public double DiscountTotal { set; get; }
         public double SaleTax { set; get; }
         public double NetAmountNetAmount { set; get; }
+        public double NetAmount { set; get; }
         public string BankName { set; get; }
         public string Description { set; get; }
         public int Status { set; get; }
@@ -43,5 +44,8 @@ namespace PointOfSaleBO
         public int CompanyId { set; get; }
         public string RefundInvoiceNo { set; get; }
         public string Note { set; get; }
+        public string CustomerName { get; set; }
+        public string MobileNo { get; set; }
+        public string TempAddress { get; set; }
     }
 }
