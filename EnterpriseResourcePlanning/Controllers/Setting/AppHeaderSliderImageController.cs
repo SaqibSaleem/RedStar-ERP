@@ -9,7 +9,7 @@ using System.Data;
 using GeneralSettingBO;
 using GeneralSettingBL;
 using System.IO;
-
+using System.Web.Http.Cors;
 namespace EnterpriseResourcePlanning.Controllers.Setting
 {
     public class AppHeaderSliderImageController : Controller
@@ -161,6 +161,13 @@ namespace EnterpriseResourcePlanning.Controllers.Setting
 
             AppHeaderSliderImageBL AppHeaderSliderImageBL = new AppHeaderSliderImageBL();
             return Json(AppHeaderSliderImageBL.UpdateAppHeaderSliderImage(AppHeaderSliderImageBO), JsonRequestBehavior.AllowGet);
+        }
+        // For Mobile Application
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public ActionResult LoadSliderImageForMobileApp()
+        {
+            AppHeaderSliderImageBL AppHeaderSliderImageBL = new AppHeaderSliderImageBL();
+            return Json(AppHeaderSliderImageBL.GetAllAppHeaderSliderImage(), JsonRequestBehavior.AllowGet);
         }
     }
 }
