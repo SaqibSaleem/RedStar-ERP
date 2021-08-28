@@ -216,5 +216,65 @@ namespace EnterpriseResourcePlanning.Controllers.PointOfSale
             SaleOrderPOSBL objSaleOrderPOSBL = new SaleOrderPOSBL();
             return View(objSaleOrderPOSBL.SaleOrderInvoice(objSaleOrderPOSBO));
         }
+        public ActionResult DailySaleReport()
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            HttpCookie cookie = new HttpCookie("StoredURLFromLastSession");
+            cookie["LastVisited"] = "StoreSaleDashboard";
+            cookie.Expires = DateTime.Now.AddDays(1);
+            Response.Cookies.Add(cookie);
+            SecZoneGate objSecZoneGateBO = new SecZoneGate();
+            objSecZoneGateBO.ZoneId = Convert.ToInt32(Session["ZoneId"]);
+            objSecZoneGateBO.FormId = 10144;
+            SecZoneGateBL objSecZoneGateBL = new SecZoneGateBL();
+            DataSet dsLeftMenuSecurity = objSecZoneGateBL.LoadSecLeftMenu(objSecZoneGateBO);
+            DataTable dtSecurity = dsLeftMenuSecurity.Tables[2];
+            ViewData["dsLoadMenu"] = dsLeftMenuSecurity;
+            if (dtSecurity.Rows.Count > 0)
+            {
+                Session["AddRight"] = dtSecurity.Rows[0]["AddRight"].ToString();
+                Session["EditRight"] = dtSecurity.Rows[0]["EditRight"].ToString();
+                Session["DeleteRight"] = dtSecurity.Rows[0]["DeleteRight"].ToString();
+                Session["ViewRight"] = dtSecurity.Rows[0]["ViewRight"].ToString();
+                Session["PrintRight"] = dtSecurity.Rows[0]["PrintRight"].ToString();
+
+                ViewData["leftmenuOpen"] = dtSecurity.Rows[0]["ModuleName"].ToString();
+                ViewData["leftmenu"] = dtSecurity.Rows[0]["FormName"].ToString();
+            }
+            return View();
+        }
+        [HttpPost]
+        public ActionResult DailySaleReportPrint(FormCollection collection)
+        {
+            if (Session["UserId"] == null)
+            {
+                return RedirectToAction("../User");
+            }
+            string sStartDate = "";
+            if (collection["txtStartDate"] == null || collection["txtStartDate"] == "")
+            {
+                sStartDate = System.DateTime.Now.ToShortDateString();
+            }
+            else
+            {
+                sStartDate = collection["txtStartDate"];
+            }
+            string sEndDate = "";
+            if (collection["txtEndDate"] == null || collection["txtEndDate"] == "")
+            {
+                sEndDate = System.DateTime.Now.ToShortDateString();
+            }
+            else
+            {
+                sEndDate = collection["txtEndDate"];
+            }
+            ViewData["StartDate"] = sStartDate;
+            ViewData["EndDate"] = sEndDate;
+            SaleOrderPOSBL objSaleOrderPOSBL = new SaleOrderPOSBL();
+            return View(objSaleOrderPOSBL.DailySaleReportPrint(Convert.ToDateTime(sStartDate), Convert.ToDateTime(sEndDate)).ToList());
+        }
     }
 }

@@ -1,0 +1,93 @@
+﻿
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>
+
+                            Daily Sale Dashboard
+                        </h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                            <li class="breadcrumb-item active">Daily Sale Dashboard</li>
+                        </ol>
+                    </div>
+                </div>
+            </div><!-- /.container-fluid -->
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+
+
+                                <!-- /.card-header -->
+                                <!-- form start -->
+
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        @if (Session["ViewRight"] as String == "True")
+                        {
+                            <div class="card">
+
+                                <!-- /.card-header -->
+                                <div class="card-body">
+                                    <form method="post" action="~/SaleOrderPOS/DailySaleReportPrint">
+                                        <table id="search" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <td><strong>Start Date </strong></td>
+                                                    <td><input type="date" class="form-control" id="txtStartDate" name="txtStartDate"/> </td>
+                                                    <td><strong>End Date</strong></td>
+                                                    <td>
+                                                        <input type="date" class="form-control" id="txtEndDate" name="txtEndDate"/>
+                                                    </td>
+
+                                                    <td></td>
+                                                    <td>
+
+                                                        <button type="submit" class="btn btn-primary" name="btnSearch">Search </button>
+                                                    </td>
+                                                </tr>
+
+                                            </thead>
+                                        </table>
+                                    </form>
+
+                                </div>
+                               
+                                <!-- /.card-body -->
+                            </div>
+                            <!-- /.card -->
+                            <!-- /.card -->
+                        }
+                    </div>
+
+                    <!-- /.col -->
+                </div>
+                <!-- /.row -->
+            </div>
+            <!-- /.container-fluid -->
+        </section>
+        <!-- /.content -->
+    </div>
+}
+@{
+    Html.RenderPartial("footer");
+
+}

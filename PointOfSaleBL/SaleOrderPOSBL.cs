@@ -102,5 +102,23 @@ namespace PointOfSaleBL
                 throw;
             }
         }
+        public List<SaleOrderPOSBO> DailySaleReportPrint(DateTime pStartDate, DateTime pEndDate)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@StartDate", pStartDate);
+                parameter.Add("@EndDate", pEndDate);
+                IList<SaleOrderPOSBO> List = con.Query<SaleOrderPOSBO>("usp_Load_Daily_Sale_Report", parameter, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
     }
 }
