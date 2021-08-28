@@ -20,5 +20,8 @@ namespace AccountBO
         public DateTime ModifiedDate { set; get; }
         public string sStatus { set; get; }
         public string Description { set; get; }
+        public int ChartOfAccountId { set; get; }
+        public string ChartOfAccount { set; get; }
+        public string ReffDocNo { set; get; }
     }
 }

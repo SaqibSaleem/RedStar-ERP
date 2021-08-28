@@ -36,7 +36,9 @@ namespace AccountBL
                         ExpenseName = dr["ExpenseName"].ToString(),
                         ExpenseId = Convert.ToInt32(dr["ExpenseId"].ToString()),
                         ExpenseDate = Convert.ToDateTime(dr["ExpenseDate"].ToString()),
-                        Description = dr["Description"].ToString()
+                        Description = dr["Description"].ToString(),
+                        ChartOfAccount = dr["ChartOfAccount"].ToString(),
+                        ReffDocNo= dr["ReffDocNo"].ToString()
                     });
                 }
 
@@ -61,6 +63,9 @@ namespace AccountBL
             sqlCmd.Parameters.AddWithValue("@CreatedDate", objDailyExpenseBO.CreatedDate);
             sqlCmd.Parameters.AddWithValue("@Description", objDailyExpenseBO.Description);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@ChartOfAccountId", objDailyExpenseBO.ChartOfAccountId);
+            sqlCmd.Parameters.AddWithValue("@ReffDocNo", objDailyExpenseBO.ReffDocNo);
+            
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<DailyExpenseBO> lst = new List<DailyExpenseBO>();
             objMSSQLDBHandler.Close();
@@ -78,7 +83,9 @@ namespace AccountBL
                         ExpenseName = dr["ExpenseName"].ToString(),
                         ExpenseId = Convert.ToInt32(dr["ExpenseId"].ToString()),
                         ExpenseDate = Convert.ToDateTime(dr["ExpenseDate"].ToString()),
-                        Description = dr["Description"].ToString()
+                        Description = dr["Description"].ToString(),
+                        ChartOfAccount = dr["ChartOfAccount"].ToString(),
+                        ReffDocNo = dr["ReffDocNo"].ToString()
                     });
                 }
 
@@ -104,6 +111,8 @@ namespace AccountBL
             sqlCmd.Parameters.AddWithValue("@Description", objDailyExpenseBO.Description);
 
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
+            sqlCmd.Parameters.AddWithValue("@ChartOfAccountId", objDailyExpenseBO.ChartOfAccountId);
+            sqlCmd.Parameters.AddWithValue("@ReffDocNo", objDailyExpenseBO.ReffDocNo);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<DailyExpenseBO> lst = new List<DailyExpenseBO>();
             objMSSQLDBHandler.Close();
@@ -121,7 +130,9 @@ namespace AccountBL
                         ExpenseName = dr["ExpenseName"].ToString(),
                         ExpenseId = Convert.ToInt32(dr["ExpenseId"].ToString()),
                         ExpenseDate = Convert.ToDateTime(dr["ExpenseDate"].ToString()),
-                        Description = dr["Description"].ToString()
+                        Description = dr["Description"].ToString(),
+                        ChartOfAccount= dr["ChartOfAccount"].ToString(),
+                        ReffDocNo = dr["ReffDocNo"].ToString()
                     });
                 }
 
@@ -183,7 +194,10 @@ namespace AccountBL
                         ExpenseName = dr["ExpenseName"].ToString(),
                         ExpenseId = Convert.ToInt32(dr["ExpenseId"].ToString()),
                         ExpenseDate = Convert.ToDateTime(dr["ExpenseDate"].ToString()),
-                        Description = dr["Description"].ToString()
+                        Description = dr["Description"].ToString(),
+                        ChartOfAccountId = Convert.ToInt32(dr["ChartOfAccountId"].ToString()),
+                        ChartOfAccount = dr["ChartOfAccount"].ToString(),
+                        ReffDocNo = dr["ReffDocNo"].ToString()
                     });
                 }
 
@@ -200,6 +214,18 @@ namespace AccountBL
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             return dt;
+        }
+        public DataSet LoadActiveDailyExpenseDs()
+        {
+            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
+            DBHandler objDBHandler = new DBHandler();
+            DataSet ds = new DataSet();
+            SqlCommand sqlCmd = new SqlCommand();
+            sqlCmd.CommandText = "usp_acct_daily_expense_lookup";
+            ds = objDBHandler.GetFieldsValuesTableWithStPrcWtihDataSet(sqlCmd);
+
+            objMSSQLDBHandler.Close();
+            return ds;
         }
         public DataSet PrintDailyExpense(DailyExpenseBO objDailyExpenseBO)
         {
