@@ -25,21 +25,27 @@
 
                     @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
                     {
-                        <div class="card card-info">
-                            @if (Session["AddRight"] as String == "True")
-                            {
-                                <div class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Add New Daily Expense</h3>
-                                </div>
-                            }
-                            else
-                            {
-                                <div class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Edit Daily Expense</h3>
-                                </div>
-                            }
-                            <!-- /.card-header -->
-                            <!-- form start -->
+                    <div class="card card-info">
+                        @if (Session["AddRight"] as String == "True")
+                        {
+                            <div class="card-header">
+                                <h3 class="card-title" id="hdHeading">Add New Daily Expense</h3>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="card-header">
+                                <h3 class="card-title" id="hdHeading">Edit Daily Expense</h3>
+                            </div>
+                        }
+                        <!-- /.card-header -->
+                        <!-- form start -->
+                        @if (ViewData["DailyExpense"] != null)
+                        {
+                            System.Data.DataSet dsDailyExpenseInfo = ViewData["DailyExpense"] as System.Data.DataSet;
+                            System.Data.DataTable dtDailyExpenseInfo = dsDailyExpenseInfo.Tables[0];
+                            System.Data.DataTable dtChartOfAccount = dsDailyExpenseInfo.Tables[1];
+
                             <form class="form-horizontal" method="post" id="typeform">
                                 <div class="card-body">
                                     <div class="form-group row">
@@ -53,19 +59,42 @@
                                         <div class="col-sm-10">
                                             <select class="form-control" name="ExpenseId" id="ExpenseId">
                                                 <option value="-1">Select Expense</option>
-                                                @if (ViewData["DailyExpense"] != null)
+
+
+                                                //dtDailyExpenseInfo
+                                                @if (dtDailyExpenseInfo.Rows.Count > 0)
                                                 {
-                                                    System.Data.DataTable dtDailyExpenseInfo = ViewData["DailyExpense"] as System.Data.DataTable;
-                                                    if (dtDailyExpenseInfo.Rows.Count > 0)
+                                                    foreach (System.Data.DataRow dr in dtDailyExpenseInfo.Rows)
                                                     {
-                                                        foreach (System.Data.DataRow dr in dtDailyExpenseInfo.Rows)
-                                                        {
-                                                            <option value="@dr["Id"].ToString()">@dr["ExpenseName"].ToString()</option>
-                                                        }
+                                                        <option value="@dr["Id"].ToString()">@dr["ExpenseName"].ToString()</option>
+                                                    }
+                                                }
+
+                                            </select>
+                                            <input type="hidden" name="ExpenseName" id="ExpenseName" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Chart of Account</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" name="ChartOfAccountId" id="ChartOfAccountId">
+                                                <option value="-1">Select Chart of Account</option>
+                                                @if (dtChartOfAccount.Rows.Count > 0)
+                                                {
+                                                    foreach (System.Data.DataRow dr in dtChartOfAccount.Rows)
+                                                    {
+                                                        <option value="@dr["Id"].ToString()">@dr["Code"].ToString()</option>
                                                     }
                                                 }
                                             </select>
-                                            <input type="hidden" name="ExpenseName" id="ExpenseName" />
+                                            <input type="hidden" name="AccountName" id="AccountName" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Ref. Doc No</label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="txtRefDocNo" name="txtRefDocNo" placeholder="Reference Doc No">
+
                                         </div>
                                     </div>
                                     <div class="form-group row">
@@ -92,7 +121,8 @@
                                     <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-2 col-form-label">Description</label>
                                         <div class="col-sm-10">
-                                            <input type="text" class="form-control" id="Description" name="Description" placeholder="Description">
+                                            <textarea name="Description" id="Description" class="form-control"></textarea>
+
 
                                         </div>
                                     </div>
@@ -118,6 +148,7 @@
                                 </div>
                                 <!-- /.card-footer -->
                             </form>
+                        }
                         </div>
                     }
                 </div>
@@ -138,6 +169,8 @@
                                             <th>Expense Name</th>
                                             <th>Quantity</th>
                                             <th>Amount</th>
+                                            <th>Chart of Account</th>
+                                            <th>Ref. Doc No</th>
                                             <th>Status</th>
                                             <th>Manage</th>
                                         </tr>
@@ -180,7 +213,10 @@
                         html += '<td>' + item.ExpenseName + '</td>';
                         html += '<td>' + item.Amount + '</td>';
                         html += '<td>' + item.Quantity + '</td>';
+                        html += '<td>' + item.ChartOfAccount + '</td>';
+                        html += '<td>' + item.ReffDocNo + '</td>';
                         html += '<td>' + item.sStatus + '</td>';
+                       
                         html += '<td>';
                         
                        @if (Session["EditRight"] as String == "True")
@@ -279,6 +315,8 @@
                             html += '<td>' + item.ExpenseName + '</td>';
                             html += '<td>' + item.Amount + '</td>';
                             html += '<td>' + item.Quantity + '</td>';
+                            html += '<td>' + item.ChartOfAccount + '</td>';
+                            html += '<td>' + item.ReffDocNo + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
@@ -336,6 +374,8 @@
                             html += '<td>' + item.ExpenseName + '</td>';
                             html += '<td>' + item.Amount + '</td>';
                             html += '<td>' + item.Quantity + '</td>';
+                            html += '<td>' + item.ChartOfAccount + '</td>';
+                            html += '<td>' + item.ReffDocNo + '</td>';
                             html += '<td>' + item.sStatus + '</td>';
                             html += '<td>';
                                    @if (Session["EditRight"] as String == "True")
@@ -401,7 +441,8 @@
                         $("#Amount").val(item.Amount);
                         $("#Description").val(item.Description);
                         $("#Quantity").val(item.Quantity);
-                        $("#ExpenseDate").val(item.ExpenseDate);
+                       // $("#ExpenseDate").val(item.ExpenseDate);
+                        $("#ChartOfAccountId").val(item.ChartOfAccountId);
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
                         }
@@ -409,6 +450,12 @@
                             $("#chkStatus").prop("checked", false);
                         }
 
+                        var nowStartDate = new Date(parseInt(item.ExpenseDate.replace("/Date(", "").replace(")/")));
+                        var dayStartDate = ("0" + nowStartDate.getDate()).slice(-2);
+                        var monthStartDate = ("0" + (nowStartDate.getMonth() + 1)).slice(-2);
+                        var todayStartDate = nowStartDate.getFullYear() + "-" + (monthStartDate) + "-" + (dayStartDate);
+                        $('#ExpenseDate').val(todayStartDate);
+                        $('#txtRefDocNo').val(item.ReffDocNo);
                       //  $("#chkStatus").ch
                     });
 ;                }
@@ -442,6 +489,8 @@
         $('#btnSaveUpdate').text('Save');
         $('#ExpenseId').val('-1');
         $('#ExpenseDate').val(null);
+        $('#ChartOfAccountId').val('-1');
+        $("#Description").val(null);
     }
 
 
