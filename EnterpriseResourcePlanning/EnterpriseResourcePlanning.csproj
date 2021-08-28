@@ -786,6 +786,8 @@
     <Content Include="Views\AllReports\FormsById.cshtml" />
     <Content Include="Views\LoanRegister\Index.cshtml" />
     <Content Include="Views\LoanRegister\GetLoanRegisterReport.cshtml" />
+    <Content Include="Views\SaleOrderPOS\DailySaleReport.cshtml" />
+    <Content Include="Views\SaleOrderPOS\DailySaleReportPrint.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

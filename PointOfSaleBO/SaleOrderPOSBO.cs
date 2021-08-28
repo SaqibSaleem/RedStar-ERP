@@ -47,5 +47,7 @@ namespace PointOfSaleBO
         public string CustomerName { get; set; }
         public string MobileNo { get; set; }
         public string TempAddress { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
     }
 }
