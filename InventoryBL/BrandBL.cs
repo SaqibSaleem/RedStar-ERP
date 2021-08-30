@@ -6,10 +6,21 @@ using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
 using InventoryBO;
+using Dapper;
 namespace InventoryBL
 {
     public class BrandBL
     {
+        public SqlConnection con;
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+        }
+        static string strConnectionString = @"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword;
+
+
         public List<BrandBO> LoadBrand()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -196,6 +207,29 @@ namespace InventoryBL
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             objMSSQLDBHandler.Close();
             return dt;
+        }
+        public List<BrandBO> LoadBrandForMobileApp()
+        {
+            try
+            {
+                connection();
+                con.Open();
+               
+
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<BrandBO> TrainingCourseList = con.Query<BrandBO>("usp_inv_load_brand_fot_mobile", commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return TrainingCourseList.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         }
 
     }

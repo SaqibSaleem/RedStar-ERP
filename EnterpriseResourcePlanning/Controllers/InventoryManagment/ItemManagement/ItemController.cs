@@ -10,7 +10,7 @@ using InventoryBL;
 using InventoryBO;
 using GeneralSettingBL;
 using System.IO;
-
+using System.Web.Http.Cors;
 namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManagement
 {
     public class ItemController : Controller
@@ -1116,6 +1116,47 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.ItemManageme
             itemBO.Id = Convert.ToInt32(id);
             ItemBL itemBL = new ItemBL();
             return Json(itemBL.LoadItemOpeingBalance(itemBO), JsonRequestBehavior.AllowGet);
+        }
+        // For Mobile Application
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public ActionResult LoadItemForMobileApplication()
+        {
+            ItemBL itemBL = new ItemBL();
+            var jsonResult = Json(itemBL.LoadItemForMobileApplication(), JsonRequestBehavior.AllowGet);
+            jsonResult.MaxJsonLength = int.MaxValue;
+            return jsonResult;
+            // return Json(itemBL.LoadItem(), JsonRequestBehavior.AllowGet);
+        }
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public ActionResult LoadFeatureItemForMobileApplication()
+        {
+            ItemBL itemBL = new ItemBL();
+            var jsonResult = Json(itemBL.LoadFeatureItemForMobileApplication(), JsonRequestBehavior.AllowGet);
+            jsonResult.MaxJsonLength = int.MaxValue;
+            return jsonResult;
+            // return Json(itemBL.LoadItem(), JsonRequestBehavior.AllowGet);
+        }
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public ActionResult LoadItemForMobileApplicationById(string id)
+        {
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.Id = Convert.ToInt32(id);
+            ItemBL itemBL = new ItemBL();
+            var jsonResult = Json(itemBL.LoadItemForMobileApplicationById(objItemBO), JsonRequestBehavior.AllowGet);
+            jsonResult.MaxJsonLength = int.MaxValue;
+            return jsonResult;
+            // return Json(itemBL.LoadItem(), JsonRequestBehavior.AllowGet);
+        }
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public ActionResult LoadItemForMobileApplicationForSearch(string id)
+        {
+            ItemBO objItemBO = new ItemBO();
+            objItemBO.Code = id;
+            ItemBL itemBL = new ItemBL();
+            var jsonResult = Json(itemBL.LoadItemForMobileApplicationForSearch(objItemBO), JsonRequestBehavior.AllowGet);
+            jsonResult.MaxJsonLength = int.MaxValue;
+            return jsonResult;
+            // return Json(itemBL.LoadItem(), JsonRequestBehavior.AllowGet);
         }
     }
 }

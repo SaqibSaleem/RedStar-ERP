@@ -9,7 +9,7 @@ using System.Data;
 using InventoryBL;
 using InventoryBO;
 using System.IO;
-
+using System.Web.Http.Cors;
 namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.BrandManagement
 {
     public class BrandController : Controller
@@ -174,6 +174,14 @@ namespace EnterpriseResourcePlanning.Controllers.InventoryManagment.BrandManagem
             return Json(objBrandBL.UpdateBrand(objBrandBO), JsonRequestBehavior.AllowGet);
             // ViewData["CMSTypeInfo"] = dt;
             // return View("Index");
+        }
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public JsonResult LoadBrandForMobileApp()
+        {
+
+            BrandBL objBrandBL = new BrandBL();
+            return Json(objBrandBL.LoadBrandForMobileApp(), JsonRequestBehavior.AllowGet);
+
         }
     }
 }

@@ -678,6 +678,71 @@ namespace InventoryBL
                 throw;
             }
         }
+        // For Mobile Application
+        public List<ItemBO> LoadItemForMobileApplication()
+        {
+            try
+            {
+                connection();
+                con.Open();
+                IList<ItemBO> List = con.Query<ItemBO>("usp_inv_load_item_for_mobile_app",commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public List<ItemBO> LoadFeatureItemForMobileApplication()
+        {
+            try
+            {
+                connection();
+                con.Open();
+                IList<ItemBO> List = con.Query<ItemBO>("usp_inv_load_feature_item_for_mobile_app", commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public List<ItemBO> LoadItemForMobileApplicationById(ItemBO objItemBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameters = new DynamicParameters();
+                parameters.Add("@Id", objItemBO.Id);
+                IList<ItemBO> List = con.Query<ItemBO>("usp_inv_load_item_By_Id_for_App", parameters,commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public List<ItemBO> LoadItemForMobileApplicationForSearch(ItemBO objItemBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameters = new DynamicParameters();
+                parameters.Add("@Id", objItemBO.Code);
+                IList<ItemBO> List = con.Query<ItemBO>("usp_inv_load_item_Search_for_app", parameters, commandType: CommandType.StoredProcedure).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
 
     }
 }
