@@ -92,7 +92,15 @@ namespace EnterpriseResourcePlanning.Controllers.PointOfSale
             objSaleOrderPOSBO.CreatedDate = System.DateTime.Now;
             objSaleOrderPOSBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             objSaleOrderPOSBO.ModifiedDate = System.DateTime.Now;
-            objSaleOrderPOSBO.BranchId = Convert.ToInt32(Session["BranchId"]);
+            if(Session["BranchId"].ToString()=="")
+            {
+                objSaleOrderPOSBO.BranchId = 0;
+            }
+            else
+            {
+                objSaleOrderPOSBO.BranchId = Convert.ToInt32(Session["BranchId"]);
+            }
+            
             objSaleOrderPOSBO.CompanyId = Convert.ToInt32(Session["CompanyId"]);
             objSaleOrderPOSBO.YearNo = System.DateTime.Now.Year;
             objSaleOrderPOSBO.FinancialYearId = 1;

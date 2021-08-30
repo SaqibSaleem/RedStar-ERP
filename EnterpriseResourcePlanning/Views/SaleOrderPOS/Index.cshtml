@@ -423,7 +423,28 @@
                                                 Quantity
                                             </th>
                                             <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                                <input type="number" name="txtQuantity" class="form-control" id="txtQuantity">
+                                                <span id="sptxtQuantity"></span>
+                                                <input type="hidden" name="txtQuantity" class="form-control" id="txtQuantity">
+                                            </td>
+
+                                        </tr>
+                                        <tr class="d-flex align-items-center justify-content-between">
+                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
+                                                Sub Total
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                                                <span id="sptxtSubTotal"></span>
+                                                <input type="hidden" name="txtSubTotal" class="form-control" id="txtSubTotal">
+                                            </td>
+
+                                        </tr>
+                                        <tr class="d-flex align-items-center justify-content-between">
+                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
+                                               Sale Tax
+                                            </th>
+                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                                                <span id="sptxtGST"></span>
+                                                <input type="hidden" name="txtGST" class="form-control" id="txtGST">
                                             </td>
 
                                         </tr>
@@ -432,23 +453,24 @@
                                                 Grand Total
                                             </th>
                                             <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                                <input type="number" name="txtGrandTotal" class="form-control" id="txtGrandTotal">
+                                                <span id="sptxtGrandTotal"></span>
+                                                <input type="hidden" name="txtGrandTotal" class="form-control" id="txtGrandTotal">
                                             </td>
 
                                         </tr>
                                         @*<tr class="d-flex align-items-center justify-content-between"
-                                            style="flex:none">
-                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
-                                                Discount Type
-                                            </th>
-                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                                <select class="arabic-select">
-                                                    <option value="Flat">Flat</option>
-                                                    <option value="Percentage">Percentage</option>
-                                                </select>
-                                            </td>
+            style="flex:none">
+            <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
+                Discount Type
+            </th>
+            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
+                <select class="arabic-select">
+                    <option value="Flat">Flat</option>
+                    <option value="Percentage">Percentage</option>
+                </select>
+            </td>
 
-                                        </tr>*@
+        </tr>*@
                                         <tr class="d-flex align-items-center justify-content-between">
                                             <th class="border-0 ">
                                                 <div class="d-flex align-items-center font-size-h5 mb-0 font-size-bold text-dark">
@@ -465,7 +487,8 @@
                                                 </div>
                                             </th>
                                             <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                                <input type="number" name="txtDiscount" class="form-control" id="txtDiscount">
+                                                <span id="sptxtDiscount"></span>
+                                                <input type="hidden" name="txtDiscount" class="form-control" id="txtDiscount">
                                             </td>
 
                                         </tr>
@@ -485,7 +508,8 @@
                                                 </div>
                                             </th>
                                             <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                                <input type="number" name="txtNetAmount" class="form-control" id="txtNetAmount">
+                                                <span id="sptxtNetAmount"></span>
+                                                <input type="hidden" name="txtNetAmount" class="form-control" id="txtNetAmount">
                                             </td>
 
                                         </tr>
@@ -502,45 +526,7 @@
                                             </td>
 
                                         </tr>
-                                        <tr class="d-flex align-items-center justify-content-between">
-                                            <th class="border-0">
-                                                <div class="d-flex align-items-center font-size-h5 mb-0 font-size-bold text-dark">
-                                                    Payment
-                                                    @*<span class="badge badge-secondary white rounded-circle ml-2" data-toggle="modal" data-target="#shippingcost">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="svg-sm" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Layer_11" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
-                        <g>
-                        <rect x="234.362" y="128" width="43.263" height="256"></rect>
-                        <rect x="128" y="234.375" width="256" height="43.25"></rect>
-                        </g>
-                        </svg>
-                    </span>*@
-
-                                                </div>
-                                            </th>
-                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                                <input type="number" name="txtPayment" class="form-control" id="txtPayment">
-                                            </td>
-
-                                        </tr>
-                                        <tr class="d-flex align-items-center justify-content-between">
-                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-dark">
-                                                Balance
-                                            </th>
-                                            <td class="border-0 justify-content-end d-flex text-dark font-size-base">
-                                                <input type="number" name="txtBalance" class="form-control" id="txtBalance">
-                                            </td>
-
-                                        </tr>
-                                        <tr class="d-flex align-items-center justify-content-between item-price">
-                                            <th class="border-0 font-size-h5 mb-0 font-size-bold text-primary">
-
-                                                TOTAL
-                                            </th>
-                                            <td class="border-0 justify-content-end d-flex text-primary font-size-base">
-                                                <input type="number" name="txtNetTotal" class="form-control" id="txtNetTotal">
-                                            </td>
-
-                                        </tr>
+                                        
 
                                     </tbody>
                                 </table>
@@ -1297,7 +1283,9 @@
         document.getElementById("txtBillNo").value = billNo;
         document.getElementById("txtOrderDate").value = today;
     }
-
+    function numberWithCommas(x) {
+        return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
     jQuery(document).ready(function () {
         getDate();
         //jQuery(window).keydown(function (event) {
@@ -1313,9 +1301,11 @@
        
         var RowId = 1;
         var GrandTotal = 0;
+        var MainSubToal = 0;
         var intTotalQty = 0;
         var dTotalDiscount = 0;
         var dNetTotal = 0;
+        var dSalesTaxTotal = 0;
         jQuery('#txtSearchProduct').on('keypress', function (e) {
            
             if (e.which === 13) {
@@ -1390,10 +1380,11 @@
                             dTotalDiscount = parseFloat(dTotalDiscount) + parseFloat(ItemDiscountValue);
                             var subTotal = 0;
                             subTotal = item.SalePrice * dGridQty;
-                            var NetTotal = 0;
-                            NetTotal = subTotal - ItemDiscountValue;
+                            var NetTotal = item.NetPrice * dGridQty;
+                            NetTotal = NetTotal - ItemDiscountValue;
                             dNetTotal = dNetTotal + NetTotal;
                             var dTaxValue = item.TaxValue * dGridQty;
+                            dSalesTaxTotal = dSalesTaxTotal + dTaxValue;
                             var Html = '<tr id="tr' + RowId + '">';
                             Html += '<td>';
                             Html += '<input type="hidden" id="txtItemId" name="txtItemId[]" value="' + item.Id + '" />';
@@ -1413,20 +1404,20 @@
                             Html += '<input style="width:50px;" readonly type="number" value="' + dGridQty+'" class="form-control border-dark" id="basicInput2" placeholder="">';
                             Html += '</td>';
                             Html += '<td>';
-                            Html += item.SalePrice;
+                            Html += numberWithCommas(item.SalePrice);
                             Html += '</td>';
 
                             Html += '<td>';
                             Html += '<span id="spsubtotal' + RowId + '"><span>';
                             Html += '</td>';
                             if (ItemDiscountType == "Flat") {
-                                Html += '<td>' + ItemDiscountValue +'</td>';
+                                Html += '<td>' + numberWithCommas(ItemDiscountValue) +'</td>';
                             }
                             else {
-                                Html += '<td>' + ItemDiscountValue+'</td>';
+                                Html += '<td>' + numberWithCommas(ItemDiscountValue)+'</td>';
                             }
                             Html += '<td>';
-                            Html += '<span id="sptaxtotal' + RowId + '">' + item.TaxValue+'<span>';
+                            Html += '<span id="sptaxtotal' + RowId + '">' + numberWithCommas(dTaxValue)+'<span>';
                             Html += '</td>';
                             Html += '<td>';
                             Html += '<span id="spnettotal' + RowId + '"><span>';
@@ -1441,16 +1432,27 @@
                           
                             var spSubTotal = "#spsubtotal" + RowId;
                             var spNetTotal = "#spnettotal" + RowId;
-                            jQuery(spSubTotal).html(subTotal);
-                            jQuery(spNetTotal).html(NetTotal);
+                            jQuery(spSubTotal).html(numberWithCommas(subTotal));
+                         
+                            jQuery(spNetTotal).html(numberWithCommas(NetTotal));
                             RowId = RowId + 1;
-                            GrandTotal = GrandTotal + parseFloat(subTotal);
-                            jQuery("#txtGrandTotal").val(GrandTotal);
-                            jQuery("#spTotalAmountToPay").html(dNetTotal);
-                            jQuery("#txtQuantity").val(intTotalQty);
-                            jQuery("#txtDiscount").val(dTotalDiscount);
-                            jQuery("#txtNetAmount").val(dNetTotal);
+                            GrandTotal = GrandTotal + parseFloat(NetTotal);
+                            MainSubToal = MainSubToal+parseFloat(subTotal);
                             
+                            jQuery("#txtSubTotal").val(MainSubToal);
+                            jQuery("#sptxtSubTotal").html(numberWithCommas(MainSubToal));
+                            jQuery("#txtGrandTotal").val(GrandTotal);
+                            jQuery("#sptxtGrandTotal").html(numberWithCommas(GrandTotal));
+                            jQuery("#spTotalAmountToPay").html(numberWithCommas(dNetTotal));
+                            jQuery("#txtQuantity").val(intTotalQty);
+                            jQuery("#sptxtQuantity").html(numberWithCommas(intTotalQty));
+                            
+                            jQuery("#txtDiscount").val(dTotalDiscount);
+                            jQuery("#sptxtDiscount").html(numberWithCommas(dTotalDiscount));
+                            jQuery("#txtNetAmount").val(dNetTotal);
+                            jQuery("#sptxtNetAmount").html(numberWithCommas(dNetTotal));
+                            jQuery("#txtGST").val(dSalesTaxTotal);
+                            jQuery("#sptxtGST").html(numberWithCommas(dSalesTaxTotal));
                         });
                         
                         // jQuery("#orderTable").DataTable();
