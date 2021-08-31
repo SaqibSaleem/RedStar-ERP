@@ -107,6 +107,8 @@ namespace SecurityBL
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objUsers.ModifiedBy);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objUsers.ModifiedDateTime);
             sqlCmd.Parameters.AddWithValue("@ZoneName", objUsers.ZoneName);
+            sqlCmd.Parameters.AddWithValue("@BranchId", objUsers.BranchId);
+            sqlCmd.Parameters.AddWithValue("@BranchName", objUsers.BranchName);
 
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
@@ -149,6 +151,8 @@ namespace SecurityBL
             sqlCmd.Parameters.AddWithValue("@ModifiedBy", objUsers.ModifiedBy);
             sqlCmd.Parameters.AddWithValue("@ModifiedDate", objUsers.ModifiedDateTime);
             sqlCmd.Parameters.AddWithValue("@ZoneName", objUsers.ZoneName);
+            sqlCmd.Parameters.AddWithValue("@BranchId", objUsers.BranchId);
+            sqlCmd.Parameters.AddWithValue("@BranchName", objUsers.BranchName);
             sqlCmd.Parameters.AddWithValue("@RptStatus", 1);
             dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
             List<Users> lst = new List<Users>();
@@ -226,7 +230,9 @@ namespace SecurityBL
                         UserPassword = dr["UserPassword"].ToString(),
                         Status = Convert.ToInt32(dr["Status"].ToString()),
                         ZoneName = dr["ZoneName"].ToString(),
-                        ZoneId = Convert.ToInt32(dr["ZoneId"].ToString())
+                        ZoneId = Convert.ToInt32(dr["ZoneId"].ToString()),
+                        BranchId = Convert.ToInt32(dr["BranchId"].ToString()),
+                        BranchName = dr["BranchName"].ToString()
                         // Status = dr["Status"].ToString(),
                     });
                 }

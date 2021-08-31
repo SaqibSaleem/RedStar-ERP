@@ -6,11 +6,20 @@ using SecurityBO;
 using DBConnect.Models.DL.DataAccess;
 using System.Data.SqlClient;
 using System.Data;
+using Dapper;
 
 namespace SecurityBL
 {
     public class SecZoneBL
     {
+        public SqlConnection con;
+        //To Handle connection related activities      
+        private void connection()
+        {
+            // string constr = ConfigurationManager.ConnectionStrings["SqlConn"].ToString();
+            con = new SqlConnection(@"server=" + Common.strLocalDBHost + ";database=" + Common.strLocalDBName + ";uid=" + Common.strLocalDBUser + ";pwd=" + Common.strLocalDBPassword);
+            // con = new SqlConnection(constr);
+        }
         public List<SecZoneBO> LoadZone()
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
@@ -172,17 +181,33 @@ namespace SecurityBL
             }
             return lst;
         }
-        public DataTable LoadActiveZone()
+        public IEnumerable<UserBOLookup> LoadActiveZone()
         {
-            SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();
-            DBHandler objDBHandler = new DBHandler();
-            DataTable dt = new DataTable();
-            SqlCommand sqlCmd = new SqlCommand();
-            sqlCmd.CommandText = "usp_sec_active_Zone";
-            dt = objDBHandler.GetFieldsValuesTableWithStPrc(sqlCmd);
-            objMSSQLDBHandler.Close();
-            return dt;
+            try
+            {
+                connection();
+                con.Open();
+
+
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_sec_active_Zone", commandType: CommandType.StoredProcedure);
+                UserBOLookup ObjMaster = new UserBOLookup();
+                ObjMaster.cSecZoneBO = objDetails.Read<SecZoneBO>().ToList();
+                ObjMaster.cUserBranch = objDetails.Read<UserBranch>().ToList();
+
+
+                List<UserBOLookup> List = new List<UserBOLookup>();
+                //Add list of records into MasterDetails list  
+                List.Add(ObjMaster);
+                con.Close();
+                return List;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
         }
+
         public List<SecZoneBO> SaveZoneGate(SecZoneBO pObjSecZoneBO, DataTable dtZoneGate)
         {
             SqlConnection objMSSQLDBHandler = ProjectGlobalSetting.ConnectDb();

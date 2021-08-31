@@ -1,4 +1,5 @@
-﻿<div class="content-wrapper">
+﻿@model IEnumerable<SecurityBO.UserBOLookup>
+<div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
         <div class="container-fluid">
@@ -62,26 +63,44 @@
                                         <label for="inputEmail3" class="col-sm-2 col-form-label">Role</label>
                                         <div class="col-sm-10">
                                             <select class="form-control" name="cmbZone" id="cmbZone">
-                                                <option>Select Role</option>
-                                                @if (ViewData["ZoneInfo"] != null)
+                                                <option value="">Select Role</option>
+                                                @foreach (var item in Model)
                                                 {
-                                                    System.Data.DataTable dtZoneInfo = ViewData["ZoneInfo"] as System.Data.DataTable;
-                                                    if (dtZoneInfo.Rows.Count > 0)
+                                                    foreach (var itemList in item.cSecZoneBO)
                                                     {
-                                                        foreach (System.Data.DataRow dr in dtZoneInfo.Rows)
-                                                        {
-                                                            <option value="@dr["Id"].ToString()">@dr["ZoneName"].ToString()</option>
-                                                        }
+                                                        <option value="@itemList.Id">@itemList.ZoneName</option>
                                                     }
+
                                                 }
+
+
                                             </select>
                                             <input type="hidden" name="ZoneName" id="ZoneName" />
                                         </div>
                                     </div>
                                     <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Branch</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-control" name="cmbBranch" id="cmbBranch">
+                                                <option value="">Select Branch</option>
+                                                @foreach (var item in Model)
+                                                {
+                                                    foreach (var itemList in item.cUserBranch)
+                                                    {
+                                                        <option value="@itemList.Id">@itemList.Name</option>
+                                                    }
+
+                                                }
+
+
+                                            </select>
+                                            <input type="hidden" name="BranchName" id="BranchName" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
                                         <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
                                         <div class="col-sm-9">
-                                            <input type="checkbox" class="form-check-input" id="chkStatus" name="Status">
+                                            <input type="checkbox" checked class="form-check-input" id="chkStatus" name="Status">
                                         </div>
                                     </div>
 
@@ -151,16 +170,16 @@
         $("#cmbZone").change(function () {
             $("#ZoneName").val($("#cmbZone option:selected").text());
         }).change();
-
+        $("#cmbBranch").change(function () {
+            $("#BranchName").val($("#cmbBranch option:selected").text());
+        }).change();
 
         $body = $("body");
         $(document).on({
             ajaxStart: function () { $body.addClass("loading"); },
             ajaxStop: function () { $body.removeClass("loading"); }
         });
-        $(window).on('load', function () {
-            LoadData();
-        });
+        LoadData();
 
 
         $("#typeform").validate({
@@ -171,6 +190,12 @@
                 UserPassword: {
                     required: true
                 },
+                cmbZone: {
+                    required: true
+                },
+                cmbBranch: {
+                    required: true
+                }
             },
             messages: {
                 UserName: {
@@ -179,18 +204,14 @@
                 UserPassword: {
                     required: "Please fill this field",
                 },
+                cmbZone: {
+                    required: "Please select option",
+                },
+                cmbBranch: {
+                    required: "Please select option",
+                },
             },
-            errorElement: "span",
-            errorPlacement: function (error, element) {
-                error.addClass('Invalid-feedback');
-                element.closest('.form-group').append(error);
-            },
-            highlight: function (element, errorClass, validClass) {
-                $(element).addClass('is-invalid');
-            },
-            unhighlight: function (element, errorClass, validClass) {
-                $(element).removeClass('is-invalid');
-            }
+            
         });
     });
 
@@ -385,6 +406,8 @@
                         $("#UserPassword").val(item.UserPassword);
                         $("#ZoneName").val(item.ZoneName);
                         $("#cmbZone").val(item.ZoneId);
+                        $("#cmbBranch").val(item.BranchId);
+                        $("#BranchName").val(item.BranchName);
                         if (item.Status == 1) {
                             $("#chkStatus").prop("checked", true);
                         }
