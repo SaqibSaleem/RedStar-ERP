@@ -113,6 +113,12 @@
     <Reference Include="PointOfSaleBO">
       <HintPath>..\PointOfSaleBL\bin\PointOfSaleBO.dll</HintPath>
     </Reference>
+    <Reference Include="ProductionBL">
+      <HintPath>..\ProductionBL\bin\ProductionBL.dll</HintPath>
+    </Reference>
+    <Reference Include="ProductionBO">
+      <HintPath>..\ProductionBL\bin\ProductionBO.dll</HintPath>
+    </Reference>
     <Reference Include="Stimulsoft.Base, Version=2019.3.4.0, Culture=neutral, PublicKeyToken=ebe6666cba19647a, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>C:\Program Files (x86)\Stimulsoft Designer 2019.3.4\Stimulsoft.Base.dll</HintPath>
@@ -277,6 +283,7 @@
     <Compile Include="Controllers\ECommerceManagement\EcommFaqController.cs" />
     <Compile Include="Controllers\ECommerceManagement\EcommNewsLetteeController.cs" />
     <Compile Include="Controllers\ECommerceManagement\ECommUsersController.cs" />
+    <Compile Include="Controllers\ECommerceManagement\MobileAppController.cs" />
     <Compile Include="Controllers\EmployeeManagement\EmployeeController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\AppSettingManagement\AppSettingFormController.cs" />
     <Compile Include="Controllers\GeneralSettingManagement\CityManagement\CityController.cs" />
@@ -793,6 +800,7 @@
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
     <Folder Include="Views\EditType\" />
+    <Folder Include="Views\MobileApp\" />
     <Folder Include="Views\ZkTecho\" />
   </ItemGroup>
   <ItemGroup>

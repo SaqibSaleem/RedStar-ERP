@@ -31,7 +31,7 @@ namespace DBConnect.Models.DL.DataAccess
           public static string strLocalDBPassword = "Jbigl23^1VQkpazq";//"admin";
           */
         // public static string strLocalDBHost = "WIN-P4RIPTJ9PS5\\MSSQLSERVER17";//"51.254.70.229";// "localhost";
-        public static string strLocalDBHost = "95.216.241.20";//"95.216.241.20";////"51.254.70.229";// "localhost"; Local : DESKTOP-6ULA524 / 95.216.241.20
+        public static string strLocalDBHost = "95.216.241.20";//"95.216.241.20";////"51.81.241.208";// "localhost"; Local : DESKTOP-6ULA524 / 95.216.241.20
 
         public static string strLocalDBName = "erp";//"fmelect";//"askari";
         public static string strLocalDBUser = "sa";//"sa";a

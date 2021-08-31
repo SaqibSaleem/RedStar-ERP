@@ -114,7 +114,7 @@
                                                 <label>Brand</label>
                                                 <div>
                                                     <select class="form-control" name="cmbBrand" id="cmbBrand">
-                                                        <option value="-1">Select Brand</option>
+                                                        <option value="">Select Brand</option>
                                                         @if (dtBrandInfo.Rows.Count > 0)
                                                         {
                                                             foreach (System.Data.DataRow dr in dtBrandInfo.Rows)
@@ -131,7 +131,7 @@
                                                 <label> Category</label>
                                                 <div>
                                                     <select class="form-control" name="cmbCategory" id="cmbCategory">
-                                                        <option value="-1">Select Category</option>
+                                                        <option value="">Select Category</option>
                                                         @if (dtCategoryInfo.Rows.Count > 0)
                                                         {
                                                             foreach (System.Data.DataRow dr in dtCategoryInfo.Rows)
@@ -150,7 +150,7 @@
                                                     <label> Item Type</label>
                                                     <div>
                                                         <select class="form-control" name="cmbItemType" id="cmbItemType">
-                                                            <option value="-1">Select Item Type</option>
+                                                            <option value="">Select Item Type</option>
                                                             @if (dtItemTypeInfo.Rows.Count > 0)
                                                             {
                                                                 foreach (System.Data.DataRow dr in dtItemTypeInfo.Rows)
@@ -171,12 +171,32 @@
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <div class="form-group">
+                                                    <label>Purchase Price</label>
+                                                    <input type="number" step=".01" class="form-control" id="PurchasePrice" name="PurchasePrice" placeholder="Purchase Price">
+                                                </div>
+
+
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
                                                     <label>Sale Price</label>
                                                     <input type="number" step=".01" class="form-control" id="SalePrice" name="SalePrice" placeholder="Sale Price">
                                                 </div>
 
                                             </div>
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Tax Rate</label>
+                                                    <input onchange="TaxCalculate()" type="number" step=".01" class="form-control" id="TaxRate" name="TaxRate" placeholder="Tax Rate">
+                                                </div>
+
+                                            </div>
                                             <!-- /.col -->
+                                          
+
+                                            <!-- /.col -->
+                                        </div>
+                                        <div class="row">
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Tax Value</label>
@@ -186,34 +206,17 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
-                                                    <label>Purchase Price</label>
-                                                    <input type="number"  step=".01" class="form-control" id="PurchasePrice" name="PurchasePrice" placeholder="Purchase Price">
-                                                </div>
-
-
-                                            </div>
-                                            <!-- /.col -->
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-4">
-                                                <div class="form-group">
                                                     <label>Net Price</label>
-                                                    <input type="number"  step=".01" class="form-control" id="NetPrice" name="NetPrice" placeholder="Net Price">
+                                                    <input type="number" step=".01" class="form-control" id="NetPrice" name="NetPrice" placeholder="Net Price">
                                                 </div>
 
                                             </div>
                                             <!-- /.col -->
-                                            <div class="col-md-4">
-                                                <div class="form-group">
-                                                    <label>Tax Rate</label>
-                                                    <input type="number"  step=".01" class="form-control" id="TaxRate" name="TaxRate" placeholder="Tax Rate">
-                                                </div>
 
-                                            </div>
                                             <div class="col-md-4">
                                                 <div class="form-group">
                                                     <label>Min Stock Value</label>
-                                                    <input type="number"  step=".01" class="form-control" id="MinStockValue" name="MinStockValue" placeholder="Min Stock Value">
+                                                    <input type="number" step=".01" class="form-control" id="MinStockValue" name="MinStockValue" placeholder="Min Stock Value">
                                                 </div>
 
 
@@ -497,6 +500,14 @@
     var tRowCounter = 1;
     var tRowVendorCounter = 1;
     var tRowAttributeCounter = 1;
+    function TaxCalculate() {
+        var SalePrice = parseFloat($("#SalePrice").val());
+        var TaxRate = parseFloat($("#TaxRate").val());
+        var TaxValue = (SalePrice * TaxRate) / 100;
+        $("#TaxValue").val(TaxValue);
+        var NetPrice = SalePrice + TaxValue;
+        $("#NetPrice").val(NetPrice);
+    }
     function AddStoreLocation()
     {
 
@@ -576,7 +587,7 @@
 
         
        
-         LoadData();
+         //LoadData();
 
 
         $("#typeform").validate({
@@ -587,6 +598,21 @@
                 Code: {
                     required: true
                 },
+                cmbItemType: {
+                    required:true
+                },
+                cmbBrand: {
+                    required: true
+                },
+                cmbCategory: {
+                    required: true
+                },
+                SalePrice: {
+                    required: true
+                },
+                PurchasePrice: {
+                    required: true
+                }
             },
             messages: {
                 Name: {
