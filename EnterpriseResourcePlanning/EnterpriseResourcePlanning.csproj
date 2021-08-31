@@ -352,6 +352,7 @@
     <Compile Include="Controllers\PayrollManagement\EmployeeAllowanceManagement\PayrollEmployeeAllowanceDetailController.cs" />
     <Compile Include="Controllers\PayrollManagement\EmployeeDeductionManagement\EmployeeDeductionController.cs" />
     <Compile Include="Controllers\PayrollManagement\EmployeePayroll\EmployeePayrollController.cs" />
+    <Compile Include="Controllers\PointOfSale\PosCustomerController.cs" />
     <Compile Include="Controllers\PointOfSale\SaleOrderPOSController.cs" />
     <Compile Include="Controllers\PointOfSale\SalePointController.cs" />
     <Compile Include="Controllers\ProfressionManagement\ProfessionController.cs" />
@@ -795,6 +796,7 @@
     <Content Include="Views\LoanRegister\GetLoanRegisterReport.cshtml" />
     <Content Include="Views\SaleOrderPOS\DailySaleReport.cshtml" />
     <Content Include="Views\SaleOrderPOS\DailySaleReportPrint.cshtml" />
+    <Content Include="Views\PosCustomer\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
