@@ -38,11 +38,9 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
             }
 
 
-            SecZoneBL secZoneBL = new SecZoneBL();
-            DataTable dtZone = secZoneBL.LoadActiveZone();
-            ViewData["ZoneInfo"] = dtZone;
+            SecZoneBL objSecZoneBL = new SecZoneBL();
 
-            return View();
+            return View(objSecZoneBL.LoadActiveZone().ToList());
         }
         [HttpGet]
         public ActionResult LoadUser()
@@ -86,7 +84,10 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
                 Users.Status = 1;
             }
             Users.ZoneId = Convert.ToInt32(collection["cmbZone"]);
+            
             Users.ZoneName = collection["ZoneName"];
+            Users.BranchId = Convert.ToInt32(collection["cmbBranch"]);
+            Users.BranchName = collection["BranchName"];
             Users.CreatedBy = Convert.ToInt32(Session["UserId"]);
             Users.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             Users.CreatedDate = System.DateTime.Now;
@@ -114,6 +115,8 @@ namespace EnterpriseResourcePlanning.Controllers.SecurityManagement
             Users.ZoneName = collection["ZoneName"];
             Users.CreatedBy = Convert.ToInt32(Session["UserId"]);
             Users.ModifiedBy = Convert.ToInt32(Session["UserId"]);
+            Users.BranchId = Convert.ToInt32(collection["cmbBranch"]);
+            Users.BranchName = collection["BranchName"];
             Users.CreatedDate = System.DateTime.Now;
             Users.ModifiedDateTime = System.DateTime.Now;
 

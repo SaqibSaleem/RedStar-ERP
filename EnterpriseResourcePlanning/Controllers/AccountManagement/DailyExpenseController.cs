@@ -72,9 +72,9 @@ namespace EnterpriseResourcePlanning.Controllers.AccountManagement
             DailyExpenseBO.ExpenseName = collection["ExpenseName"];
             DailyExpenseBO.Description = collection["Description"];
             DailyExpenseBO.CreatedBy = Convert.ToInt32(Session["UserId"]);
-            DailyExpenseBO.ChartOfAccountId= Convert.ToInt32(collection["ChartOfAccountId"]);
+            //DailyExpenseBO.ChartOfAccountId= Convert.ToInt32(collection["ChartOfAccountId"]);
             DailyExpenseBO.CreatedDate = System.DateTime.Now;
-            DailyExpenseBO.ReffDocNo = collection["txtRefDocNo"];
+            ///DailyExpenseBO.ReffDocNo = collection["txtRefDocNo"];
             DailyExpenseBL DailyExpenseBL = new DailyExpenseBL();
             return Json(DailyExpenseBL.SaveDailyExpense(DailyExpenseBO), JsonRequestBehavior.AllowGet);
         }
@@ -117,8 +117,8 @@ namespace EnterpriseResourcePlanning.Controllers.AccountManagement
             DailyExpenseBO.ModifiedBy = Convert.ToInt32(Session["UserId"]);
             DailyExpenseBO.Description = collection["Description"];
             DailyExpenseBO.ModifiedDate = System.DateTime.Now;
-            DailyExpenseBO.ChartOfAccountId = Convert.ToInt32(collection["ChartOfAccountId"]);
-            DailyExpenseBO.ReffDocNo = collection["txtRefDocNo"];
+            //DailyExpenseBO.ChartOfAccountId = Convert.ToInt32(collection["ChartOfAccountId"]);
+            //DailyExpenseBO.ReffDocNo = collection["txtRefDocNo"];
             DailyExpenseBL DailyExpenseBL = new DailyExpenseBL();
             return Json(DailyExpenseBL.UpdateDailyExpense(DailyExpenseBO), JsonRequestBehavior.AllowGet);
         }
