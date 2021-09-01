@@ -71,6 +71,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ChemicalTypeBO.cs" />
+    <Compile Include="MiscellaneousChargesBO.cs" />
     <Compile Include="OverHeadBO.cs" />
     <Compile Include="PaperGradeBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

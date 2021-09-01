@@ -80,6 +80,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ChemicalTypeBL.cs" />
+    <Compile Include="MiscellaneousChargesBL.cs" />
     <Compile Include="OverHeadBL.cs" />
     <Compile Include="PaperGradeBL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

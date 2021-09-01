@@ -356,6 +356,7 @@
     <Compile Include="Controllers\PointOfSale\SaleOrderPOSController.cs" />
     <Compile Include="Controllers\PointOfSale\SalePointController.cs" />
     <Compile Include="Controllers\ProductionManagement\ChemicalTypeController.cs" />
+    <Compile Include="Controllers\ProductionManagement\MiscellaneousChargesController.cs" />
     <Compile Include="Controllers\ProductionManagement\OverHeadController.cs" />
     <Compile Include="Controllers\ProductionManagement\PaperGradeController.cs" />
     <Compile Include="Controllers\ProductionManagement\WagesController.cs" />
@@ -807,6 +808,8 @@
     <Content Include="Views\Wages\AddNewWages.cshtml" />
     <Content Include="Views\OverHead\Index.cshtml" />
     <Content Include="Views\OverHead\AddNewOverHead.cshtml" />
+    <Content Include="Views\MiscellaneousCharges\Index.cshtml" />
+    <Content Include="Views\MiscellaneousCharges\AddNewMiscellaneousCharges.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
