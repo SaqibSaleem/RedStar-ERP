@@ -357,6 +357,7 @@
     <Compile Include="Controllers\PointOfSale\SalePointController.cs" />
     <Compile Include="Controllers\ProductionManagement\ChemicalTypeController.cs" />
     <Compile Include="Controllers\ProductionManagement\PaperGradeController.cs" />
+    <Compile Include="Controllers\ProductionManagement\WagesController.cs" />
     <Compile Include="Controllers\ProfressionManagement\ProfessionController.cs" />
     <Compile Include="Controllers\RelationManagement\RelationController.cs" />
     <Compile Include="Controllers\ReligionManagement\ReligionController.cs" />
@@ -801,6 +802,8 @@
     <Content Include="Views\PosCustomer\Index.cshtml" />
     <Content Include="Views\PaperGrade\Index.cshtml" />
     <Content Include="Views\ChemicalType\Index.cshtml" />
+    <Content Include="Views\Wages\Index.cshtml" />
+    <Content Include="Views\Wages\AddNewWages.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
