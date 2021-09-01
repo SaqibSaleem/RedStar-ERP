@@ -43,6 +43,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="GeneralSettingBO">
+      <HintPath>..\GeneralSettingBO\bin\GeneralSettingBO.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
@@ -90,6 +93,7 @@
     <Compile Include="DiscountTypeBO.cs" />
     <Compile Include="GatePassBO.cs" />
     <Compile Include="GRNOrderBO.cs" />
+    <Compile Include="HomePageAPIBO.cs" />
     <Compile Include="InvBankBO.cs" />
     <Compile Include="ItemBO.cs" />
     <Compile Include="ItemInventoryBO.cs" />

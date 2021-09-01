@@ -7,7 +7,7 @@ using System.Data.SqlClient;
 using System.Data;
 using InventoryBO;
 using Dapper;
-
+using GeneralSettingBO;
 namespace InventoryBL
 {
     public class ItemBL
@@ -743,6 +743,33 @@ namespace InventoryBL
                 throw;
             }
         }
-
+        public IEnumerable<HomePageAPIBO> HomePageAPI()
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Status", 1);
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_inv_load_home_page_api_mobile_app", parameter, commandType: CommandType.StoredProcedure);
+                HomePageAPIBO ObjMaster = new HomePageAPIBO();
+                ObjMaster.cItemBO = objDetails.Read<ItemBO>().ToList();
+                ObjMaster.cCategoryBO = objDetails.Read<CategoryBO>().ToList();
+                ObjMaster.cBrandBO = objDetails.Read<BrandBO>().ToList();
+             
+                ObjMaster.cFeaturedItemBO= objDetails.Read<ItemBO>().ToList();
+                ObjMaster.cAppHeaderSliderImageBO = objDetails.Read<AppHeaderSliderImageBO>().ToList();
+                List<HomePageAPIBO> ObjItemLedgerBO = new List<HomePageAPIBO>();
+                //Add list of records into MasterDetails list  
+                ObjItemLedgerBO.Add(ObjMaster);
+                con.Close();
+                return ObjItemLedgerBO;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
     }
 }
