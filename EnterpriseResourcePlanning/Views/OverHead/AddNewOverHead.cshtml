@@ -1,0 +1,319 @@
+﻿@model IEnumerable<ProductionBO.WagesDepartmentLookup>
+<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>OverHead Management</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                        <li class="breadcrumb-item active">OverHead</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <form class="form-horizontal" method="post" id="typeform" action="SaveOverHead">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12">
+
+                        @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                        {
+                            <div class="card card-info">
+                                @if (Session["AddRight"] as String == "True")
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Add New OverHead</h3>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="card-header">
+                                        <h3 class="card-title" id="hdHeading">Edit OverHead</h3>
+                                    </div>
+                                }
+                                <!-- /.card-header -->
+                                <!-- form start -->
+
+                                <div class="card-body">
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Code<span style="color:red">*</span></label>
+                                                <input type="text" class="form-control" id="Code" name="Code" placeholder="OverHead Code">
+                                            </div>
+                                        </div>
+                                        <!-- /.col -->
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Name<span style="color:red">*</span></label>
+                                                <input type="text" class="form-control" id="Name" name="Name" placeholder="OverHead Name">
+                                            </div>
+                                        </div>
+
+                                        <!-- /.col -->
+                                    </div>
+                                    <div class="row">
+                                        <!-- /.col -->
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Price<span style="color:red">*</span></label>
+
+                                                <input type="number" class="form-control" id="Price" name="Price" placeholder="OverHead Price">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Description<span style="color:red">*</span></label>
+                                                <textarea rows="2" type="text" class="form-control" id="Description" name="Description" placeholder="Some Description"></textarea>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <!-- /.col -->
+
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="inputEmail3" class="col-sm-3 col-form-label">Active</label>
+                                                <div class="col-sm-8" style="margin-left:30px">
+                                                    <input type="checkbox" checked class="form-check-input" id="Status" name="Status">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card card-info">
+
+                            <div class="card-header">
+                                <h3 class="card-title" id="hdHeading">OverHead Detail</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+
+                                <table id="tblWages" class="table table-bordered table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Department<span style="color:red">*</span></th>
+                                            <th>Percentage</th>
+                                            <th>Value</th>
+                                            <th></th>
+
+                                        </tr>
+
+                                    </thead>
+                                    <tbody id="tbWages">
+                                        <tr>
+                                            <td>
+                                                <select name="DepartmentId" id="DepartmentId" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="">Select Department</option>
+                                                    @foreach (var item in Model)
+                                                    {
+                                                        <option value="@item.Id">@item.Name</option>
+                                                    }
+
+                                                </select>
+                                                <input type="hidden" name="DepartmentName" id="DepartmentName" />
+                                            </td>
+                                            <td>
+                                                <select name="Percentage" id="Percentage" class="form-control select2 select2-danger" data-dropdown-css-class="select2-danger" style="width: 100%;line-height:18px;">
+                                                    <option value="">Select value</option>
+                                                    <option value="Percentage">Percentage</option>
+                                                    <option value="Flat">Flat</option>
+                                                </select>
+                                            </td>
+                                            <td><input type="number" class="form-control" id="value" name="value"></td>
+                                            <td>
+                                                <button type="button" name="btnAdd" id="btnAdd" class="btn btn-primary">Add</button>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+
+                                <table id="purchaseorderdetail" class="table table-bordered table-hover">
+                                    <thead>
+                                        <tr>
+                                        <tr>
+                                            <th>Department</th>
+                                            <th>Percentage</th>
+                                            <th>Value</th>
+
+                                            <th></th>
+
+                                        </tr>
+
+                                    </thead>
+                                    <tbody id="tbpurchaseorderdetail"></tbody>
+                                </table>
+
+
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    @if (Session["AddRight"] as String == "True")
+                    {
+                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                    }
+
+                    <button type="button" class="btn btn-default float-right">Cancel</button>
+                </div>
+
+                <!-- /.row -->
+                @*Item Form Start*@
+
+                @*Item Form End*@
+            </div>
+            <!-- /.container-fluid -->
+        </form>
+    </section>
+    <!-- /.content -->
+
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<style>
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 18px;
+        height: 50px;
+    }
+
+    .error {
+        color: red;
+    }
+</style>
+<script>
+    function RemoveRow(RemoveRowId) {
+        var sRowId = "#tr" + RemoveRowId;
+        $(sRowId).remove();
+    }
+    $(document).ready(function () {
+
+        $("#DepartmentId").change(function () {
+            $("#DepartmentName").val($("#DepartmentId option:selected").text());
+        }).change();
+        //$("#BillNo").autocomplete({
+        //    source: availableTags
+        //});
+        $(":input").inputmask();
+        //Initialize Select2 Elements
+        //$('#cmbItem').select2()
+        $('#DepartmentId').select2({
+            selectOnClose: true
+        });
+        $('#Percentage').select2({
+            selectOnClose: true
+        });
+        var RowId = 1;
+        $("#btnAdd").click(function () {
+            var DepartmentId = $("#DepartmentId").val();
+            var DepartmentName = $("#DepartmentName").val();
+            var Percentage = $("#Percentage").val();
+            var value = $("#value").val();
+
+            alert(value);
+            var Html = '<tr id="tr' + RowId + '">';
+            Html += '<td>' + DepartmentName + '<input type="hidden" name="txtDepartmentId[]" value=' + DepartmentId + '></td>';
+            Html += '<td>' + Percentage + '<input type="hidden" name="txtPercentage[]" id="txtPercentage" value=' + Percentage + '></td>';
+            Html += '<td>' + value + '<input type="hidden" name="txtvalue[]" id="txtvalue" value=' + value + '></td>';
+
+            Html += '<td><button type="button" class="btn btn-danger" onclick="RemoveRow(' + RowId + ')">Remove</button></td>';
+            Html += '<td><input type="hidden" class="form-control" id="hdId" name="hdId"></td>';
+            Html += "</tr>";
+            $("#tbpurchaseorderdetail").append(Html);
+            RowId = RowId + 1;
+
+        });
+        $("#typeform").validate({
+            rules: {
+                Code: {
+                    required: true
+                },
+                Name: {
+                    required: true
+                },
+                DepartmentId: {
+                    required: true
+                },
+                Price: {
+                    required: true
+                },
+                Value: {
+                    required: true
+                },
+
+
+            },
+            messages: {
+                Code: {
+                    required: "Please fill this field",
+                },
+                Name: {
+                    required: "Please fill this field",
+                },
+                DepartmentId: {
+                    required: "Please Select Option",
+                },
+
+                Price: {
+                    required: "Please fill this field",
+                },
+                Value: {
+                    required: "Please fill this field",
+                },
+
+            },
+
+        });
+
+    });
+    function Clearfields() {
+        $('#Code').val(null);
+        $('#Name').val(null);
+        $('#Description').val(null);
+        $("#Status").prop("checked", true);
+        $('#btnSaveUpdate').text('Save');
+    }
+
+
+
+
+</script>
