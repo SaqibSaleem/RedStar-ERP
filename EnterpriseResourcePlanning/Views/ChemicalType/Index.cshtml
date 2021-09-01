@@ -1,0 +1,438 @@
+﻿<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>ChemicalType Management</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="~/">Home</a></li>
+                        <li class="breadcrumb-item active">ChemicalType</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+
+                    @if ((Session["AddRight"] as String == "True" && Session["EditRight"] as String == "False") || (Session["AddRight"] as String == "False" && Session["EditRight"] as String == "True") || (Session["AddRight"] as String == "True" && Session["EditRight"] as String == "True"))
+                    {
+                        <div class="card card-info">
+                            @if (Session["AddRight"] as String == "True")
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Add New ChemicalType</h3>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading">Edit ChemicalType</h3>
+                                </div>
+                            }
+
+                            <form class="form-horizontal" method="post" id="typeform">
+                                <div class="card-body">
+                                    <div class="form-group row">
+
+                                        <div class="col-sm-10">
+                                            <input type="hidden" class="form-control" id="hdId" name="hdId">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <label for="txtCode" class="col-sm-2 col-form-label">Code<span style="color:red">*</span></label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="txtCode" name="txtCode" placeholder="Code">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="txtName" class="col-sm-2 col-form-label">Name<span style="color:red">*</span></label>
+                                        <div class="col-sm-10">
+                                            <input type="text" class="form-control" id="txtName" name="txtName" placeholder="Name">
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Price<span style="color:red">*</span></label>
+                                        <div class="col-sm-10">
+                                            <input type="number" min="1" class="form-control" id="txtPrice" name="txtPrice" placeholder="Price">
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-2 col-form-label">Description</label>
+                                        <div class="col-sm-10">
+                                            <textarea name="txtDescription" id="txtDescription" class="form-control"></textarea>
+
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="inputEmail3" class="col-sm-3 col-form-label">Status</label>
+                                        <div class="col-sm-9">
+                                            <input type="checkbox" checked class="form-check-input" id="Status" name="Status">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!-- /.card-body -->
+                                <div class="card-footer">
+                                    @if (Session["AddRight"] as String == "True")
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Save</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-info" id="btnSaveUpdate">Update</button>
+                                    }
+                                    <button type="button" class="btn btn-default float-right">Cancel</button>
+                                </div>
+                                <!-- /.card-footer -->
+                            </form>
+
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    @if (Session["ViewRight"] as String == "True")
+                    {
+                        <div class="card">
+
+                            <!-- /.card-header -->
+                            <div class="card-body">
+
+                                <table id="example2" class="table table-bordered table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Sr #</th>
+                                            <th>Code</th>
+                                            <th>Name</th>
+                                            <th>Price</th>
+                                            <th>Status</th>
+                                            <th>Manage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbCmsType"></tbody>
+                                </table>
+
+                            </div>
+                            <!-- /.card-body -->
+                        </div>
+                        <!-- /.card -->
+                        <!-- /.card -->
+                    }
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+</div>
+@{
+    Html.RenderPartial("footer");
+}
+<script>
+    function LoadData() {
+
+            $.ajax({
+                type: "GET",
+                url: '/ChemicalType/LoadChemicalType',
+                data: $(this).serialize(),
+                success: function (response) {
+                    var html = '';
+                    var Counter = 1;
+                    $.each(response, function (key, item) {
+
+                        html += '<tr>';
+                        html += '<td>' + Counter + '</td>';
+                        html += '<td>' + item.Code + '</td>';
+                        html += '<td>' + item.Name + '</td>';
+                        html += '<td>' + item.Price + '</td>';
+                        html += '<td>' + item.sStatus + '</td>';
+
+                        html += '<td>';
+
+                       @if (Session["EditRight"] as String == "True")
+                         {
+                              <text>
+                        html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                </text>
+                        }
+                        @if (Session["DeleteRight"] as String == "True")
+                         {
+                              <text>
+                        html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                </text>
+                        }
+
+                        html += '</td>';
+                            Counter++;
+                        });
+
+                    $('#tbCmsType').html(html);
+                    $('#example2').DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'copyHtml5',
+                            'excelHtml5',
+                            'csvHtml5',
+                            'pdfHtml5'
+                        ],
+                        "paging": true,
+                        "lengthChange": true,
+                        "searching": true,
+                        "ordering": true,
+                        "info": true,
+                        "autoWidth": false,
+                        "responsive": true,
+
+                    });
+                }
+            });
+    }
+
+    $(document).ready(function () {
+
+
+
+        $body = $("body");
+        $(document).on({
+            ajaxStart: function () { $body.addClass("loading"); },
+            ajaxStop: function () { $body.removeClass("loading"); }
+        });
+        LoadData();
+
+
+        $("#typeform").validate({
+            rules: {
+                txtCode: {
+                    required: true
+                },
+                txtName: {
+                    required: true
+                },
+                txtPrice: {
+                    required: true
+                },
+
+            },
+            messages: {
+                txtCode: {
+                    required: "Please fill this field",
+                },
+                txtQuantity: {
+                    required: "Please fill this field",
+                },
+                txtPrice: {
+                    required: "Please fill this field",
+                },
+
+            },
+
+        });
+    });
+    $.validator.setDefaults({
+              submitHandler: function (e) {
+            if ($("#btnSaveUpdate").text() == "Save") {
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "POST",
+                    url: '/ChemicalType/SaveChemicalType',
+                    data: $("#typeform").serialize(),
+                    success: function (response) {
+                        Clearfields();
+                        var html = '';
+                        var Counter = 1;
+                        $.each(response, function (key, item) {
+                            Clearfields();
+                            html += '<tr>';
+                            html += '<td>' + Counter + '</td>';
+                            html += '<td>' + item.Code + '</td>';
+                            html += '<td>' + item.Name + '</td>';
+                            html += '<td>' + item.Price + '</td>';
+                            html += '<td>' + item.sStatus + '</td>';
+                            html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                            @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                            html += '</td>';
+                            Counter++;
+                        });
+
+                        $('#tbCmsType').html(html);
+
+                        $('#example2').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+
+                        });
+                    }
+                });
+            }
+            else if ($("#btnSaveUpdate").text() == "Update") {
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "POST",
+                    url: '/ChemicalType/UpdateChemicalType',
+                    data: $("#typeform").serialize(),
+                    success: function (response) {
+                        Clearfields();
+                        var html = '';
+                        var Counter = 1;
+                        $.each(response, function (key, item) {
+                            Clearfields();
+                            html += '<tr>';
+                            html += '<td>' + Counter + '</td>';
+                            html += '<td>' + item.Code + '</td>';
+                            html += '<td>' + item.Name + '</td>';
+                            html += '<td>' + item.Price + '</td>';
+                            html += '<td>' + item.sStatus + '</td>';
+                            html += '<td>';
+                                   @if (Session["EditRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += '<a  href="#" onclick=EditRecord(' + item.Id + ')>Edit</a>';
+                                            </text>
+                                    }
+                            @if (Session["DeleteRight"] as String == "True")
+                                     {
+                                          <text>
+                            html += ' <a href="#" onclick=DeleteRecord(' + item.Id + ')>Delete</a>';
+                                            </text>
+                                    }
+                            html += '</td>';
+                            Counter++;
+                        });
+
+                        $('#tbCmsType').html(html);
+
+                        $('#example2').DataTable({
+                            dom: 'Bfrtip',
+                            buttons: [
+                                'copyHtml5',
+                                'excelHtml5',
+                                'csvHtml5',
+                                'pdfHtml5'
+                            ],
+                            "paging": true,
+                            "lengthChange": true,
+                            "searching": true,
+                            "ordering": true,
+                            "info": true,
+                            "autoWidth": false,
+                            "responsive": true,
+
+                        });
+                    }
+                });
+            }
+
+
+
+        } // submitHandler
+
+    });
+
+    function EditRecord(Id) {
+            $("#btnSaveUpdate").text("Update");
+            $("#hdHeading").text("Edit Type");
+
+            $.ajax({
+                type: "GET",
+                url: '/ChemicalType/LoadChemicalTypeById/' + Id,
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        $("#hdId").val(item.Id);
+                        $("#txtCode").val(item.Code);
+                        $("#txtName").val(item.Name);
+                        $("#txtPrice").val(item.Price);
+                        $("#txtDescription").val(item.Description);
+
+                       // $("#ExpenseDate").val(item.ExpenseDate);
+
+                        if (item.Status == 1) {
+                            $("#Status").prop("checked", true);
+                        }
+                        else {
+                            $("#Status").prop("checked", false);
+                        }
+
+
+                      //  $("#chkStatus").ch
+                    });
+;                }
+            });
+    }
+
+    function DeleteRecord(Id) {
+            var result = confirm("Are you sure want to delete?");
+            if (result) {
+                //Logic to delete the item
+
+                $('#example2').dataTable().fnClearTable();
+                $('#example2').dataTable().fnDestroy();
+                $.ajax({
+                    type: "GET",
+                    url: '/ChemicalType/DeleteChemicalType/' + Id,
+                    contentType: "application/json;charset=utf-8",
+                    dataType: "json",
+                    success: function (response) {
+                        LoadData();
+                        Clearfields();
+                    }
+                });
+
+            }
+        }
+    function Clearfields() {
+        $('#txtCode').val(null);
+        $('#txtPrice').val(null);
+        $('#txtName').val(null);
+        $("#Status").prop("checked", true);
+        $('#btnSaveUpdate').text('Save');
+        $("#txtDescription").val(null);
+    }
+
+
+</script>
