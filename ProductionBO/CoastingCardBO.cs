@@ -10,6 +10,7 @@ namespace ProductionBO
         public Int64 Id { set; get; }
         public string Code { set; get; }
         public string Name { set; get; }
+        public int ItemId { get; set; }
         public int BrandId { set; get; }
         public string BrandName { set; get; }
         public int DepartmentId { set; get; }

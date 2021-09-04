@@ -73,7 +73,12 @@
     <Compile Include="CastingCardLookupBO.cs" />
     <Compile Include="ChemicalTypeBO.cs" />
     <Compile Include="CoastingCardBO.cs" />
+    <Compile Include="DepartmentMiscellaneousChargesBO.cs" />
+    <Compile Include="DepartmentOtherInformationBO.cs" />
+    <Compile Include="DepartmentOverHeadBO.cs" />
+    <Compile Include="DepartmentPaperGradeBO.cs" />
     <Compile Include="DepartmentWagesBO.cs" />
+    <Compile Include="FepartmentChemicalBO.cs" />
     <Compile Include="MiscellaneousChargesBO.cs" />
     <Compile Include="OverHeadBO.cs" />
     <Compile Include="PaperGradeBO.cs" />

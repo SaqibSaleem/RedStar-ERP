@@ -90,5 +90,152 @@ namespace EnterpriseResourcePlanning.Controllers.ProductionManagement
 
             return Json(objCoastingCardBL.GetWagesByDepartment(objDepartmentWagesBO), JsonRequestBehavior.AllowGet);
         }
+        public ActionResult GetItemData(int itemId)
+        {
+            CastingCardItem objCastingCardItem = new CastingCardItem();
+            objCastingCardItem.Id = itemId;
+            CoastingCardBL objCoastingCardBL = new CoastingCardBL();
+            return Json(objCoastingCardBL.GetItemData(objCastingCardItem), JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult GetMiscByDepartment(int DepartmentId)
+        {
+            DepartmentMiscellaneousChargesBO objDepartmentMiscellaneousChargesBO = new DepartmentMiscellaneousChargesBO();
+            objDepartmentMiscellaneousChargesBO.Id = DepartmentId;
+
+            CoastingCardBL objCoastingCardBL = new CoastingCardBL();
+
+            return Json(objCoastingCardBL.GetMiscByDepartment(objDepartmentMiscellaneousChargesBO), JsonRequestBehavior.AllowGet);
+        }
+        public ActionResult GetOverHeadByDepartment(int DepartmentId)
+        {
+            DepartmentOverHeadBO objDepartmentOverHeadBO = new DepartmentOverHeadBO();
+            objDepartmentOverHeadBO.Id = DepartmentId;
+
+            CoastingCardBL objCoastingCardBL = new CoastingCardBL();
+
+            return Json(objCoastingCardBL.GetOverHeadByDepartment(objDepartmentOverHeadBO), JsonRequestBehavior.AllowGet);
+        }
+        // Save Costing Card
+        public ActionResult SaveCostingCardDetail(FormCollection collection)
+        {
+            CoastingCardBO CoastingCardBO = new CoastingCardBO();
+            CoastingCardBO.Code = collection["Code"]; //1
+            CoastingCardBO.Name = collection["Name"]; //2
+            CoastingCardBO.DepartmentId =Convert.ToInt32(collection["DepartmentId"]); //3
+            CoastingCardBO.ItemId = Convert.ToInt32(collection["ItemId"]); //4
+            CoastingCardBO.TotalCost = 100; //5
+            CoastingCardBO.CompanySalePrice = 150; //6
+            CoastingCardBO.BrandName = collection["BrandName"]; //7
+            CoastingCardBO.CreatedBy =Convert.ToInt32(Session["UserId"]); //7
+            CoastingCardBO.CreatedDate =System.DateTime.Now; //7
+            CoastingCardBO.BrandName = collection["BrandName"]; //7
+            //Paper Grade
+            DepartmentPaperGradeBO objDepartmentPaperGradeBO = new DepartmentPaperGradeBO();
+            objDepartmentPaperGradeBO.PaperGradeId =Convert.ToInt32(collection["PaperGradeId"]); //4
+            objDepartmentPaperGradeBO.PaperRate = Convert.ToDouble(collection["PaperRate"]);
+            objDepartmentPaperGradeBO.PaperWeight = Convert.ToDouble(collection["PaperWeight"]);
+            objDepartmentPaperGradeBO.PaperHeight = Convert.ToDouble(collection["PaperHeight"]);
+            objDepartmentPaperGradeBO.PaperCrease = Convert.ToDouble(collection["PaperCrease"]);
+            objDepartmentPaperGradeBO.NoOfCrease = Convert.ToDouble(collection["NoOfCrease"]);
+            objDepartmentPaperGradeBO.PaperCost = 10;
+            //Chemical
+            FepartmentChemicalBO objFepartmentChemicalBO = new FepartmentChemicalBO();
+            objFepartmentChemicalBO.ChemicalId = Convert.ToInt32(collection["ChemicalId"]); //4
+            objFepartmentChemicalBO.ChemicalRate = Convert.ToDouble(collection["ChemicalRate"]);
+            objFepartmentChemicalBO.ChemicalWeight = Convert.ToDouble(collection["ChemicalWeight"]);
+            objFepartmentChemicalBO.ChemicalCost = 11;
+            // Other Information
+            DepartmentOtherInformationBO objDepartmentOtherInformationBO = new DepartmentOtherInformationBO();
+            objDepartmentOtherInformationBO.ULCoverUnit = collection["ULCoverUnit"];
+            objDepartmentOtherInformationBO.ULCoverPlateWeight =Convert.ToDouble(collection["ULCoverPlateWeight"]);
+            objDepartmentOtherInformationBO.JaliGolaWight =Convert.ToDouble(collection["JaliGolaWight"]);
+            objDepartmentOtherInformationBO.TotalFilterWeight =Convert.ToDouble(collection["TotalFilterWeight"]);
+            objDepartmentOtherInformationBO.ProductivityPerDay = Convert.ToDouble(collection["ProductivityPerDay"]);
+            objDepartmentOtherInformationBO.MasterPacking = Convert.ToDouble(collection["MasterPacking"]);
+            // Wages
+            DataTable dtWages = new DataTable();
+            dtWages.Columns.Add("WagesId", typeof(int));
+           
+            string[] arrWagesId = collection["WagesId[]"].Split(',');
+           
+            for (int i = 0; i < arrWagesId.Length; i++)
+            {
+                double dWages = 0;
+                if (arrWagesId[i] == "")
+                {
+                    dWages = 0;
+                }
+                else
+                {
+                    dWages = Convert.ToDouble(arrWagesId[i]);
+                }
+               
+                dtWages.Rows.Add(
+
+                    Convert.ToInt32(arrWagesId[i].ToString())
+                    );
+            }
+            // Item Detail
+            DataTable dtMaterial = new DataTable();
+            dtMaterial.Columns.Add("ItemId", typeof(int));
+            dtMaterial.Columns.Add("Quantity", typeof(double));
+            dtMaterial.Columns.Add("Price", typeof(double));
+            dtMaterial.Columns.Add("TotalPrice", typeof(double));
+           
+            string[] arrItemId = collection["txtdItemId[]"].Split(',');
+            string[] arrQty = collection["txtdQty[]"].Split(',');
+            string[] arrPrice = collection["txtdPrice[]"].Split(',');
+            string[] arrTotal = collection["txtdTotal[]"].Split(',');
+           
+            for (int i = 0; i < arrItemId.Length; i++)
+            {
+
+                dtMaterial.Rows.Add(
+
+                    Convert.ToInt32(arrItemId[i].ToString()),
+                  
+                    Convert.ToDouble(arrQty[i].ToString()),
+                     Convert.ToDouble(arrPrice[i].ToString()),
+                    
+                    Convert.ToDouble(arrTotal[i].ToString())
+                   
+                    );
+            }
+            // Mis Chargers
+            DataTable dtMCharge = new DataTable();
+            dtMCharge.Columns.Add("Id", typeof(int));
+
+            string[] arrMiscId = collection["MiscId[]"].Split(',');
+
+            for (int i = 0; i < arrMiscId.Length; i++)
+            {
+                
+                dtMCharge.Rows.Add(
+
+                    Convert.ToInt32(arrMiscId[i].ToString())
+                    );
+            }
+            // Over Head
+            DataTable dtOverHead = new DataTable();
+            dtOverHead.Columns.Add("Id", typeof(int));
+
+            string[] arrOverHead = collection["OverHeadId[]"].Split(',');
+
+            for (int i = 0; i < arrMiscId.Length; i++)
+            {
+
+
+                dtOverHead.Rows.Add(
+
+                    Convert.ToInt32(arrOverHead[i].ToString())
+                    );
+            }
+
+            CoastingCardBL CoastingCardBL = new CoastingCardBL();
+            CoastingCardBL.SaveCostingCardDetail(CoastingCardBO, objDepartmentPaperGradeBO,
+                objFepartmentChemicalBO, objDepartmentOtherInformationBO,
+               dtWages, dtMaterial, dtMCharge,dtOverHead);
+            return RedirectToAction("Index", "CostingCard");
+        }
     }
 }

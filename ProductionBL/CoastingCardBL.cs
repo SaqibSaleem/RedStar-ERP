@@ -112,5 +112,134 @@ namespace ProductionBL
                 throw;
             }
         }
+        public List<CastingCardItem> GetItemData(CastingCardItem objCastingCardItem)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", objCastingCardItem.Id);
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<CastingCardItem> List = con.Query<CastingCardItem>("usp_Production_CoastingCar_Data_By_Item_detail", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public List<DepartmentMiscellaneousChargesBO> GetMiscByDepartment(DepartmentMiscellaneousChargesBO objDepartmentMiscellaneousChargesBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", objDepartmentMiscellaneousChargesBO.Id);
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<DepartmentMiscellaneousChargesBO> List = con.Query<DepartmentMiscellaneousChargesBO>("usp_Production_CoastingCar_MiscellaneousCharges_By_Department", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public List<DepartmentOverHeadBO> GetOverHeadByDepartment(DepartmentOverHeadBO objDepartmentOverHeadBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", objDepartmentOverHeadBO.Id);
+                //DataTable dt=       co( "usp_hr_load_Zone");
+
+                IList<DepartmentOverHeadBO> List = con.Query<DepartmentOverHeadBO>("usp_Production_CoastingCar_OverHead_By_Department", parameter, commandType: CommandType.StoredProcedure).ToList();
+
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
+        public List<CoastingCardBO> SaveCostingCardDetail(CoastingCardBO pObjCoastingCardBO, DepartmentPaperGradeBO objDepartmentPaperGradeBO,
+            FepartmentChemicalBO objFepartmentChemicalBO, DepartmentOtherInformationBO objDepartmentOtherInformationBO,
+            DataTable dtWages, DataTable dtMaterial, DataTable dtMCharge, DataTable dtOverHead)
+
+
+        {
+            
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                // Costing Card
+                parameter.Add("@Code", pObjCoastingCardBO.Code);
+                parameter.Add("@Name", pObjCoastingCardBO.Name);
+                parameter.Add("@DepartmentId", pObjCoastingCardBO.DepartmentId);
+                parameter.Add("@ItemId", pObjCoastingCardBO.ItemId);
+                parameter.Add("@TotalCost", pObjCoastingCardBO.TotalCost);
+                parameter.Add("@CompanySalePrice", pObjCoastingCardBO.CompanySalePrice);
+                parameter.Add("@BrandName", pObjCoastingCardBO.BrandName);
+                parameter.Add("@Status", 1);
+                parameter.Add("@CreatedDate", pObjCoastingCardBO.CreatedDate);
+                parameter.Add("@CreatedBy", pObjCoastingCardBO.CreatedBy);
+                //Paper Grade
+                parameter.Add("@PaperGradeId", objDepartmentPaperGradeBO.PaperGradeId);
+                parameter.Add("@PaperRate", objDepartmentPaperGradeBO.PaperRate);
+                parameter.Add("@PaperWeight", objDepartmentPaperGradeBO.PaperWeight);
+                parameter.Add("@PaperHeight", objDepartmentPaperGradeBO.PaperHeight);
+                parameter.Add("@PaperCrease", objDepartmentPaperGradeBO.PaperCrease);
+                parameter.Add("@NoOfCrease", objDepartmentPaperGradeBO.NoOfCrease);
+                parameter.Add("@PaperCost", objDepartmentPaperGradeBO.PaperCost);
+                //Chemical 
+                parameter.Add("@ChemicalId", objFepartmentChemicalBO.ChemicalId);
+                parameter.Add("@ChemicalRate", objFepartmentChemicalBO.ChemicalRate);
+                parameter.Add("@ChemicalWeight", objFepartmentChemicalBO.ChemicalWeight);
+                parameter.Add("@ChemicalCost", objFepartmentChemicalBO.ChemicalCost);
+                //Other Information 
+                parameter.Add("@ULCoverUnit", objDepartmentOtherInformationBO.ULCoverUnit);
+                parameter.Add("@ULCoverPlateWeight", objDepartmentOtherInformationBO.ULCoverPlateWeight);
+                parameter.Add("@JaliGolaWight", objDepartmentOtherInformationBO.JaliGolaWight); ;
+                parameter.Add("@TotalFilterWeight", objDepartmentOtherInformationBO.TotalFilterWeight);
+                parameter.Add("@ProductivityPerDay", objDepartmentOtherInformationBO.ProductivityPerDay);
+                parameter.Add("@MasterPacking", objDepartmentOtherInformationBO.MasterPacking);
+                parameter.Add("@type_Costing_Card_Wages", dtWages.AsTableValuedParameter("dbo.type_Costing_Card_Wages"));
+                parameter.Add("@type_Costing_Card_Material", dtMaterial.AsTableValuedParameter("dbo.type_Costing_Card_Material"));
+                parameter.Add("@type_Costing_Card_MCharge", dtMCharge.AsTableValuedParameter("dbo.type_Costing_Card_MCharge"));
+                parameter.Add("@type_Costing_Card_OverHead", dtOverHead.AsTableValuedParameter("dbo.type_Costing_Card_OverHead"));
+                IList<CoastingCardBO> List = con.Query<CoastingCardBO>("usp_Costing_Card_Insert", parameter, commandType: CommandType.StoredProcedure).ToList();
+                
+
+                //IList<SecZoneBO> EmpList = SqlMapper.Query<SecZoneBO>(
+                //                   con, "usp_hr_load_Zone_by_Id", parameter).ToList();
+                con.Close();
+                return List.ToList();
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+        }
     }
 }
