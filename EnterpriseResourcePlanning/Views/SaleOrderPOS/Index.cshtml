@@ -1380,6 +1380,7 @@
                             dTotalDiscount = parseFloat(dTotalDiscount) + parseFloat(ItemDiscountValue);
                             var subTotal = 0;
                             subTotal = item.SalePrice * dGridQty;
+                          
                             var NetTotal = item.NetPrice * dGridQty;
                             NetTotal = NetTotal - ItemDiscountValue;
                             dNetTotal = dNetTotal + NetTotal;
@@ -1433,7 +1434,7 @@
                             var spSubTotal = "#spsubtotal" + RowId;
                             var spNetTotal = "#spnettotal" + RowId;
                             jQuery(spSubTotal).html(numberWithCommas(subTotal));
-                         
+                            
                             jQuery(spNetTotal).html(numberWithCommas(NetTotal));
                             RowId = RowId + 1;
                             GrandTotal = GrandTotal + parseFloat(NetTotal);

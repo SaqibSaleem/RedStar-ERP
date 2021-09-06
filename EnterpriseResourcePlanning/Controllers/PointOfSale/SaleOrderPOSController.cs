@@ -10,6 +10,12 @@ using PointOfSaleBL;
 using PointOfSaleBO;
 using InventoryBO;
 using InventoryBL;
+using System.Net.Http;
+
+using Newtonsoft.Json;
+using System.Text;
+using System.Net.Http.Headers;
+
 namespace EnterpriseResourcePlanning.Controllers.PointOfSale
 {
     public class SaleOrderPOSController : Controller
@@ -40,6 +46,59 @@ namespace EnterpriseResourcePlanning.Controllers.PointOfSale
         [HttpPost]
         public ActionResult SavePOSSaleOrder(FormCollection collection)
         {
+            //ServiceReference1.TcpServiceClient service = new ServiceReference1.TcpServiceClient();// new TcpServiceClient("BasicHttpBinding_ITcpService");
+            //ServiceReference1.Invoice obj = new ServiceReference1.Invoice();
+            //obj.POSID = 943658;
+            Invoice objInv = new Invoice();
+
+            objInv.InvoiceNumber = string.Empty;
+
+            objInv.POSID = 943658;
+
+            objInv.USIN = "123457";
+
+            objInv.DateTime = DateTime.Now;
+
+            objInv.BuyerNTN = "1234567 - 9";
+
+            objInv.BuyerCNIC = "12345 - 1234567 - 8";
+
+            objInv.BuyerName = "Buyer Name";
+            objInv.BuyerPhoneNumber = "0345 - 1234567";
+
+            objInv.PaymentMode = 1;
+
+            objInv.TotalSaleValue = 0;
+
+            objInv.TotalQuantity = 0;
+
+            objInv.TotalBillAmount = 0;
+
+            objInv.TotalTaxCharged = 0;
+
+            objInv.Discount = 1000;
+
+            objInv.FurtherTax = 100;
+
+            objInv.InvoiceType = 1;
+
+            objInv.Items = Items();
+
+            HttpClient client = new HttpClient();
+
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "1298b5eb-b252-3d97-8622-a4a69d5bf818");
+
+            StringContent content = new StringContent(JsonConvert.SerializeObject(objInv), Encoding.UTF8, "application/json");
+
+            System.Net.ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+
+            HttpResponseMessage response = client.PostAsync("https://esp.fbr.gov.pk:8244/FBR/v1/api/Live/PostData", content).Result;
+
+            if (response.IsSuccessStatusCode)
+            {
+                string s = response.Content.ReadAsStringAsync().Result;
+            }
+
             SaleOrderPOSBO objSaleOrderPOSBO = new SaleOrderPOSBO();
             //objSaleOrderPOSBO.EmployeeId=
             string SaleManCode = collection["txtSaleman"];
@@ -63,7 +122,13 @@ namespace EnterpriseResourcePlanning.Controllers.PointOfSale
             objSaleOrderPOSBO.BillNo = collection["txtBillNo"];
             objSaleOrderPOSBO.DiscountId = -1;
             objSaleOrderPOSBO.DiscountType = "None";
+           /* obj.USIN = objSaleOrderPOSBO.BillNo; 
+            obj.RefUSIN = string.Empty;
 
+            obj.DateTime = System.DateTime.Now; 
+            obj.BuyerName = objSaleOrderPOSBO.CustomerName;
+            obj.BuyerPhoneNumber = objSaleOrderPOSBO.MobileNo;
+            */
             if (collection["txtDiscount"] == "")
             {
                 objSaleOrderPOSBO.DiscountValue = 0;
@@ -100,14 +165,28 @@ namespace EnterpriseResourcePlanning.Controllers.PointOfSale
             {
                 objSaleOrderPOSBO.BranchId = Convert.ToInt32(Session["BranchId"]);
             }
+            if (Session["CompanyId"].ToString() == "")
+            {
+                objSaleOrderPOSBO.CompanyId = 0;
+            }
+            else
+            {
+                objSaleOrderPOSBO.CompanyId = Convert.ToInt32(Session["CompanyId"]);
+            }
             
-            objSaleOrderPOSBO.CompanyId = Convert.ToInt32(Session["CompanyId"]);
             objSaleOrderPOSBO.YearNo = System.DateTime.Now.Year;
             objSaleOrderPOSBO.FinancialYearId = 1;
             objSaleOrderPOSBO.PointAwarded = 0;
             objSaleOrderPOSBO.RedeemPoint = 0;
             objSaleOrderPOSBO.RedeemAmount = 0;
-            objSaleOrderPOSBO.PyamentTypeId = Convert.ToInt32(collection["cmbPaymentType"]); ;
+            if (collection["cmbPaymentType"] == "")
+            {
+                objSaleOrderPOSBO.PyamentTypeId = 0;
+            }
+            else
+            {
+                objSaleOrderPOSBO.PyamentTypeId = Convert.ToInt32(collection["cmbPaymentType"]); ;
+            }
             objSaleOrderPOSBO.PaymentType = "";
             if (collection["txtReceivedAmount"] == "")
             {
@@ -216,6 +295,41 @@ namespace EnterpriseResourcePlanning.Controllers.PointOfSale
             List<SaleOrderPOSBO> cSaleOrderPOSBO = objSaleOrderPOSBL.SavePOSSaleOrder(objSaleOrderPOSBO, dtOrderDetail);
             Int64 SaleOrderId = cSaleOrderPOSBO[0].Id;
             return RedirectToAction("SaleOrderInvoice", new { id = SaleOrderId });
+        }
+        private List<InvoiceItems> Items()
+
+        {
+
+            List<InvoiceItems> lst = new List<InvoiceItems>();
+
+            InvoiceItems objItem = new InvoiceItems();
+
+            objItem.ItemCode = "0000";
+
+            objItem.ItemName = "Item Name";
+
+            objItem.Quantity = 3;
+
+            objItem.TotalAmount = Convert.ToDouble(3000.00);
+
+            objItem.SaleValue = Convert.ToDouble(3180);
+
+            objItem.TaxCharged = Convert.ToDouble(180);
+
+            objItem.TaxRate = 10;
+
+            objItem.PCTCode = "64069000";
+
+            objItem.FurtherTax = 20;
+
+            objItem.InvoiceType = 1;
+
+            objItem.Discount = 500;
+
+            lst.Add(objItem);
+
+            return lst;
+
         }
         public ActionResult SaleOrderInvoice(Int64 id=0)
         {

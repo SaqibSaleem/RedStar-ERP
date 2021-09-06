@@ -95,10 +95,12 @@
     <Compile Include="GRNOrderBO.cs" />
     <Compile Include="HomePageAPIBO.cs" />
     <Compile Include="InvBankBO.cs" />
+    <Compile Include="ItemAttributeBO.cs" />
     <Compile Include="ItemBO.cs" />
     <Compile Include="ItemInventoryBO.cs" />
     <Compile Include="ItemLedgerBO.cs" />
     <Compile Include="ItemPictureBO.cs" />
+    <Compile Include="ItemReviewBO.cs" />
     <Compile Include="ItemSpecificationBO.cs" />
     <Compile Include="ItemStockAdjustmentBO.cs" />
     <Compile Include="ItemStockAdjustmentLookUp.cs" />
@@ -106,6 +108,7 @@
     <Compile Include="ItemTypeBO.cs" />
     <Compile Include="NewsLetterBO.cs" />
     <Compile Include="OrderBO.cs" />
+    <Compile Include="ProductDetailAPIBO.cs" />
     <Compile Include="ProductDiscountBO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PurchaseOrderBO.cs" />

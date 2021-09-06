@@ -771,5 +771,34 @@ namespace InventoryBL
                 throw;
             }
         }
+        public IEnumerable<ProductDetailAPIBO> ProductDetailAPI(ProductDetailAPIBO pObjProductDetailAPIBO)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", pObjProductDetailAPIBO.ItemId);
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_inv_load_item_By_Id_for_App", parameter, commandType: CommandType.StoredProcedure);
+                ProductDetailAPIBO ObjMaster = new ProductDetailAPIBO();
+             
+                ObjMaster.cItemBO = objDetails.Read<ItemBO>().ToList();
+                ObjMaster.ctemAttributeBO = objDetails.Read<ItemAttributeBO>().ToList();
+                ObjMaster.cItemSpecificationBO = objDetails.Read<ItemSpecificationBO>().ToList();
+
+                ObjMaster.cItemPictureBO = objDetails.Read<ItemPictureBO>().ToList();
+                ObjMaster.cItemReviewBO = objDetails.Read<ItemReviewBO>().ToList();
+                List<ProductDetailAPIBO> ObjItemLedgerBO = new List<ProductDetailAPIBO>();
+                //Add list of records into MasterDetails list  
+                ObjItemLedgerBO.Add(ObjMaster);
+                con.Close();
+                return ObjItemLedgerBO;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
     }
 }

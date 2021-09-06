@@ -155,9 +155,9 @@ namespace EnterpriseResourcePlanning.Controllers.ProductionManagement
             // Wages
             DataTable dtWages = new DataTable();
             dtWages.Columns.Add("WagesId", typeof(int));
-           
+            dtWages.Columns.Add("WagesAmount", typeof(double));
             string[] arrWagesId = collection["WagesId[]"].Split(',');
-           
+            string[] arrWagesAmount = collection["txtWagesPrice[]"].Split(',');
             for (int i = 0; i < arrWagesId.Length; i++)
             {
                 double dWages = 0;
@@ -167,12 +167,20 @@ namespace EnterpriseResourcePlanning.Controllers.ProductionManagement
                 }
                 else
                 {
-                    dWages = Convert.ToDouble(arrWagesId[i]);
+                    dWages = Convert.ToDouble(arrWagesAmount[i]);
                 }
-               
+                if(arrWagesAmount[i]=="")
+                {
+                    dWages = 0;
+                }
+                else
+                {
+                    dWages = Convert.ToDouble(arrWagesAmount[i]);
+                }
                 dtWages.Rows.Add(
 
-                    Convert.ToInt32(arrWagesId[i].ToString())
+                    Convert.ToInt32(arrWagesId[i].ToString()),
+                    dWages
                     );
             }
             // Item Detail

@@ -25,5 +25,14 @@ namespace EnterpriseResourcePlanning.Controllers.ECommerceManagement
             return jsonResult;
 
         }
+        [EnableCors(origins: "*", headers: "*", methods: "*")]
+        public ActionResult ProductDetailAPI(ProductDetailAPIBO pObjProductDetailAPIBO)
+        {
+
+            ItemBL objItemBL = new ItemBL();
+            var jsonResult = Json(objItemBL.ProductDetailAPI(pObjProductDetailAPIBO), JsonRequestBehavior.AllowGet);
+            jsonResult.MaxJsonLength = int.MaxValue;
+            return jsonResult;
+        }
     }
 }

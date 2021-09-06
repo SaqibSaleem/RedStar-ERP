@@ -158,7 +158,7 @@
                                         <div class="col-md-4">
                                             <div class="form-group">
                                                 <label>Paper Weight</label>
-                                                <input type="number" class="form-control" id="PaperWeight" name="PaperWeight" placeholder="Paper Weight">
+                                                <input type="number" onchange="UpdatePaperRate();" class="form-control" id="PaperWeight" name="PaperWeight" placeholder="Paper Weight">
                                             </div>
                                         </div>
                                     </div>
@@ -244,8 +244,8 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <label>Paper Chemical</label>
-                                                <input type="number" class="form-control" id="ChemicalWeight" name="ChemicalWeight" placeholder="Chemical Weight">
+                                                <label>Chemical Weight</label>
+                                                <input onchange="UpdateChemicalRate()" type="number" class="form-control" id="ChemicalWeight" name="ChemicalWeight" placeholder="Chemical Weight">
                                             </div>
                                         </div>
                                     </div>
@@ -302,8 +302,8 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group">
-                                                <label>Jali Gola Wight</label>
-                                                <input type="number" class="form-control" id="JaliGolaWight" name="JaliGolaWight" placeholder="Jali Gola Wight">
+                                                <label>Jali + Gola Wight</label>
+                                                <input type="number" onchange="UpdateJainGolaCost();" class="form-control" id="JaliGolaWight" name="JaliGolaWight" placeholder="Jali Gola Wight">
                                             </div>
                                         </div>
                                     </div>
@@ -326,6 +326,22 @@
                                             <div class="form-group">
                                                 <label>Master Packing</label>
                                                 <input type="number" class="form-control" id="MasterPacking" name="MasterPacking" placeholder="Master Packing">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <!-- /.col -->
+
+                                        <div class="col-md-4">
+                                          
+                                        </div>
+                                        <div class="col-md-4">
+                                            
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>Jali + Gola Cost</label>
+                                                <input type="number" class="form-control" id="JainGolaCost" name="JainGolaCost" placeholder="Master Packing">
                                             </div>
                                         </div>
                                     </div>
@@ -603,7 +619,24 @@
        
         $(sRowId).remove();
     }
-   
+    function UpdatePaperRate() {
+        var PaperWeight = $("#PaperWeight").val();
+        var PaperRate = $("#PaperRate").val();
+        var PaperCost = (parseFloat(PaperWeight) / 1000) * parseFloat(PaperRate);
+        $('#PaperCost').val(PaperCost);
+
+    }
+    function UpdateChemicalRate() {
+        var ChemicalRate = parseFloat($("#ChemicalRate").val());
+        var ChemicalWeight = parseFloat($("#ChemicalWeight").val());
+        var TotalChemicalCost = (ChemicalWeight / 1000) * ChemicalRate;
+        $("#ChemicalCost").val(TotalChemicalCost);
+    }
+    function UpdateJainGolaCost() {
+        var JainGolaWight = parseFloat($("#JaliGolaWight").val());
+        var JainGolaCost = JainGolaWight * 0.21;
+        $("#JainGolaCost").val(JainGolaCost);
+    }
    $(document).ready(function () {
        //$("#BillNo").autocomplete({
        //    source: availableTags
@@ -665,7 +698,7 @@
                        html += '<tr>';
                        html += '<td>' + Counter + '<input type="hidden" value="'+item.Id+'" name="WagesId[]"/></td>';
                        html += '<td>' + item.Name + '</td>';
-                       html += '<td>' + item.Price + '</td>';
+                       html += '<td><input type="number"  class="form-control" value="' + item.Price+'" name="txtWagesPrice[]" /></td>';
                        html += '<td>' + item.WagesPercentage + '</td>';
                        Counter++;
                    });
@@ -711,6 +744,44 @@
            });
 
        });
+       $("#PaperGradeId").change(function () {
+           var PaperGradeId = $("#PaperGradeId").val();
+           $.ajax({
+               type: "GET",
+               url: '/PaperGrade/LoadPaperGradeById/' + PaperGradeId,
+               contentType: "application/json;charset=utf-8",
+              
+               success: function (response) {
+
+                   //$("#load").removeClass("loading");
+                   $.each(response, function (key, item) {
+                       $("#PaperRate").val(item.Price);
+                   });
+
+               }
+           });
+
+       });
+       
+       $("#ChemicalId").change(function () {
+           var ChemicalId = $("#ChemicalId").val();
+           $.ajax({
+               type: "GET",
+               url: '/ChemicalType/LoadChemicalTypeById/' + ChemicalId,
+               contentType: "application/json;charset=utf-8",
+
+               success: function (response) {
+
+                   //$("#load").removeClass("loading");
+                   $.each(response, function (key, item) {
+                       $("#ChemicalRate").val(item.Price);
+                   });
+
+               }
+           });
+
+       });
+       
        // Add Item Table
        $("#btnAdd").click(function () {
            var ItemId = $("#TItemId").val();
@@ -734,6 +805,7 @@
            RowId = RowId + 1;
 
        });
+
        // Get Mis Chargers By Department
        $("#DepartmentId").change(function () {
            var DepartmentId = $("#DepartmentId").val();
@@ -751,7 +823,7 @@
                        html += '<td>' + Counter + '<input type="hidden" value="' + item.Id +'" name="MiscId[]"/></td>';
                        html += '<td>' + item.Name + '</td>';
                        html += '<td>' + item.MiscellaneousChargesPercentage + '</td>';
-                       html += '<td>' + item.Price + '</td>';
+                       html += '<td><input type="number" class="form-control" value="' + item.Price+'" name="txtMiscAmount[]"></td>';
                       
                        Counter++;
                    });

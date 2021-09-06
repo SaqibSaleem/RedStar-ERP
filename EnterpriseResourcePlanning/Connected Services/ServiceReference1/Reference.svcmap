@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="25d7ffbc-b9c4-44d6-8584-e5f69ae6f7c2" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:8524/tcpservice" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="TcpService.disco" MetadataType="Disco" ID="b226f545-47e6-4bc3-859e-8e251e4a6aa0" SourceId="1" SourceUrl="http://localhost:8524/TcpService?disco" />
+    <MetadataFile FileName="TcpService.wsdl" MetadataType="Wsdl" ID="e8baaeaa-ea2d-409d-b18d-7bc7bb070827" SourceId="1" SourceUrl="http://localhost:8524/TcpService?wsdl" />
+    <MetadataFile FileName="TcpService.xsd" MetadataType="Schema" ID="8928bd40-ced1-4c5c-b30d-ba26f9a171b0" SourceId="1" SourceUrl="http://localhost:8524/TcpService?xsd=xsd1" />
+    <MetadataFile FileName="TcpService1.xsd" MetadataType="Schema" ID="e52e0950-65bf-40cb-a80f-affd9f1df80b" SourceId="1" SourceUrl="http://localhost:8524/TcpService?xsd=xsd2" />
+    <MetadataFile FileName="TcpService2.xsd" MetadataType="Schema" ID="ff38874a-a23a-46c5-85f4-ae8b41d36009" SourceId="1" SourceUrl="http://localhost:8524/TcpService?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
