@@ -837,6 +837,7 @@
     <Content Include="Views\MiscellaneousCharges\AddNewMiscellaneousCharges.cshtml" />
     <Content Include="Views\CostingCard\Index.cshtml" />
     <Content Include="Views\CostingCard\AddNewCostingCard.cshtml" />
+    <Content Include="Views\CostingCard\PrintCostingCard.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

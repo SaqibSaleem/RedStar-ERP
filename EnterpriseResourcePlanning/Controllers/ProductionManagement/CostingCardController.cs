@@ -262,5 +262,13 @@ namespace EnterpriseResourcePlanning.Controllers.ProductionManagement
                dtWages, dtMaterial, dtMCharge,dtOverHead);
             return RedirectToAction("Index", "CostingCard");
         }
+        // Print Costing Card
+        public ActionResult PrintCostingCard(int id)
+        {
+            CastingCardItem objCastingCardItem = new CastingCardItem();
+            objCastingCardItem.Id = id;
+            CoastingCardBL objCoastingCardBL = new CoastingCardBL();
+            return View(objCoastingCardBL.PrintCostingCard(objCastingCardItem).ToList());
+        }
     }
 }

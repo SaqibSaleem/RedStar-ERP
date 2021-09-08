@@ -9,6 +9,7 @@ namespace ProductionBO
     {
         public int Id { get; set; }
         public int ChemicalId { get; set; }
+        public string ChemicalTypeName { get; set; }
         public double ChemicalRate { get; set; }
         public double ChemicalWeight { get; set; }
         public double ChemicalCost { get; set; }

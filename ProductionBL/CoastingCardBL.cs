@@ -241,5 +241,35 @@ namespace ProductionBL
                 throw;
             }
         }
+        public IEnumerable<CostingCardPrintBO> PrintCostingCard(CastingCardItem objCastingCardItem)
+        {
+            try
+            {
+                connection();
+                con.Open();
+                DynamicParameters parameter = new DynamicParameters();
+                parameter.Add("@Id", objCastingCardItem.Id);
+
+                var objDetails = SqlMapper.QueryMultiple(con, "usp_production_CostingCard_Print_load", parameter, commandType: CommandType.StoredProcedure);
+                CostingCardPrintBO ObjMaster = new CostingCardPrintBO();
+                ObjMaster.cCoastingCardBO = objDetails.Read<CoastingCardBO>().ToList();
+                ObjMaster.cFepartmentChemicalBO = objDetails.Read<FepartmentChemicalBO>().ToList();
+                ObjMaster.cCastingCardItem = objDetails.Read<CastingCardItem>().ToList();
+                ObjMaster.cDepartmentMiscellaneousChargesBO = objDetails.Read<DepartmentMiscellaneousChargesBO>().ToList();
+                ObjMaster.cDepartmentOtherInformationBO = objDetails.Read<DepartmentOtherInformationBO>().ToList();
+                ObjMaster.cDepartmentPaperGradeBO = objDetails.Read<DepartmentPaperGradeBO>().ToList();
+                ObjMaster.cDepartmentWagesBO = objDetails.Read<DepartmentWagesBO>().ToList();
+                List<CostingCardPrintBO> List = new List<CostingCardPrintBO>();
+                //Add list of records into MasterDetails list  
+                List.Add(ObjMaster);
+                con.Close();
+                return List;
+            }
+            catch (Exception)
+            {
+                con.Close();
+                throw;
+            }
+        }
     }
 }

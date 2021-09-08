@@ -24,6 +24,8 @@ namespace ProductionBO
         public double SalePrice { get; set; }
         public string BrandName { get; set; }
         public int BrandId { get; set; }
+        public double Quantity { get; set; }
+        public double TotalPrice { get; set; }
     }
     public class CastingCardDepartment
     {

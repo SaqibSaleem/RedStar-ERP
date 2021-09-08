@@ -9,6 +9,7 @@ namespace ProductionBO
     {
         public int Id { get; set; }
         public int PaperGradeId { get; set; }
+        public string PaperGradeName { get; set; }
         public double PaperRate { get; set; }
         public double PaperWeight { get; set; }
         public double PaperHeight { get; set; }
