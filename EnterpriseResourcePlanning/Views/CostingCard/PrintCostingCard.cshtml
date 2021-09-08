@@ -13,6 +13,7 @@
     var MiscCounter = 1;
     var PaperGradeCounter = 1;
     var WagesCounter = 1;
+    var OverHeadCounter = 1;
     foreach (var item in Model)
     {
         foreach (var itemList in item.cCoastingCardBO)
@@ -118,8 +119,72 @@
                         <div class="col-12">
 
                             <div class="card">
-                                <div style="background-color:#17a2b8;color:white" class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Costing Card Chemical</h3>
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading"><strong>Paper Grade</strong></h3>
+                                </div>
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="example2" class="table table-bordered table-hover">
+                                        <thead class="text-center">
+                                            <tr>
+                                                <th class="text-left">Sr #</th>
+                                                <th class="text-left">PaperGradeName</th>
+                                                <th class="text-left">Paper Rate</th>
+                                                <th class="text-left">Paper Weight</th>
+                                                <th class="text-left">Paper Height</th>
+                                                <th class="text-left">Paper Crease</th>
+                                                <th class="text-left">No Of Crease</th>
+                                                <th class="text-left">Paper Cost</th>
+
+
+                                            </tr>
+                                        </thead>
+                                        <tbody class="text-center" id="tbCmsType">
+                                            @foreach (var item in Model)
+                                            {
+                                                foreach (var itemList in item.cDepartmentPaperGradeBO)
+                                                {
+                                                    <tr>
+                                                        <td class="text-left">@PaperGradeCounter</td>
+                                                        <td class="text-left">@itemList.PaperGradeName</td>
+                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.PaperRate.ToString()))</td>
+                                                        <td class="text-left">@itemList.PaperWeight</td>
+                                                        <td class="text-left">@itemList.PaperHeight</td>
+                                                        <td class="text-left">@itemList.PaperCrease</td>
+                                                        <td class="text-left">@itemList.NoOfCrease</td>
+                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.PaperCost.ToString()))</td>
+
+                                                    </tr>
+                                                    PaperGradeCounter++;
+                                                }
+                                            }
+
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                                <!-- /.card-body -->
+                            </div>
+                            <!-- /.card -->
+                            <!-- /.card -->
+
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- /.container-fluid -->
+            </section>
+
+            <section class="content" style="margin-top:15px">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading"><strong>Chemical</strong></h3>
                                 </div>
                                 <!-- /.card-header -->
                                 <div class="card-body">
@@ -143,9 +208,9 @@
                                                     <tr>
                                                         <td class="text-left">@ChemicalCounter</td>
                                                         <td class="text-left">@itemList.ChemicalTypeName</td>
-                                                        <td class="text-left">@itemList.ChemicalRate</td>
+                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.ChemicalRate.ToString()))</td>
                                                         <td class="text-left">@itemList.ChemicalWeight</td>
-                                                        <td class="text-left">@itemList.ChemicalCost</td>
+                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.ChemicalCost.ToString()))</td>
                                                     </tr>
                                                     ChemicalCounter++;
                                                 }
@@ -269,8 +334,122 @@
                         <div class="col-12">
 
                             <div class="card">
-                                <div style="background-color:#17a2b8;color:white" class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Costing Card Material</h3>
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading"><strong>Other Information</strong></h3>
+                                </div>
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="example2" class="table table-bordered table-hover">
+                                        <thead class="text-center">
+                                            <tr>
+                                                <th class="text-left">Sr #</th>
+                                                <th class="text-left">ULCoverUnit</th>
+                                                <th class="text-left">ULCoverPlateWeight</th>
+                                                <th class="text-left">JaliGolaWight</th>
+                                                <th class="text-left">TotalFilterWeight</th>
+                                                <th class="text-left">ProductivityPerDay</th>
+                                                <th class="text-left">MasterPacking</th>
+
+
+                                            </tr>
+                                        </thead>
+                                        <tbody class="text-center" id="tbCmsType">
+                                            @foreach (var item in Model)
+                                            {
+                                                foreach (var itemList in item.cDepartmentOtherInformationBO)
+                                                {
+                                                    <tr>
+                                                        <td class="text-left">@InfoCounter</td>
+                                                        <td class="text-left">@itemList.ULCoverUnit</td>
+                                                        <td class="text-left">@itemList.ULCoverPlateWeight</td>
+                                                        <td class="text-left">@itemList.JaliGolaWight</td>
+                                                        <td class="text-left">@itemList.TotalFilterWeight</td>
+                                                        <td class="text-left">@itemList.ProductivityPerDay</td>
+                                                        <td class="text-left">@itemList.MasterPacking</td>
+
+                                                    </tr>
+                                                    InfoCounter++;
+                                                }
+                                            }
+
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                                <!-- /.card-body -->
+                            </div>
+                            <!-- /.card -->
+                            <!-- /.card -->
+
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- /.container-fluid -->
+            </section>
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading"><strong>Wages</strong></h3>
+                                </div>
+                                <!-- /.card-header -->
+                                <div class="card-body">
+
+                                    <table id="example2" class="table table-bordered table-hover">
+                                        <thead class="text-center">
+                                            <tr>
+                                                <th class="text-left">Sr #</th>
+                                                <th class="text-left">Wages</th>
+                                                <th class="text-left">Price</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody class="text-center" id="tbCmsType">
+                                            @foreach (var item in Model)
+                                            {
+                                                foreach (var itemList in item.cDepartmentWagesBO)
+                                                {
+                                                    <tr>
+                                                        <td class="text-left">@WagesCounter</td>
+                                                        <td class="text-left">@itemList.Name</td>
+                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.Price.ToString()))</td>
+
+                                                    </tr>
+                                                    WagesCounter++;
+                                                }
+                                            }
+
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                                <!-- /.card-body -->
+                            </div>
+                            <!-- /.card -->
+                            <!-- /.card -->
+
+                        </div>
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- /.container-fluid -->
+            </section>
+
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading"><strong>Material</strong></h3>
                                 </div>
                                 <!-- /.card-header -->
                                 <div class="card-body">
@@ -296,7 +475,7 @@
                                                         <td class="text-left">@itemList.Name</td>
                                                         <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.SalePrice.ToString()))</td>
                                                         <td class="text-left">@itemList.Quantity</td>
-                                                        <td class="text-left">@itemList.TotalPrice</td>
+                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.TotalPrice.ToString()))</td>
                                                     </tr>
                                                     ItemCounter++;
                                                 }
@@ -324,8 +503,8 @@
                         <div class="col-12">
 
                             <div class="card">
-                                <div style="background-color:#17a2b8;color:white" class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Costing Card Charges</h3>
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading"><strong>Miscellaneous Charges</strong></h3>
                                 </div>
                                 <!-- /.card-header -->
                                 <div class="card-body">
@@ -371,14 +550,15 @@
                 </div>
                 <!-- /.container-fluid -->
             </section>
+
             <section class="content">
                 <div class="container-fluid">
                     <div class="row">
                         <div class="col-12">
 
                             <div class="card">
-                                <div style="background-color:#17a2b8;color:white" class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Costing Card Information</h3>
+                                <div class="card-header">
+                                    <h3 class="card-title" id="hdHeading"><strong>Over Head</strong></h3>
                                 </div>
                                 <!-- /.card-header -->
                                 <div class="card-body">
@@ -387,147 +567,28 @@
                                         <thead class="text-center">
                                             <tr>
                                                 <th class="text-left">Sr #</th>
-                                                <th class="text-left">ULCoverUnit</th>
-                                                <th class="text-left">ULCoverPlateWeight</th>
-                                                <th class="text-left">JaliGolaWight</th>
-                                                <th class="text-left">TotalFilterWeight</th>
-                                                <th class="text-left">ProductivityPerDay</th>
-                                                <th class="text-left">MasterPacking</th>
-
-
-                                            </tr>
-                                        </thead>
-                                        <tbody class="text-center" id="tbCmsType">
-                                            @foreach (var item in Model)
-                                            {
-                                                foreach (var itemList in item.cDepartmentOtherInformationBO)
-                                                {
-                                                    <tr>
-                                                        <td class="text-left">@InfoCounter</td>
-                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.ULCoverUnit.ToString()))</td>
-                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.ULCoverPlateWeight.ToString()))</td>
-                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.JaliGolaWight.ToString()))</td>
-                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.TotalFilterWeight.ToString()))</td>
-                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.ProductivityPerDay.ToString()))</td>
-                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.MasterPacking.ToString()))</td>
-
-                                                    </tr>
-                                                    InfoCounter++;
-                                                }
-                                            }
-
-                                        </tbody>
-                                    </table>
-
-                                </div>
-                                <!-- /.card-body -->
-                            </div>
-                            <!-- /.card -->
-                            <!-- /.card -->
-
-                        </div>
-                        <!-- /.col -->
-                    </div>
-                    <!-- /.row -->
-                </div>
-                <!-- /.container-fluid -->
-            </section>
-            <section class="content">
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-12">
-
-                            <div class="card">
-                                <div style="background-color:#17a2b8;color:white" class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Costing Card Paper Grade</h3>
-                                </div>
-                                <!-- /.card-header -->
-                                <div class="card-body">
-
-                                    <table id="example2" class="table table-bordered table-hover">
-                                        <thead class="text-center">
-                                            <tr>
-                                                <th class="text-left">Sr #</th>
-                                                <th class="text-left">PaperGradeName</th>
-                                                <th class="text-left">Paper Rate</th>
-                                                <th class="text-left">Paper Weight</th>
-                                                <th class="text-left">Paper Height</th>
-                                                <th class="text-left">Paper Crease</th>
-                                                <th class="text-left">No Of Crease</th>
-                                                <th class="text-left">Paper Cost</th>
-
-
-                                            </tr>
-                                        </thead>
-                                        <tbody class="text-center" id="tbCmsType">
-                                            @foreach (var item in Model)
-                                            {
-                                                foreach (var itemList in item.cDepartmentPaperGradeBO)
-                                                {
-                                                    <tr>
-                                                        <td class="text-left">@PaperGradeCounter</td>
-                                                        <td class="text-left">@itemList.PaperGradeName</td>
-                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.PaperRate.ToString()))</td>
-                                                        <td class="text-left">@itemList.PaperWeight</td>
-                                                        <td class="text-left">@itemList.PaperHeight</td>
-                                                        <td class="text-left">@itemList.PaperCrease</td>
-                                                        <td class="text-left">@itemList.NoOfCrease</td>
-                                                        <td class="text-left">@itemList.PaperCost</td>
-
-                                                    </tr>
-                                                    PaperGradeCounter++;
-                                                }
-                                            }
-
-                                        </tbody>
-                                    </table>
-
-                                </div>
-                                <!-- /.card-body -->
-                            </div>
-                            <!-- /.card -->
-                            <!-- /.card -->
-
-                        </div>
-                        <!-- /.col -->
-                    </div>
-                    <!-- /.row -->
-                </div>
-                <!-- /.container-fluid -->
-            </section>
-            <section class="content">
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-12">
-
-                            <div class="card">
-                                <div style="background-color:#17a2b8;color:white" class="card-header">
-                                    <h3 class="card-title" id="hdHeading">Costing Card Paper Grade</h3>
-                                </div>
-                                <!-- /.card-header -->
-                                <div class="card-body">
-
-                                    <table id="example2" class="table table-bordered table-hover">
-                                        <thead class="text-center">
-                                            <tr>
-                                                <th class="text-left">Sr #</th>
-                                                <th class="text-left">Wages</th>
+                                                <th class="text-left">OverHead Name</th>
+                                                <th class="text-left">Percentage</th>
+                                                <th class="text-left">Flat</th>
                                                 <th class="text-left">Price</th>
 
+
                                             </tr>
                                         </thead>
                                         <tbody class="text-center" id="tbCmsType">
                                             @foreach (var item in Model)
                                             {
-                                                foreach (var itemList in item.cDepartmentWagesBO)
+                                                foreach (var itemList in item.cOverHeadPrint)
                                                 {
                                                     <tr>
-                                                        <td class="text-left">@WagesCounter</td>
-                                                        <td class="text-left">@itemList.Name</td>
-                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.Price.ToString()))</td>
-                                                        
+                                                        <td class="text-left">@OverHeadCounter</td>
+                                                        <td class="text-left">@itemList.OverHeadName</td>
+                                                        <td class="text-left">@itemList.OverHeadPercentagePlat</td>
+                                                        <td class="text-left">@itemList.OverHeadPerFlatValue</td>
+                                                        <td class="text-left">@string.Format("{0:N2}", Convert.ToDouble(itemList.OverHeadValue.ToString()))</td>
+
                                                     </tr>
-                                                    WagesCounter++;
+                                                    OverHeadCounter++;
                                                 }
                                             }
 
@@ -547,6 +608,8 @@
                 </div>
                 <!-- /.container-fluid -->
             </section>
+
+
             <div class="row invoice-info" style="margin-top:120px">
                 <div class="col-lg-4 invoice-col">
                     <hr />
@@ -587,4 +650,4 @@
     </div>
 
 
-@*<script>window.addEventListener("load", window.print());</script>*@
+<script>window.addEventListener("load", window.print());</script>

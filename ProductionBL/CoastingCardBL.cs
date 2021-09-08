@@ -259,6 +259,7 @@ namespace ProductionBL
                 ObjMaster.cDepartmentOtherInformationBO = objDetails.Read<DepartmentOtherInformationBO>().ToList();
                 ObjMaster.cDepartmentPaperGradeBO = objDetails.Read<DepartmentPaperGradeBO>().ToList();
                 ObjMaster.cDepartmentWagesBO = objDetails.Read<DepartmentWagesBO>().ToList();
+                ObjMaster.cOverHeadPrint = objDetails.Read<OverHeadPrint>().ToList();
                 List<CostingCardPrintBO> List = new List<CostingCardPrintBO>();
                 //Add list of records into MasterDetails list  
                 List.Add(ObjMaster);
