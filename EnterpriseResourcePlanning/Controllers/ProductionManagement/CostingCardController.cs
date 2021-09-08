@@ -123,8 +123,8 @@ namespace EnterpriseResourcePlanning.Controllers.ProductionManagement
             CoastingCardBO.Name = collection["Name"]; //2
             CoastingCardBO.DepartmentId =Convert.ToInt32(collection["DepartmentId"]); //3
             CoastingCardBO.ItemId = Convert.ToInt32(collection["ItemId"]); //4
-            CoastingCardBO.TotalCost = 100; //5
-            CoastingCardBO.CompanySalePrice = 150; //6
+            CoastingCardBO.TotalCost = Convert.ToDouble(collection["txtTotalCost"]); //5
+            CoastingCardBO.CompanySalePrice = Convert.ToDouble(collection["txtCompanySale"]);  //6
             CoastingCardBO.BrandName = collection["BrandName"]; //7
             CoastingCardBO.CreatedBy =Convert.ToInt32(Session["UserId"]); //7
             CoastingCardBO.CreatedDate =System.DateTime.Now; //7
@@ -212,30 +212,47 @@ namespace EnterpriseResourcePlanning.Controllers.ProductionManagement
             // Mis Chargers
             DataTable dtMCharge = new DataTable();
             dtMCharge.Columns.Add("Id", typeof(int));
-
+            dtMCharge.Columns.Add("MiscAmount", typeof(double));
             string[] arrMiscId = collection["MiscId[]"].Split(',');
-
+            string[] arrMirscAmount= collection["txtMiscAmount[]"].Split(','); 
             for (int i = 0; i < arrMiscId.Length; i++)
             {
-                
+                double dMiscAmount = 0;
+                if (arrMirscAmount[i] == "")
+                {
+                    dMiscAmount = 0;
+                }
+                else
+                {
+                    dMiscAmount = Convert.ToDouble(arrMirscAmount[i]);
+                }
                 dtMCharge.Rows.Add(
 
-                    Convert.ToInt32(arrMiscId[i].ToString())
+                    Convert.ToInt32(arrMiscId[i].ToString()),
+                    dMiscAmount
                     );
             }
             // Over Head
             DataTable dtOverHead = new DataTable();
             dtOverHead.Columns.Add("Id", typeof(int));
-
+            dtOverHead.Columns.Add("OvherheadAmount", typeof(double));
             string[] arrOverHead = collection["OverHeadId[]"].Split(',');
-
+            string[] arrOverHeadAmount= collection["txtOverheadAmount[]"].Split(','); 
             for (int i = 0; i < arrMiscId.Length; i++)
             {
-
-
+                double dOverHeadAmount = 0;
+                if(arrOverHeadAmount[i]=="")
+                {
+                    dOverHeadAmount = 0;
+                }
+                else
+                {
+                    dOverHeadAmount = Convert.ToDouble(arrOverHeadAmount[i]);
+                }
                 dtOverHead.Rows.Add(
 
-                    Convert.ToInt32(arrOverHead[i].ToString())
+                    Convert.ToInt32(arrOverHead[i].ToString()),
+                    dOverHeadAmount
                     );
             }
 
